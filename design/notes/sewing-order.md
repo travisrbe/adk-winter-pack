@@ -1,0 +1,82 @@
+# Winter Peak Pack: sewing order
+
+Dec 9, 2026
+
+The order the pack goes together in. Subassemblies are built flat first, the bottom goes on early, and the tube closes last. Item numbers and measurements live in the construction notes and the reference pattern; this doc only holds the sequence.
+
+## Before sewing
+
+Sew test bar tacks on scraps of the real layer stacks and settle the machine settings before starting on the pack.
+
+## Prep (all flat)
+
+1. Shoulder straps, each:
+   - baste the daisy chain onto the UltraGrid shell
+   - sew the backing on, leaving the wide top end open; slide the foam in from there. That end stays open and goes into the strap seam later
+   - bar tack the daisy chain through everything, backing side up so the dimples fall on the body side. The tacks are about 1 in wide, wider than the 5/8 in webbing, so they find it from the back
+2. Hipbelt, like the straps:
+   - sew the lining to the shell all around, leaving an opening along the bottom edge of the middle section
+   - slide the three pads in through it, the wing pads out to the wings
+   - fold the opening's edges in like a hem and hold them with basting tape; the bottom edge stitching that sews the belt onto the lumbar panel (step 18) closes it
+3. Webbing parts:
+   - snowshoe tabs: short loops of webbing with no hardware sewn in. Each strap's adjustable gated G-hook takes the ladder lock's place and hooks onto its tab after the pack is sewn, so the strap comes off whole
+   - lifter tab loops with their buckles
+   - grab handle
+   - back top-strap loops, front top-strap loops and axe shaft loops
+   - lower shoulder strap webbing and its wedges
+   - hook-and-loop on the stay sleeves and their top flaps
+4. Daisy chains onto their bases: the two upper bases, and the long lower piece with a daisy chain just behind each front corner. Mark where the long piece crosses each corner.
+5. Storm flap: hem it with its magnet inside.
+6. Door pocket: wrap it, add the zip, sew the side seams.
+
+## Front
+
+7. Magnet patch on the inside of the front, at 3 in.
+8. Zip onto the front's opening: fold 3/8 under onto the tape.
+9. Storm flap and door onto the zip's other tape, easing the door's flare between the notches.
+10. Hinge seam: door top to the opening's top, catching the pocket's top fold.
+11. Tack the storm flap's top ends over the zip ends.
+12. Front to the Cordura's front edge, catching the axe loop's ends. Turn the ends down inside and sew them into the Cordura.
+
+## Body below the band
+
+13. Front corner seams, one side at a time:
+    - the side's front edge to the front and the Cordura's wrap-up, catching the upper base's front end at 21 in and passing the belly band through at 9 in
+    - pivot at the Cordura's fold and carry on along the side's bottom edge to the back-bottom dot
+    - decide the press direction at the band, then welt
+14. Top band: fold the top edge 3/8 in to the inside, then sew on the front sleeve with its channel. Leave the sleeve ends open.
+15. Band seam: top band to the side, front and side, catching the front top-strap loops and the axe loops. Welt it with the allowance pressed down.
+
+## Back
+
+16. Strap seam: upper and main exterior pieces with the strap ends sandwiched in. Bind the allowance with 1 in webbing and topstitch it down.
+17. Lumbar seam: main piece to the Cordura lumbar panel.
+18. Hipbelt onto the lumbar panel, through the exterior only. The bottom edge stitching across the middle catches the belt's folded-in opening and closes it.
+19. Interior back: fold its top edge 3/8 in to the inside.
+
+## Joining
+
+20. Bottom seam: the Cordura's back edge to the exterior and interior backs together, catching the stay sleeves' turned-up bottom ends. Stop on the dots.
+21. Sew the stay sleeves up the inside of the interior back, with the exterior folded out of the way.
+22. Foam in between the two backs.
+23. Exterior top edge: fold it 1/2 in under with the lifter tabs, grab handle and back top-strap loops tucked in. Sew two rows through the interior and the sleeves' top flaps.
+24. First back corner seam, from the dot up:
+    - catch the lower strap webbing and wedge at the bottom, and the snowshoe tabs and base ends at 9 and 21 in
+    - welt it
+25. Second back corner seam, which closes the tube: same catches, sewn in stages from the bottom corner up, alternating a run of face seam with a run of welt.
+
+## Finishing
+
+26. Back sleeve across the interior back and the top band's ends. It's the only part that has to wait for the tube, because it crosses both back corner seams.
+27. Rigilene into both sleeves, then the buckle tabs sewn across the sleeve ends at each corner.
+28. Thread the hardware:
+    - snowshoe straps and their G-hooks
+    - lower shoulder strap webbing through the adjust buckles
+    - load lifters
+    - sternum strap
+    - pole holders and the axe cord
+
+## Calls made at the machine
+
+- **Front corner seams at the belly band (step 13):** press toward the front center for a single bend in the webbing, or clip the allowance above and below the band and press only that stretch toward the front.
+- **Closing seam run length (step 25):** each run as long as the machine allows before the tube bunches around the arm.
