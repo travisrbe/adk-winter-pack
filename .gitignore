@@ -1,4 +1,23 @@
+# working brief, kept local
+handoff/HANDOFF.md
+
+# Python
 .venv/
 __pycache__/
+*.pyc
+
+# Node / site build
 node_modules/
 dist/
+*.log
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# secrets
+.env
+.env.*
