@@ -21,6 +21,7 @@ export function openDrawer(id: string, note: string | null): boolean {
        ${partNote}
        <p class="more"><a href="#item-14">The hipbelt (14) →</a></p>`;
   drawer.classList.add("open");
+  document.body.classList.add("drawer-open");
   drawer.setAttribute("aria-hidden", "false");
   drawer.setAttribute("aria-label", f ? `Feature ${f.id}: ${f.name}` : `Hipbelt part ${b!.id}`);
   pin(id);
@@ -29,6 +30,7 @@ export function openDrawer(id: string, note: string | null): boolean {
 
 export function closeDrawer(): void {
   drawer.classList.remove("open");
+  document.body.classList.remove("drawer-open");
   drawer.setAttribute("aria-hidden", "true");
   pin(null);
 }

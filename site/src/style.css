@@ -99,6 +99,12 @@ body.hide-dims [data-layer="dims"] { display: none; }
   visibility: hidden;
 }
 .drawer.open { transform: none; visibility: visible; }
+/* wide screens: the page makes room for the drawer instead of sitting under it */
+body { transition: padding-right 0.2s ease; }
+@media (min-width: 1000px) {
+  body.drawer-open { padding-right: 400px; }
+  .drawer { box-shadow: -1px 0 0 var(--rule), -8px 0 24px #00000014; }
+}
 .drawer h2 { display: flex; align-items: center; gap: 10px; margin: 0 36px 14px 0; font-size: 21px; }
 .drawer h2 .num { background: var(--hl); }
 .drawer .spec { font-size: 17px; margin: 0 0 16px; }
@@ -161,4 +167,8 @@ body.hide-dims [data-layer="dims"] { display: none; }
   .item, .parts-table tr { break-inside: avoid; }
   svg.spec .hl { filter: none; }
   #tab-build .view { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, .drawer, .tip { transition: none; }
 }
