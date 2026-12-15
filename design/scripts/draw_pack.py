@@ -335,7 +335,7 @@ for s_ in (-1, 1):
              f"{o(6):.1f},{TOE + 70} C{o(3):.1f},{TOE + 30} {o(-4):.1f},{TOE + 4} {o(-18):.1f},{TOE - 2}")
     outer = (f"M{o(21):.1f},{TAIL} L{o(22):.1f},{TAIL - 60} C{o(34):.1f},{CR + 120} {o(36):.1f},{CR - 70} "
              f"{o(24):.1f},{TOE + 70} C{o(20):.1f},{TOE + 24} {o(8):.1f},{TOE - 6} {o(-18):.1f},{TOE - 12}")
-    with tag(9, note="Snowshoe, carried: the side panels are sized for it."):
+    with tag(9, "items", note="Snowshoe, carried: the side panels are sized for it."):
         add(f'<path d="{inner}" fill="none" stroke="{GHOST}" stroke-width="2" stroke-dasharray="7 4"/>')
         add(f'<path d="{outer}" fill="none" stroke="{GHOST}" stroke-width="2.4" stroke-dasharray="7 4"/>')
         add(f'<line x1="{o(3):.1f}" y1="{TAIL}" x2="{o(21):.1f}" y2="{TAIL}" stroke="{GHOST}" stroke-width="2"/>')
@@ -350,7 +350,7 @@ for s_ in (-1, 1):
     for yy in (418, 682):
         with tag(8, "webbing"):
             add(f'<rect x="{min(o(-2), o(30)):.1f}" y="{yy - 5}" width="32" height="10" fill="{WEB}" opacity="0.85"/>')
-with tag(9):
+with tag(9, "items"):
     text(cx + HALF_W + 60, 560, "snowshoe edge-on", size=12, fill=GHOST, italic=True)
     text(cx + HALF_W + 60, 576, "(crampons out)", size=12, fill=GHOST, italic=True)
 
@@ -601,7 +601,7 @@ def shoe_path(inset=0.0):
 
 
 SSC = "#C9CDD3"
-_ss = tag(9, note="Women's Lightning Ascent 22, carried crampons out: the side panels are sized for it.")
+_ss = tag(9, "items", note="Women's Lightning Ascent 22, carried crampons out: the side panels are sized for it.")
 _ss.__enter__()
 add(f'<path d="{shoe_path()}" fill="#FFFFFF" fill-opacity="0.07" stroke="{SSC}" stroke-width="2.4" stroke-dasharray="9 5"/>')
 add(f'<path d="{shoe_path(7)}" fill="none" stroke="{SSC}" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.8"/>')
@@ -846,7 +846,7 @@ AT = BAND_Y - 17                                    # the loops' tops
 # ghost ax (carried, head down in the loop): classic straight-shaft mountaineering ax, inverted
 AXL = "#D4D8DD"
 shaft = (f"M{fx - 10},841 L{fx - 8},249 L{fx - 6},235 L{fx + 2},211 L{fx + 7},235 L{fx + 8},249 L{fx + 10},841 Z")   # 75 cm
-with tag(19, note="Ice axe, carried head down."):
+with tag(19, "items", note="Ice axe, carried head down."):
     add(f'<path d="{shaft}" fill="#FFFFFF" fill-opacity="0.10" stroke="{AXL}" stroke-width="2" stroke-dasharray="7 4"/>')
     add(f'<line x1="{fx - 8}" y1="249" x2="{fx + 8}" y2="249" stroke="{AXL}" stroke-width="1.5" stroke-dasharray="3 2"/>')
 teeth = " ".join(f"L{fx - x},{y}" for x, y in ((88, 836), (92, 831), (96, 835), (100, 829), (104, 833),
@@ -854,7 +854,7 @@ teeth = " ".join(f"L{fx - x},{y}" for x, y in ((88, 836), (92, 831), (96, 835), 
 head = (f"M{fx - 13},840 L{fx - 13},842 L{fx - 58},841 L{fx - 84},838 {teeth} L{fx - 128},818 "
         f"C{fx - 112},838 {fx - 62},858 {fx - 13},860 L{fx + 13},860 L{fx + 104},849 L{fx + 104},838 "
         f"L{fx + 13},843 L{fx + 13},840 Z")
-with tag(19, note="Ice axe, carried head down."):
+with tag(19, "items", note="Ice axe, carried head down."):
     add(f'<path d="{head}" fill="#FFFFFF" fill-opacity="0.12" stroke="{AXL}" stroke-width="2" stroke-dasharray="6 3"/>')
     add(f'<circle cx="{fx}" cy="851" r="4" fill="none" stroke="{AXL}" stroke-width="1.6"/>')
 # the shock-cord loop holding the shaft: larks-headed onto the left loop, across the shaft, hooked onto the right one
@@ -869,11 +869,11 @@ with tag(19, "hardware", note="Mini-combo-hook, round the other shaft loop."):
     add(f'<path d="M{fx + AXS + 3},{BAND_Y - 14} L{fx + AXS - 4},{BAND_Y - 14} Q{fx + AXS - 8},{BAND_Y - 11} '
         f'{fx + AXS - 4},{BAND_Y - 8} L{fx + AXS + 3},{BAND_Y - 8}" fill="none" stroke="#111" stroke-width="4" '
         f'stroke-linecap="round"/>')                                                              # the hook, round the loop
-with tag(19):
+with tag(19, "items"):
     text(fx + 16, 640, "axe (carried)", size=12, fill="#E6E2DC", italic=True)
 
 # side view: ghost ax along the front face, head edge-on at the bottom
-with tag(19, note="Ice axe, carried head down, edge-on."):
+with tag(19, "items", note="Ice axe, carried head down, edge-on."):
     add(f'<line x1="{fx_edge - 9}" y1="846" x2="{fx_edge - 9}" y2="213" stroke="{GHOST}" stroke-width="5" '
         f'stroke-dasharray="10 6"/>')
     add(f'<rect x="{fx_edge - 16}" y="842" width="13" height="20" rx="2" fill="none" stroke="{GHOST}" stroke-width="2" '

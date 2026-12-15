@@ -79,7 +79,8 @@ svg.spec .hl .zone { fill-opacity: 0.4; }
 body.hide-seams svg.spec [data-layer="seams"],
 body.hide-webbing svg.spec [data-layer="webbing"],
 body.hide-hardware svg.spec [data-layer="hardware"],
-body.hide-dims svg.spec [data-layer="dims"] { display: none; }
+body.hide-dims svg.spec [data-layer="dims"],
+body.hide-items svg.spec [data-layer="items"] { display: none; }
 
 .key {
   list-style: none; margin: 0; padding: 0;

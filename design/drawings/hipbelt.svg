@@ -4,10 +4,12 @@
 <rect width="1800" height="1760" fill="#FAF8F5"/>
 <text x="60.0" y="64.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#1F2328" text-anchor="start">Winter Peak Pack: hipbelt</text>
 <text x="60.0" y="96.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#6B6F76" text-anchor="start">Companion to the concept spec, item 14. Concept drawing; dashed gray items are carried gear, not part of the pack.</text>
-<text x="1740.0" y="64.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#6B6F76" text-anchor="end">Rev L</text>
+<text x="1740.0" y="64.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#6B6F76" text-anchor="end">Rev M</text>
 <line x1="60" y1="118" x2="1740" y2="118" stroke="#D9D4CC" stroke-width="1.5"/>
 <text x="60.0" y="166.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2328" text-anchor="start">PLAN VIEW</text>
-<text x="60.0" y="188.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#6B6F76" text-anchor="start">Seen from behind you, looking at the pack's front panel. The belt is one piece, hidden behind the pack in the middle; its wings are unwrapped flat to each side, outside face toward you. Your left is on the left.</text>
+<text x="60.0" y="188.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#6B6F76" text-anchor="start">Seen from behind you, looking at the pack's front panel. The belt is one</text>
+<text x="60.0" y="206.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#6B6F76" text-anchor="start">piece, hidden behind the pack in the middle; its wings are unwrapped</text>
+<text x="60.0" y="224.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#6B6F76" text-anchor="start">flat to each side, outside face toward you. Your left is on the left.</text>
 <path d="M735.0,320.0 L1065.0,320.0 L1230.0,335.0 A45.0,45.0 0 0 1 1230.0,425.0 L1065.0,440.0 L735.0,440.0 L570.0,425.0 A45.0,45.0 0 0 1 570.0,335.0 Z" fill="url(#chili30)" stroke="#1C1D20" stroke-width="2.2"/>
 <path d="M735.0,327.0 L570.0,342.0 A38.0,38.0 0 0 0 570.0,418.0 L735.0,433.0" fill="none" stroke="#6E7278" stroke-width="1.2" stroke-dasharray="5 4"/>
 <path d="M1065.0,327.0 L1230.0,342.0 A38.0,38.0 0 0 1 1230.0,418.0 L1065.0,433.0" fill="none" stroke="#6E7278" stroke-width="1.2" stroke-dasharray="5 4"/>
@@ -83,49 +85,51 @@
 <text x="1074.0" y="583.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">7</text>
 <line x1="60" y1="740" x2="1740" y2="740" stroke="#D9D4CC" stroke-width="1.5"/>
 <text x="60.0" y="780.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2328" text-anchor="start">G-HOOK, CLOSE UP</text>
-<text x="60.0" y="802.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#6B6F76" text-anchor="start">Front end of the right wing, outside face, larger. The hook locks a water bottle's sleeve on the hip and stops it sliding forward into the hip crease. The hook never moves; the belt webbing lifts in and out of it.</text>
-<text x="150.0" y="850.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="start">MOUNTING THE SLEEVE</text>
-<text x="150.0" y="870.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B6F76" text-anchor="start">Belt slack. Done rarely: the sleeve stays on; only the bottle comes out.</text>
-<path d="M144.0,1000.0 L374.0,1000.0 A120.0,120.0 0 0 1 374.0,1240.0 L144.0,1240.0 L144.0,1000.0 L156.0,1015.0 L144.0,1030.0 L156.0,1045.0 L144.0,1060.0 L156.0,1075.0 L144.0,1090.0 L156.0,1105.0 L144.0,1120.0 L156.0,1135.0 L144.0,1150.0 L156.0,1165.0 L144.0,1180.0 L156.0,1195.0 L144.0,1210.0 L156.0,1225.0 L144.0,1240.0 Z" fill="url(#chili80)" stroke="#1C1D20" stroke-width="2.2"/>
-<rect x="279.8" y="1060.2" width="120.7" height="119.7" fill="#151515"/>
-<path d="M350.1,1041.3 L413.1,1041.3 L413.1,1183.0 L435.1,1183.0 L435.1,1057.0 L425.7,1057.0 L425.7,1041.3 L447.7,1041.3 L454.0,1047.6 L454.0,1192.4 L447.7,1198.7 L350.1,1198.7 L343.8,1192.4 L343.8,1047.6 Z M356.4,1057.0 L372.1,1057.0 L372.1,1183.0 L356.4,1183.0 Z M384.7,1057.0 L400.5,1057.0 L400.5,1183.0 L384.7,1183.0 Z" fill="#9A9EA4" fill-rule="evenodd" stroke="#2A2C30" stroke-width="1.4" stroke-linejoin="round"/>
-<rect x="367.7" y="1060.2" width="21.4" height="119.7" fill="#34363A" stroke="#5C5F64" stroke-width="1.2" rx="3"/>
-<rect x="284.8" y="1065.2" width="43.0" height="109.7" fill="none" stroke="#B9BDC3" stroke-width="1.4" stroke-dasharray="3 2"/>
-<path d="M284.8,1065.2 L327.8,1174.8 M284.8,1174.8 L327.8,1065.2" stroke="#B9BDC3" stroke-width="1.4" stroke-dasharray="3 2"/>
-<rect x="144.0" y="905.6" width="576.0" height="119.7" fill="#262626"/>
-<path d="M470.0,1061.3 L470.0,896.6 Q470.0,891.6 475.0,891.6 L545.0,891.6 Q550.0,891.6 550.0,896.6 L550.0,1061.3" fill="none" stroke="#8A8F98" stroke-width="2.2" stroke-dasharray="7 4"/>
-<text x="510.0" y="883.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8A8F98" text-anchor="middle" font-style="italic">sleeve's belt loop</text>
-<line x1="419.4" y1="1037.3" x2="419.4" y2="1033.3" stroke="#1F2328" stroke-width="1.6"/>
-<path d="M419.4,1033.3 L414.9,1043.3 L423.9,1043.3 Z" fill="#1F2328"/>
-<text x="514.0" y="1100.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">1. lift the webbing up and out</text>
-<text x="514.0" y="1117.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">through the hook's opening</text>
-<line x1="462.0" y1="965.4" x2="371.4" y2="965.4" stroke="#8A8F98" stroke-width="2"/>
-<path d="M371.4,965.4 L381.4,969.9 L381.4,960.9 Z" fill="#8A8F98"/>
-<text x="514.0" y="1164.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">2. thread the sleeve on and slide it</text>
-<text x="514.0" y="1181.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">back past the hook, onto the wing</text>
-<text x="514.0" y="1206.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">3. seat the webbing in the hook again</text>
-<text x="366.9" y="1264.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="middle">38 mm loop around the middle bar, sewn on</text>
-<text x="990.0" y="850.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="start">CINCHED</text>
-<text x="990.0" y="870.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B6F76" text-anchor="start">The webbing rides over the hook's body, down through its slot and under its outer bar.</text>
-<path d="M984.0,1000.0 L1214.0,1000.0 A120.0,120.0 0 0 1 1214.0,1240.0 L984.0,1240.0 L984.0,1000.0 L996.0,1015.0 L984.0,1030.0 L996.0,1045.0 L984.0,1060.0 L996.0,1075.0 L984.0,1090.0 L996.0,1105.0 L984.0,1120.0 L996.0,1135.0 L984.0,1150.0 L996.0,1165.0 L984.0,1180.0 L996.0,1195.0 L984.0,1210.0 L996.0,1225.0 L984.0,1240.0 Z" fill="url(#chili80)" stroke="#1C1D20" stroke-width="2.2"/>
-<rect x="984.0" y="1060.2" width="576.0" height="119.7" fill="#262626"/>
-<path d="M1190.1,1041.3 L1253.1,1041.3 L1253.1,1183.0 L1275.1,1183.0 L1275.1,1057.0 L1265.7,1057.0 L1265.7,1041.3 L1287.7,1041.3 L1294.0,1047.6 L1294.0,1192.4 L1287.7,1198.7 L1190.1,1198.7 L1183.8,1192.4 L1183.8,1047.6 Z M1196.4,1057.0 L1212.1,1057.0 L1212.1,1183.0 L1196.4,1183.0 Z M1224.7,1057.0 L1240.5,1057.0 L1240.5,1183.0 L1224.7,1183.0 Z" fill="#9A9EA4" fill-rule="evenodd" stroke="#2A2C30" stroke-width="1.4" stroke-linejoin="round"/>
-<rect x="984.0" y="1060.2" width="291.1" height="119.7" fill="#262626"/>
-<rect x="1119.8" y="1064.2" width="120.7" height="111.7" fill="none" stroke="#B9BDC3" stroke-width="1.4" stroke-dasharray="5 4"/>
-<rect x="1124.8" y="1069.2" width="43.0" height="101.7" fill="none" stroke="#B9BDC3" stroke-width="1.4" stroke-dasharray="3 2"/>
-<path d="M1124.8,1069.2 L1167.8,1170.8 M1124.8,1170.8 L1167.8,1069.2" stroke="#B9BDC3" stroke-width="1.4" stroke-dasharray="3 2"/>
-<rect x="1183.8" y="1041.3" width="69.3" height="157.5" fill="none" stroke="#B9BDC3" stroke-width="1.2" stroke-dasharray="3 3"/>
-<path d="M1034.8,1237.4 L1034.8,1051.2 Q1034.8,1046.2 1039.8,1046.2 L1109.8,1046.2 Q1114.8,1046.2 1114.8,1051.2 L1114.8,1237.4" fill="none" stroke="#8A8F98" stroke-width="2.2" stroke-dasharray="7 4"/>
-<text x="1074.8" y="1038.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8A8F98" text-anchor="middle" font-style="italic">sleeve's belt loop</text>
-<line x1="1438.0" y1="1204.0" x2="1534.0" y2="1204.0" stroke="#1F2328" stroke-width="1.6"/>
-<path d="M1534.0,1204.0 L1524.0,1199.5 L1524.0,1208.5 Z" fill="#1F2328"/>
-<text x="1438.0" y="1224.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">belt pull, to the buckle</text>
-<path d="M1117.8,1196.0 l11,-8 l0,16 Z" fill="#E4E7EB"/>
-<text x="1074.8" y="1264.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="middle">the sleeve stops at the hook's loop</text>
-<text x="1295.4" y="1017.3" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">opening faces up</text>
-<line x1="1293.0" y1="1012.3" x2="1262.4" y2="1038.3" stroke="#1F2328" stroke-width="1.6"/>
-<path d="M1262.4,1038.3 L1272.9,1035.2 L1267.1,1028.4 Z" fill="#1F2328"/>
-<text x="1246.9" y="1286.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B6F76" text-anchor="middle">dashed: the hook's body and loop, under the webbing</text>
+<text x="60.0" y="802.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#6B6F76" text-anchor="start">Front end of the right wing, outside face, larger. The hook locks a water</text>
+<text x="60.0" y="820.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#6B6F76" text-anchor="start">bottle's sleeve on the hip and stops it sliding forward into the hip</text>
+<text x="60.0" y="838.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#6B6F76" text-anchor="start">crease. The hook never moves; the belt webbing lifts in and out of it.</text>
+<text x="150.0" y="904.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="start">MOUNTING THE SLEEVE</text>
+<text x="150.0" y="924.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B6F76" text-anchor="start">Belt slack. Done rarely: the sleeve stays on; only the bottle comes out.</text>
+<path d="M144.0,1054.0 L374.0,1054.0 A120.0,120.0 0 0 1 374.0,1294.0 L144.0,1294.0 L144.0,1054.0 L156.0,1069.0 L144.0,1084.0 L156.0,1099.0 L144.0,1114.0 L156.0,1129.0 L144.0,1144.0 L156.0,1159.0 L144.0,1174.0 L156.0,1189.0 L144.0,1204.0 L156.0,1219.0 L144.0,1234.0 L156.0,1249.0 L144.0,1264.0 L156.0,1279.0 L144.0,1294.0 Z" fill="url(#chili80)" stroke="#1C1D20" stroke-width="2.2"/>
+<rect x="279.8" y="1114.2" width="120.7" height="119.7" fill="#151515"/>
+<path d="M350.1,1095.3 L413.1,1095.3 L413.1,1237.0 L435.1,1237.0 L435.1,1111.0 L425.7,1111.0 L425.7,1095.3 L447.7,1095.3 L454.0,1101.6 L454.0,1246.4 L447.7,1252.7 L350.1,1252.7 L343.8,1246.4 L343.8,1101.6 Z M356.4,1111.0 L372.1,1111.0 L372.1,1237.0 L356.4,1237.0 Z M384.7,1111.0 L400.5,1111.0 L400.5,1237.0 L384.7,1237.0 Z" fill="#9A9EA4" fill-rule="evenodd" stroke="#2A2C30" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="367.7" y="1114.2" width="21.4" height="119.7" fill="#34363A" stroke="#5C5F64" stroke-width="1.2" rx="3"/>
+<rect x="284.8" y="1119.2" width="43.0" height="109.7" fill="none" stroke="#B9BDC3" stroke-width="1.4" stroke-dasharray="3 2"/>
+<path d="M284.8,1119.2 L327.8,1228.8 M284.8,1228.8 L327.8,1119.2" stroke="#B9BDC3" stroke-width="1.4" stroke-dasharray="3 2"/>
+<rect x="144.0" y="959.6" width="576.0" height="119.7" fill="#262626"/>
+<path d="M470.0,1115.3 L470.0,950.6 Q470.0,945.6 475.0,945.6 L545.0,945.6 Q550.0,945.6 550.0,950.6 L550.0,1115.3" fill="none" stroke="#8A8F98" stroke-width="2.2" stroke-dasharray="7 4"/>
+<text x="510.0" y="937.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8A8F98" text-anchor="middle" font-style="italic">sleeve's belt loop</text>
+<line x1="419.4" y1="1091.3" x2="419.4" y2="1087.3" stroke="#1F2328" stroke-width="1.6"/>
+<path d="M419.4,1087.3 L414.9,1097.3 L423.9,1097.3 Z" fill="#1F2328"/>
+<text x="514.0" y="1154.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">1. lift the webbing up and out</text>
+<text x="514.0" y="1171.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">through the hook's opening</text>
+<line x1="462.0" y1="1019.4" x2="371.4" y2="1019.4" stroke="#8A8F98" stroke-width="2"/>
+<path d="M371.4,1019.4 L381.4,1023.9 L381.4,1014.9 Z" fill="#8A8F98"/>
+<text x="514.0" y="1218.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">2. thread the sleeve on and slide it</text>
+<text x="514.0" y="1235.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">back past the hook, onto the wing</text>
+<text x="514.0" y="1260.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">3. seat the webbing in the hook again</text>
+<text x="366.9" y="1318.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="middle">38 mm loop around the middle bar, sewn on</text>
+<text x="990.0" y="904.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="start">CINCHED</text>
+<text x="990.0" y="924.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B6F76" text-anchor="start">The webbing rides over the hook's body, down through its slot and under its outer bar.</text>
+<path d="M984.0,1054.0 L1214.0,1054.0 A120.0,120.0 0 0 1 1214.0,1294.0 L984.0,1294.0 L984.0,1054.0 L996.0,1069.0 L984.0,1084.0 L996.0,1099.0 L984.0,1114.0 L996.0,1129.0 L984.0,1144.0 L996.0,1159.0 L984.0,1174.0 L996.0,1189.0 L984.0,1204.0 L996.0,1219.0 L984.0,1234.0 L996.0,1249.0 L984.0,1264.0 L996.0,1279.0 L984.0,1294.0 Z" fill="url(#chili80)" stroke="#1C1D20" stroke-width="2.2"/>
+<rect x="984.0" y="1114.2" width="576.0" height="119.7" fill="#262626"/>
+<path d="M1190.1,1095.3 L1253.1,1095.3 L1253.1,1237.0 L1275.1,1237.0 L1275.1,1111.0 L1265.7,1111.0 L1265.7,1095.3 L1287.7,1095.3 L1294.0,1101.6 L1294.0,1246.4 L1287.7,1252.7 L1190.1,1252.7 L1183.8,1246.4 L1183.8,1101.6 Z M1196.4,1111.0 L1212.1,1111.0 L1212.1,1237.0 L1196.4,1237.0 Z M1224.7,1111.0 L1240.5,1111.0 L1240.5,1237.0 L1224.7,1237.0 Z" fill="#9A9EA4" fill-rule="evenodd" stroke="#2A2C30" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="984.0" y="1114.2" width="291.1" height="119.7" fill="#262626"/>
+<rect x="1119.8" y="1118.2" width="120.7" height="111.7" fill="none" stroke="#B9BDC3" stroke-width="1.4" stroke-dasharray="5 4"/>
+<rect x="1124.8" y="1123.2" width="43.0" height="101.7" fill="none" stroke="#B9BDC3" stroke-width="1.4" stroke-dasharray="3 2"/>
+<path d="M1124.8,1123.2 L1167.8,1224.8 M1124.8,1224.8 L1167.8,1123.2" stroke="#B9BDC3" stroke-width="1.4" stroke-dasharray="3 2"/>
+<rect x="1183.8" y="1095.3" width="69.3" height="157.5" fill="none" stroke="#B9BDC3" stroke-width="1.2" stroke-dasharray="3 3"/>
+<path d="M1034.8,1291.4 L1034.8,1105.2 Q1034.8,1100.2 1039.8,1100.2 L1109.8,1100.2 Q1114.8,1100.2 1114.8,1105.2 L1114.8,1291.4" fill="none" stroke="#8A8F98" stroke-width="2.2" stroke-dasharray="7 4"/>
+<text x="1074.8" y="1092.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8A8F98" text-anchor="middle" font-style="italic">sleeve's belt loop</text>
+<line x1="1438.0" y1="1258.0" x2="1534.0" y2="1258.0" stroke="#1F2328" stroke-width="1.6"/>
+<path d="M1534.0,1258.0 L1524.0,1253.5 L1524.0,1262.5 Z" fill="#1F2328"/>
+<text x="1438.0" y="1278.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">belt pull, to the buckle</text>
+<path d="M1117.8,1250.0 l11,-8 l0,16 Z" fill="#E4E7EB"/>
+<text x="1074.8" y="1318.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="middle">the sleeve stops at the hook's loop</text>
+<text x="1295.4" y="1071.3" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">opening faces up</text>
+<line x1="1293.0" y1="1066.3" x2="1262.4" y2="1092.3" stroke="#1F2328" stroke-width="1.6"/>
+<path d="M1262.4,1092.3 L1272.9,1089.2 L1267.1,1082.4 Z" fill="#1F2328"/>
+<text x="1246.9" y="1340.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B6F76" text-anchor="middle">dashed: the hook's body and loop, under the webbing</text>
 <line x1="60" y1="1360" x2="1740" y2="1360" stroke="#D9D4CC" stroke-width="1.5"/>
 <circle cx="72" cy="1395" r="12" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="72.0" y="1400.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1F2328" text-anchor="middle">1</text>

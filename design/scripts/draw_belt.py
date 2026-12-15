@@ -142,14 +142,27 @@ if not INTERACTIVE:
     text(60, 64, "Winter Peak Pack: hipbelt", size=32, weight=700)
     text(60, 96, "Companion to the concept spec, item 14. Concept drawing; dashed gray items are carried gear, "
          "not part of the pack.", size=16, fill=MUTED)
-    text(W - 60, 64, "Rev L", size=16, weight=600, fill=MUTED, anchor="end")
+    text(W - 60, 64, "Rev M", size=16, weight=600, fill=MUTED, anchor="end")
     add(f'<line x1="60" y1="118" x2="{W - 60}" y2="118" stroke="#D9D4CC" stroke-width="1.5"/>')
 
 # ============================== PLAN VIEW ===============================================
 text(60, 166, "PLAN VIEW", size=18, weight=700)
-text(60, 188, "Seen from behind you, looking at the pack's front panel. The belt is one piece, hidden behind the pack in "
-     "the middle; its wings are unwrapped flat to each side, outside face toward you. Your left is on the left.",
-     size=14, fill=MUTED)
+DESC_WRAP = 70              # view descriptions: characters per line, at least
+
+
+def wrap_desc(t):
+    """Wrap a view description at ~70-76 characters, taking the first width that leaves no stub last line."""
+    for w in range(DESC_WRAP, DESC_WRAP + 7):
+        lines = textwrap.wrap(t, w)
+        if len(lines[-1]) >= 15:
+            return lines
+    return textwrap.wrap(t, DESC_WRAP)
+
+
+for _i, _ln in enumerate(wrap_desc(
+        "Seen from behind you, looking at the pack's front panel. The belt is one piece, hidden behind the pack in "
+        "the middle; its wings are unwrapped flat to each side, outside face toward you. Your left is on the left.")):
+    text(60, 188 + 18 * _i, _ln, size=14, fill=MUTED)
 PX = 30                     # px per inch
 CX, BY = 900, 380           # center, belt centerline
 WEBH = 1.5 * PX             # 38 mm webbing
@@ -282,16 +295,19 @@ callout(7, CX + PACK_HALF + 0.3 * PX, BY + 6.6 * PX, [((CX + ANCH[0] + CX + ANCH
 Y2 = 780
 add(f'<line x1="60" y1="{Y2 - 40}" x2="{W - 60}" y2="{Y2 - 40}" stroke="#D9D4CC" stroke-width="1.5"/>')
 text(60, Y2, "G-HOOK, CLOSE UP", size=18, weight=700)
-text(60, Y2 + 22, "Front end of the right wing, outside face, larger. The hook locks a water bottle's sleeve on the hip "
-     "and stops it sliding forward into the hip crease. The hook never moves; the belt webbing lifts in and out of it.",
-     size=14, fill=MUTED)
+_desc = wrap_desc(
+    "Front end of the right wing, outside face, larger. The hook locks a water bottle's sleeve on the hip "
+    "and stops it sliding forward into the hip crease. The hook never moves; the belt webbing lifts in and out of it.")
+for _i, _ln in enumerate(_desc):
+    text(60, Y2 + 22 + 18 * _i, _ln, size=14, fill=MUTED)
+Y2D = Y2 + 18 * len(_desc)  # the details start a line below the description, however many lines it wraps to
 DS = 80
-YD = Y2 + 340
+YD = Y2D + 340
 
 
 def detail(x0, seated, title, sub):
-    text(x0, Y2 + 70, title, size=15, weight=700)
-    text(x0, Y2 + 90, sub, size=13, fill=MUTED)
+    text(x0, Y2D + 70, title, size=15, weight=700)
+    text(x0, Y2D + 90, sub, size=13, fill=MUTED)
     k = DS / 25.4
     # wing front end, broken off on the left
     xp, rr = x0 + 2.8 * DS, 1.5 * DS

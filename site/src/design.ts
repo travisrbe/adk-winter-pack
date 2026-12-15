@@ -5,11 +5,12 @@ import { pack } from "./data";
 import { wire } from "./highlight";
 import { esc, num } from "./util";
 
+// Each toggle hides one or more of the drawings' layers (data-layer values), space-separated.
 const LAYERS = [
   ["seams", "Seams"],
-  ["webbing", "Webbing"],
-  ["hardware", "Hardware"],
+  ["webbing hardware", "Webbing and hardware"],
   ["dims", "Dimensions"],
+  ["items", "Items carried"],
 ] as const;
 
 export function renderDesign(root: HTMLElement, open: (id: string, note: string | null) => void): void {
@@ -40,7 +41,9 @@ export function renderDesign(root: HTMLElement, open: (id: string, note: string 
   });
 
   for (const cb of root.querySelectorAll<HTMLInputElement>("input[data-toggle]")) {
-    cb.addEventListener("change", () => document.body.classList.toggle(`hide-${cb.dataset.toggle}`, !cb.checked));
+    cb.addEventListener("change", () => {
+      for (const l of cb.dataset.toggle!.split(" ")) document.body.classList.toggle(`hide-${l}`, !cb.checked);
+    });
   }
   wire(root, open);
 }
