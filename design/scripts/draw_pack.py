@@ -258,13 +258,15 @@ def tab(x, y, side):
 # ---------------------------------------------------------------------------
 VIEWS_Y0, VIEWS_Y1 = 120, 1000       # the three views, labels included: all the interactive version keeps
 if INTERACTIVE:
-    add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {VIEWS_Y0} {W} {VIEWS_Y1 - VIEWS_Y0}" class="spec">')
+    add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {VIEWS_Y0} {W} {VIEWS_Y1 - VIEWS_Y0}" class="spec" '
+        f'role="img" aria-label="Winter peak pack: back, side and front views">')
 else:
     add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">')
 # UltraGrid, Dark Chili: the shoulder straps' and hipbelt's outer shells (5 mm double grid, to scale at 22 px/in);
 # the sides against you stay black stretch woven
 add('<defs><pattern id="chili" width="4.33" height="4.33" patternUnits="userSpaceOnUse"><rect width="4.33" height="4.33" fill="#93402A"/><path d="M0,0.35 H4.33 M0,0.95 H4.33 M0.35,0 V4.33 M0.95,0 V4.33" stroke="#24120D" stroke-width="0.28" fill="none"/></pattern></defs>')
-add(f'<title>Winter peak pack: concept spec drawing</title>')
+if not INTERACTIVE:           # on the site a <title> would show as a tooltip over the whole drawing
+    add(f'<title>Winter peak pack: concept spec drawing</title>')
 add(f'<rect width="{W}" height="{H}" fill="{PAPER}"/>')
 
 # title block

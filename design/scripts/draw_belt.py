@@ -129,12 +129,14 @@ def dim_v(x, y0, y1, label, left=True):
 # ============================== SHEET ===================================================
 VIEWS_Y0, VIEWS_Y1 = 140, 1340
 if INTERACTIVE:
-    add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {VIEWS_Y0} {W} {VIEWS_Y1 - VIEWS_Y0}" class="spec belt">')
+    add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {VIEWS_Y0} {W} {VIEWS_Y1 - VIEWS_Y0}" class="spec belt" '
+        f'role="img" aria-label="Winter peak pack: hipbelt plan view and G-hook close-up">')
 else:
     add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">')
 # UltraGrid, Dark Chili, on the belt's outer shell, to scale for the main view (30 px/in) and the details (80 px/in)
 add('<defs><pattern id="chili30" width="5.91" height="5.91" patternUnits="userSpaceOnUse"><rect width="5.91" height="5.91" fill="#93402A"/><path d="M0,0.47 H5.91 M0,1.30 H5.91 M0.47,0 V5.91 M1.30,0 V5.91" stroke="#24120D" stroke-width="0.38" fill="none"/></pattern><pattern id="chili80" width="15.75" height="15.75" patternUnits="userSpaceOnUse"><rect width="15.75" height="15.75" fill="#93402A"/><path d="M0,1.26 H15.75 M0,3.46 H15.75 M1.26,0 V15.75 M3.46,0 V15.75" stroke="#24120D" stroke-width="1.02" fill="none"/></pattern></defs>')
-add('<title>Winter peak pack: hipbelt</title>')
+if not INTERACTIVE:           # on the site a <title> would show as a tooltip over the whole drawing
+    add('<title>Winter peak pack: hipbelt</title>')
 add(f'<rect width="{W}" height="{H}" fill="{PAPER}"/>')
 if not INTERACTIVE:
     text(60, 64, "Winter Peak Pack: hipbelt", size=32, weight=700)

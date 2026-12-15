@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 120 1800 880" class="spec">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 120 1800 880" class="spec" role="img" aria-label="Winter peak pack: back, side and front views">
 <defs><pattern id="chili" width="4.33" height="4.33" patternUnits="userSpaceOnUse"><rect width="4.33" height="4.33" fill="#93402A"/><path d="M0,0.35 H4.33 M0,0.95 H4.33 M0.35,0 V4.33 M0.95,0 V4.33" stroke="#24120D" stroke-width="0.28" fill="none"/></pattern></defs>
-<title>Winter peak pack: concept spec drawing</title>
 <rect width="1800" height="2494" fill="#FAF8F5"/>
 <line x1="30" y1="880" x2="630" y2="880" stroke="#CFC8BE" stroke-width="1.5"/>
 <line x1="650" y1="880" x2="1150" y2="880" stroke="#CFC8BE" stroke-width="1.5"/>
