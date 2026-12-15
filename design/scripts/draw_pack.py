@@ -512,7 +512,7 @@ with tag(12, "hardware"):
 # stays (internal sleeves, hidden line) drawn over the harness so they read: bottom up to just under the top edge,
 # where the lifter tabs are caught
 _STAY_TOP = GROUND - 22.4 * 22
-with tag(10):
+with tag(10, "hardware"):
     for s in (-1, 1):
         add(f'<line x1="{cx + s * 66}" y1="{_STAY_TOP}" x2="{cx + s * 66}" y2="874" stroke="#141414" '
             f'stroke-width="6" stroke-opacity="0.35"/>')
@@ -563,7 +563,7 @@ with tag(layer="seams"):
     add(f'<line x1="{fx_edge}" y1="{GROUND - 22 * 22}" x2="{bx_edge}" y2="{GROUND - 22 * 22}" {_seam}/>')   # band seam
 
 # stays (dashed, near back panel)
-with tag(10):
+with tag(10, "hardware"):
     add(f'<line x1="{bx_edge - 14}" y1="404" x2="{bx_edge - 14}" y2="874" stroke="{STAY}" '
         f'stroke-width="3" stroke-dasharray="10 6"/>')
 

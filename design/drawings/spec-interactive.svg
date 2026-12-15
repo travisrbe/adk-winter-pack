@@ -176,7 +176,7 @@
 <g data-f="12" data-layer="hardware">
 <rect x="316.0" y="522.1" width="28" height="16" rx="3.5" fill="#80848A" stroke="#111" stroke-width="1.2" transform="rotate(0 330.0 530.1)"/>
 </g>
-<g data-f="10">
+<g data-f="10" data-layer="hardware">
 <line x1="264" y1="387.20000000000005" x2="264" y2="874" stroke="#141414" stroke-width="6" stroke-opacity="0.35"/>
 <line x1="264" y1="387.20000000000005" x2="264" y2="874" stroke="#E4E7EB" stroke-width="3" stroke-dasharray="10 6"/>
 <line x1="396" y1="387.20000000000005" x2="396" y2="874" stroke="#141414" stroke-width="6" stroke-opacity="0.35"/>
@@ -223,7 +223,7 @@
 <g data-layer="seams">
 <line x1="812" y1="396" x2="988" y2="396" stroke="#A4A8AE" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
 </g>
-<g data-f="10">
+<g data-f="10" data-layer="hardware">
 <line x1="974" y1="404" x2="974" y2="874" stroke="#E4E7EB" stroke-width="3" stroke-dasharray="10 6"/>
 </g>
 <g data-f="1">
