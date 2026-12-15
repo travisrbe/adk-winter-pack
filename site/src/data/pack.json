@@ -1,0 +1,609 @@
+{
+ "features": [
+  {
+   "id": 1,
+   "name": "Roll-top closure",
+   "group": "Top and front",
+   "noteHtml": "<p>Roll-top, drawn closed but not rolled: ~10 in above the stay tops (~32 in overall). Closing it, the side panels fold out gradually from ~24 in up to a flat ~19 in top edge, which rolls 2-3 times. The ends clip to each other over the top, dry-bag style; no side buckles.</p>\n<p>The top edge folds 3/8 in to the inside, and two sleeves cover it there, one along each 19 in side of the flat top. Each is a 2 1/2 x 20 in strip of Ultra with its long edges folded 1/4 in to the middle, then folded in half to 1 in, its ends turned under to 19 in, so no raw edges show. A channel 5/8 in below its top fold holds a 1/2 in (12 mm) Rigilene strip, ~17 in, its ends melted and rounded, curving the way the top rolls. Each sleeve stitches on along its top and bottom edges. At each corner, a short piece of 16 mm webbing through one half of the buckle sews across the ends of both sleeves, closing them; the Rigilene stops ~1 in short of that stitching.</p>",
+   "spec": "Roll-top closure, ends clipping over the top.",
+   "parts": [
+    "padding-frame-and-stiffener-rigilene-1-2-in-12-mm",
+    "webbing-cord-and-thread-webbing-16-mm-5-8-in",
+    "hardware-side-release-buckle"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Top-strap loops",
+   "group": "Top and front",
+   "noteHtml": "<p>Four top-strap loops of 16 mm (5/8 in) webbing: two on the front, directly above the zip ends, each a short loop standing ~3/4 in up out of the band seam (~22 in), its ends caught in the seam; two on the back either side of the grab handle, just outboard of the stay tops, coming up out of the exterior back's top edge, their ends tucked 1/2 in under its fold and caught by both rows of the top seam, like the lifter tabs. Detachable 5/8 in straps clip on when wanted, e.g. to carry something on top: each ends in a plastic G-hook with a wire spring gate, sewn to the strap at one end and adjustable through it at the other. The straps aren't part of the pack and can change freely.</p>",
+   "spec": "Top-strap loops, front and back, for detachable straps.",
+   "parts": [
+    "webbing-cord-and-thread-webbing-16-mm-5-8-in",
+    "accessories-plastic-wire-gate-g-hook"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Front U-zip",
+   "group": "Top and front",
+   "noteHtml": "<p>Front U-zip, upright: a finished #10 molded-tooth zip, 36 in and closed-end, its bottom one smooth half-circle. The opening panel flares slightly wider toward the bottom, so around the curve it stands proud and the zip stands on edge, bending the easy way. Two locking sliders, set head to head, so either side opens alone; big glove-friendly pulls.</p>",
+   "spec": "Front U-zip with two sliders.",
+   "parts": [
+    "webbing-cord-and-thread-cord-2-3-mm",
+    "zips-10-molded-tooth-zip-finished-36-in-closed-end-two-way-e",
+    "zips-u-insert-puller-ripstop-by-the-roll-https-ripstopbyther"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Zip top below the roll-top",
+   "group": "Top and front",
+   "noteHtml": "<p>Zip ends just below shoulder-strap-top height. Panel hinges here, so the roll-top never rolls over the zip.</p>",
+   "spec": "Zip top below the roll-top.",
+   "parts": []
+  },
+  {
+   "id": 5,
+   "name": "Storm flap",
+   "group": "Top and front",
+   "noteHtml": "<p>Storm flap sewn to the opening panel's edge, lapping outward 7/8 in over the zip all the way around. Across the bottom it hangs over the proud edge, held to the front by a pair of 3/8 in disc magnets at center: the flap's sits in its 1/2 in outer hem, the front's under a small circular patch on the inside at ~3 in. Its top ends are tacked down over the zip ends.</p>",
+   "spec": "Storm flap over the zip.",
+   "parts": [
+    "hardware-neodymium-disc-magnets-3-8-in-10-mm"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Lip below the zip",
+   "group": "Top and front",
+   "noteHtml": "<p>Bottom of the U sits ~2 in above the bottom panel, leaving a lip to hold contents.</p>",
+   "spec": "Lip below the zip opening.",
+   "parts": []
+  },
+  {
+   "id": 7,
+   "name": "Trekking pole carry",
+   "group": "Top and front",
+   "noteHtml": "<p>Trekking poles: four optional holders, each a 3 mm shock-cord loop with a mini-combo-hook, clip to the snowshoe straps' flush daisy chains at the front-side corners, ~9 and ~21 in up, level with the straps. No separate pole anchors.</p>",
+   "spec": "Trekking pole carry.",
+   "parts": [
+    "webbing-cord-and-thread-shock-cord-3-mm",
+    "accessories-mini-combo-hook-dutchware-https-dutchwaregear-co"
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Snowshoe straps",
+   "group": "Sides and harness",
+   "noteHtml": "<p>Two snowshoe straps per side, which double as compression straps when no snowshoes are on. Each hangs from a short tab of 16 mm webbing caught in the back corner seam, where the exterior and interior backs meet the side panel; no hardware is sewn in. The strap's back end runs through an adjustable gated G-hook sized for the 16 mm strap, which hooks onto the tab about 1 3/4 in forward of the seam, the tab long enough to bend cleanly over the snowshoe's frame, so the strap comes off whole with its hardware. The pull tail hangs down and forward from it. From there the strap runs forward across the snowshoe and ends in a flat metal G-hook, which clips into a short flush daisy chain near the front-side edge: 3 loops of 16 mm webbing sewn taut onto the front end of a base of 16 mm webbing, so the bar tacks spread the load. The base runs across the side panel, its back end caught in the back corner seam beside the strap's tab. The upper base's front end is caught in the front corner seam; the lower base carries on through it as the belly band (item 20). Nothing sews a base or its daisy chain to the panel between the seams. Both pieces of hardware sit at the snowshoe's edges, where its frame gives them something firm to cinch against. The daisy chains also take the trekking-pole shock cords (item 7). Upper ~21 in up, crossing the toe ahead of the crampon. Lower ~9 in up, crossing ~5 in from the tail to snug the 6 in tail.</p>",
+   "spec": "Snowshoe straps; compression straps without snowshoes.",
+   "parts": [
+    "webbing-cord-and-thread-webbing-16-mm-5-8-in",
+    "hardware-flat-metal-g-hook",
+    "hardware-adjustable-gated-g-hook-for-16-mm-webbing-e-g-the-g"
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Side panels sized for snowshoes",
+   "group": "Sides and harness",
+   "noteHtml": "<p>Side panels 8 in deep. Women’s Lightning Ascent 22 (22 x 7.4 in, ~6 in across at the tail strap) rides crampons out with its tail ~4 in off the ground, so its toe reaches ~26 in, just past the packed top (~25 in), and curls over it.</p>",
+   "spec": "Side panels sized for snowshoes.",
+   "parts": []
+  },
+  {
+   "id": 10,
+   "name": "Removable stays",
+   "group": "Sides and harness",
+   "noteHtml": "<p>Two aluminum flat-bar stays, 1/2 x ~22 in, ~6 in apart on centers, in sleeves inside the pack on the interior back, from the bottom seam, which catches each sleeve's turned-up bottom end so the stay bottoms out on a seam, to the exterior's top seam, which catches their top flaps. Each comes out to bend on its own, like the older Long Haul's (not the newer one's tensioned rods).</p>",
+   "spec": "Two removable aluminum stays.",
+   "parts": [
+    "padding-frame-and-stiffener-aluminum-flat-bar-6061-t6-1-2-x-",
+    "webbing-cord-and-thread-webbing-25-mm-1-in",
+    "webbing-cord-and-thread-hook-and-loop-1-in"
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Load lifters",
+   "group": "Sides and harness",
+   "noteHtml": "<p>Load lifters: each is its strap's daisy-chain webbing carried on up off the top of the shoulder, through a buckle at the stay top and back down as the pull tail. The buckle hangs on a short loop of 16 mm webbing standing up out of the exterior back's top edge, right over the stay top: both ends tuck 1/2 in under the edge's fold, and both rows of the top seam catch them, as on the SWD reference. No box stitching.</p>",
+   "spec": "Load lifters.",
+   "parts": [
+    "webbing-cord-and-thread-webbing-16-mm-5-8-in",
+    "hardware-ladder-lock"
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Shoulder straps",
+   "group": "Sides and harness",
+   "noteHtml": "<p>S-shaped shoulder straps, like the Long Haul: 3 in wide at the top, tapering to 2 in at the rounded bottom, inner top corners 4 in apart. Each strap's end sandwiches 1/2 in into the exterior back's strap seam, whose allowance is bound with 1 in webbing and topstitched down, so the strap pulls on two rows of stitching in shear; its foam stops 1/2 in short of the seam. Padded with 1/2 in closed-cell foam, 18 in (straight line) to the webbing; a daisy chain sewn taut down each through the shell, foam and backing, so its bar tacks spread the load and hold the layers together. Its webbing runs from the load lifter buckle down the strap and ends in the strap's adjustment buckle, through which the lower webbing from the bottom corner of the back runs; that webbing and the folded fabric wedge over it are caught at the bottom of the back corner seam, the one that holds the snowshoe straps (item 8). Plus a sternum strap, copied from SWD's except the buckle: a Dutchware Magic Twist buckle and two curved ladder locks, one on each side.</p>",
+   "spec": "S-shaped shoulder straps with daisy chains; sternum strap.",
+   "parts": [
+    "cloth-ultragrid-rockywoods-dark-chili",
+    "cloth-stretch-woven-nylon-with-elastane",
+    "padding-frame-and-stiffener-closed-cell-foam-1-2-in",
+    "webbing-cord-and-thread-webbing-16-mm-5-8-in",
+    "hardware-ladder-lock",
+    "hardware-magic-twist-buckle-dutchware-https-dutchwaregear-co"
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Grab handle",
+   "group": "Sides and harness",
+   "noteHtml": "<p>Grab handle: a full-hand webbing loop, centered above the shoulder-strap tops. Its ends tuck 1/2 in under the exterior back's folded top edge, caught by both rows of the top seam, like the lifter tabs.</p>",
+   "spec": "Grab handle.",
+   "parts": [
+    "webbing-cord-and-thread-webbing-16-mm-5-8-in"
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Hipbelt",
+   "group": "Back, body and axe carry",
+   "noteHtml": "<p>Hipbelt: one padded piece, 25 in end to end, sewn across the exterior back's Cordura lumbar panel, never through the interior back, and free to pivot just outside the stays. The 38 mm webbing rides free over the wings, held near each wing's front by a fixed G-hook so a bottle sleeve sits at either side; bare webbing across the front. No pockets or gear loops. See the hipbelt sheet.</p>",
+   "spec": "Padded one-piece hipbelt with bottle sleeve carry. See the hipbelt sheet.",
+   "parts": [
+    "cloth-ultragrid-rockywoods-dark-chili",
+    "cloth-stretch-woven-nylon-with-elastane",
+    "padding-frame-and-stiffener-closed-cell-foam-1-2-in",
+    "webbing-cord-and-thread-webbing-38-mm-1-1-2-in",
+    "hardware-side-release-buckle-38-mm-adjustable",
+    "hardware-flat-metal-g-hook-38-mm"
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Double back panel",
+   "group": "Back, body and axe carry",
+   "noteHtml": "<p>Back panel: double. The interior back runs the full height and carries the stay sleeves on its inside (item 10). Over it, against you, the exterior back is three pieces: an upper piece from the strap seam up to a top edge at ~23 in, just over the stay tops; a main piece from the strap seam down to a lumbar seam at ~5 1/2 in, both of Ultra; and below that a lumbar panel of brick red 1000D Cordura, matching the bottom, which the hipbelt sews onto. The strap seam is two straight slopes along the strap folds, meeting at a peak at the center (~20 1/2 in; ~19 3/4 at the sides), and its allowance is bound with 1 in webbing on the inside. The exterior joins the interior only around its edge: the back corner seams, the bottom seam, and the top edge, which folds 1/2 in under and stitches through the interior in two rows, across the stay sleeves' top flaps just below their fold. None of the exterior's own seams stitches through the interior. A thin (3-6 mm) closed-cell foam layer sits permanently between the two, cut 3/8 in inside the edge seams so no seam catches it.</p>",
+   "spec": "Double back panel with built-in foam.",
+   "parts": [
+    "cloth-1000d-cordura-brick-red",
+    "padding-frame-and-stiffener-closed-cell-foam-3-6-mm",
+    "webbing-cord-and-thread-webbing-25-mm-1-in"
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Door pocket",
+   "group": "Back, body and axe carry",
+   "noteHtml": "<p>Zip pocket hanging inside the door, about 6 1/2 x 4 in, centered. It's one piece wrapped into a flat tube, folded at the bottom and again at the top, where the door's hinge seam (~19 1/4 in) catches the fold, so nothing stitches through the door. The two cut ends meet on the front face 3/4 in below the hinge seam, each folded 3/8 in under and topstitched onto one tape of a 6 in molded zip (stop to stop), its stops about 1/4 in inside the side seams and its tape tails caught in them. The side seams close both ends. Must hold a car key fob (a requirement), plus a credit card, ID and a few folded bills.</p>",
+   "spec": "Zip pocket hanging inside the door, big enough for a car key fob.",
+   "parts": [
+    "zips-molded-plastic-zip-6-in-stop-to-stop-closed-end-yahoga-",
+    "zips-beam-puller-ripstop-by-the-roll-https-ripstopbytheroll-"
+   ]
+  },
+  {
+   "id": 17,
+   "name": "Body fabric",
+   "group": "Back, body and axe carry",
+   "noteHtml": "<p>Body: Challenge Ultra 200X, black, in four pieces. A top band wraps the sides and front from the band seam (~22 in) up to the top edge, folding at the front corners. Below it, a front panel runs from the Cordura up and two side panels from the bottom seam up, joined by seams at the front corners. The band seam runs all the way around the sides and front. Shoulder strap and hipbelt shells, the outer faces: UltraGrid in Dark Chili, recycled 210D nylon with a 5 mm Ultra grid and a PU backing, chosen for tear resistance. The sides against you stay black stretch woven nylon.</p>",
+   "spec": "Ultra 200X body, black; Dark Chili UltraGrid strap and hipbelt shells.",
+   "parts": [
+    "cloth-challenge-ultra-200x-black",
+    "cloth-ultragrid-rockywoods-dark-chili"
+   ]
+  },
+  {
+   "id": 18,
+   "name": "Cordura bottom",
+   "group": "Back, body and axe carry",
+   "noteHtml": "<p>Bottom panel: 1000D Cordura, brick red, running 2 in up the front only. The exterior back's lumbar panel is the same Cordura.</p>",
+   "spec": "Brick red Cordura bottom and lumbar panel.",
+   "parts": [
+    "cloth-1000d-cordura-brick-red"
+   ]
+  },
+  {
+   "id": 19,
+   "name": "Ice axe carry loop and top anchor",
+   "group": "Back, body and axe carry",
+   "noteHtml": "<p>Ice axe loop: 16 mm (5/8 in) webbing, about 5-6 in around, hanging over the Cordura at front center (may go wider or change material after prototyping). Its ends enter the Cordura seam about 1 in apart, turn down inside and sew into the Cordura. Not weight-bearing like the grab handle.</p>\n<p>Shaft anchor at front center: two short loops of 16 mm webbing side by side, ~1/2 in each side of center, each standing ~3/4 in up out of the band seam (~22 in), its ends caught in the seam. A 3 mm shock-cord loop larks-heads onto one; a mini-combo-hook on its other end stretches across the shaft and hooks onto the other, holding the shaft flush. With no axe on, the hook stays clipped to its loop. Sized for a 75 cm axe; swap the cord for other tools.</p>",
+   "spec": "Ice axe carry loop and top anchor.",
+   "parts": [
+    "webbing-cord-and-thread-webbing-16-mm-5-8-in",
+    "webbing-cord-and-thread-shock-cord-3-mm",
+    "hardware-mini-combo-hook-dutchware-https-dutchwaregear-com-p"
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Belly band",
+   "group": "Back, body and axe carry",
+   "noteHtml": "<p>Belly band: 16 mm webbing across the inside of the front at ~9 in, from front corner to front corner, over the door opening. It's the lower snowshoe straps' daisy chain bases carried on through the front corner seams: one continuous piece from back corner seam to back corner seam, running along the outside of one side panel, through its front corner seam, across the inside of the front, through the other front corner seam and along the other side panel, caught by each corner seam it passes. Tying the two lower straps together, it keeps their pull off the zip; with the door open, it holds bulky items at the bottom, like a belay jacket, in place. Decide at the machine how the front corner seams press where the band passes through them. Pressing toward the front center lets the webbing pass with a single bend, but the allowance then lies over the zip tape's outer edge, since only ~5/8 in separates the corner from the opening. The alternative is to clip the allowance just above and below the band and press only that stretch toward the front.</p>",
+   "spec": "Belly band inside the front, tying the lower snowshoe straps together across the door.",
+   "parts": [
+    "webbing-cord-and-thread-webbing-16-mm-5-8-in"
+   ]
+  }
+ ],
+ "belt": [
+  {
+   "id": "14a",
+   "spec": "One-piece padded belt, 25 in end to end, sized to the wearer: one layer of ~1/2 in closed-cell foam in three pads, one across the back covering both stays and one in each wing, about 4 in tall at the back tapering to 3 in at the front. The wings pivot at the gaps between the pads, just outside the stays. Each ends at the side of the hip, so the front of the hips is bare webbing and climbing range of motion stays free."
+  },
+  {
+   "id": "14b",
+   "spec": "38 mm belt webbing, riding free over each wing's outer face, not sewn along it."
+  },
+  {
+   "id": "14c",
+   "spec": "Flat metal G-hook on each wing, on its own ~2 in loop of 38 mm webbing wrapped around the hook's middle bar, which keeps it flat and hard to knock loose. Its outer edge sits about 1/2 in inside the wing's front edge, so the metal stays on the pad, off your body. The belt webbing sits in its opening; both openings face up (the left hook is the same flat part turned over), so a bottle's weight keeps the webbing seated."
+  },
+  {
+   "id": "14d",
+   "spec": "Bottle sleeve (carried gear), either side: lift the webbing out of the hook, thread the sleeve on, slide it back onto the wing, seat the webbing again. Cinched, the hook and its loop stop the sleeve from sliding forward into the hip crease."
+  },
+  {
+   "id": "14e",
+   "spec": "Buckle at the front, adjustable, usable in heavy gloves."
+  },
+  {
+   "id": "14f",
+   "spec": "Permanently attached to the exterior back's Cordura lumbar panel, centered ~3 in up it: sewn on along a line just outside each stay, where the wings pivot, and along its top and bottom edges across the middle; never through the interior back. Free past the pivots."
+  },
+  {
+   "id": "14g",
+   "spec": "Belt webbing anchored near the back of each wing."
+  }
+ ],
+ "parts": [
+  {
+   "id": "cloth-challenge-ultra-200x-black",
+   "section": "cloth",
+   "name": "Challenge Ultra 200X, black",
+   "qty": "1 1/2 yd, 56 in wide",
+   "use": "Top band, front and side panels, door, storm flap, interior back, upper and main exterior backs, door pocket, roll-top sleeves, strap wedges, magnet patch",
+   "features": [
+    17
+   ]
+  },
+  {
+   "id": "cloth-ultragrid-rockywoods-dark-chili",
+   "section": "cloth",
+   "name": "UltraGrid, Dark Chili",
+   "qty": "2 ft, 55-59 in wide; sold by the foot",
+   "use": "Shoulder strap shells, hipbelt shell",
+   "features": [
+    12,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "cloth-1000d-cordura-brick-red",
+   "section": "cloth",
+   "name": "1000D Cordura, brick red",
+   "qty": "a 12 x 17 1/2 in piece",
+   "use": "Bottom; exterior lumbar panel",
+   "features": [
+    15,
+    18
+   ]
+  },
+  {
+   "id": "cloth-stretch-woven-nylon-with-elastane",
+   "section": "cloth",
+   "name": "Stretch woven, nylon with elastane",
+   "qty": "3/4 yd, any width over 18 in",
+   "use": "Shoulder strap backings, hipbelt lining",
+   "features": [
+    12,
+    14
+   ]
+  },
+  {
+   "id": "padding-frame-and-stiffener-closed-cell-foam-1-2-in",
+   "section": "padding-frame-and-stiffener",
+   "name": "Closed-cell foam, 1/2 in",
+   "qty": "about 12 x 24 in",
+   "use": "Shoulder strap pads; the hipbelt's three pads",
+   "features": [
+    12,
+    14
+   ]
+  },
+  {
+   "id": "padding-frame-and-stiffener-closed-cell-foam-3-6-mm",
+   "section": "padding-frame-and-stiffener",
+   "name": "Closed-cell foam, 3-6 mm",
+   "qty": "about 11 x 23 in",
+   "use": "Back foam, permanent",
+   "features": [
+    15
+   ]
+  },
+  {
+   "id": "padding-frame-and-stiffener-aluminum-flat-bar-6061-t6-1-2-x-",
+   "section": "padding-frame-and-stiffener",
+   "name": "Aluminum flat bar, 6061-T6, 1/2 x 1/8 in",
+   "qty": "2, about 22 in each, cut from one 6 ft bar",
+   "use": "Stays",
+   "features": [
+    10
+   ]
+  },
+  {
+   "id": "padding-frame-and-stiffener-rigilene-1-2-in-12-mm",
+   "section": "padding-frame-and-stiffener",
+   "name": "Rigilene, 1/2 in (12 mm)",
+   "qty": "about 1 yd",
+   "use": "Roll-top sleeves, two ~17 in strips",
+   "features": [
+    1
+   ]
+  },
+  {
+   "id": "webbing-cord-and-thread-webbing-38-mm-1-1-2-in",
+   "section": "webbing-cord-and-thread",
+   "name": "Webbing, 38 mm (1 1/2 in)",
+   "qty": "about 2 yd",
+   "use": "Hipbelt webbing and its G-hook loops",
+   "features": [
+    14
+   ]
+  },
+  {
+   "id": "webbing-cord-and-thread-webbing-16-mm-5-8-in",
+   "section": "webbing-cord-and-thread",
+   "name": "Webbing, 16 mm (5/8 in)",
+   "qty": "about 11 yd",
+   "use": "Roll-top corner tabs; top-strap loops and the detachable top straps; snowshoe straps, their daisy chains and the daisy chains' bases, the lower pair continuing as the belly band; lifter buckle tabs; shoulder strap webbing, one continuous piece per strap from its adjustment buckle up the daisy chain and on as the load lifter, through its buckle to the pull tail; lower straps and sternum strap; grab handle; axe loop and axe shaft loops",
+   "features": [
+    1,
+    2,
+    8,
+    11,
+    12,
+    13,
+    19,
+    20
+   ]
+  },
+  {
+   "id": "webbing-cord-and-thread-webbing-25-mm-1-in",
+   "section": "webbing-cord-and-thread",
+   "name": "Webbing, 25 mm (1 in)",
+   "qty": "about 2 1/2 yd",
+   "use": "Stay sleeves; strap seam binding",
+   "features": [
+    10,
+    15
+   ]
+  },
+  {
+   "id": "webbing-cord-and-thread-hook-and-loop-1-in",
+   "section": "webbing-cord-and-thread",
+   "name": "Hook-and-loop, 1 in",
+   "qty": "2 pairs, 3 in each",
+   "use": "Stay sleeve tops",
+   "features": [
+    10
+   ]
+  },
+  {
+   "id": "webbing-cord-and-thread-shock-cord-3-mm",
+   "section": "webbing-cord-and-thread",
+   "name": "Shock cord, 3 mm",
+   "qty": "about 4 ft",
+   "use": "Axe shaft anchor loop; four pole holders",
+   "features": [
+    7,
+    19
+   ]
+  },
+  {
+   "id": "webbing-cord-and-thread-cord-2-3-mm",
+   "section": "webbing-cord-and-thread",
+   "name": "Cord, 2-3 mm",
+   "qty": "about 2 ft",
+   "use": "Front zip pull loops",
+   "features": [
+    3
+   ]
+  },
+  {
+   "id": "webbing-cord-and-thread-bonded-polyester-thread-tex-70",
+   "section": "webbing-cord-and-thread",
+   "name": "Bonded polyester thread, Tex 70",
+   "qty": "1 spool",
+   "use": "Everything",
+   "features": []
+  },
+  {
+   "id": "zips-10-molded-tooth-zip-finished-36-in-closed-end-two-way-e",
+   "section": "zips",
+   "name": "#10 molded-tooth zip, finished, 36 in, closed-end, two-way",
+   "qty": "1, with two locking metal sliders set head to head",
+   "use": "Front U-zip",
+   "features": [
+    3
+   ]
+  },
+  {
+   "id": "zips-u-insert-puller-ripstop-by-the-roll-https-ripstopbyther",
+   "section": "zips",
+   "name": "U-Insert Puller",
+   "qty": "2",
+   "use": "Front zip sliders",
+   "features": [
+    3
+   ]
+  },
+  {
+   "id": "zips-molded-plastic-zip-6-in-stop-to-stop-closed-end-yahoga-",
+   "section": "zips",
+   "name": "Molded plastic zip, 6 in stop to stop, closed-end",
+   "qty": "1",
+   "use": "Door pocket, across the top",
+   "features": [
+    16
+   ]
+  },
+  {
+   "id": "zips-beam-puller-ripstop-by-the-roll-https-ripstopbytheroll-",
+   "section": "zips",
+   "name": "Beam Puller",
+   "qty": "1",
+   "use": "Door pocket zip slider",
+   "features": [
+    16
+   ]
+  },
+  {
+   "id": "hardware-side-release-buckle-38-mm-adjustable",
+   "section": "hardware",
+   "name": "Side-release buckle, 38 mm, adjustable",
+   "qty": "1",
+   "use": "Hipbelt",
+   "features": [
+    14
+   ]
+  },
+  {
+   "id": "hardware-flat-metal-g-hook-38-mm",
+   "section": "hardware",
+   "name": "Flat metal G-hook, 38 mm",
+   "qty": "2",
+   "use": "Hipbelt wings",
+   "features": [
+    14
+   ]
+  },
+  {
+   "id": "hardware-side-release-buckle",
+   "section": "hardware",
+   "name": "Side-release buckle",
+   "qty": "1",
+   "use": "Roll-top, one half at each corner",
+   "features": [
+    1
+   ]
+  },
+  {
+   "id": "hardware-flat-metal-g-hook",
+   "section": "hardware",
+   "name": "Flat metal G-hook",
+   "qty": "4",
+   "use": "Snowshoe straps, into their daisy chains",
+   "features": [
+    8
+   ]
+  },
+  {
+   "id": "hardware-ladder-lock",
+   "section": "hardware",
+   "name": "Ladder lock",
+   "qty": "4",
+   "use": "Load lifters, 2; shoulder strap adjusters, 2",
+   "features": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "hardware-adjustable-gated-g-hook-for-16-mm-webbing-e-g-the-g",
+   "section": "hardware",
+   "name": "Adjustable gated G-hook for 16 mm webbing, e.g. the G-Hook Gatekeeper",
+   "qty": "4: 2 left, 2 right",
+   "use": "Snowshoe straps, hooking onto their tabs",
+   "features": [
+    8
+   ]
+  },
+  {
+   "id": "hardware-magic-twist-buckle-dutchware-https-dutchwaregear-co",
+   "section": "hardware",
+   "name": "Dutchware Magic Twist buckle and 2 curved ladder locks",
+   "qty": "1 buckle; 2 ladder locks, sized as SWD's",
+   "use": "Sternum strap",
+   "features": [
+    12
+   ]
+  },
+  {
+   "id": "hardware-mini-combo-hook-dutchware-https-dutchwaregear-com-p",
+   "section": "hardware",
+   "name": "Dutchware Mini-combo-hook",
+   "qty": "1",
+   "use": "Axe shaft anchor",
+   "features": [
+    19
+   ]
+  },
+  {
+   "id": "hardware-neodymium-disc-magnets-3-8-in-10-mm",
+   "section": "hardware",
+   "name": "Neodymium disc magnets, 3/8 in (10 mm)",
+   "qty": "1 pair",
+   "use": "Storm flap hem and the front",
+   "features": [
+    5
+   ]
+  },
+  {
+   "id": "accessories-plastic-wire-gate-g-hook",
+   "section": "accessories",
+   "name": "Plastic wire-gate G-hook",
+   "qty": "4",
+   "use": "Two detachable top straps, two hooks each",
+   "features": [
+    2
+   ]
+  },
+  {
+   "id": "accessories-mini-combo-hook-dutchware-https-dutchwaregear-co",
+   "section": "accessories",
+   "name": "Dutchware Mini-combo-hook",
+   "qty": "4",
+   "use": "Pole holders, each on a 3 mm shock-cord loop clipped to a snowshoe daisy chain",
+   "features": [
+    7
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "cloth",
+   "name": "Cloth",
+   "note": null,
+   "accessory": false
+  },
+  {
+   "id": "padding-frame-and-stiffener",
+   "name": "Padding, frame and stiffener",
+   "note": null,
+   "accessory": false
+  },
+  {
+   "id": "webbing-cord-and-thread",
+   "name": "Webbing, cord and thread",
+   "note": null,
+   "accessory": false
+  },
+  {
+   "id": "zips",
+   "name": "Zips",
+   "note": null,
+   "accessory": false
+  },
+  {
+   "id": "hardware",
+   "name": "Hardware",
+   "note": null,
+   "accessory": false
+  },
+  {
+   "id": "accessories",
+   "name": "Accessories",
+   "note": "Not sewn to the pack; their webbing and shock cord are counted above.",
+   "accessory": true
+  }
+ ],
+ "partsIntroHtml": "<p>Everything for the finished pack, with the spec item numbers each part serves. Quantities are rough, with a little spare. Buckles, ladder locks and hooks are plastic and 16 mm (5/8 in) unless noted, usable in heavy leather gloves; the G-hooks on the hipbelt and the snowshoe straps are flat metal.</p>"
+}

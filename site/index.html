@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winter Peak Pack</title>
+  <meta name="description" content="A winter daypack for snowshoe peak bagging: drawings, construction notes and parts.">
+</head>
+<body>
+  <header class="site-head">
+    <div class="title">
+      <h1>Winter Peak Pack</h1>
+      <p class="tagline">A winter daypack for snowshoe peak bagging: an 11 × 8 in roll-top body in Challenge Ultra 200X with a U-zip front door, a Cordura bottom, removable aluminum stays and snowshoe straps that double as compression straps.</p>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#design" data-tab="design">Design</a>
+      <a href="#build" data-tab="build">Build</a>
+    </nav>
+  </header>
+  <main>
+    <section id="tab-design" class="tab" hidden></section>
+    <section id="tab-build" class="tab" hidden></section>
+  </main>
+  <aside id="drawer" class="drawer" aria-hidden="true" tabindex="-1">
+    <button class="drawer-close" type="button" aria-label="Close">×</button>
+    <div class="drawer-body"></div>
+  </aside>
+  <div id="tip" class="tip" role="tooltip"></div>
+  <!-- highlight filter for the drawings: a yellow tint over the shapes, with a soft halo so thin parts show -->
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <defs>
+      <filter id="hl" filterUnits="userSpaceOnUse" x="0" y="0" width="1800" height="2500" color-interpolation-filters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="fat"/>
+        <feFlood flood-color="#FFD400" flood-opacity="0.45"/>
+        <feComposite in2="fat" operator="in" result="halo"/>
+        <feFlood flood-color="#FFD400" flood-opacity="0.55"/>
+        <feComposite in2="SourceAlpha" operator="in" result="tint"/>
+        <feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/><feMergeNode in="tint"/></feMerge>
+      </filter>
+    </defs>
+  </svg>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

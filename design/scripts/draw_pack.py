@@ -47,14 +47,16 @@ def add(s):
 
 
 @contextmanager
-def tag(f=None, layer=None):
-    """Group what's drawn inside under feature number(s) f and/or a layer (seams, webbing, hardware, dims).
+def tag(f=None, layer=None, note=None):
+    """Group what's drawn inside under feature number f and/or a layer (seams, webbing, hardware, dims), with an
+    optional note the site shows on hover (e.g. naming another feature a shared part also serves).
     Only in --interactive; otherwise it adds nothing, so the standard drawing is unchanged."""
     if not INTERACTIVE:
         yield
         return
-    fs_ = " ".join(str(n) for n in ((f,) if isinstance(f, int) else f or ()))
-    attrs = (f' data-f="{fs_}"' if fs_ else "") + (f' data-layer="{layer}"' if layer else "")
+    esc = lambda t: t.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+    attrs = ((f' data-f="{f}"' if f is not None else "") + (f' data-layer="{layer}"' if layer else "")
+             + (f' data-note="{esc(note)}"' if note else ""))
     add(f"<g{attrs}>")
     yield
     add("</g>")
@@ -103,20 +105,29 @@ def body_front_back(cx, cordura=True):
     d = (f"M{x0},{TAPER_BOT} L{x0 - EAR},{COLLAR_TOP} L{x1 + EAR},{COLLAR_TOP} "
          f"L{x1},{TAPER_BOT} L{x1},{GROUND - r} Q{x1},{GROUND} {x1 - r},{GROUND} "
          f"L{x0 + r},{GROUND} Q{x0},{GROUND} {x0},{GROUND - r} Z")
-    add(f'<path d="{d}" fill="{BODY}" stroke="{BODY_EDGE}" stroke-width="2.5"/>')
+    with tag(17):
+        add(f'<path d="{d}" fill="{BODY}" stroke="{BODY_EDGE}" stroke-width="2.5"/>')
     if not cordura:
-        add(f'<line x1="{x0 + r}" y1="{GROUND - 2.5}" x2="{x1 - r}" y2="{GROUND - 2.5}" stroke="{BOTTOM}" stroke-width="5"/>')
+        with tag(18):
+            add(f'<line x1="{x0 + r}" y1="{GROUND - 2.5}" x2="{x1 - r}" y2="{GROUND - 2.5}" stroke="{BOTTOM}" stroke-width="5"/>')
         return
     # Cordura bottom panel, running a few inches up the front
     d2 = (f"M{x0},{BOTTOM_PANEL_TOP} L{x1},{BOTTOM_PANEL_TOP} L{x1},{GROUND - r} Q{x1},{GROUND} {x1 - r},{GROUND} "
           f"L{x0 + r},{GROUND} Q{x0},{GROUND} {x0},{GROUND - r} Z")
-    add(f'<path d="{d2}" fill="{BOTTOM}" stroke="{BODY_EDGE}" stroke-width="2.5"/>')
-    add(f'<line x1="{x0}" y1="{BOTTOM_PANEL_TOP}" x2="{x1}" y2="{BOTTOM_PANEL_TOP}" stroke="#1d1a19" '
-        f'stroke-width="1.5" stroke-dasharray="4 3"/>')
+    with tag(18):
+        add(f'<path d="{d2}" fill="{BOTTOM}" stroke="{BODY_EDGE}" stroke-width="2.5"/>')
+    with tag(18, "seams"):
+        add(f'<line x1="{x0}" y1="{BOTTOM_PANEL_TOP}" x2="{x1}" y2="{BOTTOM_PANEL_TOP}" stroke="#1d1a19" '
+            f'stroke-width="1.5" stroke-dasharray="4 3"/>')
 
 
 def collar_front_back(cx):
     """Closed, not rolled: each side panel folds out gradually (a triangle) to the stiffened top edge."""
+    with tag(1):
+        _collar(cx)
+
+
+def _collar(cx):
     x0, x1 = cx - HALF_W, cx + HALF_W
     for xa, xb in ((x0, x0 - EAR), (x1, x1 + EAR)):
         add(f'<path d="M{xa},{TAPER_BOT} L{xb},{COLLAR_TOP} L{xa},{COLLAR_TOP} Z" '
@@ -125,8 +136,10 @@ def collar_front_back(cx):
     add(f'<rect x="{x0 - EAR}" y="{COLLAR_TOP}" width="{2 * (HALF_W + EAR)}" height="11" fill="{BODY_EDGE}" opacity="0.7"/>')
     for s_ in (-1, 1):
         ex = cx + s_ * (HALF_W + EAR)
-        webbing(f"M{ex},{COLLAR_TOP + 6} L{ex + s_ * 14},{COLLAR_TOP + 6}", w=10)
-        buckle(ex + s_ * 25, COLLAR_TOP + 6, w=22, h=15)
+        with tag(layer="webbing"):
+            webbing(f"M{ex},{COLLAR_TOP + 6} L{ex + s_ * 14},{COLLAR_TOP + 6}", w=10)
+        with tag(layer="hardware"):
+            buckle(ex + s_ * 25, COLLAR_TOP + 6, w=22, h=15)
 
 
 def front_loop(x, y):
@@ -185,6 +198,56 @@ def buckle(x, y, w=22, h=14, rot=0):
         f'stroke="#111" stroke-width="1.2" transform="rotate({rot} {x:.1f} {y:.1f})"/>')
 
 
+def zone(f, d, note=None):
+    """Interactive only: an invisible region standing for a feature with no shape of its own (e.g. the lip below
+    the zip), which the site tints when the feature is highlighted."""
+    if INTERACTIVE:
+        with tag(f, note=note):
+            add(f'<path class="zone" d="{d}"/>')
+
+
+DIM = INK
+
+
+def _arrow(x, y, ux, uy, color=None):
+    """Small filled arrowhead with its tip at (x, y), pointing along unit (ux, uy)."""
+    L, Wd = 9, 3.5
+    bx_, by_ = x - ux * L, y - uy * L
+    add(f'<path d="M{x:.1f},{y:.1f} L{bx_ - uy * Wd:.1f},{by_ + ux * Wd:.1f} L{bx_ + uy * Wd:.1f},{by_ - ux * Wd:.1f} Z" '
+        f'fill="{color or DIM}"/>')
+
+
+def dim_h(x0, x1, y, label, ext_from=None, above=False, sub=None, color=None):
+    """Horizontal dimension from x0 to x1 at y; extension lines up/down from ext_from (a y) when given."""
+    if ext_from is not None:
+        for x_ in (x0, x1):
+            y_a, y_b = sorted((ext_from, y))
+            add(f'<line x1="{x_:.1f}" y1="{y_a - 4:.1f}" x2="{x_:.1f}" y2="{y_b + 4:.1f}" stroke="{DIM}" stroke-width="0.8"/>')
+    add(f'<line x1="{x0:.1f}" y1="{y:.1f}" x2="{x1:.1f}" y2="{y:.1f}" stroke="{color or DIM}" stroke-width="1.2"/>')
+    _arrow(x0, y, -1, 0, color)
+    _arrow(x1, y, 1, 0, color)
+    ty = y - 8 if above else y + 18
+    text((x0 + x1) / 2, ty, label, size=13, weight=600, anchor="middle", fill=color or INK)
+    if sub:
+        text((x0 + x1) / 2, ty + 16, sub, size=12, fill=MUTED, anchor="middle")
+
+
+def dim_v(x, y0, y1, label, sub=None, ext_from=None, side=1):
+    """Vertical dimension from y0 to y1 at x, label rotated along it, on `side` (+1 right, -1 left)."""
+    if ext_from is not None:
+        for y_ in (y0, y1):
+            x_a, x_b = sorted((ext_from, x))
+            add(f'<line x1="{x_a - 4:.1f}" y1="{y_:.1f}" x2="{x_b + 4:.1f}" y2="{y_:.1f}" stroke="{DIM}" stroke-width="0.8"/>')
+    add(f'<line x1="{x:.1f}" y1="{y0:.1f}" x2="{x:.1f}" y2="{y1:.1f}" stroke="{DIM}" stroke-width="1.2"/>')
+    _arrow(x, min(y0, y1), 0, -1)
+    _arrow(x, max(y0, y1), 0, 1)
+    my = (y0 + y1) / 2
+    tx = x + side * 9
+    lab = label + (f"  {sub}" if sub else "")
+    add(f'<text x="{tx:.1f}" y="{my:.1f}" font-family="{FONT}" font-size="13" font-weight="600" fill="{INK}" '
+        f'text-anchor="middle" transform="rotate(-90 {tx:.1f} {my:.1f})" dy="{4 if side > 0 else 0}">{lab}</text>')
+
+
 def tab(x, y, side):
     """Small webbing anchor tab protruding from an edge."""
     w = 10
@@ -222,8 +285,10 @@ cx = CX_BACK
 body_front_back(cx, cordura=False)
 # exterior back over the body, under the hipbelt (its seams are added after the straps' geometry): Ultra above the
 # lumbar seam, brick red Cordura below it, matching the bottom
-add(f'<rect x="{cx - HALF_W}" y="{GROUND - 23.0 * 22}" width="{2 * HALF_W}" height="{(23.0 - 5.5) * 22}" fill="#53565D"/>')
-add(f'<rect x="{cx - HALF_W}" y="{GROUND - 5.5 * 22}" width="{2 * HALF_W}" height="{5.5 * 22 - 3}" fill="{BOTTOM}"/>')
+with tag(15):
+    add(f'<rect x="{cx - HALF_W}" y="{GROUND - 23.0 * 22}" width="{2 * HALF_W}" height="{(23.0 - 5.5) * 22}" fill="#53565D"/>')
+with tag(18, note="Exterior lumbar panel: the lower part of the double back (15)."):
+    add(f'<rect x="{cx - HALF_W}" y="{GROUND - 5.5 * 22}" width="{2 * HALF_W}" height="{5.5 * 22 - 3}" fill="{BOTTOM}"/>')
 
 # hipbelt: one piece, 38 mm webbing riding over its wings, a fixed G-hook near each wing's front edge,
 # bare webbing across the front to the buckle (details on the hipbelt sheet)
@@ -231,27 +296,33 @@ WING_END = 215                   # 7 in past each edge, drawn partly wrapped
 PIV = 3.625 * 22                 # sewn on along a line just outside each stay sleeve, where the wings pivot
 EDGE_L = 2.375 * 22              # ...and along its top and bottom edges between the sleeves
 _xe = WING_END - 33
-add(f'<path d="M{cx - HALF_W},{812 - 44} L{cx + HALF_W},{812 - 44} L{cx + _xe},{812 - 33} A33,33 0 0 1 {cx + _xe},{812 + 33} '
-    f'L{cx + HALF_W},{812 + 44} L{cx - HALF_W},{812 + 44} L{cx - _xe},{812 + 33} A33,33 0 0 1 {cx - _xe},{812 - 33} Z" '
-    f'fill="#3E4147" stroke="{BODY_EDGE}" stroke-width="2"/>')
+with tag(14):
+    add(f'<path d="M{cx - HALF_W},{812 - 44} L{cx + HALF_W},{812 - 44} L{cx + _xe},{812 - 33} A33,33 0 0 1 {cx + _xe},{812 + 33} '
+        f'L{cx + HALF_W},{812 + 44} L{cx - HALF_W},{812 + 44} L{cx - _xe},{812 + 33} A33,33 0 0 1 {cx - _xe},{812 - 33} Z" '
+        f'fill="#3E4147" stroke="{BODY_EDGE}" stroke-width="2"/>')
 _bs = 'stroke="#9DA1A8" stroke-width="1.6" stroke-dasharray="5 3"'
-for s in (-1, 1):
-    add(f'<line x1="{cx + s * PIV:.1f}" y1="{812 - 44 + 2}" x2="{cx + s * PIV:.1f}" y2="{812 + 44 - 2}" {_bs}/>')
-for y_ in (812 - 44 + 4, 812 + 44 - 4):
-    add(f'<line x1="{cx - EDGE_L:.1f}" y1="{y_}" x2="{cx + EDGE_L:.1f}" y2="{y_}" {_bs}/>')
+with tag(14, "seams"):
+    for s in (-1, 1):
+        add(f'<line x1="{cx + s * PIV:.1f}" y1="{812 - 44 + 2}" x2="{cx + s * PIV:.1f}" y2="{812 + 44 - 2}" {_bs}/>')
+    for y_ in (812 - 44 + 4, 812 + 44 - 4):
+        add(f'<line x1="{cx - EDGE_L:.1f}" y1="{y_}" x2="{cx + EDGE_L:.1f}" y2="{y_}" {_bs}/>')
 # seen from the harness side, the webbing over the wings and the G-hooks are on the far side of the pads:
 # only the bare webbing beyond the wings, out to the buckle, shows
-for s in (-1, 1):
-    x0_, x1_ = sorted((cx + s * (WING_END - 8), cx + s * 262))
-    add(f'<rect x="{x0_}" y="801" width="{x1_ - x0_}" height="22" fill="{WEB}"/>')
-buckle(cx - 262, 812, w=26, h=26)
-buckle(cx + 262, 812, w=26, h=26)
-text(cx, 866, "buckle in front", size=12, fill="#D9D4CC", anchor="middle", italic=True)
+with tag(14, "webbing"):
+    for s in (-1, 1):
+        x0_, x1_ = sorted((cx + s * (WING_END - 8), cx + s * 262))
+        add(f'<rect x="{x0_}" y="801" width="{x1_ - x0_}" height="22" fill="{WEB}"/>')
+with tag(14, "hardware"):
+    buckle(cx - 262, 812, w=26, h=26)
+    buckle(cx + 262, 812, w=26, h=26)
+with tag(14):
+    text(cx, 866, "buckle in front", size=12, fill="#D9D4CC", anchor="middle", italic=True)
 
 # ghost bottle sleeve on the belt (separate item), on the wing just behind the hook
-add(f'<rect x="{cx + 136}" y="796" width="46" height="74" rx="10" fill="none" stroke="{GHOST}" '
-    f'stroke-width="2" stroke-dasharray="6 4"/>')
-text(cx + 159, 892, "bottle sleeve (separate)", size=12, fill=GHOST, anchor="middle", italic=True)
+with tag(14):
+    add(f'<rect x="{cx + 136}" y="796" width="46" height="74" rx="10" fill="none" stroke="{GHOST}" '
+        f'stroke-width="2" stroke-dasharray="6 4"/>')
+    text(cx + 159, 892, "bottle sleeve (separate)", size=12, fill=GHOST, anchor="middle", italic=True)
 
 # snowshoes edge-on on both sides (crampons out, binding against the pack, toe curving in at the top)
 for s_ in (-1, 1):
@@ -262,22 +333,24 @@ for s_ in (-1, 1):
              f"{o(6):.1f},{TOE + 70} C{o(3):.1f},{TOE + 30} {o(-4):.1f},{TOE + 4} {o(-18):.1f},{TOE - 2}")
     outer = (f"M{o(21):.1f},{TAIL} L{o(22):.1f},{TAIL - 60} C{o(34):.1f},{CR + 120} {o(36):.1f},{CR - 70} "
              f"{o(24):.1f},{TOE + 70} C{o(20):.1f},{TOE + 24} {o(8):.1f},{TOE - 6} {o(-18):.1f},{TOE - 12}")
-    add(f'<path d="{inner}" fill="none" stroke="{GHOST}" stroke-width="2" stroke-dasharray="7 4"/>')
-    add(f'<path d="{outer}" fill="none" stroke="{GHOST}" stroke-width="2.4" stroke-dasharray="7 4"/>')
-    add(f'<line x1="{o(3):.1f}" y1="{TAIL}" x2="{o(21):.1f}" y2="{TAIL}" stroke="{GHOST}" stroke-width="2"/>')
-    # toe crampon teeth pointing away from the pack
-    for k in range(5):
-        ty = CR - 24 + k * 12
-        add(f'<path d="M{o(34):.1f},{ty - 4} L{o(48):.1f},{ty} L{o(34):.1f},{ty + 4}" fill="none" stroke="{GHOST}" stroke-width="1.8"/>')
-    # compressed binding between the decking and the pack (hidden)
-    add(f'<path d="M{o(2):.1f},{CR - 60} C{o(12):.1f},{CR - 54} {o(12):.1f},{CR + 54} {o(2):.1f},{CR + 60}" fill="none" '
-        f'stroke="{GHOST}" stroke-width="1.4" stroke-dasharray="3 3"/>')
+    with tag(9, note="Snowshoe, carried: the side panels are sized for it."):
+        add(f'<path d="{inner}" fill="none" stroke="{GHOST}" stroke-width="2" stroke-dasharray="7 4"/>')
+        add(f'<path d="{outer}" fill="none" stroke="{GHOST}" stroke-width="2.4" stroke-dasharray="7 4"/>')
+        add(f'<line x1="{o(3):.1f}" y1="{TAIL}" x2="{o(21):.1f}" y2="{TAIL}" stroke="{GHOST}" stroke-width="2"/>')
+        # toe crampon teeth pointing away from the pack
+        for k in range(5):
+            ty = CR - 24 + k * 12
+            add(f'<path d="M{o(34):.1f},{ty - 4} L{o(48):.1f},{ty} L{o(34):.1f},{ty + 4}" fill="none" stroke="{GHOST}" stroke-width="1.8"/>')
+        # compressed binding between the decking and the pack (hidden)
+        add(f'<path d="M{o(2):.1f},{CR - 60} C{o(12):.1f},{CR - 54} {o(12):.1f},{CR + 54} {o(2):.1f},{CR + 60}" fill="none" '
+            f'stroke="{GHOST}" stroke-width="1.4" stroke-dasharray="3 3"/>')
     # side straps wrapping the frame at toe and tail
     for yy in (418, 682):
         with tag(8, "webbing"):
             add(f'<rect x="{min(o(-2), o(30)):.1f}" y="{yy - 5}" width="32" height="10" fill="{WEB}" opacity="0.85"/>')
-text(cx + HALF_W + 60, 560, "snowshoe edge-on", size=12, fill=GHOST, italic=True)
-text(cx + HALF_W + 60, 576, "(crampons out)", size=12, fill=GHOST, italic=True)
+with tag(9):
+    text(cx + HALF_W + 60, 560, "snowshoe edge-on", size=12, fill=GHOST, italic=True)
+    text(cx + HALF_W + 60, 576, "(crampons out)", size=12, fill=GHOST, italic=True)
 
 # shoulder straps (S-shaped), laid down over the back: each rises from the exterior's strap seam at ~20 in (its
 # end sandwiched into that seam), 3 in wide there, tapering to 2 in at the rounded bottom; inner corners of the
@@ -350,10 +423,12 @@ _fc = sorted([(_fq[0] + _fn[0] * _hw(0.0) * k + STRAP_SHIFT, _fq[1] + _fn[1] * _
 (_xi, _yi), (_xo, _yo) = _fc
 _ye = _yi + (_yo - _yi) * (HALF_W - _xi) / (_xo - _xi)
 _seam = 'stroke="#A4A8AE" stroke-width="1.5" stroke-dasharray="5 4" fill="none"'
-add(f'<line x1="{cx - HALF_W}" y1="{TOP_SEAM_Y}" x2="{cx + HALF_W}" y2="{TOP_SEAM_Y}" {_seam}/>')
-add(f'<line x1="{cx - HALF_W}" y1="{LUMB_Y}" x2="{cx + HALF_W}" y2="{LUMB_Y}" {_seam}/>')
+with tag(15, "seams"):
+    add(f'<line x1="{cx - HALF_W}" y1="{TOP_SEAM_Y}" x2="{cx + HALF_W}" y2="{TOP_SEAM_Y}" {_seam}/>')
+    add(f'<line x1="{cx - HALF_W}" y1="{LUMB_Y}" x2="{cx + HALF_W}" y2="{LUMB_Y}" {_seam}/>')
 _ypk = _yi + (_yo - _yi) * (0 - _xi) / (_xo - _xi)          # the strap seam: A-B carried on to a peak at center
-add(f'<polyline points="{cx - HALF_W},{_ye:.1f} {cx:.1f},{_ypk:.1f} {cx + HALF_W},{_ye:.1f}" {_seam}/>')
+with tag(15, "seams", note="Strap seam: the shoulder straps (12) are sewn into it."):
+    add(f'<polyline points="{cx - HALF_W},{_ye:.1f} {cx:.1f},{_ypk:.1f} {cx + HALF_W},{_ye:.1f}" {_seam}/>')
 
 # the straps are drawn pulled forward, toward you, as when worn: foreshortened below the fold. Their lower
 # webbing runs down to the bottom corners, behind the hipbelt
@@ -381,7 +456,7 @@ for s in (-1, 1):
     pts = [bez(a0, a1, a2, a3, 0.45)] + [bez(a0, a1, a2, a3, t / 10) for t in range(5, 11)] + \
           [bez(a3, b1, b2, b3, t / 10) for t in range(1, 11)]
     dd = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-    with tag(12, "webbing"):
+    with tag(12, "webbing", note="Daisy chain: the same piece of webbing carries on up off the strap as the load lifter (11)."):
         add(f'<path d="{dd}" fill="none" stroke="#6A6E74" stroke-width="15" stroke-linejoin="round"/>')   # webbing edges
         add(f'<path d="{dd}" fill="none" stroke="#1A1A1A" stroke-width="12" stroke-linejoin="round"/>')
     ticks = [(a0, a1, a2, a3, t / 10) for t in (6, 8, 10)] + [(a3, b1, b2, b3, t / 10) for t in (2, 4, 6, 8)]
@@ -404,7 +479,7 @@ for s in (-1, 1):
     _ul = math.hypot(tx_ - lx, ty_ - ly)
     _ux, _uy = (tx_ - lx) / _ul, (ty_ - ly) / _ul
     _px, _py = -_uy * s * 6, _ux * s * 6                                   # pull tail, back down beside it
-    with tag((11, 12), "webbing"):                                          # the strap's own webbing, carried on
+    with tag(11, "webbing", note="The same piece of webbing as the shoulder strap's daisy chain (12), carried on up off the strap."):
         add(f'<line x1="{lx:.1f}" y1="{ly:.1f}" x2="{mx:.1f}" y2="{my:.1f}" stroke="#6A6E74" stroke-width="15"/>')
         add(f'<line x1="{lx:.1f}" y1="{ly:.1f}" x2="{mx:.1f}" y2="{my:.1f}" stroke="#1A1A1A" stroke-width="12"/>')
         add(f'<line x1="{mx + _px:.1f}" y1="{my + _py:.1f}" x2="{mx + _px - _ux * 24:.1f}" y2="{my + _py - _uy * 24:.1f}" '
@@ -435,28 +510,31 @@ with tag(12, "hardware"):
 # stays (internal sleeves, hidden line) drawn over the harness so they read: bottom up to just under the top edge,
 # where the lifter tabs are caught
 _STAY_TOP = GROUND - 22.4 * 22
-for s in (-1, 1):
-    add(f'<line x1="{cx + s * 66}" y1="{_STAY_TOP}" x2="{cx + s * 66}" y2="874" stroke="#141414" '
-        f'stroke-width="6" stroke-opacity="0.35"/>')
-    add(f'<line x1="{cx + s * 66}" y1="{_STAY_TOP}" x2="{cx + s * 66}" y2="874" stroke="{STAY}" '
-        f'stroke-width="3" stroke-dasharray="10 6"/>')
+with tag(10):
+    for s in (-1, 1):
+        add(f'<line x1="{cx + s * 66}" y1="{_STAY_TOP}" x2="{cx + s * 66}" y2="874" stroke="#141414" '
+            f'stroke-width="6" stroke-opacity="0.35"/>')
+        add(f'<line x1="{cx + s * 66}" y1="{_STAY_TOP}" x2="{cx + s * 66}" y2="874" stroke="{STAY}" '
+            f'stroke-width="3" stroke-dasharray="10 6"/>')
 
 # grab handle between / above shoulder straps
 GH = f"M{cx - 42},{TOP_SEAM_Y} C{cx - 44},{TOP_SEAM_Y - 34} {cx + 44},{TOP_SEAM_Y - 34} {cx + 42},{TOP_SEAM_Y}"
-add(f'<path d="{GH}" fill="none" stroke="#141414" stroke-width="16" stroke-linecap="butt"/>')
-add(f'<path d="{GH}" fill="none" stroke="{WEB}" stroke-width="12" stroke-linecap="butt"/>')
-for s_ in (-1, 1):
-    add(f'<rect x="{cx + s_ * 42 - 9}" y="{TOP_SEAM_Y - 3}" width="18" height="5" fill="#141414"/>')
+with tag(13, "webbing"):
+    add(f'<path d="{GH}" fill="none" stroke="#141414" stroke-width="16" stroke-linecap="butt"/>')
+    add(f'<path d="{GH}" fill="none" stroke="{WEB}" stroke-width="12" stroke-linecap="butt"/>')
+    for s_ in (-1, 1):
+        add(f'<rect x="{cx + s_ * 42 - 9}" y="{TOP_SEAM_Y - 3}" width="18" height="5" fill="#141414"/>')
 
 collar_front_back(cx)
 
 # top-strap loops: either side of the grab handle, just outboard of the stay tops, coming up out of the exterior
 # back's top edge (ends tucked under its fold and caught by the top seam's two rows)
-for s_ in (-1, 1):
-    _lx = cx + s_ * 88
-    add(f'<rect x="{_lx - 7}" y="{TOP_SEAM_Y - 21}" width="14" height="21" rx="1" fill="{WEB}" stroke="#000" '
-        f'stroke-width="0.8"/>')                                        # a flat, folded webbing loop
-    add(f'<rect x="{_lx - 8}" y="{TOP_SEAM_Y - 2}" width="16" height="4" fill="#141414"/>')            # into the seam
+with tag(2, "webbing"):
+    for s_ in (-1, 1):
+        _lx = cx + s_ * 88
+        add(f'<rect x="{_lx - 7}" y="{TOP_SEAM_Y - 21}" width="14" height="21" rx="1" fill="{WEB}" stroke="#000" '
+            f'stroke-width="0.8"/>')                                    # a flat, folded webbing loop
+        add(f'<rect x="{_lx - 8}" y="{TOP_SEAM_Y - 2}" width="16" height="4" fill="#141414"/>')        # into the seam
 
 # =========================== SIDE VIEW (wearer's right) =====================
 sx = CX_SIDE
@@ -472,25 +550,32 @@ side_body = (f"M{fx_edge},{GROUND - r} L{fx_edge},{TAPER_BOT + 14} Q{fx_edge},{T
              f"L{sx - 2},{FLAT_Y} L{sx - 2},{COLLAR_TOP} L{sx + 2},{COLLAR_TOP} L{sx + 2},{FLAT_Y} L{_bs[0]:.1f},{_bs[1]:.1f} "
              f"Q{bx_edge},{TAPER_BOT} {bx_edge},{TAPER_BOT + 14} L{bx_edge},{GROUND - r} "
              f"Q{bx_edge},{GROUND} {bx_edge - r},{GROUND} L{fx_edge + r},{GROUND} Q{fx_edge},{GROUND} {fx_edge},{GROUND - r} Z")
-add(f'<path d="{side_body}" fill="{BODY}" stroke="{BODY_EDGE}" stroke-width="2.5"/>')
+with tag(9):
+    add(f'<path d="{side_body}" fill="{BODY}" stroke="{BODY_EDGE}" stroke-width="2.5"/>')
 side_bottom = (f"M{fx_edge},{BOTTOM_PANEL_TOP} L{bx_edge},{BOTTOM_PANEL_TOP} L{bx_edge},{GROUND - r} "
                f"Q{bx_edge},{GROUND} {bx_edge - r},{GROUND} L{fx_edge + r},{GROUND} Q{fx_edge},{GROUND} {fx_edge},{GROUND - r} Z")
-add(f'<line x1="{fx_edge + r}" y1="{GROUND - 2.5}" x2="{bx_edge - r}" y2="{GROUND - 2.5}" stroke="{BOTTOM}" stroke-width="5"/>')
-add(f'<path d="M{fx_edge + 3},{BOTTOM_PANEL_TOP} L{fx_edge + 3},{GROUND - r} Q{fx_edge + 3},{GROUND - 3} {fx_edge + r},{GROUND - 3}" fill="none" stroke="{BOTTOM}" stroke-width="6"/>')
-add(f'<line x1="{fx_edge}" y1="{GROUND - 22 * 22}" x2="{bx_edge}" y2="{GROUND - 22 * 22}" {_seam}/>')   # band seam
+with tag(18):
+    add(f'<line x1="{fx_edge + r}" y1="{GROUND - 2.5}" x2="{bx_edge - r}" y2="{GROUND - 2.5}" stroke="{BOTTOM}" stroke-width="5"/>')
+    add(f'<path d="M{fx_edge + 3},{BOTTOM_PANEL_TOP} L{fx_edge + 3},{GROUND - r} Q{fx_edge + 3},{GROUND - 3} {fx_edge + r},{GROUND - 3}" fill="none" stroke="{BOTTOM}" stroke-width="6"/>')
+with tag(layer="seams"):
+    add(f'<line x1="{fx_edge}" y1="{GROUND - 22 * 22}" x2="{bx_edge}" y2="{GROUND - 22 * 22}" {_seam}/>')   # band seam
 
 # stays (dashed, near back panel)
-add(f'<line x1="{bx_edge - 14}" y1="404" x2="{bx_edge - 14}" y2="874" stroke="{STAY}" '
-    f'stroke-width="3" stroke-dasharray="10 6"/>')
+with tag(10):
+    add(f'<line x1="{bx_edge - 14}" y1="404" x2="{bx_edge - 14}" y2="874" stroke="{STAY}" '
+        f'stroke-width="3" stroke-dasharray="10 6"/>')
 
 # roll-top closed, not rolled (side): the side panel folds out toward the viewer along its centerline
-add(f'<line x1="{sx}" y1="{TAPER_BOT + 2}" x2="{sx}" y2="{FLAT_Y}" stroke="{BODY_EDGE}" stroke-width="1.4" opacity="0.8"/>')
-add(f'<rect x="{sx - 3.5}" y="{COLLAR_TOP}" width="7" height="11" rx="1.5" fill="{BODY_EDGE}"/>')
-buckle(sx, COLLAR_TOP + 6, w=20, h=15)
-text(sx + 40, COLLAR_TOP + 34, "shown closed, not rolled", size=12, fill=MUTED, italic=True)
-text(sx + 40, COLLAR_TOP + 50, "flat top rolls 2-3 times", size=12, fill=MUTED, italic=True)
-text(bx_edge + 12, TAPER_BOT - 60, "side panels fold out", size=12, fill=MUTED, italic=True)
-text(bx_edge + 12, TAPER_BOT - 44, "gradually to the top", size=12, fill=MUTED, italic=True)
+with tag(1):
+    add(f'<line x1="{sx}" y1="{TAPER_BOT + 2}" x2="{sx}" y2="{FLAT_Y}" stroke="{BODY_EDGE}" stroke-width="1.4" opacity="0.8"/>')
+    add(f'<rect x="{sx - 3.5}" y="{COLLAR_TOP}" width="7" height="11" rx="1.5" fill="{BODY_EDGE}"/>')
+with tag(1, "hardware"):
+    buckle(sx, COLLAR_TOP + 6, w=20, h=15)
+with tag(1):
+    text(sx + 40, COLLAR_TOP + 34, "shown closed, not rolled", size=12, fill=MUTED, italic=True)
+    text(sx + 40, COLLAR_TOP + 50, "flat top rolls 2-3 times", size=12, fill=MUTED, italic=True)
+    text(bx_edge + 12, TAPER_BOT - 60, "side panels fold out", size=12, fill=MUTED, italic=True)
+    text(bx_edge + 12, TAPER_BOT - 44, "gradually to the top", size=12, fill=MUTED, italic=True)
 
 # ghost snowshoe on the side panel: women's 22 in x 7.4 in, toe up, tail ~1 in above the bottom
 PX = 22.0                      # drawing scale, px per inch
@@ -514,6 +599,8 @@ def shoe_path(inset=0.0):
 
 
 SSC = "#C9CDD3"
+_ss = tag(9, note="Women's Lightning Ascent 22, carried crampons out: the side panels are sized for it.")
+_ss.__enter__()
 add(f'<path d="{shoe_path()}" fill="#FFFFFF" fill-opacity="0.07" stroke="{SSC}" stroke-width="2.4" stroke-dasharray="9 5"/>')
 add(f'<path d="{shoe_path(7)}" fill="none" stroke="{SSC}" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.8"/>')
 # rivets along the frame
@@ -532,10 +619,12 @@ bot_t = " ".join(f"L{sx - 28 + 7 * i},{cy_ + 20 + (10 if i % 2 else 0):.1f}" for
 add(f'<path d="M{sx - 28},{cy_ - 20:.1f} {top_t}" fill="none" stroke="{SSC}" stroke-width="1.8"/>')
 add(f'<path d="M{sx - 28},{cy_ + 20:.1f} {bot_t}" fill="none" stroke="{SSC}" stroke-width="1.8"/>')
 text(sx, SS_TAIL - 0.95 * PX, "crampons out", size=12, fill="#E6E2DC", anchor="middle", italic=True)
+_ss.__exit__(None, None, None)
 
 # front top-strap and axe loops, edge-on: flat against the front face, standing up out of the band seam
-add(f'<rect x="{fx_edge - 4}" y="{GROUND - 22.75 * 22:.1f}" width="5" height="{0.75 * 22:.1f}" rx="1.5" fill="{WEB}" '
-    f'stroke="#000" stroke-width="0.8"/>')
+with tag(2, "webbing", note="Edge-on: the front top-strap loops, with the axe shaft loops (19) beside them."):
+    add(f'<rect x="{fx_edge - 4}" y="{GROUND - 22.75 * 22:.1f}" width="5" height="{0.75 * 22:.1f}" rx="1.5" fill="{WEB}" '
+        f'stroke="#000" stroke-width="0.8"/>')
 
 # snowshoe straps (both alike; compression straps when no snowshoes are on): a short webbing tab out of the back-side
 # seam, and ~1 3/4 in forward of it the strap's adjustable gated G-hook (plastic), hooked onto the tab so the strap
@@ -543,15 +632,16 @@ add(f'<rect x="{fx_edge - 4}" y="{GROUND - 22.75 * 22:.1f}" width="5" height="{0
 # that clips into a flush daisy chain near the front-side edge. The daisy sews onto the front end of a 16 mm webbing
 # base that runs across the side panel, caught in the front and back corner seams. Pull tail hangs down and forward.
 for yy in (418, 682):
-    _base = (8, 20) if yy == 682 else 8                                 # the lower base carries on as the belly band
-    with tag(_base, "webbing"):
+    _bn = "The lower base carries on through the front corner seam as the belly band (20)." if yy == 682 else None
+    with tag(8, "webbing", note=_bn):
         add(f'<line x1="{fx_edge}" y1="{yy}" x2="{bx_edge}" y2="{yy}" stroke="#7A7E84" stroke-width="15"/>')   # the base
         add(f'<line x1="{fx_edge}" y1="{yy}" x2="{bx_edge}" y2="{yy}" stroke="#2B2B2B" stroke-width="12"/>')
     tacks = [fx_edge + 4 + 20 * i for i in range(4)]
-    with tag((7, 8), "webbing"):                                        # the daisy chain also takes the pole cords
+    with tag(8, "webbing", note="Flush daisy chain: the strap's G-hook clips into it, and its last loop doubles as an anchor "
+                                "for shock cords holding trekking poles (7), an umbrella or other gear."):
         add(f'<line x1="{tacks[0] - 3}" y1="{yy}" x2="{tacks[-1] + 3}" y2="{yy}" stroke="#6A6E74" stroke-width="15"/>')
         add(f'<line x1="{tacks[0] - 3}" y1="{yy}" x2="{tacks[-1] + 3}" y2="{yy}" stroke="#1A1A1A" stroke-width="12"/>')
-    with tag((7, 8), "seams"):
+    with tag(8, "seams"):
         for x_ in tacks:                                                # bar tacks: a flush, taut daisy chain
             add(f'<line x1="{x_}" y1="{yy - 6}" x2="{x_}" y2="{yy + 6}" stroke="#9A9A9A" stroke-width="2.4"/>')
     hx = (tacks[1] + tacks[2]) / 2                                      # the G-hook, in the middle loop
@@ -584,31 +674,40 @@ _ang = math.degrees(math.atan2(GROUND - 12 - SE_Y, bx_edge + 2 - SE_X))
 # load lifter (side view)
 lx0, ly0 = bx_edge + 77, 411                                           # leaves the strap at the top of the shoulder
 lx1, ly1 = bx_edge - 1, TOP_SEAM_Y                                      # buckle tab at the stay top
-add(f'<line x1="{lx0}" y1="{ly0}" x2="{lx1}" y2="{ly1}" stroke="{WEB}" stroke-width="7"/>')
-add(f'<line x1="{bx_edge + 22}" y1="{ly1 + 6}" x2="{bx_edge + 34}" y2="{ly1 + 26}" stroke="{WEB}" stroke-width="6" '
-    f'stroke-linecap="round"/>')                                        # pull tail
-buckle(bx_edge + 22, (ly0 + ly1) / 2, w=10, h=16)
+with tag(11, "webbing", note="The same piece of webbing as the shoulder strap's daisy chain (12), carried on up off the strap."):
+    add(f'<line x1="{lx0}" y1="{ly0}" x2="{lx1}" y2="{ly1}" stroke="{WEB}" stroke-width="7"/>')
+    add(f'<line x1="{bx_edge + 22}" y1="{ly1 + 6}" x2="{bx_edge + 34}" y2="{ly1 + 26}" stroke="{WEB}" stroke-width="6" '
+        f'stroke-linecap="round"/>')                                        # pull tail
+with tag(11, "hardware"):
+    buckle(bx_edge + 22, (ly0 + ly1) / 2, w=10, h=16)
 
 # grab handle (side)
 _ghy = TOP_SEAM_Y - 5                                                   # at the top edge
-add(f'<path d="M{bx_edge},{_ghy - 12} C{bx_edge + 12},{_ghy - 14} {bx_edge + 12},{_ghy + 14} {bx_edge},{_ghy + 12}" fill="none" '
-    f'stroke="{WEB}" stroke-width="9"/>')
+with tag(13, "webbing"):
+    add(f'<path d="M{bx_edge},{_ghy - 12} C{bx_edge + 12},{_ghy - 14} {bx_edge + 12},{_ghy + 14} {bx_edge},{_ghy + 12}" fill="none" '
+        f'stroke="{WEB}" stroke-width="9"/>')
 
 # hipbelt (side) + ghost pouch
-add(f'<path d="M{bx_edge - 4},{812 - 44} C{bx_edge + 40},{812 - 43} {bx_edge + 76},{812 - 37} {bx_edge + 94},{812 - 33} '
-    f'Q{bx_edge + 128},{813} {bx_edge + 94},{812 + 34} C{bx_edge + 76},{812 + 38} {bx_edge + 40},{812 + 44} '
-    f'{bx_edge - 4},{812 + 44} Z" fill="url(#chili)" stroke="{BODY_EDGE}" stroke-width="2"/>')   # padded wing, outer face
+with tag(14):
+    add(f'<path d="M{bx_edge - 4},{812 - 44} C{bx_edge + 40},{812 - 43} {bx_edge + 76},{812 - 37} {bx_edge + 94},{812 - 33} '
+        f'Q{bx_edge + 128},{813} {bx_edge + 94},{812 + 34} C{bx_edge + 76},{812 + 38} {bx_edge + 40},{812 + 44} '
+        f'{bx_edge - 4},{812 + 44} Z" fill="url(#chili)" stroke="{BODY_EDGE}" stroke-width="2"/>')   # padded wing, outer face
 _bw = f"M{bx_edge + 8},812 C{bx_edge + 50},812 {bx_edge + 120},815 {bx_edge + 152},826"
-ghook(bx_edge + 92, 815, 24, 40, rot=6, mouth=1, part="frame")          # G-hook body, under the webbing
-webbing(_bw, w=32, color="#6A6E74")
-webbing(_bw, w=29, color="#1A1A1A")
+with tag(14, "hardware"):
+    ghook(bx_edge + 92, 815, 24, 40, rot=6, mouth=1, part="frame")          # G-hook body, under the webbing
+with tag(14, "webbing"):
+    webbing(_bw, w=32, color="#6A6E74")
+    webbing(_bw, w=29, color="#1A1A1A")
 _ax0, _ax1 = bx_edge + 8, bx_edge + 40                                   # webbing anchor, near the back of the wing
-add(f'<path d="M{_ax0},{812 - 13} L{_ax1},{812 - 13} L{_ax1},{812 + 13} L{_ax0},{812 + 13} Z M{_ax0},{812 - 13} '
-    f'L{_ax1},{812 + 13} M{_ax1},{812 - 13} L{_ax0},{812 + 13}" fill="none" stroke="#9A9A9A" stroke-width="1.4"/>')
-ghook(bx_edge + 92, 815, 24, 40, rot=6, mouth=1, part="outer")          # its outer bar, over the webbing
-buckle(bx_edge + 160, 829, w=22, h=30, rot=12)
-add(f'<rect x="{bx_edge + 30}" y="806" width="40" height="66" rx="9" fill="none" stroke="{GHOST}" '
-    f'stroke-width="2" stroke-dasharray="6 4"/>')
+with tag(14, "seams"):
+    add(f'<path d="M{_ax0},{812 - 13} L{_ax1},{812 - 13} L{_ax1},{812 + 13} L{_ax0},{812 + 13} Z M{_ax0},{812 - 13} '
+        f'L{_ax1},{812 + 13} M{_ax1},{812 - 13} L{_ax0},{812 + 13}" fill="none" stroke="#9A9A9A" stroke-width="1.4"/>')
+with tag(14, "hardware"):
+    ghook(bx_edge + 92, 815, 24, 40, rot=6, mouth=1, part="outer")          # its outer bar, over the webbing
+    buckle(bx_edge + 160, 829, w=22, h=30, rot=12)
+with tag(14, note="Bottle sleeve, carried on the wing."):
+    add(f'<rect x="{bx_edge + 30}" y="806" width="40" height="66" rx="9" fill="none" stroke="{GHOST}" '
+        f'stroke-width="2" stroke-dasharray="6 4"/>')
 # lower shoulder-strap webbing: outside the wing, so it shows from the side (from the harness side it's behind it)
 with tag(12, "webbing"):
     add(f'<path d="{_lw}" stroke="#6A6E74" stroke-width="10" fill="none"/>')
@@ -628,9 +727,12 @@ with tag(12, "hardware"):
 # =========================== FRONT VIEW =====================================
 fx = CX_FRONT
 body_front_back(fx)
+zone(6, f"M{fx - HALF_W + 3},{792} L{fx + HALF_W - 3},{792} L{fx + HALF_W - 3},{BOTTOM_PANEL_TOP} "
+        f"L{fx - HALF_W + 3},{BOTTOM_PANEL_TOP} Z", note="The lip: ~2 in of front below the bottom of the U holds the contents in.")
 collar_front_back(fx)
 BAND_Y = GROUND - 22 * 22                           # band seam: the top band above, the front and side panels below
-add(f'<line x1="{fx - HALF_W}" y1="{BAND_Y}" x2="{fx + HALF_W}" y2="{BAND_Y}" {_seam}/>')
+with tag(layer="seams", note="Band seam: the front top-strap loops (2) and axe shaft loops (19) stand up out of it."):
+    add(f'<line x1="{fx - HALF_W}" y1="{BAND_Y}" x2="{fx + HALF_W}" y2="{BAND_Y}" {_seam}/>')
 
 ZL, ZR, ZT, ZB = fx - 99, fx + 99, GROUND - 19.25 * 22, 792   # zip from [4] to [19 1/4]: a 36 in zip
 ZYC = ZB - 99                     # the bottom of the U is one half-circle, 4 1/2 in radius
@@ -645,70 +747,82 @@ def u_scr(a, b, top, n=60):
 _ps = lambda pts: " L".join(f"{x_:.1f},{y_:.1f}" for x_, y_ in pts)
 zpath = "M" + _ps(u_scr(99, 99, ZT))
 # hinge line (no zip across the top)
-add(f'<line x1="{ZL}" y1="{ZT}" x2="{ZR}" y2="{ZT}" stroke="{STAY}" stroke-width="2" stroke-dasharray="3 5"/>')
+with tag(4, "seams", note="Hinge seam: the door hinges here, below the roll-top."):
+    add(f'<line x1="{ZL}" y1="{ZT}" x2="{ZR}" y2="{ZT}" stroke="{STAY}" stroke-width="2" stroke-dasharray="3 5"/>')
 # zipper
-add(f'<path d="{zpath}" fill="none" stroke="{ZIP}" stroke-width="8"/>')
-add(f'<path d="{zpath}" fill="none" stroke="#5A5A5A" stroke-width="8" stroke-dasharray="2 3"/>')
+with tag(3, "hardware"):
+    add(f'<path d="{zpath}" fill="none" stroke="{ZIP}" stroke-width="8"/>')
+    add(f'<path d="{zpath}" fill="none" stroke="#5A5A5A" stroke-width="8" stroke-dasharray="2 3"/>')
 # storm flap: sewn to the opening panel's edge, lapping outward 7/8 in all the way around. The panel flares
 # 3/8 in toward the bottom and stands proud there, so its edge (and the flap) sits that much lower at the bottom.
 _PR = 0.375 * 22
 _fo = u_scr(99 + 0.875 * 22, 99 + _PR + 0.875 * 22, ZT)
 _fi = u_scr(95, 95 + _PR, ZT)
-add(f'<path d="M{_ps(_fo)} L{_ps(_fi[::-1])} Z" fill="{FLAP}" fill-opacity="0.55"/>')
-add(f'<path d="M{_ps(_fo)}" fill="none" stroke="{FLAP}" stroke-width="1.6" stroke-dasharray="5 3"/>')
-for s in (-1, 1):                 # top ends tacked down over the zip ends
-    add(f'<line x1="{fx + s * 101}" y1="{ZT + 6}" x2="{fx + s * 116}" y2="{ZT + 6}" stroke="#9A9A9A" stroke-width="3"/>')
+with tag(5):
+    add(f'<path d="M{_ps(_fo)} L{_ps(_fi[::-1])} Z" fill="{FLAP}" fill-opacity="0.55"/>')
+    add(f'<path d="M{_ps(_fo)}" fill="none" stroke="{FLAP}" stroke-width="1.6" stroke-dasharray="5 3"/>')
+with tag(5, "seams"):
+    for s in (-1, 1):                 # top ends tacked down over the zip ends
+        add(f'<line x1="{fx + s * 101}" y1="{ZT + 6}" x2="{fx + s * 116}" y2="{ZT + 6}" stroke="#9A9A9A" stroke-width="3"/>')
 MAG_Y = ZYC + 99 + _PR + 0.875 * 22 - 9   # pair of small magnets at bottom center: flap and front
-add(f'<circle cx="{fx}" cy="{MAG_Y:.1f}" r="5.5" fill="#2E2E2E" stroke="#B9BDC3" stroke-width="1.6"/>')
+with tag(5, "hardware", note="Disc magnets, one in the flap's hem and one on the front."):
+    add(f'<circle cx="{fx}" cy="{MAG_Y:.1f}" r="5.5" fill="#2E2E2E" stroke="#B9BDC3" stroke-width="1.6"/>')
 # zip ends / stops at the top of each leg
-for xx in (ZL, ZR):
-    add(f'<rect x="{xx - 6}" y="{ZT - 4}" width="12" height="8" fill="{ZIP}"/>')
+with tag(4, "hardware", note="The zip's top ends, just below shoulder-strap height."):
+    for xx in (ZL, ZR):
+        add(f'<rect x="{xx - 6}" y="{ZT - 4}" width="12" height="8" fill="{ZIP}"/>')
 # two sliders parked together a little off to one side of the bottom, each with a big glove-friendly pull tab
 SLIDERS = []
-for th in (24, 34):                       # degrees round the curve from the bottom, toward the viewer's left
-    px, py = fx - 99 * math.sin(math.radians(th)), ZYC + 99 * math.cos(math.radians(th))
-    SLIDERS.append((px, py))
-    add(f'<rect x="{px - 7:.1f}" y="{py - 7:.1f}" width="14" height="14" rx="2" fill="#2E2E2E" stroke="#000" stroke-width="1" '
-        f'transform="rotate({th} {px:.1f} {py:.1f})"/>')
-    add(f'<g transform="rotate(5 {px:.1f} {py + 5:.1f})">'
-        f'<rect x="{px - 5.5:.1f}" y="{py + 4:.1f}" width="11" height="30" rx="4" fill="#2E2E2E" stroke="#000" stroke-width="1"/>'
-        f'<rect x="{px - 2:.1f}" y="{py + 22:.1f}" width="4" height="8" rx="2" fill="#6A6A6A"/></g>')
+with tag(3, "hardware", note="Two locking sliders, head to head, with glove-friendly pulls."):
+    for th in (24, 34):                       # degrees round the curve from the bottom, toward the viewer's left
+        px, py = fx - 99 * math.sin(math.radians(th)), ZYC + 99 * math.cos(math.radians(th))
+        SLIDERS.append((px, py))
+        add(f'<rect x="{px - 7:.1f}" y="{py - 7:.1f}" width="14" height="14" rx="2" fill="#2E2E2E" stroke="#000" stroke-width="1" '
+            f'transform="rotate({th} {px:.1f} {py:.1f})"/>')
+        add(f'<g transform="rotate(5 {px:.1f} {py + 5:.1f})">'
+            f'<rect x="{px - 5.5:.1f}" y="{py + 4:.1f}" width="11" height="30" rx="4" fill="#2E2E2E" stroke="#000" stroke-width="1"/>'
+            f'<rect x="{px - 2:.1f}" y="{py + 22:.1f}" width="4" height="8" rx="2" fill="#6A6A6A"/></g>')
 
 # zip pocket hanging inside the door from the hinge seam (hidden line): ~6 1/2 x 4 in, a 6 in zip across its front
 # face 3/4 in below the seam, its stops 1/4 in inside the side seams
 PK_L, PK_R, PK_T, PK_B = fx - 71.5, fx + 71.5, ZT + 2, GROUND - 15.25 * 22
-add(f'<rect x="{PK_L}" y="{PK_T}" width="{PK_R - PK_L}" height="{PK_B - PK_T:.1f}" rx="4" fill="{STAY}" fill-opacity="0.10" '
-    f'stroke="#141414" stroke-width="5" stroke-opacity="0.35"/>')
-add(f'<rect x="{PK_L}" y="{PK_T}" width="{PK_R - PK_L}" height="{PK_B - PK_T:.1f}" rx="4" fill="none" stroke="{STAY}" '
-    f'stroke-width="2.2" stroke-dasharray="6 4"/>')
+with tag(16):
+    add(f'<rect x="{PK_L}" y="{PK_T}" width="{PK_R - PK_L}" height="{PK_B - PK_T:.1f}" rx="4" fill="{STAY}" fill-opacity="0.10" '
+        f'stroke="#141414" stroke-width="5" stroke-opacity="0.35"/>')
+    add(f'<rect x="{PK_L}" y="{PK_T}" width="{PK_R - PK_L}" height="{PK_B - PK_T:.1f}" rx="4" fill="none" stroke="{STAY}" '
+        f'stroke-width="2.2" stroke-dasharray="6 4"/>')
 PK_ZY = ZT + 0.75 * 22
-add(f'<line x1="{PK_L + 5.5}" y1="{PK_ZY:.1f}" x2="{PK_R - 5.5}" y2="{PK_ZY:.1f}" stroke="{STAY}" stroke-width="3.5" '
-    f'stroke-dasharray="2 2"/>')
-add(f'<rect x="{PK_R - 16}" y="{PK_ZY - 5:.1f}" width="9" height="10" rx="1.5" fill="{STAY}"/>')   # its slider, closed
+with tag(16, "hardware"):
+    add(f'<line x1="{PK_L + 5.5}" y1="{PK_ZY:.1f}" x2="{PK_R - 5.5}" y2="{PK_ZY:.1f}" stroke="{STAY}" stroke-width="3.5" '
+        f'stroke-dasharray="2 2"/>')
+    add(f'<rect x="{PK_R - 16}" y="{PK_ZY - 5:.1f}" width="9" height="10" rx="1.5" fill="{STAY}"/>')   # its slider, closed
 # belly band (hidden line): the lower snowshoe daisy bases carried on through the front corner seams and across the
 # inside of the front at ~9 in, over the door opening; one piece from back corner to back corner
 BB_Y = GROUND - 9 * 22
-add(f'<rect x="{fx - HALF_W}" y="{BB_Y - 7}" width="{2 * HALF_W}" height="14" fill="{STAY}" fill-opacity="0.10" '
-    f'stroke="#141414" stroke-width="5" stroke-opacity="0.35"/>')
-add(f'<rect x="{fx - HALF_W}" y="{BB_Y - 7}" width="{2 * HALF_W}" height="14" fill="none" stroke="{STAY}" '
-    f'stroke-width="2.2" stroke-dasharray="6 4"/>')
+with tag(20, "webbing", note="The lower snowshoe-strap bases (8), carried on through the front corner seams and across the inside of the front."):
+    add(f'<rect x="{fx - HALF_W}" y="{BB_Y - 7}" width="{2 * HALF_W}" height="14" fill="{STAY}" fill-opacity="0.10" '
+        f'stroke="#141414" stroke-width="5" stroke-opacity="0.35"/>')
+    add(f'<rect x="{fx - HALF_W}" y="{BB_Y - 7}" width="{2 * HALF_W}" height="14" fill="none" stroke="{STAY}" '
+        f'stroke-width="2.2" stroke-dasharray="6 4"/>')
 
 # top-strap loops: directly above the zip ends, standing up out of the band seam, their ends caught in it
-for xx in (ZL, ZR):
-    seam_loop(xx, BAND_Y)
+with tag(2, "webbing"):
+    for xx in (ZL, ZR):
+        seam_loop(xx, BAND_Y)
 
 # no separate pole anchors: the poles' shock cords clip to the snowshoe daisy chains at the front-side corners
 POLE_YS = (418 + 15, 682 + 15)                       # the daisy chains' heights, ~20 and ~8 in up
 
 # ghost pole + shock cord loops on the wearer's left front corner (viewer's right in front view)
 gx = fx + HALF_W + 12
-add(f'<line x1="{gx}" y1="796" x2="{gx}" y2="160" stroke="{GHOST}" stroke-width="3" stroke-dasharray="9 6"/>')
-add(f'<ellipse cx="{gx}" cy="772" rx="15" ry="5" fill="none" stroke="{GHOST}" stroke-width="2" stroke-dasharray="4 3"/>')
-add(f'<rect x="{gx - 6}" y="150" width="12" height="54" rx="5" fill="none" stroke="{GHOST}" stroke-width="2" stroke-dasharray="4 3"/>')
-for yy in POLE_YS:
-    add(f'<ellipse cx="{gx - 2}" cy="{yy}" rx="11" ry="6" fill="none" stroke="{GHOST}" stroke-width="2" stroke-dasharray="3 2"/>')
-text(gx + 14, 138, "pole", size=12, fill=GHOST, italic=True)
-text(gx + 14, 154, "(carried)", size=12, fill=GHOST, italic=True)
+with tag(7, note="Pole holders: shock-cord loops with mini-combo-hooks, clipped to the snowshoe straps' daisy chains (8)."):
+    add(f'<line x1="{gx}" y1="796" x2="{gx}" y2="160" stroke="{GHOST}" stroke-width="3" stroke-dasharray="9 6"/>')
+    add(f'<ellipse cx="{gx}" cy="772" rx="15" ry="5" fill="none" stroke="{GHOST}" stroke-width="2" stroke-dasharray="4 3"/>')
+    add(f'<rect x="{gx - 6}" y="150" width="12" height="54" rx="5" fill="none" stroke="{GHOST}" stroke-width="2" stroke-dasharray="4 3"/>')
+    for yy in POLE_YS:
+        add(f'<ellipse cx="{gx - 2}" cy="{yy}" rx="11" ry="6" fill="none" stroke="{GHOST}" stroke-width="2" stroke-dasharray="3 2"/>')
+    text(gx + 14, 138, "pole", size=12, fill=GHOST, italic=True)
+    text(gx + 14, 154, "(carried)", size=12, fill=GHOST, italic=True)
 
 # ice ax: loop on the Cordura at front center, shaft loops in the band seam
 # 16 mm (5/8 in) webbing, ~5-6 in around; the ends go into the Cordura seam [2] side by side ~1 in apart,
@@ -717,43 +831,82 @@ SEAM_Y = GROUND - 44
 AXC = 18                                           # leg centers: 1 in gap + half the 5/8 in width
 LP = (f"M{fx - AXC},{SEAM_Y} L{fx - AXC},{SEAM_Y + 20} Q{fx - AXC},{SEAM_Y + 38} {fx},{SEAM_Y + 38} "
       f"Q{fx + AXC},{SEAM_Y + 38} {fx + AXC},{SEAM_Y + 20} L{fx + AXC},{SEAM_Y}")
-add(f'<path d="{LP}" fill="none" stroke="#000" stroke-width="16"/>')
-add(f'<path d="{LP}" fill="none" stroke="{WEB}" stroke-width="13"/>')
+with tag(19, "webbing", note="Axe loop, its ends sewn into the Cordura."):
+    add(f'<path d="{LP}" fill="none" stroke="#000" stroke-width="16"/>')
+    add(f'<path d="{LP}" fill="none" stroke="{WEB}" stroke-width="13"/>')
 # shaft anchor: two short 16 mm loops side by side at center, standing up out of the band seam; the shock-cord
 # loop larks-heads onto one, crosses the shaft and hooks onto the other (drawn after the ghost axe, over it)
 AXS = 11                                            # loop centers, 1/2 in each side of center
-for s_ in (-1, 1):
-    seam_loop(fx + s_ * AXS, BAND_Y)
+with tag(19, "webbing", note="Axe shaft loops, standing up out of the band seam."):
+    for s_ in (-1, 1):
+        seam_loop(fx + s_ * AXS, BAND_Y)
 AT = BAND_Y - 17                                    # the loops' tops
 # ghost ax (carried, head down in the loop): classic straight-shaft mountaineering ax, inverted
 AXL = "#D4D8DD"
 shaft = (f"M{fx - 10},841 L{fx - 8},249 L{fx - 6},235 L{fx + 2},211 L{fx + 7},235 L{fx + 8},249 L{fx + 10},841 Z")   # 75 cm
-add(f'<path d="{shaft}" fill="#FFFFFF" fill-opacity="0.10" stroke="{AXL}" stroke-width="2" stroke-dasharray="7 4"/>')
-add(f'<line x1="{fx - 8}" y1="249" x2="{fx + 8}" y2="249" stroke="{AXL}" stroke-width="1.5" stroke-dasharray="3 2"/>')
+with tag(19, note="Ice axe, carried head down."):
+    add(f'<path d="{shaft}" fill="#FFFFFF" fill-opacity="0.10" stroke="{AXL}" stroke-width="2" stroke-dasharray="7 4"/>')
+    add(f'<line x1="{fx - 8}" y1="249" x2="{fx + 8}" y2="249" stroke="{AXL}" stroke-width="1.5" stroke-dasharray="3 2"/>')
 teeth = " ".join(f"L{fx - x},{y}" for x, y in ((88, 836), (92, 831), (96, 835), (100, 829), (104, 833),
                                                  (108, 826), (112, 830), (116, 823)))
 head = (f"M{fx - 13},840 L{fx - 13},842 L{fx - 58},841 L{fx - 84},838 {teeth} L{fx - 128},818 "
         f"C{fx - 112},838 {fx - 62},858 {fx - 13},860 L{fx + 13},860 L{fx + 104},849 L{fx + 104},838 "
         f"L{fx + 13},843 L{fx + 13},840 Z")
-add(f'<path d="{head}" fill="#FFFFFF" fill-opacity="0.12" stroke="{AXL}" stroke-width="2" stroke-dasharray="6 3"/>')
-add(f'<circle cx="{fx}" cy="851" r="4" fill="none" stroke="{AXL}" stroke-width="1.6"/>')
+with tag(19, note="Ice axe, carried head down."):
+    add(f'<path d="{head}" fill="#FFFFFF" fill-opacity="0.12" stroke="{AXL}" stroke-width="2" stroke-dasharray="6 3"/>')
+    add(f'<circle cx="{fx}" cy="851" r="4" fill="none" stroke="{AXL}" stroke-width="1.6"/>')
 # the shock-cord loop holding the shaft: larks-headed onto the left loop, across the shaft, hooked onto the right one
 _cord = (f"M{fx - AXS},{BAND_Y - 11} C{fx - AXS - 16},{BAND_Y - 13} {fx - 18},{BAND_Y - 27} {fx - 4},{BAND_Y - 26} "
          f"L{fx + 6},{BAND_Y - 25} C{fx + 17},{BAND_Y - 24} {fx + AXS + 6},{BAND_Y - 18} {fx + AXS + 2},{BAND_Y - 11}")
-add(f'<path d="{_cord}" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>')
-add(f'<path d="{_cord}" fill="none" stroke="#A9ADB3" stroke-width="3" stroke-linecap="round"/>')
-add(f'<path d="M{fx - AXS - 6},{BAND_Y - 13} L{fx - AXS + 6},{BAND_Y - 13} L{fx - AXS + 6},{BAND_Y - 9} '
-    f'L{fx - AXS - 6},{BAND_Y - 9} Z" fill="#A9ADB3" stroke="#111" stroke-width="1"/>')             # the larks head
-add(f'<path d="M{fx + AXS + 3},{BAND_Y - 14} L{fx + AXS - 4},{BAND_Y - 14} Q{fx + AXS - 8},{BAND_Y - 11} '
-    f'{fx + AXS - 4},{BAND_Y - 8} L{fx + AXS + 3},{BAND_Y - 8}" fill="none" stroke="#111" stroke-width="4" '
-    f'stroke-linecap="round"/>')                                                              # the hook, round the loop
-text(fx + 16, 640, "axe (carried)", size=12, fill="#E6E2DC", italic=True)
+with tag(19, "webbing", note="Shock-cord loop across the shaft, larks-headed onto one shaft loop."):
+    add(f'<path d="{_cord}" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>')
+    add(f'<path d="{_cord}" fill="none" stroke="#A9ADB3" stroke-width="3" stroke-linecap="round"/>')
+    add(f'<path d="M{fx - AXS - 6},{BAND_Y - 13} L{fx - AXS + 6},{BAND_Y - 13} L{fx - AXS + 6},{BAND_Y - 9} '
+        f'L{fx - AXS - 6},{BAND_Y - 9} Z" fill="#A9ADB3" stroke="#111" stroke-width="1"/>')             # the larks head
+with tag(19, "hardware", note="Mini-combo-hook, round the other shaft loop."):
+    add(f'<path d="M{fx + AXS + 3},{BAND_Y - 14} L{fx + AXS - 4},{BAND_Y - 14} Q{fx + AXS - 8},{BAND_Y - 11} '
+        f'{fx + AXS - 4},{BAND_Y - 8} L{fx + AXS + 3},{BAND_Y - 8}" fill="none" stroke="#111" stroke-width="4" '
+        f'stroke-linecap="round"/>')                                                              # the hook, round the loop
+with tag(19):
+    text(fx + 16, 640, "axe (carried)", size=12, fill="#E6E2DC", italic=True)
 
 # side view: ghost ax along the front face, head edge-on at the bottom
-add(f'<line x1="{fx_edge - 9}" y1="846" x2="{fx_edge - 9}" y2="213" stroke="{GHOST}" stroke-width="5" '
-    f'stroke-dasharray="10 6"/>')
-add(f'<rect x="{fx_edge - 16}" y="842" width="13" height="20" rx="2" fill="none" stroke="{GHOST}" stroke-width="2" '
-    f'stroke-dasharray="4 3"/>')
+with tag(19, note="Ice axe, carried head down, edge-on."):
+    add(f'<line x1="{fx_edge - 9}" y1="846" x2="{fx_edge - 9}" y2="213" stroke="{GHOST}" stroke-width="5" '
+        f'stroke-dasharray="10 6"/>')
+    add(f'<rect x="{fx_edge - 16}" y="842" width="13" height="20" rx="2" fill="none" stroke="{GHOST}" stroke-width="2" '
+        f'stroke-dasharray="4 3"/>')
+
+# =========================== DIMENSIONS (interactive only) ==================
+if INTERACTIVE:
+    with tag(layer="dims"):
+        IN = 22
+        # front: width below, flat top width above, zip U width on the door
+        dim_h(fx - HALF_W, fx + HALF_W, GROUND + 22, "11 in wide", ext_from=GROUND)
+        dim_h(fx - HALF_W - EAR, fx + HALF_W + EAR, COLLAR_TOP - 18, "19 in flat top", ext_from=COLLAR_TOP, above=True)
+        dim_h(ZL, ZR, GROUND - 14 * IN, "zip U 9 in wide", above=True, color="#F3E7DD")
+        # front: feature heights, an ordinate scale off the left edge
+        OX = fx - HALF_W - 22
+        add(f'<line x1="{OX}" y1="{GROUND}" x2="{OX}" y2="{TAPER_BOT}" stroke="{DIM}" stroke-width="1.2"/>')
+        for h_in, lab in ((0, "0"), (2, "2"), (4, "4"), (19.25, "19 1/4"), (22, "22"), (24, "24")):
+            yy_ = GROUND - h_in * IN
+            add(f'<line x1="{OX - 4}" y1="{yy_:.1f}" x2="{fx - HALF_W}" y2="{yy_:.1f}" stroke="{DIM}" stroke-width="0.8"/>')
+            text(OX - 7, yy_ + 4, lab, size=12, weight=600, anchor="end")
+        text(OX - 7, GROUND + 18, "in", size=12, fill=MUTED, anchor="end")
+        # side: depth below, heights (full body, then the part that folds and rolls) beside the harness
+        dim_h(fx_edge, bx_edge, GROUND + 22, "8 in deep", ext_from=GROUND)
+        HX_ = 1196
+        dim_v(HX_, GROUND, TAPER_BOT, "24 in", "full body", ext_from=bx_edge, side=-1)
+        dim_v(HX_, TAPER_BOT, COLLAR_TOP, "8 in", "folds, rolls", side=-1)
+        add(f'<line x1="{sx + 4}" y1="{COLLAR_TOP}" x2="{HX_ + 4}" y2="{COLLAR_TOP}" stroke="{DIM}" stroke-width="0.8"/>')
+        text(HX_ - 6, COLLAR_TOP + 17, "32 in overall", size=13, weight=600, anchor="end")
+        # side: snowshoe strap heights
+        for h_in in (9, 21):
+            yy_ = GROUND - h_in * IN
+            text(sx + 6, yy_ - 12 if h_in == 21 else yy_ + 24, f"strap {h_in} in", size=12, fill="#F3E7DD", anchor="middle",
+                 italic=True)
+        # back: torso, stays
+        dim_v(cx + HALF_W + 18, GROUND, GROUND - 22.4 * IN, "stays ~22 in", ext_from=cx + 66, side=1)
 
 # =========================== VIEW LABELS ====================================
 for cx_, lab, sub in ((CX_BACK, "BACK", "harness side"),

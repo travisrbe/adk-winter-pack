@@ -1,0 +1,164 @@
+:root {
+  --ground: #efebe5;
+  --paper: #faf8f5;
+  --ink: #1f2328;
+  --muted: #6b6f76;
+  --rule: #d9d4cc;
+  --chili: #93402a;
+  --hl: #ffd400;
+  --hl-soft: #fff3b0;
+  font-family: "Inter Variable", Inter, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--ground);
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1400px; margin: 0 auto; padding: 0 24px 64px; }
+a { color: var(--chili); }
+h1, h2, h3, h4 { line-height: 1.25; }
+
+/* ---- header and tabs ----------------------------------------------------------------- */
+.site-head {
+  max-width: 1400px; margin: 0 auto; padding: 28px 24px 0;
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px;
+  border-bottom: 1.5px solid var(--rule);
+}
+.site-head h1 { margin: 0; font-size: 30px; letter-spacing: -0.01em; }
+.tagline { margin: 6px 0 16px; max-width: 72ch; color: var(--muted); font-size: 15px; }
+.tabs { display: flex; gap: 4px; }
+.tabs a, .subtabs a {
+  padding: 8px 16px; text-decoration: none; color: var(--muted); font-weight: 600; border-radius: 8px 8px 0 0;
+}
+.tabs a.active { color: var(--ink); background: var(--paper); box-shadow: 0 -1.5px 0 var(--rule) inset; }
+.tabs a:hover, .subtabs a:hover { color: var(--ink); }
+
+/* ---- feature numbers, as on the drawings -------------------------------------------- */
+.num {
+  display: inline-grid; place-items: center; flex: none;
+  min-width: 26px; height: 26px; padding: 0 5px; border-radius: 13px;
+  border: 1.6px solid var(--ink); background: #fff; color: var(--ink);
+  font: 700 12px/1 inherit; font-family: inherit; font-variant-numeric: tabular-nums;
+}
+button.num { cursor: pointer; }
+.num.hl, [data-key].hl > .num { background: var(--hl); }
+button.num:focus-visible, [data-key]:focus-visible { outline: 2px solid var(--chili); outline-offset: 2px; }
+
+/* ---- design tab ----------------------------------------------------------------------- */
+.toolbar {
+  position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px;
+  margin: 0 -24px; padding: 12px 24px; background: color-mix(in srgb, var(--ground) 92%, transparent);
+  backdrop-filter: blur(4px); font-size: 14px;
+}
+.toolbar-label { font-weight: 700; }
+.toolbar label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.toolbar input { accent-color: var(--chili); width: 16px; height: 16px; margin: 0; }
+
+.sheet { margin: 0; background: var(--paper); border-radius: 10px; box-shadow: 0 1px 2px #0000000f; overflow: hidden; }
+.sheet svg { display: block; width: 100%; height: auto; }
+.sheet-title { display: flex; align-items: center; gap: 10px; margin: 48px 0 14px; font-size: 20px; }
+.legend { margin: 10px 2px 22px; color: var(--muted); font-size: 14px; }
+
+svg.spec text { font-family: "Inter Variable", Inter, Helvetica, Arial, sans-serif; }
+svg.spec [data-f], svg.spec .callout { cursor: pointer; }
+svg.spec .hl { filter: url(#hl); }
+svg.spec .callout.hl circle[r] { fill: var(--hl); }
+svg.spec .zone { fill: var(--hl); fill-opacity: 0; }
+svg.spec .hl .zone { fill-opacity: 0.4; }
+
+body.hide-seams [data-layer="seams"],
+body.hide-webbing [data-layer="webbing"],
+body.hide-hardware [data-layer="hardware"],
+body.hide-dims [data-layer="dims"] { display: none; }
+
+.key {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 2px 28px;
+}
+.key li {
+  display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px; border-radius: 8px; cursor: pointer;
+  font-size: 14.5px;
+}
+.key li .num { margin-top: -2px; }
+.key li:hover, .key li.hl { background: var(--hl-soft); }
+.key-belt { grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); }
+
+.tip {
+  position: fixed; left: 0; top: 0; z-index: 30; max-width: 300px; padding: 7px 10px; border-radius: 7px;
+  background: var(--ink); color: #fff; font-size: 13px; line-height: 1.4; pointer-events: none;
+  opacity: 0; transition: opacity 0.1s;
+}
+.tip.show { opacity: 1; }
+
+/* ---- drawer -------------------------------------------------------------------------- */
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 20; width: min(400px, 100vw);
+  padding: 28px 28px 32px; overflow-y: auto; background: var(--paper);
+  box-shadow: -8px 0 32px #00000024; transform: translateX(105%); transition: transform 0.2s ease;
+  visibility: hidden;
+}
+.drawer.open { transform: none; visibility: visible; }
+.drawer h2 { display: flex; align-items: center; gap: 10px; margin: 0 36px 14px 0; font-size: 21px; }
+.drawer h2 .num { background: var(--hl); }
+.drawer .spec { font-size: 17px; margin: 0 0 16px; }
+.drawer .part-note { padding: 10px 12px; border-left: 3px solid var(--hl); background: #fff; font-size: 14.5px; }
+.drawer .part-note span { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--muted); }
+.drawer .more { margin-top: 22px; font-weight: 600; }
+.drawer-close {
+  position: absolute; top: 18px; right: 18px; width: 34px; height: 34px; border: 0; border-radius: 17px;
+  background: transparent; font-size: 26px; line-height: 1; color: var(--muted); cursor: pointer;
+}
+.drawer-close:hover { background: var(--ground); color: var(--ink); }
+
+/* ---- build tab ------------------------------------------------------------------------- */
+.subtabs { display: flex; gap: 4px; margin: 20px 0 8px; border-bottom: 1.5px solid var(--rule); }
+.subtabs a.active { color: var(--ink); box-shadow: 0 -2.5px 0 var(--chili) inset; border-radius: 0; }
+#tab-build .view { display: none; max-width: 860px; }
+#tab-build[data-view="notes"] .view-notes, #tab-build[data-view="shopping"] .view-shopping { display: block; }
+#tab-build .view-shopping { max-width: 1100px; }
+.intro { color: var(--muted); }
+.view-notes h2 { margin: 40px 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.item { padding: 18px 0 20px; border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+.item h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 19px; }
+.item .note p { margin: 0 0 10px; }
+.parts { margin-top: 10px; padding: 12px 16px; background: var(--paper); border-radius: 8px; font-size: 14.5px; }
+.parts h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.parts ul { margin: 0; padding-left: 18px; }
+
+.view-shopping h3 { margin: 36px 0 8px; font-size: 18px; }
+.section-note { margin: -2px 0 10px; color: var(--muted); font-size: 14.5px; }
+.parts-table { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: 8px; overflow: hidden; font-size: 14.5px; }
+.parts-table th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 10px 14px; border-bottom: 1.5px solid var(--rule); }
+.parts-table td { padding: 10px 14px; border-bottom: 1px solid #e9e4dc; vertical-align: top; }
+.parts-table tr:last-child td { border-bottom: 0; }
+.parts-table .part-name { font-weight: 600; width: 34%; }
+.parts-table .qty { width: 22%; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.chips .num { min-width: 24px; height: 24px; font-size: 11px; }
+
+/* ---- small screens --------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  main, .site-head { padding-left: 14px; padding-right: 14px; }
+  .toolbar { margin: 0 -14px; padding: 10px 14px; }
+  .site-head h1 { font-size: 24px; }
+  .sheet { overflow-x: auto; }
+  .sheet svg { width: 1100px; max-width: none; }
+  .parts-table thead { display: none; }
+  .parts-table tr { display: block; padding: 10px 14px; border-bottom: 1px solid #e9e4dc; }
+  .parts-table td { display: block; padding: 2px 0; border: 0; width: auto !important; }
+}
+
+/* ---- print: each tab on its own, without the controls --------------------------------- */
+@media print {
+  :root { background: #fff; }
+  .tabs, .toolbar, .subtabs, .drawer, .tip, .legend { display: none !important; }
+  .site-head { border: 0; padding-top: 0; }
+  main { padding: 0; max-width: none; }
+  .sheet { box-shadow: none; border: 1px solid var(--rule); break-inside: avoid; }
+  .key li { break-inside: avoid; }
+  .item, .parts-table tr { break-inside: avoid; }
+  svg.spec .hl { filter: none; }
+  #tab-build .view { max-width: none; }
+}

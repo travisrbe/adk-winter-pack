@@ -2,8 +2,13 @@
 import math
 import sys
 import textwrap
+from contextlib import contextmanager
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "belt.svg"
+# --interactive: the site's version. Plan view and G-hook close-up only (no title block, key or spec), parts tagged
+# 14a-14g (the key's items 1-7, so they don't clash with the pack's feature numbers) and by layer.
+INTERACTIVE = "--interactive" in sys.argv
+_args = [a for a in sys.argv[1:] if not a.startswith("--")]
+OUT = _args[0] if _args else "belt.svg"
 W, H = 1800, 1760
 FONT = "Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif"
 PAPER, INK, MUTED = "#FAF8F5", "#1F2328", "#6B6F76"
@@ -22,6 +27,24 @@ def add(s):
     out.append(s)
 
 
+def part(n):
+    """The site's label for key item n: 14a-14g."""
+    return f"14{'abcdefg'[n - 1]}"
+
+
+@contextmanager
+def tag(n=None, layer=None, note=None):
+    """Group what's drawn inside under key item n (as 14a-14g) and/or a layer. Only in --interactive."""
+    if not INTERACTIVE:
+        yield
+        return
+    esc = lambda t: t.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+    add("<g" + (f' data-f="{part(n)}"' if n else "") + (f' data-layer="{layer}"' if layer else "")
+        + (f' data-note="{esc(note)}"' if note else "") + ">")
+    yield
+    add("</g>")
+
+
 def text(x, y, s, size=15, weight=400, fill=INK, anchor="start", italic=False, rot=None):
     st = ' font-style="italic"' if italic else ""
     tr = f' transform="rotate({rot} {x:.1f} {y:.1f})"' if rot is not None else ""
@@ -31,11 +54,18 @@ def text(x, y, s, size=15, weight=400, fill=INK, anchor="start", italic=False, r
 
 
 def callout(n, bx, by, anchors):
+    if INTERACTIVE:
+        add(f'<g class="callout" data-callout="{part(n)}">')
     for ax, ay in anchors:
         add(f'<line x1="{bx:.1f}" y1="{by:.1f}" x2="{ax:.1f}" y2="{ay:.1f}" stroke="{INK}" stroke-width="1.3"/>')
         add(f'<circle cx="{ax:.1f}" cy="{ay:.1f}" r="3.2" fill="{INK}"/>')
     add(f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="15" fill="#FFFFFF" stroke="{INK}" stroke-width="1.8"/>')
-    text(bx, by + 5.5, str(n), size=15, weight=700, anchor="middle")
+    if INTERACTIVE:
+        add(f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="17" fill="#FFFFFF" stroke="{INK}" stroke-width="1.8"/>')
+        text(bx, by + 4.5, part(n), size=12, weight=700, anchor="middle")
+        add("</g>")
+    else:
+        text(bx, by + 5.5, str(n), size=15, weight=700, anchor="middle")
 
 
 def box_x(x0, y0, x1, y1, color=STITCH, w=1.4):
@@ -97,16 +127,21 @@ def dim_v(x, y0, y1, label, left=True):
 
 
 # ============================== SHEET ===================================================
-add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">')
+VIEWS_Y0, VIEWS_Y1 = 140, 1340
+if INTERACTIVE:
+    add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {VIEWS_Y0} {W} {VIEWS_Y1 - VIEWS_Y0}" class="spec belt">')
+else:
+    add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">')
 # UltraGrid, Dark Chili, on the belt's outer shell, to scale for the main view (30 px/in) and the details (80 px/in)
 add('<defs><pattern id="chili30" width="5.91" height="5.91" patternUnits="userSpaceOnUse"><rect width="5.91" height="5.91" fill="#93402A"/><path d="M0,0.47 H5.91 M0,1.30 H5.91 M0.47,0 V5.91 M1.30,0 V5.91" stroke="#24120D" stroke-width="0.38" fill="none"/></pattern><pattern id="chili80" width="15.75" height="15.75" patternUnits="userSpaceOnUse"><rect width="15.75" height="15.75" fill="#93402A"/><path d="M0,1.26 H15.75 M0,3.46 H15.75 M1.26,0 V15.75 M3.46,0 V15.75" stroke="#24120D" stroke-width="1.02" fill="none"/></pattern></defs>')
 add('<title>Winter peak pack: hipbelt</title>')
 add(f'<rect width="{W}" height="{H}" fill="{PAPER}"/>')
-text(60, 64, "Winter Peak Pack: hipbelt", size=32, weight=700)
-text(60, 96, "Companion to the concept spec, item 14. Concept drawing; dashed gray items are carried gear, "
-     "not part of the pack.", size=16, fill=MUTED)
-text(W - 60, 64, "Rev K", size=16, weight=600, fill=MUTED, anchor="end")
-add(f'<line x1="60" y1="118" x2="{W - 60}" y2="118" stroke="#D9D4CC" stroke-width="1.5"/>')
+if not INTERACTIVE:
+    text(60, 64, "Winter Peak Pack: hipbelt", size=32, weight=700)
+    text(60, 96, "Companion to the concept spec, item 14. Concept drawing; dashed gray items are carried gear, "
+         "not part of the pack.", size=16, fill=MUTED)
+    text(W - 60, 64, "Rev K", size=16, weight=600, fill=MUTED, anchor="end")
+    add(f'<line x1="60" y1="118" x2="{W - 60}" y2="118" stroke="#D9D4CC" stroke-width="1.5"/>')
 
 # ============================== PLAN VIEW ===============================================
 text(60, 166, "PLAN VIEW", size=18, weight=700)
@@ -134,14 +169,16 @@ def belt():
          f"A{W_FRONT:.1f},{W_FRONT:.1f} 0 0 1 {CX + xf:.1f},{BY + W_FRONT:.1f} L{CX + xb:.1f},{BY + W_BACK:.1f} "
          f"L{CX - xb:.1f},{BY + W_BACK:.1f} L{CX - xf:.1f},{BY + W_FRONT:.1f} "
          f"A{W_FRONT:.1f},{W_FRONT:.1f} 0 0 1 {CX - xf:.1f},{BY - W_FRONT:.1f} Z")
-    add(f'<path d="{d}" fill="url(#chili30)" stroke="{BODY_EDGE}" stroke-width="2.2"/>')
+    with tag(1):
+        add(f'<path d="{d}" fill="url(#chili30)" stroke="{BODY_EDGE}" stroke-width="2.2"/>')
     ins = 7
     for s in (-1, 1):
         sw = 1 if s > 0 else 0
         d2 = (f"M{CX + s * xb:.1f},{BY - W_BACK + ins:.1f} L{CX + s * xf:.1f},{BY - W_FRONT + ins:.1f} "
               f"A{W_FRONT - ins:.1f},{W_FRONT - ins:.1f} 0 0 {sw} {CX + s * xf:.1f},{BY + W_FRONT - ins:.1f} "
               f"L{CX + s * xb:.1f},{BY + W_BACK - ins:.1f}")
-        add(f'<path d="{d2}" fill="none" stroke="#6E7278" stroke-width="1.2" stroke-dasharray="5 4"/>')
+        with tag(1, "seams", note="Gaps between the three pads: the wings pivot here, just outside the stays."):
+            add(f'<path d="{d2}" fill="none" stroke="#6E7278" stroke-width="1.2" stroke-dasharray="5 4"/>')
 
 
 belt()
@@ -150,30 +187,39 @@ for s in (-1, 1):
     xhi, xbk = CX + s * HOOK_IN, CX + s * BUCKLE_X
     # belt webbing: from the anchor, free over the wing, under the hook's outer bar, to the buckle
     x0w, x1w = sorted((CX + s * ANCH[0], xbk))
-    add(f'<rect x="{x0w:.1f}" y="{BY - WEBH / 2:.1f}" width="{x1w - x0w:.1f}" height="{WEBH:.1f}" fill="{WEB}"/>')
-    g_hook(xhi, BY, KP, s)
+    with tag(2, "webbing"):
+        add(f'<rect x="{x0w:.1f}" y="{BY - WEBH / 2:.1f}" width="{x1w - x0w:.1f}" height="{WEBH:.1f}" fill="{WEB}"/>')
+    with tag(3, "hardware"):
+        g_hook(xhi, BY, KP, s)
     # ...but over the hook's body: only its outer bar and the frame edges show
     xo0, xo1 = sorted((CX + s * ANCH[0], gh_xy(xhi, BY, KP, s, 29, 0)[0]))
-    add(f'<rect x="{xo0:.1f}" y="{BY - WEBH / 2:.1f}" width="{xo1 - xo0:.1f}" height="{WEBH:.1f}" fill="{WEB}"/>')
-    box_x(xa, BY - WEBH / 2 + 4, xb, BY + WEBH / 2 - 4)
+    with tag(2, "webbing"):
+        add(f'<rect x="{xo0:.1f}" y="{BY - WEBH / 2:.1f}" width="{xo1 - xo0:.1f}" height="{WEBH:.1f}" fill="{WEB}"/>')
+    with tag(7, "seams"):
+        box_x(xa, BY - WEBH / 2 + 4, xb, BY + WEBH / 2 - 4)
     xt0, xt1 = sorted((CX + s * TAB_X, gh_xy(xhi, BY, KP, s, 18, 0)[0]))
-    add(f'<rect x="{xt0:.1f}" y="{BY - WEBH / 2 + 3:.1f}" width="{xt1 - xt0:.1f}" height="{WEBH - 6:.1f}" fill="none" '
-        f'stroke="{STITCH}" stroke-width="1.2" stroke-dasharray="4 3"/>')      # hook's loop, under the webbing
+    with tag(3, "webbing", note="The hook's own loop of 38 mm webbing, under the belt webbing."):
+        add(f'<rect x="{xt0:.1f}" y="{BY - WEBH / 2 + 3:.1f}" width="{xt1 - xt0:.1f}" height="{WEBH - 6:.1f}" fill="none" '
+            f'stroke="{STITCH}" stroke-width="1.2" stroke-dasharray="4 3"/>')      # hook's loop, under the webbing
     # buckle halves and tails
     bw = 2.1 * PX
     xq = xbk if s > 0 else xbk - bw
-    add(f'<rect x="{xq:.1f}" y="{BY - 1.0 * PX:.1f}" width="{bw:.1f}" height="{2.0 * PX:.1f}" rx="6" fill="{HW}" '
-        f'stroke="#2A2C30" stroke-width="1.6"/>')
-    add(f'<line x1="{xq + bw / 2:.1f}" y1="{BY - 0.75 * PX:.1f}" x2="{xq + bw / 2:.1f}" y2="{BY + 0.75 * PX:.1f}" '
-        f'stroke="#2A2C30" stroke-width="1.2"/>')
+    with tag(5, "hardware"):
+        add(f'<rect x="{xq:.1f}" y="{BY - 1.0 * PX:.1f}" width="{bw:.1f}" height="{2.0 * PX:.1f}" rx="6" fill="{HW}" '
+            f'stroke="#2A2C30" stroke-width="1.6"/>')
+        add(f'<line x1="{xq + bw / 2:.1f}" y1="{BY - 0.75 * PX:.1f}" x2="{xq + bw / 2:.1f}" y2="{BY + 0.75 * PX:.1f}" '
+            f'stroke="#2A2C30" stroke-width="1.2"/>')
     xt = xbk + s * bw
     tail = f"M{xt:.1f},{BY + 0.2 * PX:.1f} q{s * 1.2 * PX:.1f},{0.3 * PX:.1f} {s * 1.6 * PX:.1f},{1.6 * PX:.1f}"
-    add(f'<path d="{tail}" fill="none" stroke="{WEB}" stroke-width="{WEBH * 0.9:.1f}" stroke-linecap="butt"/>')
+    with tag(2, "webbing"):
+        add(f'<path d="{tail}" fill="none" stroke="{WEB}" stroke-width="{WEBH * 0.9:.1f}" stroke-linecap="butt"/>')
 
 # the pack over the belt's middle (belt centered ~3 in up its back)
 PB = BY + 3.0 * PX
 pt = BY - 5.2 * PX
 zz = " ".join(f"{CX - PACK_HALF + k * 15:.1f},{pt + (5 if k % 2 else -5):.1f}" for k in range(int(2 * PACK_HALF / 15) + 1))
+_att = tag(6, note="The pack: the belt is sewn to its exterior lumbar panel, hidden behind it here.")
+_att.__enter__()
 add(f'<path d="M{CX - PACK_HALF:.1f},{pt:.1f} L{zz.split(" ")[0]} L{" L".join(zz.split(" "))} '
     f'L{CX + PACK_HALF:.1f},{pt:.1f} L{CX + PACK_HALF:.1f},{PB - 14:.1f} Q{CX + PACK_HALF:.1f},{PB:.1f} '
     f'{CX + PACK_HALF - 14:.1f},{PB:.1f} L{CX - PACK_HALF + 14:.1f},{PB:.1f} Q{CX - PACK_HALF:.1f},{PB:.1f} '
@@ -191,6 +237,7 @@ add(f'<path d="M{" L".join(f"{x_:.1f},{y_:.1f}" for x_, y_ in _zp)}" fill="none"
     f'stroke-dasharray="2 3"/>')
 text(CX, BY - 2.6 * PX, "PACK", size=15, weight=700, fill="#D9D4CC", anchor="middle")
 text(CX, BY - 2.6 * PX + 19, "front panel", size=13, fill="#C9C4BC", anchor="middle")
+_att.__exit__(None, None, None)
 
 # bottle sleeve on the right wing: it hangs from a 1 in belt loop sewn down its back, so the sleeve sits in front
 # of the belt, top just above it; the loop (behind the belt) stops at the hook's loop
@@ -199,24 +246,27 @@ sx0 = sx1 - 1.0 * PX
 bxm = (sx0 + sx1) / 2
 SL_W, SL_H = 4.0 * PX, 9.5 * PX
 sl_top = BY - WEBH / 2 - 1.0 * PX
-add(f'<rect x="{sx0:.1f}" y="{sl_top + 0.7 * PX:.1f}" width="{sx1 - sx0:.1f}" height="{SL_H - 1.4 * PX:.1f}" rx="4" '
-    f'fill="none" stroke="#B7BCC3" stroke-width="1.4" stroke-dasharray="3 3"/>')           # its loop, hidden
-add(f'<rect x="{bxm - SL_W / 2:.1f}" y="{sl_top:.1f}" width="{SL_W:.1f}" height="{SL_H:.1f}" rx="{1.3 * PX:.1f}" '
-    f'fill="none" stroke="{GHOST}" stroke-width="2.2" stroke-dasharray="7 4"/>')
-add(f'<line x1="{bxm - SL_W / 2:.1f}" y1="{sl_top + 0.42 * SL_H:.1f}" x2="{bxm + SL_W / 2:.1f}" '
-    f'y2="{sl_top + 0.42 * SL_H:.1f}" stroke="{GHOST}" stroke-width="1.6" stroke-dasharray="4 3"/>')
-text(bxm, sl_top + SL_H + 22, "bottle sleeve, 32 oz (carried; either side)", size=13, fill=GHOST,
-     anchor="middle", italic=True)
+with tag(4):
+    add(f'<rect x="{sx0:.1f}" y="{sl_top + 0.7 * PX:.1f}" width="{sx1 - sx0:.1f}" height="{SL_H - 1.4 * PX:.1f}" rx="4" '
+        f'fill="none" stroke="#B7BCC3" stroke-width="1.4" stroke-dasharray="3 3"/>')           # its loop, hidden
+    add(f'<rect x="{bxm - SL_W / 2:.1f}" y="{sl_top:.1f}" width="{SL_W:.1f}" height="{SL_H:.1f}" rx="{1.3 * PX:.1f}" '
+        f'fill="none" stroke="{GHOST}" stroke-width="2.2" stroke-dasharray="7 4"/>')
+    add(f'<line x1="{bxm - SL_W / 2:.1f}" y1="{sl_top + 0.42 * SL_H:.1f}" x2="{bxm + SL_W / 2:.1f}" '
+        f'y2="{sl_top + 0.42 * SL_H:.1f}" stroke="{GHOST}" stroke-width="1.6" stroke-dasharray="4 3"/>')
+    text(bxm, sl_top + SL_H + 22, "bottle sleeve, 32 oz (carried; either side)", size=13, fill=GHOST,
+         anchor="middle", italic=True)
 
 # labels and dimensions
 xl0, xl1 = CX - PACK_HALF - WING_L, CX - PACK_HALF
-dim_h(xl0, xl1, BY + W_BACK + 34, "7 in past the pack's edge (25 in end to end), to the side of the hip")
-dim_v(CX - (HOOK_OUT + BUCKLE_X) / 2, BY - WEBH / 2, BY + WEBH / 2, "38 mm", left=True)
-for s_ in (-1, 1):
-    text(CX + s_ * (HOOK_OUT + BUCKLE_X) / 2, BY + WEBH / 2 + 22, "bare webbing across", size=13, fill=MUTED,
-         anchor="middle", italic=True)
-    text(CX + s_ * (HOOK_OUT + BUCKLE_X) / 2, BY + WEBH / 2 + 39, "the front of the hips", size=13, fill=MUTED,
-         anchor="middle", italic=True)
+with tag(layer="dims"):
+    dim_h(xl0, xl1, BY + W_BACK + 34, "7 in past the pack's edge (25 in end to end), to the side of the hip")
+    dim_v(CX - (HOOK_OUT + BUCKLE_X) / 2, BY - WEBH / 2, BY + WEBH / 2, "38 mm", left=True)
+with tag(2):
+    for s_ in (-1, 1):
+        text(CX + s_ * (HOOK_OUT + BUCKLE_X) / 2, BY + WEBH / 2 + 22, "bare webbing across", size=13, fill=MUTED,
+             anchor="middle", italic=True)
+        text(CX + s_ * (HOOK_OUT + BUCKLE_X) / 2, BY + WEBH / 2 + 39, "the front of the hips", size=13, fill=MUTED,
+             anchor="middle", italic=True)
 
 callout(1, CX - PACK_HALF - 0.45 * WING_L, BY - 3.6 * PX, [(CX - PACK_HALF - 0.45 * WING_L, BY - W_BACK + 12)])
 callout(2, CX + PACK_HALF + 0.42 * WING_L, BY - 3.6 * PX, [(CX + PACK_HALF + 0.42 * WING_L, BY - 8)])
@@ -244,8 +294,9 @@ def detail(x0, seated, title, sub):
     xp, rr = x0 + 2.8 * DS, 1.5 * DS
     front = xp + rr
     zz = " L".join(f"{x0 + (6 if q % 2 else -6):.1f},{YD - rr + q * 15:.1f}" for q in range(int(2 * rr / 15) + 1))
-    add(f'<path d="M{x0 - 6:.1f},{YD - rr:.1f} L{xp:.1f},{YD - rr:.1f} A{rr:.1f},{rr:.1f} 0 0 1 {xp:.1f},{YD + rr:.1f} '
-        f'L{x0 - 6:.1f},{YD + rr:.1f} L{zz} Z" fill="url(#chili80)" stroke="{BODY_EDGE}" stroke-width="2.2"/>')
+    with tag(1):
+        add(f'<path d="M{x0 - 6:.1f},{YD - rr:.1f} L{xp:.1f},{YD - rr:.1f} A{rr:.1f},{rr:.1f} 0 0 1 {xp:.1f},{YD + rr:.1f} '
+            f'L{x0 - 6:.1f},{YD + rr:.1f} L{zz} Z" fill="url(#chili80)" stroke="{BODY_EDGE}" stroke-width="2.2"/>')
     xi = front - 0.5 * DS - GH_W * k           # hook's outer edge ~1/2 in inside the pad's front
     xt0 = xi - 0.8 * DS                        # 38 mm loop, sewn on here, wrapping the middle bar
     xt1 = xt0 + 0.6 * DS
@@ -253,29 +304,38 @@ def detail(x0, seated, title, sub):
     xmid_out = gh_xy(xi, YD, k, 1, 18, 0)[0]
     wy0 = YD - th / 2 + (0 if seated else -(GH_H / 2 * k + th / 2 + 16))
     if not seated:
-        add(f'<rect x="{xt0:.1f}" y="{YD - th / 2:.1f}" width="{xmid_out - xt0:.1f}" height="{th:.1f}" fill="{TAB}"/>')
-        g_hook(xi, YD, k)
-        gh_rect(xi, YD, k, 1, 7.6, 25 - 19, 14.4, 25 + 19, fill="#34363A", stroke="#5C5F64", stroke_width=1.2,
-                rx=3)                                                                       # wrapped over the middle bar
-        box_x(xt0 + 5, YD - th / 2 + 5, xt1, YD + th / 2 - 5)
-        add(f'<rect x="{x0 - 6:.1f}" y="{wy0:.1f}" width="{7.2 * DS:.1f}" height="{th:.1f}" fill="{WEB}"/>')
+        with tag(3, "webbing", note="The hook's own loop of 38 mm webbing, wrapped round its middle bar."):
+            add(f'<rect x="{xt0:.1f}" y="{YD - th / 2:.1f}" width="{xmid_out - xt0:.1f}" height="{th:.1f}" fill="{TAB}"/>')
+        with tag(3, "hardware"):
+            g_hook(xi, YD, k)
+            gh_rect(xi, YD, k, 1, 7.6, 25 - 19, 14.4, 25 + 19, fill="#34363A", stroke="#5C5F64", stroke_width=1.2,
+                    rx=3)                                                                       # wrapped over the middle bar
+        with tag(3, "seams"):
+            box_x(xt0 + 5, YD - th / 2 + 5, xt1, YD + th / 2 - 5)
+        with tag(2, "webbing"):
+            add(f'<rect x="{x0 - 6:.1f}" y="{wy0:.1f}" width="{7.2 * DS:.1f}" height="{th:.1f}" fill="{WEB}"/>')
     else:
-        add(f'<rect x="{x0 - 6:.1f}" y="{wy0:.1f}" width="{7.2 * DS:.1f}" height="{th:.1f}" fill="{WEB}"/>')
-        g_hook(xi, YD, k)
+        with tag(2, "webbing"):
+            add(f'<rect x="{x0 - 6:.1f}" y="{wy0:.1f}" width="{7.2 * DS:.1f}" height="{th:.1f}" fill="{WEB}"/>')
+        with tag(3, "hardware"):
+            g_hook(xi, YD, k)
         xs = gh_xy(xi, YD, k, 1, 29, 0)[0]     # webbing rides over the hook's body, down through the hook slot
-        add(f'<rect x="{x0 - 6:.1f}" y="{wy0:.1f}" width="{xs - x0 + 6:.1f}" height="{th:.1f}" fill="{WEB}"/>')
-        add(f'<rect x="{xt0:.1f}" y="{YD - th / 2 + 4:.1f}" width="{xmid_out - xt0:.1f}" height="{th - 8:.1f}" fill="none" '
-            f'stroke="{STITCH}" stroke-width="1.4" stroke-dasharray="5 4"/>')
-        box_x(xt0 + 5, YD - th / 2 + 9, xt1, YD + th / 2 - 9)
-        gh_rect(xi, YD, k, 1, 0, 0, 22, GH_H, fill="none", stroke=STITCH, stroke_width=1.2, stroke_dasharray="3 3")
+        with tag(2, "webbing"):
+            add(f'<rect x="{x0 - 6:.1f}" y="{wy0:.1f}" width="{xs - x0 + 6:.1f}" height="{th:.1f}" fill="{WEB}"/>')
+        with tag(3, note="Dashed: the hook's body and its loop, under the webbing."):
+            add(f'<rect x="{xt0:.1f}" y="{YD - th / 2 + 4:.1f}" width="{xmid_out - xt0:.1f}" height="{th - 8:.1f}" fill="none" '
+                f'stroke="{STITCH}" stroke-width="1.4" stroke-dasharray="5 4"/>')
+            box_x(xt0 + 5, YD - th / 2 + 9, xt1, YD + th / 2 - 9)
+            gh_rect(xi, YD, k, 1, 0, 0, 22, GH_H, fill="none", stroke=STITCH, stroke_width=1.2, stroke_dasharray="3 3")
     # the sleeve's 1 in belt loop, around the webbing and on down the sleeve's back
     lx1 = xt0 - 5 if seated else front + 0.7 * DS
     lx0 = lx1 - 1.0 * DS
     tail = 0.72 * DS if seated else 0.45 * DS
-    add(f'<path d="M{lx0:.1f},{wy0 + th + tail:.1f} L{lx0:.1f},{wy0 - 9:.1f} Q{lx0:.1f},{wy0 - 14:.1f} {lx0 + 5:.1f},{wy0 - 14:.1f} '
-        f'L{lx1 - 5:.1f},{wy0 - 14:.1f} Q{lx1:.1f},{wy0 - 14:.1f} {lx1:.1f},{wy0 - 9:.1f} L{lx1:.1f},{wy0 + th + tail:.1f}" '
-        f'fill="none" stroke="{GHOST}" stroke-width="2.2" stroke-dasharray="7 4"/>')
-    text((lx0 + lx1) / 2, wy0 - 22, "sleeve's belt loop", size=12, fill=GHOST, anchor="middle", italic=True)
+    with tag(4):
+        add(f'<path d="M{lx0:.1f},{wy0 + th + tail:.1f} L{lx0:.1f},{wy0 - 9:.1f} Q{lx0:.1f},{wy0 - 14:.1f} {lx0 + 5:.1f},{wy0 - 14:.1f} '
+            f'L{lx1 - 5:.1f},{wy0 - 14:.1f} Q{lx1:.1f},{wy0 - 14:.1f} {lx1:.1f},{wy0 - 9:.1f} L{lx1:.1f},{wy0 + th + tail:.1f}" '
+            f'fill="none" stroke="{GHOST}" stroke-width="2.2" stroke-dasharray="7 4"/>')
+        text((lx0 + lx1) / 2, wy0 - 22, "sleeve's belt loop", size=12, fill=GHOST, anchor="middle", italic=True)
     gx, gy = gh_xy(xi, YD, k, 1, 24, 0)          # the opening
     if not seated:
         arrow(gx, gy - 4, gx, wy0 + th + 8)
@@ -301,6 +361,15 @@ def detail(x0, seated, title, sub):
 
 detail(150, False, "MOUNTING THE SLEEVE", "Belt slack. Done rarely: the sleeve stays on; only the bottle comes out.")
 detail(990, True, "CINCHED", "The webbing rides over the hook's body, down through its slot and under its outer bar.")
+
+def _write():
+    add("</svg>")
+    open(OUT, "w", encoding="utf-8", newline="\n").write("\n".join(out))
+
+
+if INTERACTIVE:                 # the site renders the key in HTML
+    _write()
+    sys.exit()
 
 # ============================== KEY =====================================================
 Y3 = 1400

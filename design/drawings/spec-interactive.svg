@@ -1,0 +1,710 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 120 1800 880" class="spec">
+<defs><pattern id="chili" width="4.33" height="4.33" patternUnits="userSpaceOnUse"><rect width="4.33" height="4.33" fill="#93402A"/><path d="M0,0.35 H4.33 M0,0.95 H4.33 M0.35,0 V4.33 M0.95,0 V4.33" stroke="#24120D" stroke-width="0.28" fill="none"/></pattern></defs>
+<title>Winter peak pack: concept spec drawing</title>
+<rect width="1800" height="2494" fill="#FAF8F5"/>
+<line x1="30" y1="880" x2="630" y2="880" stroke="#CFC8BE" stroke-width="1.5"/>
+<line x1="650" y1="880" x2="1150" y2="880" stroke="#CFC8BE" stroke-width="1.5"/>
+<line x1="1240" y1="880" x2="1700" y2="880" stroke="#CFC8BE" stroke-width="1.5"/>
+<g data-f="17">
+<path d="M209,352 L121,176 L539,176 L451,352 L451,862 Q451,880 433,880 L227,880 Q209,880 209,862 Z" fill="#4A4D53" stroke="#1C1D20" stroke-width="2.5"/>
+</g>
+<g data-f="18">
+<line x1="227" y1="877.5" x2="433" y2="877.5" stroke="#96402F" stroke-width="5"/>
+</g>
+<g data-f="15">
+<rect x="209" y="374.0" width="242" height="385.0" fill="#53565D"/>
+</g>
+<g data-f="18" data-note="Exterior lumbar panel: the lower part of the double back (15).">
+<rect x="209" y="759.0" width="242" height="118.0" fill="#96402F"/>
+</g>
+<g data-f="14">
+<path d="M209,768 L451,768 L512,779 A33,33 0 0 1 512,845 L451,856 L209,856 L148,845 A33,33 0 0 1 148,779 Z" fill="#3E4147" stroke="#1C1D20" stroke-width="2"/>
+</g>
+<g data-f="14" data-layer="seams">
+<line x1="250.2" y1="770" x2="250.2" y2="854" stroke="#9DA1A8" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="409.8" y1="770" x2="409.8" y2="854" stroke="#9DA1A8" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="277.8" y1="772" x2="382.2" y2="772" stroke="#9DA1A8" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="277.8" y1="852" x2="382.2" y2="852" stroke="#9DA1A8" stroke-width="1.6" stroke-dasharray="5 3"/>
+</g>
+<g data-f="14" data-layer="webbing">
+<rect x="68" y="801" width="55" height="22" fill="#262626"/>
+<rect x="537" y="801" width="55" height="22" fill="#262626"/>
+</g>
+<g data-f="14" data-layer="hardware">
+<rect x="55.0" y="799.0" width="26" height="26" rx="3.5" fill="#80848A" stroke="#111" stroke-width="1.2" transform="rotate(0 68.0 812.0)"/>
+<rect x="579.0" y="799.0" width="26" height="26" rx="3.5" fill="#80848A" stroke="#111" stroke-width="1.2" transform="rotate(0 592.0 812.0)"/>
+</g>
+<g data-f="14">
+<text x="330.0" y="866.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#D9D4CC" text-anchor="middle" font-style="italic">buckle in front</text>
+</g>
+<g data-f="14">
+<rect x="466" y="796" width="46" height="74" rx="10" fill="none" stroke="#8A8F98" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="489.0" y="892.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8A8F98" text-anchor="middle" font-style="italic">bottle sleeve (separate)</text>
+</g>
+<g data-f="9" data-note="Snowshoe, carried: the side panels are sized for it.">
+<path d="M206.0,792 L205.0,732 C193.0,586 191.0,396 203.0,378 C206.0,338 213.0,312 227.0,306" fill="none" stroke="#8A8F98" stroke-width="2" stroke-dasharray="7 4"/>
+<path d="M188.0,792 L187.0,732 C175.0,586 173.0,396 185.0,378 C189.0,332 201.0,302 227.0,296" fill="none" stroke="#8A8F98" stroke-width="2.4" stroke-dasharray="7 4"/>
+<line x1="206.0" y1="792" x2="188.0" y2="792" stroke="#8A8F98" stroke-width="2"/>
+<path d="M175.0,438 L161.0,442 L175.0,446" fill="none" stroke="#8A8F98" stroke-width="1.8"/>
+<path d="M175.0,450 L161.0,454 L175.0,458" fill="none" stroke="#8A8F98" stroke-width="1.8"/>
+<path d="M175.0,462 L161.0,466 L175.0,470" fill="none" stroke="#8A8F98" stroke-width="1.8"/>
+<path d="M175.0,474 L161.0,478 L175.0,482" fill="none" stroke="#8A8F98" stroke-width="1.8"/>
+<path d="M175.0,486 L161.0,490 L175.0,494" fill="none" stroke="#8A8F98" stroke-width="1.8"/>
+<path d="M207.0,406 C197.0,412 197.0,520 207.0,526" fill="none" stroke="#8A8F98" stroke-width="1.4" stroke-dasharray="3 3"/>
+</g>
+<g data-f="8" data-layer="webbing">
+<rect x="179.0" y="413" width="32" height="10" fill="#262626" opacity="0.85"/>
+</g>
+<g data-f="8" data-layer="webbing">
+<rect x="179.0" y="677" width="32" height="10" fill="#262626" opacity="0.85"/>
+</g>
+<g data-f="9" data-note="Snowshoe, carried: the side panels are sized for it.">
+<path d="M454.0,792 L455.0,732 C467.0,586 469.0,396 457.0,378 C454.0,338 447.0,312 433.0,306" fill="none" stroke="#8A8F98" stroke-width="2" stroke-dasharray="7 4"/>
+<path d="M472.0,792 L473.0,732 C485.0,586 487.0,396 475.0,378 C471.0,332 459.0,302 433.0,296" fill="none" stroke="#8A8F98" stroke-width="2.4" stroke-dasharray="7 4"/>
+<line x1="454.0" y1="792" x2="472.0" y2="792" stroke="#8A8F98" stroke-width="2"/>
+<path d="M485.0,438 L499.0,442 L485.0,446" fill="none" stroke="#8A8F98" stroke-width="1.8"/>
+<path d="M485.0,450 L499.0,454 L485.0,458" fill="none" stroke="#8A8F98" stroke-width="1.8"/>
+<path d="M485.0,462 L499.0,466 L485.0,470" fill="none" stroke="#8A8F98" stroke-width="1.8"/>
+<path d="M485.0,474 L499.0,478 L485.0,482" fill="none" stroke="#8A8F98" stroke-width="1.8"/>
+<path d="M485.0,486 L499.0,490 L485.0,494" fill="none" stroke="#8A8F98" stroke-width="1.8"/>
+<path d="M453.0,406 C463.0,412 463.0,520 453.0,526" fill="none" stroke="#8A8F98" stroke-width="1.4" stroke-dasharray="3 3"/>
+</g>
+<g data-f="8" data-layer="webbing">
+<rect x="449.0" y="413" width="32" height="10" fill="#262626" opacity="0.85"/>
+</g>
+<g data-f="8" data-layer="webbing">
+<rect x="449.0" y="677" width="32" height="10" fill="#262626" opacity="0.85"/>
+</g>
+<g data-f="9">
+<text x="511.0" y="560.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8A8F98" text-anchor="start" font-style="italic">snowshoe edge-on</text>
+<text x="511.0" y="576.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8A8F98" text-anchor="start" font-style="italic">(crampons out)</text>
+</g>
+<g data-f="15" data-layer="seams">
+<line x1="209" y1="374.0" x2="451" y2="374.0" stroke="#A4A8AE" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+<line x1="209" y1="759.0" x2="451" y2="759.0" stroke="#A4A8AE" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+</g>
+<g data-f="15" data-layer="seams" data-note="Strap seam: the shoulder straps (12) are sewn into it.">
+<polyline points="209,446.1 330.0,429.5 451,446.1" stroke="#A4A8AE" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+</g>
+<defs><clipPath id="abovebelt"><rect x="0" y="0" width="1800" height="767"/><rect x="0" y="857" width="1800" height="200"/></clipPath></defs>
+<g data-f="12" data-layer="webbing">
+<line x1="213.2" y1="684.3" x2="216" y2="864" stroke="#6A6E74" stroke-width="15" clip-path="url(#abovebelt)"/>
+<line x1="213.2" y1="684.3" x2="216" y2="864" stroke="#1A1A1A" stroke-width="12" clip-path="url(#abovebelt)"/>
+</g>
+<g data-f="12">
+<path d="M243,873 L243,865 L212,859 L212,877 Z" fill="#3A3D42" stroke="#1C1D20" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M286.0,435.5 L286.5,439.9 L286.8,443.4 L286.6,446.9 L286.1,450.2 L285.2,453.4 L284.1,456.5 L282.7,459.4 L281.1,462.2 L279.3,464.9 L277.4,467.5 L275.5,469.9 L273.4,472.3 L271.3,474.6 L269.1,476.8 L266.9,478.9 L264.7,481.0 L262.5,483.1 L260.3,485.1 L258.1,487.1 L256.0,489.0 L253.9,490.9 L251.9,492.9 L249.9,494.8 L248.0,496.6 L246.1,498.5 L244.3,500.4 L242.7,502.3 L241.1,504.2 L239.6,506.1 L238.2,508.0 L236.9,510.0 L235.7,511.9 L234.6,513.9 L233.6,516.0 L232.8,518.1 L232.1,520.2 L231.5,522.4 L231.1,524.7 L230.8,527.0 L230.7,529.6 L230.7,532.3 L230.9,535.2 L231.0,538.1 L231.3,541.1 L231.6,544.2 L232.0,547.4 L232.4,550.6 L232.9,553.9 L233.4,557.3 L234.0,560.7 L234.6,564.2 L235.2,567.8 L235.8,571.4 L236.5,575.1 L237.1,578.8 L237.8,582.6 L238.4,586.4 L239.0,590.3 L239.6,594.2 L240.2,598.2 L240.7,602.2 L241.2,606.3 L241.6,610.4 L242.0,614.6 L242.3,618.8 L242.5,623.1 L242.7,627.4 L242.7,631.7 L242.7,636.1 L242.6,640.5 L242.4,645.0 L242.0,649.5 L241.5,654.0 L240.9,658.6 L240.2,663.2 L239.3,667.8 L238.3,672.3 L238.0,673.7 L237.4,675.1 L236.5,676.4 L235.5,677.7 L234.2,678.9 L232.7,680.0 L231.1,681.0 L229.3,681.9 L227.4,682.6 L225.3,683.3 L223.2,683.8 L220.9,684.1 L218.7,684.4 L216.4,684.4 L214.1,684.4 L211.8,684.1 L209.6,683.7 L207.4,683.2 L205.4,682.6 L203.5,681.8 L201.7,680.9 L200.1,679.9 L198.6,678.8 L197.4,677.6 L196.3,676.3 L195.5,675.0 L194.9,673.6 L194.6,672.2 L194.5,670.7 L194.6,669.3 L195.1,665.1 L195.5,660.9 L195.8,656.8 L196.0,652.7 L196.0,648.7 L196.0,644.6 L195.8,640.6 L195.5,636.6 L195.2,632.6 L194.8,628.7 L194.3,624.7 L193.7,620.8 L193.1,617.0 L192.3,613.1 L191.6,609.3 L190.8,605.5 L189.9,601.7 L189.1,597.9 L188.1,594.2 L187.2,590.5 L186.3,586.8 L185.3,583.1 L184.3,579.5 L183.3,575.9 L182.4,572.3 L181.4,568.7 L180.5,565.1 L179.6,561.6 L178.7,558.1 L177.9,554.6 L177.1,551.1 L176.3,547.6 L175.7,544.2 L175.0,540.8 L174.5,537.4 L174.1,533.9 L173.7,530.4 L173.5,526.6 L173.6,522.6 L173.9,518.8 L174.5,515.1 L175.4,511.4 L176.4,507.8 L177.7,504.4 L179.1,501.0 L180.8,497.8 L182.5,494.6 L184.4,491.5 L186.4,488.6 L188.4,485.7 L190.5,483.0 L192.7,480.3 L194.9,477.8 L197.1,475.3 L199.3,472.9 L201.4,470.6 L203.6,468.4 L205.6,466.3 L207.6,464.2 L209.5,462.3 L211.2,460.4 L212.9,458.6 L214.4,456.9 L215.8,455.3 L217.0,453.8 L218.1,452.4 L219.0,451.0 L219.7,449.8 L220.3,448.8 L220.7,447.8 L221.0,446.9 L221.2,446.2 L221.2,445.6 L221.2,445.0 L221.1,444.5 L221.0,444.0 L220.6,442.8 L221.1,442.1 L222.8,441.4 L225.7,440.6 L229.7,439.7 L234.6,438.4 L240.2,437.1 L246.3,436.0 L252.6,435.0 L259.0,434.3 L265.2,433.7 L270.9,433.4 L275.9,433.3 L280.1,433.5 L283.3,434.0 L285.2,434.6 Z" fill="url(#chili)" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+</g>
+<g data-f="12" data-layer="webbing" data-note="Daisy chain: the same piece of webbing carries on up off the strap as the load lifter (11).">
+<path d="M233.9,474.7 L229.8,478.7 L221.4,487.2 L213.7,496.4 L207.4,506.5 L203.3,517.6 L202.2,530.0 L203.5,542.7 L205.8,556.0 L208.8,570.0 L212.0,584.7 L215.1,599.9 L217.5,615.8 L219.0,632.2 L219.0,649.1 L217.2,666.5 L213.2,684.3" fill="none" stroke="#6A6E74" stroke-width="15" stroke-linejoin="round"/>
+<path d="M233.9,474.7 L229.8,478.7 L221.4,487.2 L213.7,496.4 L207.4,506.5 L203.3,517.6 L202.2,530.0 L203.5,542.7 L205.8,556.0 L208.8,570.0 L212.0,584.7 L215.1,599.9 L217.5,615.8 L219.0,632.2 L219.0,649.1 L217.2,666.5 L213.2,684.3" fill="none" stroke="#1A1A1A" stroke-width="12" stroke-linejoin="round"/>
+</g>
+<g data-f="12" data-layer="seams">
+<line x1="225.8" y1="491.3" x2="217.0" y2="483.1" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="212.8" y1="509.2" x2="202.0" y2="503.8" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="208.2" y1="529.7" x2="196.2" y2="530.3" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="211.7" y1="554.8" x2="199.9" y2="557.2" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="217.9" y1="583.4" x2="206.1" y2="585.9" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="223.5" y1="615.0" x2="211.6" y2="616.5" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="225.0" y1="649.4" x2="213.0" y2="648.8" stroke="#9A9A9A" stroke-width="2.4"/>
+</g>
+<g data-f="11" data-layer="webbing">
+<line x1="255.6" y1="402.2" x2="264" y2="374.0" stroke="#6A6E74" stroke-width="12"/>
+<line x1="255.6" y1="402.2" x2="264" y2="374.0" stroke="#1A1A1A" stroke-width="9"/>
+</g>
+<g data-f="11" data-layer="webbing" data-note="The same piece of webbing as the shoulder strap's daisy chain (12), carried on up off the strap.">
+<line x1="233.9" y1="474.7" x2="255.6" y2="402.2" stroke="#6A6E74" stroke-width="15"/>
+<line x1="233.9" y1="474.7" x2="255.6" y2="402.2" stroke="#1A1A1A" stroke-width="12"/>
+<line x1="249.8" y1="400.5" x2="243.0" y2="423.5" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g data-f="11" data-layer="hardware">
+<rect x="246.6" y="397.2" width="18" height="10" rx="3.5" fill="#80848A" stroke="#111" stroke-width="1.2" transform="rotate(0 255.6 402.2)"/>
+</g>
+<g data-f="11" data-layer="webbing">
+<rect x="259" y="371.0" width="10" height="5" fill="#141414"/>
+</g>
+<g data-f="12" data-layer="webbing">
+<line x1="222.4" y1="696.3" x2="222.9" y2="726.3" stroke="#1A1A1A" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g data-f="12" data-layer="hardware">
+<rect x="203.4" y="691.3" width="20" height="10" rx="3.5" fill="#80848A" stroke="#111" stroke-width="1.2" transform="rotate(0 213.4 696.3)"/>
+</g>
+<g data-f="12" data-layer="webbing">
+<line x1="446.8" y1="684.3" x2="444" y2="864" stroke="#6A6E74" stroke-width="15" clip-path="url(#abovebelt)"/>
+<line x1="446.8" y1="684.3" x2="444" y2="864" stroke="#1A1A1A" stroke-width="12" clip-path="url(#abovebelt)"/>
+</g>
+<g data-f="12">
+<path d="M417,873 L417,865 L448,859 L448,877 Z" fill="#3A3D42" stroke="#1C1D20" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M374.0,435.5 L373.5,439.9 L373.2,443.4 L373.4,446.9 L373.9,450.2 L374.8,453.4 L375.9,456.5 L377.3,459.4 L378.9,462.2 L380.7,464.9 L382.6,467.5 L384.5,469.9 L386.6,472.3 L388.7,474.6 L390.9,476.8 L393.1,478.9 L395.3,481.0 L397.5,483.1 L399.7,485.1 L401.9,487.1 L404.0,489.0 L406.1,490.9 L408.1,492.9 L410.1,494.8 L412.0,496.6 L413.9,498.5 L415.7,500.4 L417.3,502.3 L418.9,504.2 L420.4,506.1 L421.8,508.0 L423.1,510.0 L424.3,511.9 L425.4,513.9 L426.4,516.0 L427.2,518.1 L427.9,520.2 L428.5,522.4 L428.9,524.7 L429.2,527.0 L429.3,529.6 L429.3,532.3 L429.1,535.2 L429.0,538.1 L428.7,541.1 L428.4,544.2 L428.0,547.4 L427.6,550.6 L427.1,553.9 L426.6,557.3 L426.0,560.7 L425.4,564.2 L424.8,567.8 L424.2,571.4 L423.5,575.1 L422.9,578.8 L422.2,582.6 L421.6,586.4 L421.0,590.3 L420.4,594.2 L419.8,598.2 L419.3,602.2 L418.8,606.3 L418.4,610.4 L418.0,614.6 L417.7,618.8 L417.5,623.1 L417.3,627.4 L417.3,631.7 L417.3,636.1 L417.4,640.5 L417.6,645.0 L418.0,649.5 L418.5,654.0 L419.1,658.6 L419.8,663.2 L420.7,667.8 L421.7,672.3 L422.0,673.7 L422.6,675.1 L423.5,676.4 L424.5,677.7 L425.8,678.9 L427.3,680.0 L428.9,681.0 L430.7,681.9 L432.6,682.6 L434.7,683.3 L436.8,683.8 L439.1,684.1 L441.3,684.4 L443.6,684.4 L445.9,684.4 L448.2,684.1 L450.4,683.7 L452.6,683.2 L454.6,682.6 L456.5,681.8 L458.3,680.9 L459.9,679.9 L461.4,678.8 L462.6,677.6 L463.7,676.3 L464.5,675.0 L465.1,673.6 L465.4,672.2 L465.5,670.7 L465.4,669.3 L464.9,665.1 L464.5,660.9 L464.2,656.8 L464.0,652.7 L464.0,648.7 L464.0,644.6 L464.2,640.6 L464.5,636.6 L464.8,632.6 L465.2,628.7 L465.7,624.7 L466.3,620.8 L466.9,617.0 L467.7,613.1 L468.4,609.3 L469.2,605.5 L470.1,601.7 L470.9,597.9 L471.9,594.2 L472.8,590.5 L473.7,586.8 L474.7,583.1 L475.7,579.5 L476.7,575.9 L477.6,572.3 L478.6,568.7 L479.5,565.1 L480.4,561.6 L481.3,558.1 L482.1,554.6 L482.9,551.1 L483.7,547.6 L484.3,544.2 L485.0,540.8 L485.5,537.4 L485.9,533.9 L486.3,530.4 L486.5,526.6 L486.4,522.6 L486.1,518.8 L485.5,515.1 L484.6,511.4 L483.6,507.8 L482.3,504.4 L480.9,501.0 L479.2,497.8 L477.5,494.6 L475.6,491.5 L473.6,488.6 L471.6,485.7 L469.5,483.0 L467.3,480.3 L465.1,477.8 L462.9,475.3 L460.7,472.9 L458.6,470.6 L456.4,468.4 L454.4,466.3 L452.4,464.2 L450.5,462.3 L448.8,460.4 L447.1,458.6 L445.6,456.9 L444.2,455.3 L443.0,453.8 L441.9,452.4 L441.0,451.0 L440.3,449.8 L439.7,448.8 L439.3,447.8 L439.0,446.9 L438.8,446.2 L438.8,445.6 L438.8,445.0 L438.9,444.5 L439.0,444.0 L439.4,442.8 L438.9,442.1 L437.2,441.4 L434.3,440.6 L430.3,439.7 L425.4,438.4 L419.8,437.1 L413.7,436.0 L407.4,435.0 L401.0,434.3 L394.8,433.7 L389.1,433.4 L384.1,433.3 L379.9,433.5 L376.7,434.0 L374.8,434.6 Z" fill="url(#chili)" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+</g>
+<g data-f="12" data-layer="webbing" data-note="Daisy chain: the same piece of webbing carries on up off the strap as the load lifter (11).">
+<path d="M426.1,474.7 L430.2,478.7 L438.6,487.2 L446.3,496.4 L452.6,506.5 L456.7,517.6 L457.8,530.0 L456.5,542.7 L454.2,556.0 L451.2,570.0 L448.0,584.7 L444.9,599.9 L442.5,615.8 L441.0,632.2 L441.0,649.1 L442.8,666.5 L446.8,684.3" fill="none" stroke="#6A6E74" stroke-width="15" stroke-linejoin="round"/>
+<path d="M426.1,474.7 L430.2,478.7 L438.6,487.2 L446.3,496.4 L452.6,506.5 L456.7,517.6 L457.8,530.0 L456.5,542.7 L454.2,556.0 L451.2,570.0 L448.0,584.7 L444.9,599.9 L442.5,615.8 L441.0,632.2 L441.0,649.1 L442.8,666.5 L446.8,684.3" fill="none" stroke="#1A1A1A" stroke-width="12" stroke-linejoin="round"/>
+</g>
+<g data-f="12" data-layer="seams">
+<line x1="443.0" y1="483.1" x2="434.2" y2="491.3" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="458.0" y1="503.8" x2="447.2" y2="509.2" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="463.8" y1="530.3" x2="451.8" y2="529.7" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="460.1" y1="557.2" x2="448.3" y2="554.8" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="453.9" y1="585.9" x2="442.1" y2="583.4" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="448.4" y1="616.5" x2="436.5" y2="615.0" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="447.0" y1="648.8" x2="435.0" y2="649.4" stroke="#9A9A9A" stroke-width="2.4"/>
+</g>
+<g data-f="11" data-layer="webbing">
+<line x1="404.4" y1="402.2" x2="396" y2="374.0" stroke="#6A6E74" stroke-width="12"/>
+<line x1="404.4" y1="402.2" x2="396" y2="374.0" stroke="#1A1A1A" stroke-width="9"/>
+</g>
+<g data-f="11" data-layer="webbing" data-note="The same piece of webbing as the shoulder strap's daisy chain (12), carried on up off the strap.">
+<line x1="426.1" y1="474.7" x2="404.4" y2="402.2" stroke="#6A6E74" stroke-width="15"/>
+<line x1="426.1" y1="474.7" x2="404.4" y2="402.2" stroke="#1A1A1A" stroke-width="12"/>
+<line x1="410.2" y1="400.5" x2="417.0" y2="423.5" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g data-f="11" data-layer="hardware">
+<rect x="395.4" y="397.2" width="18" height="10" rx="3.5" fill="#80848A" stroke="#111" stroke-width="1.2" transform="rotate(0 404.4 402.2)"/>
+</g>
+<g data-f="11" data-layer="webbing">
+<rect x="391" y="371.0" width="10" height="5" fill="#141414"/>
+</g>
+<g data-f="12" data-layer="webbing">
+<line x1="437.6" y1="696.3" x2="437.1" y2="726.3" stroke="#1A1A1A" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g data-f="12" data-layer="hardware">
+<rect x="436.6" y="691.3" width="20" height="10" rx="3.5" fill="#80848A" stroke="#111" stroke-width="1.2" transform="rotate(0 446.6 696.3)"/>
+</g>
+<g data-f="12" data-layer="webbing">
+<rect x="202.2" y="523.1" width="255.5" height="9" fill="#262626"/>
+</g>
+<g data-f="12" data-layer="hardware">
+<rect x="316.0" y="522.1" width="28" height="16" rx="3.5" fill="#80848A" stroke="#111" stroke-width="1.2" transform="rotate(0 330.0 530.1)"/>
+</g>
+<g data-f="10">
+<line x1="264" y1="387.20000000000005" x2="264" y2="874" stroke="#141414" stroke-width="6" stroke-opacity="0.35"/>
+<line x1="264" y1="387.20000000000005" x2="264" y2="874" stroke="#E4E7EB" stroke-width="3" stroke-dasharray="10 6"/>
+<line x1="396" y1="387.20000000000005" x2="396" y2="874" stroke="#141414" stroke-width="6" stroke-opacity="0.35"/>
+<line x1="396" y1="387.20000000000005" x2="396" y2="874" stroke="#E4E7EB" stroke-width="3" stroke-dasharray="10 6"/>
+</g>
+<g data-f="13" data-layer="webbing">
+<path d="M288,374.0 C286,340.0 374,340.0 372,374.0" fill="none" stroke="#141414" stroke-width="16" stroke-linecap="butt"/>
+<path d="M288,374.0 C286,340.0 374,340.0 372,374.0" fill="none" stroke="#262626" stroke-width="12" stroke-linecap="butt"/>
+<rect x="279" y="371.0" width="18" height="5" fill="#141414"/>
+<rect x="363" y="371.0" width="18" height="5" fill="#141414"/>
+</g>
+<g data-f="1">
+<path d="M209,352 L121,176 L209,176 Z" fill="#1C1D20" opacity="0.28"/>
+<line x1="209" y1="352" x2="209" y2="176" stroke="#1C1D20" stroke-width="1.6"/>
+<path d="M451,352 L539,176 L451,176 Z" fill="#1C1D20" opacity="0.28"/>
+<line x1="451" y1="352" x2="451" y2="176" stroke="#1C1D20" stroke-width="1.6"/>
+<rect x="121" y="176" width="418" height="11" fill="#1C1D20" opacity="0.7"/>
+<g data-layer="webbing">
+<path d="M121,182 L107,182" fill="none" stroke="#262626" stroke-width="10" stroke-linecap="butt"/>
+</g>
+<g data-layer="hardware">
+<rect x="85.0" y="174.5" width="22" height="15" rx="3.5" fill="#80848A" stroke="#111" stroke-width="1.2" transform="rotate(0 96.0 182.0)"/>
+</g>
+<g data-layer="webbing">
+<path d="M539,182 L553,182" fill="none" stroke="#262626" stroke-width="10" stroke-linecap="butt"/>
+</g>
+<g data-layer="hardware">
+<rect x="553.0" y="174.5" width="22" height="15" rx="3.5" fill="#80848A" stroke="#111" stroke-width="1.2" transform="rotate(0 564.0 182.0)"/>
+</g>
+</g>
+<g data-f="2" data-layer="webbing">
+<rect x="235" y="353.0" width="14" height="21" rx="1" fill="#262626" stroke="#000" stroke-width="0.8"/>
+<rect x="234" y="372.0" width="16" height="4" fill="#141414"/>
+<rect x="411" y="353.0" width="14" height="21" rx="1" fill="#262626" stroke="#000" stroke-width="0.8"/>
+<rect x="410" y="372.0" width="16" height="4" fill="#141414"/>
+</g>
+<g data-f="9">
+<path d="M812,864 L812,366 Q812,352 818.9,340.3 L898,206 L898,176 L902,176 L902,206 L981.1,340.3 Q988,352 988,366 L988,864 Q988,880 972,880 L828,880 Q812,880 812,864 Z" fill="#4A4D53" stroke="#1C1D20" stroke-width="2.5"/>
+</g>
+<g data-f="18">
+<line x1="828" y1="877.5" x2="972" y2="877.5" stroke="#96402F" stroke-width="5"/>
+<path d="M815,836 L815,864 Q815,877 828,877" fill="none" stroke="#96402F" stroke-width="6"/>
+</g>
+<g data-layer="seams">
+<line x1="812" y1="396" x2="988" y2="396" stroke="#A4A8AE" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+</g>
+<g data-f="10">
+<line x1="974" y1="404" x2="974" y2="874" stroke="#E4E7EB" stroke-width="3" stroke-dasharray="10 6"/>
+</g>
+<g data-f="1">
+<line x1="900" y1="354" x2="900" y2="206" stroke="#1C1D20" stroke-width="1.4" opacity="0.8"/>
+<rect x="896.5" y="176" width="7" height="11" rx="1.5" fill="#1C1D20"/>
+</g>
+<g data-f="1" data-layer="hardware">
+<rect x="890.0" y="174.5" width="20" height="15" rx="3.5" fill="#80848A" stroke="#111" stroke-width="1.2" transform="rotate(0 900.0 182.0)"/>
+</g>
+<g data-f="1">
+<text x="940.0" y="210.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start" font-style="italic">shown closed, not rolled</text>
+<text x="940.0" y="226.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start" font-style="italic">flat top rolls 2-3 times</text>
+<text x="1000.0" y="292.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start" font-style="italic">side panels fold out</text>
+<text x="1000.0" y="308.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start" font-style="italic">gradually to the top</text>
+</g>
+<g data-f="9" data-note="Women's Lightning Ascent 22, carried crampons out: the side panels are sized for it.">
+<path d="M900.0,308.0 C961.9,308.0 981.4,337.0 981.4,404.8 L974.1,637.1 C970.0,724.2 965.1,786.2 940.7,792.0 L859.3,792.0 C834.9,786.2 830.0,724.2 825.9,637.1 L818.6,404.8 C818.6,337.0 838.1,308.0 900.0,308.0 Z" fill="#FFFFFF" fill-opacity="0.07" stroke="#C9CDD3" stroke-width="2.4" stroke-dasharray="9 5"/>
+<path d="M900.0,315.0 C956.5,315.0 974.4,343.2 974.4,409.0 L967.7,634.6 C964.0,719.2 959.5,779.4 937.2,785.0 L862.8,785.0 C840.5,779.4 836.0,719.2 832.3,634.6 L825.6,409.0 C825.6,343.2 843.5,315.0 900.0,315.0 Z" fill="none" stroke="#C9CDD3" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.8"/>
+<circle cx="830.6" cy="366.1" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="969.4" cy="366.1" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="830.9" cy="414.5" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="969.1" cy="414.5" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="832.4" cy="462.9" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="967.6" cy="462.9" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="834.0" cy="511.3" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="966.0" cy="511.3" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="835.5" cy="559.7" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="964.5" cy="559.7" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="837.0" cy="608.1" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="963.0" cy="608.1" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="840.4" cy="656.5" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="959.6" cy="656.5" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="840.4" cy="704.9" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="959.6" cy="704.9" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="840.4" cy="753.3" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<circle cx="959.6" cy="753.3" r="2.2" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<ellipse cx="900" cy="466.4" rx="34" ry="44" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
+<rect x="872" y="446.4" width="56" height="40" rx="4" fill="none" stroke="#C9CDD3" stroke-width="2" stroke-dasharray="5 3"/>
+<path d="M872,446.4 L879,436.4 L886,446.4 L893,436.4 L900,446.4 L907,436.4 L914,446.4 L921,436.4 L928,446.4" fill="none" stroke="#C9CDD3" stroke-width="1.8"/>
+<path d="M872,486.4 L879,496.4 L886,486.4 L893,496.4 L900,486.4 L907,496.4 L914,486.4 L921,496.4 L928,486.4" fill="none" stroke="#C9CDD3" stroke-width="1.8"/>
+<text x="900.0" y="771.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#E6E2DC" text-anchor="middle" font-style="italic">crampons out</text>
+</g>
+<g data-f="2" data-layer="webbing" data-note="Edge-on: the front top-strap loops, with the axe shaft loops (19) beside them.">
+<rect x="808" y="379.5" width="5" height="16.5" rx="1.5" fill="#262626" stroke="#000" stroke-width="0.8"/>
+</g>
+<g data-f="8" data-layer="webbing">
+<line x1="812" y1="418" x2="988" y2="418" stroke="#7A7E84" stroke-width="15"/>
+<line x1="812" y1="418" x2="988" y2="418" stroke="#2B2B2B" stroke-width="12"/>
+</g>
+<g data-f="8" data-layer="webbing" data-note="Flush daisy chain: the strap's G-hook clips into it, and its last loop doubles as an anchor for shock cords holding trekking poles (7), an umbrella or other gear.">
+<line x1="813" y1="418" x2="879" y2="418" stroke="#6A6E74" stroke-width="15"/>
+<line x1="813" y1="418" x2="879" y2="418" stroke="#1A1A1A" stroke-width="12"/>
+</g>
+<g data-f="8" data-layer="seams">
+<line x1="816" y1="412" x2="816" y2="424" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="836" y1="412" x2="836" y2="424" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="856" y1="412" x2="856" y2="424" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="876" y1="412" x2="876" y2="424" stroke="#9A9A9A" stroke-width="2.4"/>
+</g>
+<g data-f="8" data-layer="webbing">
+<rect x="952" y="412" width="36.0" height="12" rx="2" fill="#262626" stroke="#000" stroke-width="0.8"/>
+</g>
+<g data-f="8" data-layer="hardware">
+<g transform="rotate(0 846.0 418.0)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M843.8,409.9 L853.6,409.9 L853.6,426.1 L838.4,426.1 M847.4,409.9 L847.4,426.1" stroke="#6E737A" stroke-width="4.5"/><path d="M843.8,409.9 L853.6,409.9 L853.6,426.1 L838.4,426.1 M847.4,409.9 L847.4,426.1" stroke="#C9CCD1" stroke-width="2.9"/><path d="M838.4,426.1 L838.4,409.9 L840.5,409.9" stroke="#6E737A" stroke-width="4.5"/><path d="M838.4,426.1 L838.4,409.9 L840.5,409.9" stroke="#C9CCD1" stroke-width="2.9"/></g>
+</g>
+<g data-f="8" data-layer="webbing">
+<rect x="847.5" y="413" width="102.5" height="10" rx="2" fill="#111"/>
+<path d="M945,423 Q938,442 920,454" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g data-f="8" data-layer="hardware">
+<g transform="rotate(0 950.0 418.0)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M952.2,409.9 L942.4,409.9 L942.4,426.1 L957.6,426.1 M948.6,409.9 L948.6,426.1" stroke="#111" stroke-width="4.5"/><path d="M952.2,409.9 L942.4,409.9 L942.4,426.1 L957.6,426.1 M948.6,409.9 L948.6,426.1" stroke="#80848A" stroke-width="2.9"/><path d="M957.6,426.1 L957.6,409.9 L955.5,409.9" stroke="#111" stroke-width="4.5"/><path d="M957.6,426.1 L957.6,409.9 L955.5,409.9" stroke="#80848A" stroke-width="2.9"/></g>
+</g>
+<g data-f="8" data-layer="webbing" data-note="The lower base carries on through the front corner seam as the belly band (20).">
+<line x1="812" y1="682" x2="988" y2="682" stroke="#7A7E84" stroke-width="15"/>
+<line x1="812" y1="682" x2="988" y2="682" stroke="#2B2B2B" stroke-width="12"/>
+</g>
+<g data-f="8" data-layer="webbing" data-note="Flush daisy chain: the strap's G-hook clips into it, and its last loop doubles as an anchor for shock cords holding trekking poles (7), an umbrella or other gear.">
+<line x1="813" y1="682" x2="879" y2="682" stroke="#6A6E74" stroke-width="15"/>
+<line x1="813" y1="682" x2="879" y2="682" stroke="#1A1A1A" stroke-width="12"/>
+</g>
+<g data-f="8" data-layer="seams">
+<line x1="816" y1="676" x2="816" y2="688" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="836" y1="676" x2="836" y2="688" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="856" y1="676" x2="856" y2="688" stroke="#9A9A9A" stroke-width="2.4"/>
+<line x1="876" y1="676" x2="876" y2="688" stroke="#9A9A9A" stroke-width="2.4"/>
+</g>
+<g data-f="8" data-layer="webbing">
+<rect x="952" y="676" width="36.0" height="12" rx="2" fill="#262626" stroke="#000" stroke-width="0.8"/>
+</g>
+<g data-f="8" data-layer="hardware">
+<g transform="rotate(0 846.0 682.0)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M843.8,673.9 L853.6,673.9 L853.6,690.1 L838.4,690.1 M847.4,673.9 L847.4,690.1" stroke="#6E737A" stroke-width="4.5"/><path d="M843.8,673.9 L853.6,673.9 L853.6,690.1 L838.4,690.1 M847.4,673.9 L847.4,690.1" stroke="#C9CCD1" stroke-width="2.9"/><path d="M838.4,690.1 L838.4,673.9 L840.5,673.9" stroke="#6E737A" stroke-width="4.5"/><path d="M838.4,690.1 L838.4,673.9 L840.5,673.9" stroke="#C9CCD1" stroke-width="2.9"/></g>
+</g>
+<g data-f="8" data-layer="webbing">
+<rect x="847.5" y="677" width="102.5" height="10" rx="2" fill="#111"/>
+<path d="M945,687 Q938,706 920,718" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g data-f="8" data-layer="hardware">
+<g transform="rotate(0 950.0 682.0)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M952.2,673.9 L942.4,673.9 L942.4,690.1 L957.6,690.1 M948.6,673.9 L948.6,690.1" stroke="#111" stroke-width="4.5"/><path d="M952.2,673.9 L942.4,673.9 L942.4,690.1 L957.6,690.1 M948.6,673.9 L948.6,690.1" stroke="#80848A" stroke-width="2.9"/><path d="M957.6,690.1 L957.6,673.9 L955.5,673.9" stroke="#111" stroke-width="4.5"/><path d="M957.6,690.1 L957.6,673.9 L955.5,673.9" stroke="#80848A" stroke-width="2.9"/></g>
+</g>
+<g data-f="12">
+<path d="M988,444 C1028,402 1106,392 1134,462 C1156,522 1152,616 1136,686" fill="none" stroke="#141414" stroke-width="18" stroke-linecap="round"/>
+<path d="M988,444 C1028,402 1106,392 1134,462 C1156,522 1152,616 1136,686" fill="none" stroke="url(#chili)" stroke-width="14" stroke-linecap="round"/>
+</g>
+<g data-f="11" data-layer="webbing" data-note="The same piece of webbing as the shoulder strap's daisy chain (12), carried on up off the strap.">
+<line x1="1065" y1="411" x2="987" y2="374.0" stroke="#262626" stroke-width="7"/>
+<line x1="1010" y1="380.0" x2="1022" y2="400.0" stroke="#262626" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g data-f="11" data-layer="hardware">
+<rect x="1005.0" y="384.5" width="10" height="16" rx="3.5" fill="#80848A" stroke="#111" stroke-width="1.2" transform="rotate(0 1010.0 392.5)"/>
+</g>
+<g data-f="13" data-layer="webbing">
+<path d="M988,357.0 C1000,355.0 1000,383.0 988,381.0" fill="none" stroke="#262626" stroke-width="9"/>
+</g>
+<g data-f="14">
+<path d="M984,768 C1028,769 1064,775 1082,779 Q1116,813 1082,846 C1064,850 1028,856 984,856 Z" fill="url(#chili)" stroke="#1C1D20" stroke-width="2"/>
+</g>
+<g data-f="14" data-layer="hardware">
+<g transform="rotate(6 1080.0 815.0)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1082.9,796.9 L1069.9,796.9 L1069.9,833.1 L1090.1,833.1 M1078.1,796.9 L1078.1,833.1" stroke="#6E737A" stroke-width="5.4"/><path d="M1082.9,796.9 L1069.9,796.9 L1069.9,833.1 L1090.1,833.1 M1078.1,796.9 L1078.1,833.1" stroke="#C9CCD1" stroke-width="3.8"/></g>
+</g>
+<g data-f="14" data-layer="webbing">
+<path d="M996,812 C1038,812 1108,815 1140,826" fill="none" stroke="#6A6E74" stroke-width="32" stroke-linecap="butt"/>
+<path d="M996,812 C1038,812 1108,815 1140,826" fill="none" stroke="#1A1A1A" stroke-width="29" stroke-linecap="butt"/>
+</g>
+<g data-f="14" data-layer="seams">
+<path d="M996,799 L1028,799 L1028,825 L996,825 Z M996,799 L1028,825 M1028,799 L996,825" fill="none" stroke="#9A9A9A" stroke-width="1.4"/>
+</g>
+<g data-f="14" data-layer="hardware">
+<g transform="rotate(6 1080.0 815.0)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1090.1,833.1 L1090.1,796.9 L1087.4,796.9" stroke="#6E737A" stroke-width="5.4"/><path d="M1090.1,833.1 L1090.1,796.9 L1087.4,796.9" stroke="#C9CCD1" stroke-width="3.8"/></g>
+<rect x="1137.0" y="814.0" width="22" height="30" rx="3.5" fill="#80848A" stroke="#111" stroke-width="1.2" transform="rotate(12 1148.0 829.0)"/>
+</g>
+<g data-f="14" data-note="Bottle sleeve, carried on the wing.">
+<rect x="1018" y="806" width="40" height="66" rx="9" fill="none" stroke="#8A8F98" stroke-width="2" stroke-dasharray="6 4"/>
+</g>
+<g data-f="12" data-layer="webbing">
+<path d="M1136,690 L990,868" stroke="#6A6E74" stroke-width="10" fill="none"/>
+<path d="M1136,690 L990,868" stroke="#1A1A1A" stroke-width="7" fill="none"/>
+</g>
+<g data-f="12">
+<path d="M986,856 L1006,863 L1006,872 L986,874 Z" fill="#3A3D42" stroke="#1C1D20" stroke-width="1.5"/>
+</g>
+<g data-f="12" data-layer="webbing">
+<line x1="1141.0" y1="702.0" x2="1122.2" y2="725.4" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g data-f="12" data-layer="hardware">
+<rect x="1125.0" y="693.0" width="16" height="10" rx="3.5" fill="#80848A" stroke="#111" stroke-width="1.2" transform="rotate(39 1133.0 698.0)"/>
+</g>
+<g data-f="17">
+<path d="M1349,352 L1261,176 L1679,176 L1591,352 L1591,862 Q1591,880 1573,880 L1367,880 Q1349,880 1349,862 Z" fill="#4A4D53" stroke="#1C1D20" stroke-width="2.5"/>
+</g>
+<g data-f="18">
+<path d="M1349,836 L1591,836 L1591,862 Q1591,880 1573,880 L1367,880 Q1349,880 1349,862 Z" fill="#96402F" stroke="#1C1D20" stroke-width="2.5"/>
+</g>
+<g data-f="18" data-layer="seams">
+<line x1="1349" y1="836" x2="1591" y2="836" stroke="#1d1a19" stroke-width="1.5" stroke-dasharray="4 3"/>
+</g>
+<g data-f="6" data-note="The lip: ~2 in of front below the bottom of the U holds the contents in.">
+<path class="zone" d="M1352,792 L1588,792 L1588,836 L1352,836 Z"/>
+</g>
+<g data-f="1">
+<path d="M1349,352 L1261,176 L1349,176 Z" fill="#1C1D20" opacity="0.28"/>
+<line x1="1349" y1="352" x2="1349" y2="176" stroke="#1C1D20" stroke-width="1.6"/>
+<path d="M1591,352 L1679,176 L1591,176 Z" fill="#1C1D20" opacity="0.28"/>
+<line x1="1591" y1="352" x2="1591" y2="176" stroke="#1C1D20" stroke-width="1.6"/>
+<rect x="1261" y="176" width="418" height="11" fill="#1C1D20" opacity="0.7"/>
+<g data-layer="webbing">
+<path d="M1261,182 L1247,182" fill="none" stroke="#262626" stroke-width="10" stroke-linecap="butt"/>
+</g>
+<g data-layer="hardware">
+<rect x="1225.0" y="174.5" width="22" height="15" rx="3.5" fill="#80848A" stroke="#111" stroke-width="1.2" transform="rotate(0 1236.0 182.0)"/>
+</g>
+<g data-layer="webbing">
+<path d="M1679,182 L1693,182" fill="none" stroke="#262626" stroke-width="10" stroke-linecap="butt"/>
+</g>
+<g data-layer="hardware">
+<rect x="1693.0" y="174.5" width="22" height="15" rx="3.5" fill="#80848A" stroke="#111" stroke-width="1.2" transform="rotate(0 1704.0 182.0)"/>
+</g>
+</g>
+<g data-layer="seams" data-note="Band seam: the front top-strap loops (2) and axe shaft loops (19) stand up out of it.">
+<line x1="1349" y1="396" x2="1591" y2="396" stroke="#A4A8AE" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+</g>
+<g data-f="4" data-layer="seams" data-note="Hinge seam: the door hinges here, below the roll-top.">
+<line x1="1371" y1="456.5" x2="1569" y2="456.5" stroke="#E4E7EB" stroke-width="2" stroke-dasharray="3 5"/>
+</g>
+<g data-f="3" data-layer="hardware">
+<path d="M1371.0,456.5 L1371.0,693.0 L1371.1,698.2 L1371.5,703.3 L1372.2,708.5 L1373.2,713.6 L1374.4,718.6 L1375.8,723.6 L1377.6,728.5 L1379.6,733.3 L1381.8,737.9 L1384.3,742.5 L1387.0,746.9 L1389.9,751.2 L1393.1,755.3 L1396.4,759.2 L1400.0,763.0 L1403.8,766.6 L1407.7,769.9 L1411.8,773.1 L1416.1,776.0 L1420.5,778.7 L1425.1,781.2 L1429.7,783.4 L1434.5,785.4 L1439.4,787.2 L1444.4,788.6 L1449.4,789.8 L1454.5,790.8 L1459.7,791.5 L1464.8,791.9 L1470.0,792.0 L1475.2,791.9 L1480.3,791.5 L1485.5,790.8 L1490.6,789.8 L1495.6,788.6 L1500.6,787.2 L1505.5,785.4 L1510.3,783.4 L1514.9,781.2 L1519.5,778.7 L1523.9,776.0 L1528.2,773.1 L1532.3,769.9 L1536.2,766.6 L1540.0,763.0 L1543.6,759.2 L1546.9,755.3 L1550.1,751.2 L1553.0,746.9 L1555.7,742.5 L1558.2,737.9 L1560.4,733.3 L1562.4,728.5 L1564.2,723.6 L1565.6,718.6 L1566.8,713.6 L1567.8,708.5 L1568.5,703.3 L1568.9,698.2 L1569.0,693.0 L1569.0,456.5" fill="none" stroke="#151515" stroke-width="8"/>
+<path d="M1371.0,456.5 L1371.0,693.0 L1371.1,698.2 L1371.5,703.3 L1372.2,708.5 L1373.2,713.6 L1374.4,718.6 L1375.8,723.6 L1377.6,728.5 L1379.6,733.3 L1381.8,737.9 L1384.3,742.5 L1387.0,746.9 L1389.9,751.2 L1393.1,755.3 L1396.4,759.2 L1400.0,763.0 L1403.8,766.6 L1407.7,769.9 L1411.8,773.1 L1416.1,776.0 L1420.5,778.7 L1425.1,781.2 L1429.7,783.4 L1434.5,785.4 L1439.4,787.2 L1444.4,788.6 L1449.4,789.8 L1454.5,790.8 L1459.7,791.5 L1464.8,791.9 L1470.0,792.0 L1475.2,791.9 L1480.3,791.5 L1485.5,790.8 L1490.6,789.8 L1495.6,788.6 L1500.6,787.2 L1505.5,785.4 L1510.3,783.4 L1514.9,781.2 L1519.5,778.7 L1523.9,776.0 L1528.2,773.1 L1532.3,769.9 L1536.2,766.6 L1540.0,763.0 L1543.6,759.2 L1546.9,755.3 L1550.1,751.2 L1553.0,746.9 L1555.7,742.5 L1558.2,737.9 L1560.4,733.3 L1562.4,728.5 L1564.2,723.6 L1565.6,718.6 L1566.8,713.6 L1567.8,708.5 L1568.5,703.3 L1568.9,698.2 L1569.0,693.0 L1569.0,456.5" fill="none" stroke="#5A5A5A" stroke-width="8" stroke-dasharray="2 3"/>
+</g>
+<g data-f="5">
+<path d="M1351.8,456.5 L1351.8,693.0 L1351.9,699.6 L1352.4,706.2 L1353.2,712.8 L1354.3,719.3 L1355.8,725.7 L1357.5,732.1 L1359.6,738.3 L1362.0,744.5 L1364.6,750.4 L1367.6,756.2 L1370.8,761.9 L1374.3,767.4 L1378.1,772.6 L1382.1,777.6 L1386.4,782.4 L1390.9,787.0 L1395.6,791.3 L1400.5,795.3 L1405.6,799.1 L1410.9,802.6 L1416.3,805.7 L1421.9,808.6 L1427.6,811.1 L1433.5,813.3 L1439.4,815.2 L1445.4,816.7 L1451.5,817.9 L1457.6,818.8 L1463.8,819.3 L1470.0,819.5 L1476.2,819.3 L1482.4,818.8 L1488.5,817.9 L1494.6,816.7 L1500.6,815.2 L1506.5,813.3 L1512.4,811.1 L1518.1,808.6 L1523.7,805.7 L1529.1,802.6 L1534.4,799.1 L1539.5,795.3 L1544.4,791.3 L1549.1,787.0 L1553.6,782.4 L1557.9,777.6 L1561.9,772.6 L1565.7,767.4 L1569.2,761.9 L1572.4,756.2 L1575.4,750.4 L1578.0,744.5 L1580.4,738.3 L1582.5,732.1 L1584.2,725.7 L1585.7,719.3 L1586.8,712.8 L1587.6,706.2 L1588.1,699.6 L1588.2,693.0 L1588.2,456.5 L1565.0,456.5 L1565.0,693.0 L1564.9,698.4 L1564.5,703.8 L1563.8,709.2 L1562.9,714.5 L1561.8,719.7 L1560.4,724.9 L1558.7,730.0 L1556.8,735.0 L1554.6,739.9 L1552.3,744.6 L1549.7,749.2 L1546.9,753.7 L1543.8,758.0 L1540.6,762.1 L1537.2,766.0 L1533.6,769.7 L1529.8,773.2 L1525.8,776.5 L1521.7,779.6 L1517.5,782.4 L1513.1,785.0 L1508.6,787.3 L1504.0,789.4 L1499.4,791.2 L1494.6,792.7 L1489.8,794.0 L1484.9,795.0 L1479.9,795.7 L1475.0,796.1 L1470.0,796.2 L1465.0,796.1 L1460.1,795.7 L1455.1,795.0 L1450.2,794.0 L1445.4,792.7 L1440.6,791.2 L1436.0,789.4 L1431.4,787.3 L1426.9,785.0 L1422.5,782.4 L1418.3,779.6 L1414.2,776.5 L1410.2,773.2 L1406.4,769.7 L1402.8,766.0 L1399.4,762.1 L1396.2,758.0 L1393.1,753.7 L1390.3,749.2 L1387.7,744.6 L1385.4,739.9 L1383.2,735.0 L1381.3,730.0 L1379.6,724.9 L1378.2,719.7 L1377.1,714.5 L1376.2,709.2 L1375.5,703.8 L1375.1,698.4 L1375.0,693.0 L1375.0,456.5 Z" fill="#2F3135" fill-opacity="0.55"/>
+<path d="M1351.8,456.5 L1351.8,693.0 L1351.9,699.6 L1352.4,706.2 L1353.2,712.8 L1354.3,719.3 L1355.8,725.7 L1357.5,732.1 L1359.6,738.3 L1362.0,744.5 L1364.6,750.4 L1367.6,756.2 L1370.8,761.9 L1374.3,767.4 L1378.1,772.6 L1382.1,777.6 L1386.4,782.4 L1390.9,787.0 L1395.6,791.3 L1400.5,795.3 L1405.6,799.1 L1410.9,802.6 L1416.3,805.7 L1421.9,808.6 L1427.6,811.1 L1433.5,813.3 L1439.4,815.2 L1445.4,816.7 L1451.5,817.9 L1457.6,818.8 L1463.8,819.3 L1470.0,819.5 L1476.2,819.3 L1482.4,818.8 L1488.5,817.9 L1494.6,816.7 L1500.6,815.2 L1506.5,813.3 L1512.4,811.1 L1518.1,808.6 L1523.7,805.7 L1529.1,802.6 L1534.4,799.1 L1539.5,795.3 L1544.4,791.3 L1549.1,787.0 L1553.6,782.4 L1557.9,777.6 L1561.9,772.6 L1565.7,767.4 L1569.2,761.9 L1572.4,756.2 L1575.4,750.4 L1578.0,744.5 L1580.4,738.3 L1582.5,732.1 L1584.2,725.7 L1585.7,719.3 L1586.8,712.8 L1587.6,706.2 L1588.1,699.6 L1588.2,693.0 L1588.2,456.5" fill="none" stroke="#2F3135" stroke-width="1.6" stroke-dasharray="5 3"/>
+</g>
+<g data-f="5" data-layer="seams">
+<line x1="1369" y1="462.5" x2="1354" y2="462.5" stroke="#9A9A9A" stroke-width="3"/>
+<line x1="1571" y1="462.5" x2="1586" y2="462.5" stroke="#9A9A9A" stroke-width="3"/>
+</g>
+<g data-f="5" data-layer="hardware" data-note="Disc magnets, one in the flap's hem and one on the front.">
+<circle cx="1470" cy="810.5" r="5.5" fill="#2E2E2E" stroke="#B9BDC3" stroke-width="1.6"/>
+</g>
+<g data-f="4" data-layer="hardware" data-note="The zip's top ends, just below shoulder-strap height.">
+<rect x="1365" y="452.5" width="12" height="8" fill="#151515"/>
+<rect x="1563" y="452.5" width="12" height="8" fill="#151515"/>
+</g>
+<g data-f="3" data-layer="hardware" data-note="Two locking sliders, head to head, with glove-friendly pulls.">
+<rect x="1422.7" y="776.4" width="14" height="14" rx="2" fill="#2E2E2E" stroke="#000" stroke-width="1" transform="rotate(24 1429.7 783.4)"/>
+<g transform="rotate(5 1429.7 788.4)"><rect x="1424.2" y="787.4" width="11" height="30" rx="4" fill="#2E2E2E" stroke="#000" stroke-width="1"/><rect x="1427.7" y="805.4" width="4" height="8" rx="2" fill="#6A6A6A"/></g>
+<rect x="1407.6" y="768.1" width="14" height="14" rx="2" fill="#2E2E2E" stroke="#000" stroke-width="1" transform="rotate(34 1414.6 775.1)"/>
+<g transform="rotate(5 1414.6 780.1)"><rect x="1409.1" y="779.1" width="11" height="30" rx="4" fill="#2E2E2E" stroke="#000" stroke-width="1"/><rect x="1412.6" y="797.1" width="4" height="8" rx="2" fill="#6A6A6A"/></g>
+</g>
+<g data-f="16">
+<rect x="1398.5" y="458.5" width="143.0" height="86.0" rx="4" fill="#E4E7EB" fill-opacity="0.10" stroke="#141414" stroke-width="5" stroke-opacity="0.35"/>
+<rect x="1398.5" y="458.5" width="143.0" height="86.0" rx="4" fill="none" stroke="#E4E7EB" stroke-width="2.2" stroke-dasharray="6 4"/>
+</g>
+<g data-f="16" data-layer="hardware">
+<line x1="1404.0" y1="473.0" x2="1536.0" y2="473.0" stroke="#E4E7EB" stroke-width="3.5" stroke-dasharray="2 2"/>
+<rect x="1525.5" y="468.0" width="9" height="10" rx="1.5" fill="#E4E7EB"/>
+</g>
+<g data-f="20" data-layer="webbing" data-note="The lower snowshoe-strap bases (8), carried on through the front corner seams and across the inside of the front.">
+<rect x="1349" y="675" width="242" height="14" fill="#E4E7EB" fill-opacity="0.10" stroke="#141414" stroke-width="5" stroke-opacity="0.35"/>
+<rect x="1349" y="675" width="242" height="14" fill="none" stroke="#E4E7EB" stroke-width="2.2" stroke-dasharray="6 4"/>
+</g>
+<g data-f="2" data-layer="webbing">
+<rect x="1364" y="379" width="14" height="17" rx="1" fill="#262626" stroke="#000" stroke-width="0.8"/>
+<rect x="1363" y="394" width="16" height="4" fill="#141414"/>
+<rect x="1562" y="379" width="14" height="17" rx="1" fill="#262626" stroke="#000" stroke-width="0.8"/>
+<rect x="1561" y="394" width="16" height="4" fill="#141414"/>
+</g>
+<g data-f="7" data-note="Pole holders: shock-cord loops with mini-combo-hooks, clipped to the snowshoe straps' daisy chains (8).">
+<line x1="1603" y1="796" x2="1603" y2="160" stroke="#8A8F98" stroke-width="3" stroke-dasharray="9 6"/>
+<ellipse cx="1603" cy="772" rx="15" ry="5" fill="none" stroke="#8A8F98" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="1597" y="150" width="12" height="54" rx="5" fill="none" stroke="#8A8F98" stroke-width="2" stroke-dasharray="4 3"/>
+<ellipse cx="1601" cy="433" rx="11" ry="6" fill="none" stroke="#8A8F98" stroke-width="2" stroke-dasharray="3 2"/>
+<ellipse cx="1601" cy="697" rx="11" ry="6" fill="none" stroke="#8A8F98" stroke-width="2" stroke-dasharray="3 2"/>
+<text x="1617.0" y="138.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8A8F98" text-anchor="start" font-style="italic">pole</text>
+<text x="1617.0" y="154.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8A8F98" text-anchor="start" font-style="italic">(carried)</text>
+</g>
+<g data-f="19" data-layer="webbing" data-note="Axe loop, its ends sewn into the Cordura.">
+<path d="M1452,836 L1452,856 Q1452,874 1470,874 Q1488,874 1488,856 L1488,836" fill="none" stroke="#000" stroke-width="16"/>
+<path d="M1452,836 L1452,856 Q1452,874 1470,874 Q1488,874 1488,856 L1488,836" fill="none" stroke="#262626" stroke-width="13"/>
+</g>
+<g data-f="19" data-layer="webbing" data-note="Axe shaft loops, standing up out of the band seam.">
+<rect x="1452" y="379" width="14" height="17" rx="1" fill="#262626" stroke="#000" stroke-width="0.8"/>
+<rect x="1451" y="394" width="16" height="4" fill="#141414"/>
+<rect x="1474" y="379" width="14" height="17" rx="1" fill="#262626" stroke="#000" stroke-width="0.8"/>
+<rect x="1473" y="394" width="16" height="4" fill="#141414"/>
+</g>
+<g data-f="19" data-note="Ice axe, carried head down.">
+<path d="M1460,841 L1462,249 L1464,235 L1472,211 L1477,235 L1478,249 L1480,841 Z" fill="#FFFFFF" fill-opacity="0.10" stroke="#D4D8DD" stroke-width="2" stroke-dasharray="7 4"/>
+<line x1="1462" y1="249" x2="1478" y2="249" stroke="#D4D8DD" stroke-width="1.5" stroke-dasharray="3 2"/>
+</g>
+<g data-f="19" data-note="Ice axe, carried head down.">
+<path d="M1457,840 L1457,842 L1412,841 L1386,838 L1382,836 L1378,831 L1374,835 L1370,829 L1366,833 L1362,826 L1358,830 L1354,823 L1342,818 C1358,838 1408,858 1457,860 L1483,860 L1574,849 L1574,838 L1483,843 L1483,840 Z" fill="#FFFFFF" fill-opacity="0.12" stroke="#D4D8DD" stroke-width="2" stroke-dasharray="6 3"/>
+<circle cx="1470" cy="851" r="4" fill="none" stroke="#D4D8DD" stroke-width="1.6"/>
+</g>
+<g data-f="19" data-layer="webbing" data-note="Shock-cord loop across the shaft, larks-headed onto one shaft loop.">
+<path d="M1459,385 C1443,383 1452,369 1466,370 L1476,371 C1487,372 1487,378 1483,385" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+<path d="M1459,385 C1443,383 1452,369 1466,370 L1476,371 C1487,372 1487,378 1483,385" fill="none" stroke="#A9ADB3" stroke-width="3" stroke-linecap="round"/>
+<path d="M1453,383 L1465,383 L1465,387 L1453,387 Z" fill="#A9ADB3" stroke="#111" stroke-width="1"/>
+</g>
+<g data-f="19" data-layer="hardware" data-note="Mini-combo-hook, round the other shaft loop.">
+<path d="M1484,382 L1477,382 Q1473,385 1477,388 L1484,388" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g data-f="19">
+<text x="1486.0" y="640.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#E6E2DC" text-anchor="start" font-style="italic">axe (carried)</text>
+</g>
+<g data-f="19" data-note="Ice axe, carried head down, edge-on.">
+<line x1="803" y1="846" x2="803" y2="213" stroke="#8A8F98" stroke-width="5" stroke-dasharray="10 6"/>
+<rect x="796" y="842" width="13" height="20" rx="2" fill="none" stroke="#8A8F98" stroke-width="2" stroke-dasharray="4 3"/>
+</g>
+<g data-layer="dims">
+<line x1="1349.0" y1="876.0" x2="1349.0" y2="906.0" stroke="#1F2328" stroke-width="0.8"/>
+<line x1="1591.0" y1="876.0" x2="1591.0" y2="906.0" stroke="#1F2328" stroke-width="0.8"/>
+<line x1="1349.0" y1="902.0" x2="1591.0" y2="902.0" stroke="#1F2328" stroke-width="1.2"/>
+<path d="M1349.0,902.0 L1358.0,898.5 L1358.0,905.5 Z" fill="#1F2328"/>
+<path d="M1591.0,902.0 L1582.0,905.5 L1582.0,898.5 Z" fill="#1F2328"/>
+<text x="1470.0" y="920.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2328" text-anchor="middle">11 in wide</text>
+<line x1="1261.0" y1="154.0" x2="1261.0" y2="180.0" stroke="#1F2328" stroke-width="0.8"/>
+<line x1="1679.0" y1="154.0" x2="1679.0" y2="180.0" stroke="#1F2328" stroke-width="0.8"/>
+<line x1="1261.0" y1="158.0" x2="1679.0" y2="158.0" stroke="#1F2328" stroke-width="1.2"/>
+<path d="M1261.0,158.0 L1270.0,154.5 L1270.0,161.5 Z" fill="#1F2328"/>
+<path d="M1679.0,158.0 L1670.0,161.5 L1670.0,154.5 Z" fill="#1F2328"/>
+<text x="1470.0" y="150.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2328" text-anchor="middle">19 in flat top</text>
+<line x1="1371.0" y1="572.0" x2="1569.0" y2="572.0" stroke="#F3E7DD" stroke-width="1.2"/>
+<path d="M1371.0,572.0 L1380.0,568.5 L1380.0,575.5 Z" fill="#F3E7DD"/>
+<path d="M1569.0,572.0 L1560.0,575.5 L1560.0,568.5 Z" fill="#F3E7DD"/>
+<text x="1470.0" y="564.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#F3E7DD" text-anchor="middle">zip U 9 in wide</text>
+<line x1="1327" y1="880" x2="1327" y2="352" stroke="#1F2328" stroke-width="1.2"/>
+<line x1="1323" y1="880.0" x2="1349" y2="880.0" stroke="#1F2328" stroke-width="0.8"/>
+<text x="1320.0" y="884.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1F2328" text-anchor="end">0</text>
+<line x1="1323" y1="836.0" x2="1349" y2="836.0" stroke="#1F2328" stroke-width="0.8"/>
+<text x="1320.0" y="840.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1F2328" text-anchor="end">2</text>
+<line x1="1323" y1="792.0" x2="1349" y2="792.0" stroke="#1F2328" stroke-width="0.8"/>
+<text x="1320.0" y="796.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1F2328" text-anchor="end">4</text>
+<line x1="1323" y1="456.5" x2="1349" y2="456.5" stroke="#1F2328" stroke-width="0.8"/>
+<text x="1320.0" y="460.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1F2328" text-anchor="end">19 1/4</text>
+<line x1="1323" y1="396.0" x2="1349" y2="396.0" stroke="#1F2328" stroke-width="0.8"/>
+<text x="1320.0" y="400.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1F2328" text-anchor="end">22</text>
+<line x1="1323" y1="352.0" x2="1349" y2="352.0" stroke="#1F2328" stroke-width="0.8"/>
+<text x="1320.0" y="356.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1F2328" text-anchor="end">24</text>
+<text x="1320.0" y="898.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="end">in</text>
+<line x1="812.0" y1="876.0" x2="812.0" y2="906.0" stroke="#1F2328" stroke-width="0.8"/>
+<line x1="988.0" y1="876.0" x2="988.0" y2="906.0" stroke="#1F2328" stroke-width="0.8"/>
+<line x1="812.0" y1="902.0" x2="988.0" y2="902.0" stroke="#1F2328" stroke-width="1.2"/>
+<path d="M812.0,902.0 L821.0,898.5 L821.0,905.5 Z" fill="#1F2328"/>
+<path d="M988.0,902.0 L979.0,905.5 L979.0,898.5 Z" fill="#1F2328"/>
+<text x="900.0" y="920.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2328" text-anchor="middle">8 in deep</text>
+<line x1="984.0" y1="880.0" x2="1200.0" y2="880.0" stroke="#1F2328" stroke-width="0.8"/>
+<line x1="984.0" y1="352.0" x2="1200.0" y2="352.0" stroke="#1F2328" stroke-width="0.8"/>
+<line x1="1196.0" y1="880.0" x2="1196.0" y2="352.0" stroke="#1F2328" stroke-width="1.2"/>
+<path d="M1196.0,352.0 L1199.5,361.0 L1192.5,361.0 Z" fill="#1F2328"/>
+<path d="M1196.0,880.0 L1192.5,871.0 L1199.5,871.0 Z" fill="#1F2328"/>
+<text x="1187.0" y="616.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2328" text-anchor="middle" transform="rotate(-90 1187.0 616.0)" dy="0">24 in  full body</text>
+<line x1="1196.0" y1="352.0" x2="1196.0" y2="176.0" stroke="#1F2328" stroke-width="1.2"/>
+<path d="M1196.0,176.0 L1199.5,185.0 L1192.5,185.0 Z" fill="#1F2328"/>
+<path d="M1196.0,352.0 L1192.5,343.0 L1199.5,343.0 Z" fill="#1F2328"/>
+<text x="1187.0" y="264.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2328" text-anchor="middle" transform="rotate(-90 1187.0 264.0)" dy="0">8 in  folds, rolls</text>
+<line x1="904" y1="176" x2="1200" y2="176" stroke="#1F2328" stroke-width="0.8"/>
+<text x="1190.0" y="193.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2328" text-anchor="end">32 in overall</text>
+<text x="906.0" y="706.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#F3E7DD" text-anchor="middle" font-style="italic">strap 9 in</text>
+<text x="906.0" y="406.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#F3E7DD" text-anchor="middle" font-style="italic">strap 21 in</text>
+<line x1="392.0" y1="880.0" x2="473.0" y2="880.0" stroke="#1F2328" stroke-width="0.8"/>
+<line x1="392.0" y1="387.2" x2="473.0" y2="387.2" stroke="#1F2328" stroke-width="0.8"/>
+<line x1="469.0" y1="880.0" x2="469.0" y2="387.2" stroke="#1F2328" stroke-width="1.2"/>
+<path d="M469.0,387.2 L472.5,396.2 L465.5,396.2 Z" fill="#1F2328"/>
+<path d="M469.0,880.0 L465.5,871.0 L472.5,871.0 Z" fill="#1F2328"/>
+<text x="478.0" y="633.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2328" text-anchor="middle" transform="rotate(-90 478.0 633.6)" dy="4">stays ~22 in</text>
+</g>
+<text x="330.0" y="958.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2328" text-anchor="middle">BACK</text>
+<text x="330.0" y="980.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B6F76" text-anchor="middle">harness side</text>
+<text x="900.0" y="958.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2328" text-anchor="middle">RIGHT SIDE</text>
+<text x="900.0" y="980.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B6F76" text-anchor="middle">wearer's right; front of pack at left</text>
+<text x="1470.0" y="958.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2328" text-anchor="middle">FRONT</text>
+<text x="1470.0" y="980.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B6F76" text-anchor="middle">face opposite the shoulder straps</text>
+<g class="callout" data-callout="1">
+<line x1="1750.0" y1="250.0" x2="1709.0" y2="182.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1709.0" cy="182.0" r="3.2" fill="#1F2328"/>
+<circle cx="1750.0" cy="250.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="1750.0" y="255.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">1</text>
+</g>
+<g class="callout" data-callout="4">
+<line x1="1690.0" y1="420.0" x2="1540.0" y2="456.5" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1540.0" cy="456.5" r="3.2" fill="#1F2328"/>
+<circle cx="1690.0" cy="420.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="1690.0" y="425.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">4</text>
+</g>
+<g class="callout" data-callout="3">
+<line x1="1690.0" y1="560.0" x2="1571.0" y2="580.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1571.0" cy="580.0" r="3.2" fill="#1F2328"/>
+<circle cx="1690.0" cy="560.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="1690.0" y="565.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">3</text>
+</g>
+<g class="callout" data-callout="5">
+<line x1="1690.0" y1="676.0" x2="1579.0" y2="640.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1579.0" cy="640.0" r="3.2" fill="#1F2328"/>
+<line x1="1690.0" y1="676.0" x2="1475.0" y2="810.5" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1475.0" cy="810.5" r="3.2" fill="#1F2328"/>
+<circle cx="1690.0" cy="676.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="1690.0" y="681.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">5</text>
+</g>
+<g class="callout" data-callout="6">
+<line x1="1690.0" y1="818.0" x2="1530.0" y2="824.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1530.0" cy="824.0" r="3.2" fill="#1F2328"/>
+<circle cx="1690.0" cy="818.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="1690.0" y="823.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">6</text>
+</g>
+<g class="callout" data-callout="2">
+<line x1="1690.0" y1="340.0" x2="1575.0" y2="387.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1575.0" cy="387.0" r="3.2" fill="#1F2328"/>
+<circle cx="1690.0" cy="340.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="1690.0" y="345.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">2</text>
+</g>
+<g class="callout" data-callout="17">
+<line x1="1250.0" y1="560.0" x2="1410.0" y2="600.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1410.0" cy="600.0" r="3.2" fill="#1F2328"/>
+<circle cx="1250.0" cy="560.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="1250.0" y="565.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">17</text>
+</g>
+<g class="callout" data-callout="16">
+<line x1="1250.0" y1="460.0" x2="1412.5" y2="530.5" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1412.5" cy="530.5" r="3.2" fill="#1F2328"/>
+<circle cx="1250.0" cy="460.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="1250.0" y="465.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">16</text>
+</g>
+<g class="callout" data-callout="7">
+<line x1="1690.0" y1="500.0" x2="1613.0" y2="437.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1613.0" cy="437.0" r="3.2" fill="#1F2328"/>
+<line x1="1690.0" y1="500.0" x2="1613.0" y2="693.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1613.0" cy="693.0" r="3.2" fill="#1F2328"/>
+<circle cx="1690.0" cy="500.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="1690.0" y="505.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">7</text>
+</g>
+<g class="callout" data-callout="18">
+<line x1="1250.0" y1="860.0" x2="1410.0" y2="860.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1410.0" cy="860.0" r="3.2" fill="#1F2328"/>
+<circle cx="1250.0" cy="860.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="1250.0" y="865.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">18</text>
+</g>
+<g class="callout" data-callout="19">
+<line x1="1250.0" y1="380.0" x2="1459.0" y2="390.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1459.0" cy="390.0" r="3.2" fill="#1F2328"/>
+<circle cx="1250.0" cy="380.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="1250.0" y="385.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">19</text>
+</g>
+<g class="callout" data-callout="19">
+<line x1="1690.0" y1="905.0" x2="1484.0" y2="848.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1484.0" cy="848.0" r="3.2" fill="#1F2328"/>
+<circle cx="1690.0" cy="905.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="1690.0" y="910.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">19</text>
+</g>
+<g class="callout" data-callout="3">
+<line x1="1250.0" y1="760.0" x2="1414.6" y2="797.1" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1414.6" cy="797.1" r="3.2" fill="#1F2328"/>
+<circle cx="1250.0" cy="760.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="1250.0" y="765.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">3</text>
+</g>
+<g class="callout" data-callout="20">
+<line x1="1250.0" y1="662.0" x2="1371.0" y2="682.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1371.0" cy="682.0" r="3.2" fill="#1F2328"/>
+<circle cx="1250.0" cy="662.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="1250.0" y="667.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">20</text>
+</g>
+<g class="callout" data-callout="8">
+<line x1="730.0" y1="560.0" x2="846.0" y2="434.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="846.0" cy="434.0" r="3.2" fill="#1F2328"/>
+<line x1="730.0" y1="560.0" x2="846.0" y2="698.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="846.0" cy="698.0" r="3.2" fill="#1F2328"/>
+<circle cx="730.0" cy="560.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="730.0" y="565.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">8</text>
+</g>
+<g class="callout" data-callout="9">
+<line x1="730.0" y1="820.0" x2="836.0" y2="790.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="836.0" cy="790.0" r="3.2" fill="#1F2328"/>
+<circle cx="730.0" cy="820.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="730.0" y="825.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">9</text>
+</g>
+<g class="callout" data-callout="11">
+<line x1="1130.0" y1="350.0" x2="1038.0" y2="392.5" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="1038.0" cy="392.5" r="3.2" fill="#1F2328"/>
+<circle cx="1130.0" cy="350.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="1130.0" y="355.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">11</text>
+</g>
+<g class="callout" data-callout="1">
+<line x1="1130.0" y1="150.0" x2="909.0" y2="182.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="909.0" cy="182.0" r="3.2" fill="#1F2328"/>
+<circle cx="1130.0" cy="150.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="1130.0" y="155.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">1</text>
+</g>
+<g class="callout" data-callout="10">
+<line x1="600.0" y1="300.0" x2="396.0" y2="430.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="396.0" cy="430.0" r="3.2" fill="#1F2328"/>
+<circle cx="600.0" cy="300.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="600.0" y="305.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">10</text>
+</g>
+<g class="callout" data-callout="2">
+<line x1="600.0" y1="220.0" x2="418.0" y2="360.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="418.0" cy="360.0" r="3.2" fill="#1F2328"/>
+<circle cx="600.0" cy="220.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="600.0" y="225.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">2</text>
+</g>
+<g class="callout" data-callout="13">
+<line x1="600.0" y1="430.0" x2="362.0" y2="357.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="362.0" cy="357.0" r="3.2" fill="#1F2328"/>
+<circle cx="600.0" cy="430.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="600.0" y="435.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">13</text>
+</g>
+<g class="callout" data-callout="12">
+<line x1="100.0" y1="563.0" x2="207.2" y2="562.9" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="207.2" cy="562.9" r="3.2" fill="#1F2328"/>
+<circle cx="100.0" cy="563.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="100.0" y="568.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">12</text>
+</g>
+<g class="callout" data-callout="15">
+<line x1="100.0" y1="700.0" x2="300.0" y2="720.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="300.0" cy="720.0" r="3.2" fill="#1F2328"/>
+<circle cx="100.0" cy="700.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="100.0" y="705.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">15</text>
+</g>
+<g class="callout" data-callout="14">
+<line x1="100.0" y1="880.0" x2="150.0" y2="832.0" stroke="#1F2328" stroke-width="1.3"/>
+<circle cx="150.0" cy="832.0" r="3.2" fill="#1F2328"/>
+<circle cx="100.0" cy="880.0" r="15" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.8"/>
+<text x="100.0" y="885.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">14</text>
+</g>
+</svg>

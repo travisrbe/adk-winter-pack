@@ -1,0 +1,64 @@
+// Hash routes: #design, #build, #shopping, #build-12 (an item's construction notes), #item-12 / #item-14c (drawer).
+import "@fontsource-variable/inter";
+import "./style.css";
+import { renderBuild, showBuildView } from "./build";
+import { renderDesign } from "./design";
+import { closeDrawer, onDrawerClose, openDrawer } from "./drawer";
+
+type Tab = "design" | "build";
+
+const tabs: Record<Tab, HTMLElement> = {
+  design: document.getElementById("tab-design")!,
+  build: document.getElementById("tab-build")!,
+};
+let tab: Tab = "design";
+let pendingNote: { id: string; note: string | null } | null = null;
+
+function open(id: string, note: string | null): void {
+  pendingNote = { id, note };
+  if (location.hash === `#item-${id}`) route();
+  else location.hash = `item-${id}`;
+}
+
+renderDesign(tabs.design, open);
+renderBuild(tabs.build, open);
+
+function show(t: Tab): void {
+  tab = t;
+  for (const [name, el] of Object.entries(tabs)) el.hidden = name !== t;
+  document.querySelectorAll<HTMLElement>(".tabs a").forEach((a) => {
+    a.classList.toggle("active", a.dataset.tab === t);
+    if (a.dataset.tab === t) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+}
+
+function route(): void {
+  const h = decodeURIComponent(location.hash.slice(1));
+  let m: RegExpMatchArray | null;
+  if ((m = h.match(/^item-(\w+)$/))) {
+    const note = pendingNote?.id === m[1] ? pendingNote.note : null;
+    pendingNote = null;
+    if (openDrawer(m[1], note)) {
+      show(tab);
+      return;
+    }
+  }
+  closeDrawer();
+  if (h === "build" || h === "shopping" || /^build-\d+$/.test(h)) {
+    show("build");
+    showBuildView(tabs.build, h === "shopping" ? "shopping" : "notes");
+    if (h.startsWith("build-")) document.getElementById(h)?.scrollIntoView({ block: "start" });
+    else window.scrollTo({ top: 0 });
+  } else {
+    show("design");
+  }
+}
+
+onDrawerClose(() => {
+  const back = tab === "build" ? (tabs.build.dataset.view === "shopping" ? "shopping" : "build") : "design";
+  history.replaceState(null, "", `#${back}`);
+  route();
+});
+window.addEventListener("hashchange", route);
+route();
