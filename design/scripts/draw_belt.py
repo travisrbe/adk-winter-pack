@@ -261,7 +261,7 @@ sx0 = sx1 - 1.0 * PX
 bxm = (sx0 + sx1) / 2
 SL_W, SL_H = 4.0 * PX, 9.5 * PX
 sl_top = BY - WEBH / 2 - 1.0 * PX
-with tag(4):
+with tag(4, "items"):
     add(f'<rect x="{sx0:.1f}" y="{sl_top + 0.7 * PX:.1f}" width="{sx1 - sx0:.1f}" height="{SL_H - 1.4 * PX:.1f}" rx="4" '
         f'fill="none" stroke="#B7BCC3" stroke-width="1.4" stroke-dasharray="3 3"/>')           # its loop, hidden
     add(f'<rect x="{bxm - SL_W / 2:.1f}" y="{sl_top:.1f}" width="{SL_W:.1f}" height="{SL_H:.1f}" rx="{1.3 * PX:.1f}" '
@@ -350,7 +350,7 @@ def detail(x0, seated, title, sub):
     lx1 = xt0 - 5 if seated else front + 0.7 * DS
     lx0 = lx1 - 1.0 * DS
     tail = 0.72 * DS if seated else 0.45 * DS
-    with tag(4):
+    with tag(4, "items"):
         add(f'<path d="M{lx0:.1f},{wy0 + th + tail:.1f} L{lx0:.1f},{wy0 - 9:.1f} Q{lx0:.1f},{wy0 - 14:.1f} {lx0 + 5:.1f},{wy0 - 14:.1f} '
             f'L{lx1 - 5:.1f},{wy0 - 14:.1f} Q{lx1:.1f},{wy0 - 14:.1f} {lx1:.1f},{wy0 - 9:.1f} L{lx1:.1f},{wy0 + th + tail:.1f}" '
             f'fill="none" stroke="{GHOST}" stroke-width="2.2" stroke-dasharray="7 4"/>')

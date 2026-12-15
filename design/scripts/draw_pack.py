@@ -321,7 +321,7 @@ with tag(14):
     text(cx, 866, "buckle in front", size=12, fill="#D9D4CC", anchor="middle", italic=True)
 
 # ghost bottle sleeve on the belt (separate item), on the wing just behind the hook
-with tag(14):
+with tag(14, "items", note="Bottle sleeve, carried on the wing."):
     add(f'<rect x="{cx + 136}" y="796" width="46" height="74" rx="10" fill="none" stroke="{GHOST}" '
         f'stroke-width="2" stroke-dasharray="6 4"/>')
     text(cx + 159, 892, "bottle sleeve (separate)", size=12, fill=GHOST, anchor="middle", italic=True)
@@ -707,7 +707,7 @@ with tag(14, "seams"):
 with tag(14, "hardware"):
     ghook(bx_edge + 92, 815, 24, 40, rot=6, mouth=1, part="outer")          # its outer bar, over the webbing
     buckle(bx_edge + 160, 829, w=22, h=30, rot=12)
-with tag(14, note="Bottle sleeve, carried on the wing."):
+with tag(14, "items", note="Bottle sleeve, carried on the wing."):
     add(f'<rect x="{bx_edge + 30}" y="806" width="40" height="66" rx="9" fill="none" stroke="{GHOST}" '
         f'stroke-width="2" stroke-dasharray="6 4"/>')
 # lower shoulder-strap webbing: outside the wing, so it shows from the side (from the harness side it's behind it)
