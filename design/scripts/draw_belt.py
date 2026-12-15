@@ -142,7 +142,7 @@ if not INTERACTIVE:
     text(60, 64, "Winter Peak Pack: hipbelt", size=32, weight=700)
     text(60, 96, "Companion to the concept spec, item 14. Concept drawing; dashed gray items are carried gear, "
          "not part of the pack.", size=16, fill=MUTED)
-    text(W - 60, 64, "Rev K", size=16, weight=600, fill=MUTED, anchor="end")
+    text(W - 60, 64, "Rev L", size=16, weight=600, fill=MUTED, anchor="end")
     add(f'<line x1="60" y1="118" x2="{W - 60}" y2="118" stroke="#D9D4CC" stroke-width="1.5"/>')
 
 # ============================== PLAN VIEW ===============================================
@@ -282,8 +282,9 @@ callout(7, CX + PACK_HALF + 0.3 * PX, BY + 6.6 * PX, [((CX + ANCH[0] + CX + ANCH
 Y2 = 780
 add(f'<line x1="60" y1="{Y2 - 40}" x2="{W - 60}" y2="{Y2 - 40}" stroke="#D9D4CC" stroke-width="1.5"/>')
 text(60, Y2, "G-HOOK, CLOSE UP", size=18, weight=700)
-text(60, Y2 + 22, "Front end of the right wing, outside face, larger. The hook never moves; the belt webbing "
-     "lifts in and out of it.", size=14, fill=MUTED)
+text(60, Y2 + 22, "Front end of the right wing, outside face, larger. The hook locks a water bottle's sleeve on the hip "
+     "and stops it sliding forward into the hip crease. The hook never moves; the belt webbing lifts in and out of it.",
+     size=14, fill=MUTED)
 DS = 80
 YD = Y2 + 340
 
@@ -376,6 +377,17 @@ if INTERACTIVE:                 # the site renders the key in HTML
 # ============================== KEY =====================================================
 Y3 = 1400
 add(f'<line x1="60" y1="{Y3 - 40}" x2="{W - 60}" y2="{Y3 - 40}" stroke="#D9D4CC" stroke-width="1.5"/>')
+# Short labels for the key items, as terse as the spec's own key; the site's key shows these, with the full
+# key text below in its drawer.
+labels = [
+    (1, "One-piece padded belt, 25 in end to end."),
+    (2, "38 mm belt webbing, riding free over the wings."),
+    (3, "Flat metal G-hook on each wing."),
+    (4, "Bottle sleeve on either wing (carried gear)."),
+    (5, "Adjustable buckle at the front."),
+    (6, "Sewn to the exterior back's Cordura lumbar panel."),
+    (7, "Belt webbing anchored near the back of each wing."),
+]
 key = [
     (1, "One-piece padded belt, 25 in end to end, sized to the wearer: one layer of ~1/2 in closed-cell foam in "
         "three pads, one across the back covering both stays and one in each wing, about 4 in tall at the back "

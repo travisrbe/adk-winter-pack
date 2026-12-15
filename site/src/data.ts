@@ -12,7 +12,8 @@ export interface Feature {
 
 export interface BeltPart {
   id: string; // 14a-14g
-  spec: string;
+  label: string; // short, like the spec key's lines
+  spec: string; // the hipbelt sheet's full key text
 }
 
 export interface Part {

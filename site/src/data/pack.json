@@ -225,30 +225,37 @@
  "belt": [
   {
    "id": "14a",
+   "label": "One-piece padded belt, 25 in end to end.",
    "spec": "One-piece padded belt, 25 in end to end, sized to the wearer: one layer of ~1/2 in closed-cell foam in three pads, one across the back covering both stays and one in each wing, about 4 in tall at the back tapering to 3 in at the front. The wings pivot at the gaps between the pads, just outside the stays. Each ends at the side of the hip, so the front of the hips is bare webbing and climbing range of motion stays free."
   },
   {
    "id": "14b",
+   "label": "38 mm belt webbing, riding free over the wings.",
    "spec": "38 mm belt webbing, riding free over each wing's outer face, not sewn along it."
   },
   {
    "id": "14c",
+   "label": "Flat metal G-hook on each wing.",
    "spec": "Flat metal G-hook on each wing, on its own ~2 in loop of 38 mm webbing wrapped around the hook's middle bar, which keeps it flat and hard to knock loose. Its outer edge sits about 1/2 in inside the wing's front edge, so the metal stays on the pad, off your body. The belt webbing sits in its opening; both openings face up (the left hook is the same flat part turned over), so a bottle's weight keeps the webbing seated."
   },
   {
    "id": "14d",
+   "label": "Bottle sleeve on either wing (carried gear).",
    "spec": "Bottle sleeve (carried gear), either side: lift the webbing out of the hook, thread the sleeve on, slide it back onto the wing, seat the webbing again. Cinched, the hook and its loop stop the sleeve from sliding forward into the hip crease."
   },
   {
    "id": "14e",
+   "label": "Adjustable buckle at the front.",
    "spec": "Buckle at the front, adjustable, usable in heavy gloves."
   },
   {
    "id": "14f",
+   "label": "Sewn to the exterior back's Cordura lumbar panel.",
    "spec": "Permanently attached to the exterior back's Cordura lumbar panel, centered ~3 in up it: sewn on along a line just outside each stay, where the wings pivot, and along its top and bottom edges across the middle; never through the interior back. Free past the pivots."
   },
   {
    "id": "14g",
+   "label": "Belt webbing anchored near the back of each wing.",
    "spec": "Belt webbing anchored near the back of each wing."
   }
  ],

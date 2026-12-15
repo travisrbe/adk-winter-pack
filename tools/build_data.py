@@ -53,13 +53,13 @@ def check_clean(obj, where="pack.json"):
         sys.exit(f"build_data: {', '.join(bad)} would be published in {where}")
 
 
-def py_key(script: Path) -> list:
-    """The `key = [(n, "text"), ...]` list from a drawing script, read without running it."""
+def py_list(script: Path, name: str = "key") -> list:
+    """A `name = [(n, "text"), ...]` list from a drawing script, read without running it."""
     tree = ast.parse(script.read_text(encoding="utf-8"))
     for node in ast.walk(tree):
-        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "key" for t in node.targets):
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == name for t in node.targets):
             return ast.literal_eval(node.value)
-    sys.exit(f"build_data: no key list in {script}")
+    sys.exit(f"build_data: no {name} list in {script}")
 
 
 def md(text: str) -> str:
@@ -112,8 +112,11 @@ def main():
     render("draw_belt.py", "hipbelt-interactive.svg")
 
     features, parts, sections, parts_intro = parse_notes()
-    spec = dict(py_key(DESIGN / "scripts" / "draw_pack.py"))
-    belt = py_key(DESIGN / "scripts" / "draw_belt.py")
+    spec = dict(py_list(DESIGN / "scripts" / "draw_pack.py"))
+    belt = py_list(DESIGN / "scripts" / "draw_belt.py")
+    belt_labels = dict(py_list(DESIGN / "scripts" / "draw_belt.py", "labels"))
+    if sorted(belt_labels) != [n for n, _ in belt]:
+        sys.exit("build_data: draw_belt.py's labels and key items disagree")
     for f in features:
         f["spec"] = clean(spec[f["id"]])
         f["parts"] = [p["id"] for p in parts if f["id"] in p["features"]]
@@ -122,7 +125,7 @@ def main():
 
     data = {
         "features": features,
-        "belt": [{"id": f"14{'abcdefg'[n - 1]}", "spec": clean(t)} for n, t in belt],
+        "belt": [{"id": f"14{'abcdefg'[n - 1]}", "label": clean(belt_labels[n]), "spec": clean(t)} for n, t in belt],
         "parts": parts,
         "sections": sections,
         "partsIntroHtml": parts_intro,

@@ -24,7 +24,7 @@ python design/scripts/draw_belt.py design/drawings/hipbelt.svg
 
 `draw_pack.py` and `draw_belt.py` also take `--interactive`, which writes the site's version: the views only, with each feature's shapes tagged by feature number and layer.
 
-Current revisions: spec Rev CT, pattern Rev BB, hipbelt Rev K.
+Current revisions: spec Rev CT, pattern Rev BB, hipbelt Rev L.
 
 ## Site
 

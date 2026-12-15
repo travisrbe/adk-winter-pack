@@ -17,7 +17,8 @@ export function openDrawer(id: string, note: string | null): boolean {
        ${partNote}
        <p class="more"><a href="#build-${f.id}">How it's built →</a></p>`
     : `<h2>${num(b!.id)} Hipbelt</h2>
-       <p class="spec">${esc(b!.spec)}</p>
+       <p class="spec">${esc(b!.label)}</p>
+       <p class="detail">${esc(b!.spec)}</p>
        ${partNote}
        <p class="more"><a href="#item-14">The hipbelt (14) →</a></p>`;
   drawer.classList.add("open");

@@ -22,12 +22,12 @@ h1, h2, h3, h4 { line-height: 1.25; }
 /* ---- header and tabs ----------------------------------------------------------------- */
 .site-head {
   max-width: 1400px; margin: 0 auto; padding: 28px 24px 0;
-  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
   border-bottom: 1.5px solid var(--rule);
 }
 .site-head h1 { margin: 0; font-size: 30px; letter-spacing: -0.01em; }
 .tagline { margin: 6px 0 16px; max-width: 72ch; color: var(--muted); font-size: 15px; }
-.tabs { display: flex; gap: 4px; margin-left: auto; } /* right-aligned, also when wrapped under the title */
+.tabs { display: flex; gap: 4px; } /* left-aligned, on their own row under the title */
 .tabs a, .subtabs a {
   padding: 8px 16px; text-decoration: none; color: var(--muted); font-weight: 600; border-radius: 8px 8px 0 0;
 }
@@ -91,7 +91,6 @@ body.hide-dims svg.spec [data-layer="dims"] { display: none; }
 }
 .key li .num { margin-top: -2px; }
 .key li:hover, .key li.hl { background: var(--hl-soft); }
-.key-belt { grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); }
 
 .tip {
   position: fixed; left: 0; top: 0; z-index: 30; max-width: 300px; padding: 7px 10px; border-radius: 7px;
@@ -117,6 +116,7 @@ body { transition: padding-right 0.2s ease; }
 .drawer h2 { display: flex; align-items: center; gap: 10px; margin: 0 36px 14px 0; font-size: 21px; }
 .drawer h2 .num { background: var(--hl); }
 .drawer .spec { font-size: 17px; margin: 0 0 16px; }
+.drawer .detail { margin: 0 0 16px; font-size: 15px; color: #3d4148; }
 .drawer .part-note { padding: 10px 12px; border-left: 3px solid var(--hl); background: #fff; font-size: 14.5px; }
 .drawer .part-note span { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase;
   letter-spacing: 0.04em; color: var(--muted); }

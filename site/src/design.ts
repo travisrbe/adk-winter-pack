@@ -17,7 +17,7 @@ export function renderDesign(root: HTMLElement, open: (id: string, note: string 
     .map((f) => `<li data-key="${f.id}" tabindex="0">${num(f.id)}<span>${esc(f.spec)}</span></li>`)
     .join("");
   const beltKey = pack.belt
-    .map((b) => `<li data-key="${b.id}" tabindex="0">${num(b.id)}<span>${esc(b.spec)}</span></li>`)
+    .map((b) => `<li data-key="${b.id}" tabindex="0">${num(b.id)}<span>${esc(b.label)}</span></li>`)
     .join("");
 
   root.innerHTML = `

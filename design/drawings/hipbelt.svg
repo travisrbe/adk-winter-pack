@@ -4,7 +4,7 @@
 <rect width="1800" height="1760" fill="#FAF8F5"/>
 <text x="60.0" y="64.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#1F2328" text-anchor="start">Winter Peak Pack: hipbelt</text>
 <text x="60.0" y="96.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#6B6F76" text-anchor="start">Companion to the concept spec, item 14. Concept drawing; dashed gray items are carried gear, not part of the pack.</text>
-<text x="1740.0" y="64.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#6B6F76" text-anchor="end">Rev K</text>
+<text x="1740.0" y="64.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#6B6F76" text-anchor="end">Rev L</text>
 <line x1="60" y1="118" x2="1740" y2="118" stroke="#D9D4CC" stroke-width="1.5"/>
 <text x="60.0" y="166.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2328" text-anchor="start">PLAN VIEW</text>
 <text x="60.0" y="188.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#6B6F76" text-anchor="start">Seen from behind you, looking at the pack's front panel. The belt is one piece, hidden behind the pack in the middle; its wings are unwrapped flat to each side, outside face toward you. Your left is on the left.</text>
@@ -83,7 +83,7 @@
 <text x="1074.0" y="583.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="middle">7</text>
 <line x1="60" y1="740" x2="1740" y2="740" stroke="#D9D4CC" stroke-width="1.5"/>
 <text x="60.0" y="780.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2328" text-anchor="start">G-HOOK, CLOSE UP</text>
-<text x="60.0" y="802.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#6B6F76" text-anchor="start">Front end of the right wing, outside face, larger. The hook never moves; the belt webbing lifts in and out of it.</text>
+<text x="60.0" y="802.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#6B6F76" text-anchor="start">Front end of the right wing, outside face, larger. The hook locks a water bottle's sleeve on the hip and stops it sliding forward into the hip crease. The hook never moves; the belt webbing lifts in and out of it.</text>
 <text x="150.0" y="850.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328" text-anchor="start">MOUNTING THE SLEEVE</text>
 <text x="150.0" y="870.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B6F76" text-anchor="start">Belt slack. Done rarely: the sleeve stays on; only the bottle comes out.</text>
 <path d="M144.0,1000.0 L374.0,1000.0 A120.0,120.0 0 0 1 374.0,1240.0 L144.0,1240.0 L144.0,1000.0 L156.0,1015.0 L144.0,1030.0 L156.0,1045.0 L144.0,1060.0 L156.0,1075.0 L144.0,1090.0 L156.0,1105.0 L144.0,1120.0 L156.0,1135.0 L144.0,1150.0 L156.0,1165.0 L144.0,1180.0 L156.0,1195.0 L144.0,1210.0 L156.0,1225.0 L144.0,1240.0 Z" fill="url(#chili80)" stroke="#1C1D20" stroke-width="2.2"/>
