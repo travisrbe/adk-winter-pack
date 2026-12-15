@@ -67,10 +67,11 @@ svg.spec .callout.hl circle[r] { fill: var(--hl); }
 svg.spec .zone { fill: var(--hl); fill-opacity: 0; }
 svg.spec .hl .zone { fill-opacity: 0.4; }
 
-body.hide-seams [data-layer="seams"],
-body.hide-webbing [data-layer="webbing"],
-body.hide-hardware [data-layer="hardware"],
-body.hide-dims [data-layer="dims"] { display: none; }
+/* layer toggles hide the drawings' tagged shapes (only inside the drawings) */
+body.hide-seams svg.spec [data-layer="seams"],
+body.hide-webbing svg.spec [data-layer="webbing"],
+body.hide-hardware svg.spec [data-layer="hardware"],
+body.hide-dims svg.spec [data-layer="dims"] { display: none; }
 
 .key {
   list-style: none; margin: 0; padding: 0;

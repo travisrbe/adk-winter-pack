@@ -23,7 +23,7 @@ export function renderDesign(root: HTMLElement, open: (id: string, note: string 
   root.innerHTML = `
     <div class="toolbar" role="group" aria-label="Layers">
       <span class="toolbar-label">Layers</span>
-      ${LAYERS.map(([id, label]) => `<label><input type="checkbox" data-layer="${id}" checked> ${label}</label>`).join("")}
+      ${LAYERS.map(([id, label]) => `<label><input type="checkbox" data-toggle="${id}" checked> ${label}</label>`).join("")}
     </div>
     <figure class="sheet">${specSvg}</figure>
     <p class="legend">Dashed gray items are carried gear; light dashed lines are hidden internal parts.
@@ -39,8 +39,8 @@ export function renderDesign(root: HTMLElement, open: (id: string, note: string 
     svg.removeAttribute("height");
   });
 
-  for (const cb of root.querySelectorAll<HTMLInputElement>("input[data-layer]")) {
-    cb.addEventListener("change", () => document.body.classList.toggle(`hide-${cb.dataset.layer}`, !cb.checked));
+  for (const cb of root.querySelectorAll<HTMLInputElement>("input[data-toggle]")) {
+    cb.addEventListener("change", () => document.body.classList.toggle(`hide-${cb.dataset.toggle}`, !cb.checked));
   }
   wire(root, open);
 }
