@@ -817,12 +817,15 @@ POLE_YS = (418 + 15, 682 + 15)                       # the daisy chains' heights
 
 # ghost pole + shock cord loops on the wearer's left front corner (viewer's right in front view)
 gx = fx + HALF_W + 12
-with tag(7, note="Pole holders: shock-cord loops with mini-combo-hooks, clipped to the snowshoe straps' daisy chains (8)."):
+# the pole itself is carried gear (items layer); its holders, the shock-cord loops, are feature 7's own parts
+with tag(7, "items", note="Trekking pole, carried in the pole holders."):
     add(f'<line x1="{gx}" y1="796" x2="{gx}" y2="160" stroke="{GHOST}" stroke-width="3" stroke-dasharray="9 6"/>')
     add(f'<ellipse cx="{gx}" cy="772" rx="15" ry="5" fill="none" stroke="{GHOST}" stroke-width="2" stroke-dasharray="4 3"/>')
     add(f'<rect x="{gx - 6}" y="150" width="12" height="54" rx="5" fill="none" stroke="{GHOST}" stroke-width="2" stroke-dasharray="4 3"/>')
+with tag(7, "webbing", note="Pole holders: shock-cord loops with mini-combo-hooks, clipped to the snowshoe straps' daisy chains (8)."):
     for yy in POLE_YS:
         add(f'<ellipse cx="{gx - 2}" cy="{yy}" rx="11" ry="6" fill="none" stroke="{GHOST}" stroke-width="2" stroke-dasharray="3 2"/>')
+with tag(7, "items"):
     text(gx + 14, 138, "pole", size=12, fill=GHOST, italic=True)
     text(gx + 14, 154, "(carried)", size=12, fill=GHOST, italic=True)
 
