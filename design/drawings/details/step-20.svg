@@ -34,9 +34,17 @@
 <text x="129.0" y="346.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">bottom</text>
 <text x="129.0" y="362.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">(Cordura)</text>
 <text x="144.0" y="428.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">The exterior back lies under the interior, face to the Cordura.</text>
+<path d="M222.0,123.6 L222.0,378.4" fill="none" stroke="#FAF8F5" stroke-width="3.6" stroke-opacity="0.55"/>
+<path d="M222.0,123.6 L222.0,378.4" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-dasharray="16 4 3 4"/>
+<line x1="222.0" y1="123.6" x2="244.0" y2="123.6" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M244.0,123.6 L236.0,120.0 L236.0,127.2 Z" fill="#1F2328"/>
+<text x="256.0" y="128.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
+<line x1="222.0" y1="378.4" x2="244.0" y2="378.4" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M244.0,378.4 L236.0,374.8 L236.0,382.0 Z" fill="#1F2328"/>
+<text x="256.0" y="383.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
 <circle cx="611.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="611.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
-<text x="630.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Section through a sleeve</text>
+<text x="630.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Cross section A–A: a sleeve</text>
 <g data-f="15">
 <path d="M770.0,126.0 L770.0,326.0 Q770.0,330.0 764.0,330.0 L762.0,330.0 Q758.0,330.0 758.0,324.0 L758.0,300.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
 <path d="M770.0,126.0 L770.0,326.0 Q770.0,330.0 764.0,330.0 L762.0,330.0 Q758.0,330.0 758.0,324.0 L758.0,300.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>

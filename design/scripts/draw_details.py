@@ -170,6 +170,19 @@ def bar_tack(cx, cy, w, h, ang=0.0):
     add(f'<path d="{path(pts, close=False)}" fill="none" stroke="{THREAD}" stroke-width="1.1"/>')
 
 
+def cut_line(a, b, view, letter="A"):
+    """A cross section's cut, marked on the whole view: a chain line from a to b, its ends on clear paper, with an
+    arrow at each end pointing the way the section looks and the section's letter beyond it."""
+    d = f"M{a[0]:.1f},{a[1]:.1f} L{b[0]:.1f},{b[1]:.1f}"
+    add(f'<path d="{d}" fill="none" stroke="{PAPER}" stroke-width="3.6" stroke-opacity="0.55"/>')
+    add(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="1.5" stroke-dasharray="16 4 3 4"/>')
+    n = math.hypot(*view)
+    vx, vy = view[0] / n, view[1] / n
+    for x, y in (a, b):
+        arrow(x, y, x + vx * 22, y + vy * 22, w=1.8, head=8)
+        text(x + vx * 34, y + vy * 34 + 5, letter, size=14, weight=700, anchor="middle")
+
+
 def start(w, h, label):
     out.clear()
     add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
@@ -292,6 +305,12 @@ def step1():
     leader(*marks[3], ax + 150, marks[3][1] - 4, "", rows=["basting: a few", "stitches at each", "bar tack's place (7)"])
     leader(*T(strap_side(0, 13.5, 13.6, -1)[0]), ax + 150, top + 330, "", rows=["UltraGrid shell"])
 
+    sv = 1.2 + (S_CAP - 2.2) * 4 / 6
+    (px, py), (tx, ty) = strap_pt(sv)
+    hw_ = strap_hw(sv) + 0.8
+    c0, c1 = T((px, py)), T((px + tx, py + ty))
+    cut_line(T((px + ty * hw_, py - tx * hw_)), T((px - ty * hw_, py + tx * hw_)), (c1[0] - c0[0], c1[1] - c0[1]))
+
     # b: backing on around the edge, the wide top end left open; the foam slides in from there
     bx = 360
     panel(320, 40, "b", "Backing on; foam in from the top")
@@ -322,7 +341,8 @@ def step1():
 
     # c: section across the strap at a bar tack, backing side up
     cx, cy, k = 745, 250, 84.0
-    panel(620, 40, "c", "Bar tack, backing side up")
+    panel(620, 40, "c", "Cross section A–A: bar tack")
+    lines(650, 60, ["backing side up"])
     hw = 1.25 * k          # 2 1/2 in across, about halfway down
     t_back, t_foam, t_shell, t_web = 7, 0.5 * k * 0.8, 7, 8
     y_back = cy - t_foam / 2 - t_back
@@ -447,9 +467,11 @@ def step2():
     leader(wx_, wy_, wx_ + 20, by + 96, "", anchor="end", rows=["wing pad, out to the tip"])
     leader(*T((-1.8, 1.2)), T((-1.8, 1.2))[0] - 60, by - 84, "", anchor="end", rows=["center pad"])
 
+    cut_line(T((-1.0, 2.7)), T((-1.0, -2.7)), (-1, 0))
+
     # c: section at the opening: both edges turned in like a hem, basting tape between
     cx, cy = 170, 650
-    panel(20, 520, "c", "Opening's edges in, held with basting tape")
+    panel(20, 520, "c", "Cross section A–A: the opening's edges in, basting tape between")
     k = 8.0
     t = 6
     foam_h = 60
@@ -613,9 +635,11 @@ def step5():
     leader(ix2, iy2 + 150, ox, iy2 + 110, "", anchor="middle", rows=["inner edge: tucks", "3/4 under the door"], dy=-16)
     lines(30, H - 20, ["Finished: the flap laps 7/8 past the zip line, all the way around."], fill=MUTED)
 
+    cut_line(T((0.0, ZB - FLARE - FLAP - 1.2)), T((0.0, ZB - FLARE + FLAP_TUCK + 1.4)), (-1, 0))
+
     # b: section through the hem at the magnet, the flap's outer edge to the right
     k = 220.0
-    panel(470, 40, "b", "Section at the magnet")
+    panel(470, 40, "b", "Cross section A–A, at the magnet")
     t = 7
     E = 800                    # the folded outer edge
     y1 = 200                   # top layer's centerline
@@ -752,7 +776,7 @@ def front_opening(T, fill=ULTRA):
 def step8():
     W, H = 900, 520
     start(W, H, "Step 8: zip onto the front's opening. a, the zip along the U opening, the front's edge folded 3/8 "
-                "under onto the tape; b, section across the edge.")
+                "under onto the tape; b, cross section across the edge.")
     K = 19.0
     ox, oy = 190, 66
     T = lambda p: (ox + p[0] * K, oy + (FRONT_HI - p[1]) * K)
@@ -779,10 +803,12 @@ def step8():
     add(f'<line x1="{h0[0]:.1f}" y1="{h0[1]:.1f}" x2="{h1[0]:.1f}" y2="{h1[1]:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
     leader(h1[0] - 4, h1[1], T((WID / 2 + SA, 0))[0] + 18, h1[1] - 22, "", rows=["hinge line [19 1/4]:", "the zip ends here"])
 
+    cut_line(T((ZX - 1.2, 12.5)), T((WID / 2 + SA + 0.9, 12.5)), (0, 1))
+
     # b: section across the opening's edge
     k = 170.0
     sx, sy = 600, 230                      # the teeth
-    panel(470, 40, "b", "Section across the edge")
+    panel(470, 40, "b", "Cross section A–A, across the edge")
     t = 8
     zip_section(sx, sy + 12, k, tape_l=True, tape_r=True)
     group(17)
@@ -807,7 +833,7 @@ def step8():
 def step9():
     W, H = 900, 540
     start(W, H, "Step 9: storm flap and door onto the zip's other tape. a, the door's flare eased between the notches; "
-                "b, section: the door's edge folded under, the storm flap tucked under it, all on the tape.")
+                "b, cross section: the door's edge folded under, the storm flap tucked under it, all on the tape.")
     K = 19.0
     ox, oy = 210, 70
     T = lambda p: (ox + p[0] * K, oy + (ZT + 0.8 - p[1]) * K)
@@ -845,10 +871,12 @@ def step9():
     zx_, zy_ = T((ZX, 17.5))
     leader(zx_, zy_, zx_ + 90, zy_ - 56, "", rows=["the front's zip line", "(no flare)"])
 
+    cut_line(T((-(ZX + FO + 0.8), 12.5)), T((ZX + FO + 0.8, 12.5)), (0, 1))
+
     # b: section across the door's side of the zip, the front (step 8) beyond the teeth
     k = 150.0
     sx, sy = 690, 250
-    panel(500, 40, "b", "Section at the door's edge")
+    panel(500, 40, "b", "Cross section A–A, at the door's edge")
     t = 8
     zip_section(sx, sy + 24, k)
     # the front, from step 8, faint
@@ -880,7 +908,7 @@ def step9():
 # ============================== STEP 10: hinge seam ===============================================================
 def step10():
     W, H = 900, 520
-    start(W, H, "Step 10: hinge seam. a, inside view: the pocket hangs from the hinge seam; b, section: the door's top to "
+    start(W, H, "Step 10: hinge seam. a, inside view: the pocket hangs from the hinge seam; b, cross section: the door's top to "
                 "the opening's top, the pocket's top fold caught between them.")
     K = 20.0
     ox, oy = 210, 76
@@ -907,10 +935,12 @@ def step10():
     leader(T((-1.0, 0))[0], hy + 30, T((-ZX - 2, 0))[0] + 10, hy + 70, "", anchor="end", rows=["pocket, zip", "facing you"])
     leader(T((-2.0, 0))[0], T((0, 9))[1], T((-ZX - 2, 0))[0] - 6, T((0, 9))[1] + 20, "", anchor="end", rows=["door"])
 
+    cut_line(T((1.5, FRONT_HI + 0.4)), T((1.5, FRONT_LO - 0.4)), (1, 0))
+
     # b: section through the hinge seam at the center
     k = 60.0
     sx, sy = 640, 220                       # the seam line
-    panel(470, 40, "b", "Section at the hinge seam")
+    panel(470, 40, "b", "Cross section A–A, at the hinge seam")
     t = 7
     gap = 12
     group(17)
@@ -1125,16 +1155,19 @@ def step12():
     add(f'<path d="{d}" fill="none" stroke="{WEB_E}" stroke-width="{0.625 * K + 2:.1f}"/>')
     add(f'<path d="{d}" fill="none" stroke="{WEB}" stroke-width="{0.625 * K:.1f}"/>')
     end()
-    dim_h(ox - lx - 0.3125 * K, ox + lx + 0.3125 * K, sy_ - 22, "ends 1 in apart (P)", below=False)
+    dim_h(ox - lx - 0.3125 * K, ox + lx + 0.3125 * K, sy_ - 22, "", below=False)
+    text(ox - lx - 0.3125 * K - 8, sy_ - 18, "ends 1 in apart (P)", size=12, anchor="end")
     leader(T((4.6, 0))[0], sy_ + 4, T((5.5, 0))[0] + 20, sy_ + 4, "", rows=["Cordura seam [2]"])
     leader(T((3, 4.5))[0], T((3, 4.5))[1], T((5.5, 0))[0] + 20, T((0, 4.5))[1], "", rows=["front"])
     leader(T((3, 1.0))[0], T((3, 1.0))[1], T((5.5, 0))[0] + 20, T((0, 0.8))[1] + 10, "", rows=["Cordura bottom,", "2 in up the front"])
     leader(ox + lx, sy_ + 1.6 * K, ox + lx + 80, sy_ + 2.4 * K, "", rows=["axe loop, about 5-6 in", "around, hanging free"])
 
+    cut_line((ox + lx, T((0, 6.9))[1]), (ox + lx, sy_ + 2.6 * K), (1, 0))
+
     # b: section at the loop
     k = 40.0
     sx, sy = 690, 230                          # the seam
-    panel(560, 40, "b", "Section at the loop")
+    panel(560, 40, "b", "Cross section A–A, at the loop")
     t = 7
     group(17)
     layer(f"M{sx:.1f},{sy - 3.2 * k:.1f} L{sx:.1f},{sy - 2:.1f} L{sx + SA * k + 4:.1f},{sy - 2:.1f}", ULTRA, ULTRA_E, t)
@@ -1207,6 +1240,8 @@ def step13():
     text(T(2.75, 0)[0], T(0, 18)[1], "FRONT", size=12.5, weight=700, anchor="middle", fill=THREAD)
     text(T(-DEP / 2, 0)[0], T(0, -1.3)[1], "bottom (Cordura)", size=11, anchor="middle", fill="#F3E7DD")
 
+    cut_line(T(-DEP - 0.5, 9.0), T(6.0, 9.0), (0, 1))
+
     # b: the two ways to press at the band
     panel(540, 40, "b", "Pressing at the band: a call at the machine")
     t = 6
@@ -1214,6 +1249,7 @@ def step13():
     # 1: from above, allowances pressed toward the front: the band, between them, bends once
     ox, oy = 600, 150
     text(ox - 20, 92, "1. Press toward the front center", size=13, weight=600)
+    text(ox - 20, 110, "cross section A–A, from above", size=12, fill=MUTED)
     group(9)
     layer(f"M{ox:.1f},{oy + 3.0 * k:.1f} L{ox:.1f},{oy:.1f}", ULTRA, ULTRA_E, t)
     end()
@@ -1228,7 +1264,7 @@ def step13():
     text(ox + 3.0 * k, oy - 12, "outside", size=11.5, fill=MUTED, anchor="middle")
     text(ox + 3.0 * k, oy + 46, "inside: the band across the front", size=11.5, fill=MUTED, anchor="middle")
     text(ox - 20, oy + 3.0 * k + 14, "side", size=11.5, fill=MUTED, anchor="middle")
-    lines(ox + 6, oy + 82, ["From above. The band bends once, but the", "allowance lies over the zip tape's outer", "edge: only 5/8 from the corner to the U."], fill=INK)
+    lines(ox + 6, oy + 82, ["The band bends once, but the allowance", "lies over the zip tape's outer edge: only", "5/8 from the corner to the U."], fill=INK)
 
     # 2: from inside, the seam's allowance pressed toward the side, clipped above and below the band, and
     #    only that stretch pressed toward the front
@@ -1297,10 +1333,13 @@ def step14():
     leader((sx0 + sx1) / 2, oy + 0.3 * K, (sx0 + sx1) / 2 + 40, oy - 30, "", rows=["front sleeve, 1 x 19"])
     lines(30, oy + band_h * k1 + 60, ["The back sleeve waits for the tube (step 26): it crosses both back corner seams."])
 
+    cx14 = (sx0 + sx1) / 2 - 40
+    cut_line((cx14, oy - 16), (cx14, oy + band_h * k1 + 12), (1, 0))
+
     # b: section through the top edge
     k = 70.0
     bx, by = 640, 120                          # the finished top edge, band's outer face at bx
-    panel(520, 40, "b", "Section at the top edge")
+    panel(520, 40, "b", "Cross section A–A, at the top edge")
     t = 6
     group(17)
     layer(f"M{bx:.1f},{by + 3.6 * k:.1f} L{bx:.1f},{by + 4:.1f} A4,4 0 0 1 {bx + 8:.1f},{by + 4:.1f} L{bx + 8:.1f},{by + 0.375 * k:.1f}", ULTRA, ULTRA_E, t)
@@ -1355,12 +1394,13 @@ def step15():
     leader(*T(6.2, 21.75), T(7, 0)[0] + 16, T(0, 21.75)[1] + 24, "", rows=["welt, through the", "allowance below"])
     text(T(2.5, 0)[0], T(0, 23.9)[1], "TOP BAND", size=12, weight=700, anchor="middle", fill=THREAD)
     text(T(-2.5, 0)[0], T(0, 19.6)[1], "FRONT", size=12, weight=700, anchor="middle", fill=THREAD)
-    text(T(-5.5, 0)[0], T(0, 18.5)[1] + 16, "front corner", size=12, anchor="middle", fill=MUTED)
+    text(T(-5.5, 0)[0], T(0, 18.5)[1] + 34, "front corner", size=12, anchor="middle", fill=MUTED)
+    cut_line(T(-4.5, 24.8), T(-4.5, 18.2), (1, 0))
 
     # b: section through a loop
     k = 70.0
     sx, sy = 700, 200
-    panel(560, 40, "b", "Section at a loop")
+    panel(560, 40, "b", "Cross section A–A, at a loop")
     t = 6
     group(17)
     layer(f"M{sx:.1f},{sy - 1.8 * k:.1f} L{sx:.1f},{sy:.1f} L{sx + 10:.1f},{sy + 6:.1f} L{sx + 10:.1f},{sy + SA * k:.1f}", ULTRA, ULTRA_E, t)
@@ -1417,10 +1457,12 @@ def step16():
     text(T(0, 0)[0], T(0, 22.2)[1] + 16, "UPPER", size=12, weight=700, anchor="middle", fill=THREAD)
     text(T(0, 0)[0], T(0, 16.6)[1], "MAIN", size=12, weight=700, anchor="middle", fill=THREAD)
 
+    cut_line(T(-3.4, 23.5), T(-3.4, 15.0), (1, 0))
+
     # b: section through a strap
     k = 70.0
     sx, sy = 680, 220
-    panel(560, 40, "b", "Section through a strap")
+    panel(560, 40, "b", "Cross section A–A, through a strap")
     t = 6
     group(15)
     layer(f"M{sx:.1f},{sy - 2.0 * k:.1f} L{sx:.1f},{sy:.1f} L{sx + SA * k:.1f},{sy:.1f}", ULTRA, ULTRA_E, t)
@@ -1524,12 +1566,13 @@ def step7():
     leader(cx_ + MPD / 2 * K - 2, cy_ - 6, R, T(0, 4.4)[1], "", rows=["patch, 1 1/4 circle,", "edge turned under"])
     leader(cx_ + (MPD / 2 - 0.125) * K, cy_ + 4, R, T(0, 2.9)[1], "", rows=["stitched 1/8 in", "from its edge"])
     leader(*T(4.4, 3.3), R, T(0, 1.4)[1], "", rows=["storm flap's edge"])
-    text(T(0, 0)[0], T(0, MG_H)[1] + MPD / 2 * K + 22, f"[3]", size=12, anchor="middle", fill=MUTED)
+    text(T(0, 0)[0] - 10, T(0, MG_H)[1] + MPD / 2 * K + 22, f"[3]", size=12, anchor="end", fill=MUTED)
+    cut_line(T(0, 6.4), T(0, CORD_UP_ - 0.4), (1, 0))
 
     # b: section through both magnets, flap closed
     k = 60.0
     sx, sy = 760, 230
-    panel(600, 40, "b", "Section, flap closed over it")
+    panel(600, 40, "b", "Cross section A–A, flap closed")
     t = 6
     group(17)
     layer(f"M{sx:.1f},{sy - 2.2 * k:.1f} L{sx:.1f},{sy + 2.0 * k:.1f}", ULTRA, ULTRA_E, t)
@@ -1587,10 +1630,12 @@ def step20():
     leader(*T(-1.0, -1.8), T(-5.5 - SA, 0)[0] - 10, T(0, -2.0)[1], "", anchor="end", rows=["bottom", "(Cordura)"])
     lines(T(-6, 0)[0], T(0, -3)[1] + 60, ["The exterior back lies under the interior, face to the Cordura."])
 
+    cut_line(T(-3.0, 6.4), T(-3.0, -3.4), (1, 0))
+
     # b: section, side on
     k = 60.0
     cx, cy = 770, 330                          # the outside corner
-    panel(600, 40, "b", "Section through a sleeve")
+    panel(600, 40, "b", "Cross section A–A: a sleeve")
     t = 6
     a = SA * k
     group(15)   # exterior back: down the harness side, its allowance turned up inside
@@ -1700,10 +1745,12 @@ def step23():
     leader(T(5.2, 0)[0], T(0, 22.6)[1], T(5.5, 0)[0] + 20, T(0, 22.2)[1], "", rows=["two rows through", "everything"])
     text(T(0, 0)[0], T(0, 21.0)[1], "EXTERIOR BACK", size=12, weight=700, anchor="middle", fill=THREAD)
 
+    cut_line(T(3.0, 24.6), T(3.0, 18.6), (1, 0))
+
     # b: section
     k = 64.0
     cx, ty = 780, 150                          # the folded top edge
-    panel(600, 40, "b", "Section at a lifter tab")
+    panel(600, 40, "b", "Cross section A–A, at a lifter tab")
     t = 6
     group(15)   # exterior: up the harness side, folded 1/2 under (inward, to the left)
     layer(f"M{cx:.1f},{ty + 4.4 * k:.1f} L{cx:.1f},{ty + 5:.1f} A6,6 0 0 0 {cx - 12:.1f},{ty + 5:.1f} L{cx - 12:.1f},{ty + 0.5 * k:.1f}", ULTRA, ULTRA_E, t)
@@ -1786,10 +1833,12 @@ def step24():
     text(T(3.5, 0)[0], T(0, 12)[1], "BACK", size=12, weight=700, anchor="middle", fill=THREAD)
     text(T(3.5, 0)[0], T(0, 12)[1] + 15, "(exterior)", size=11, anchor="middle", fill=THREAD)
 
+    cut_line(T(-DEP + 0.6, 9.0), T(7.6, 9.0), (0, 1))
+
     # b: from above at 9 in
     k = 50.0
     cx, cy = 690, 300
-    panel(560, 40, "b", "From above, at 9 in, welted")
+    panel(560, 40, "b", "Cross section A–A, at 9 in, welted")
     t = 6
     a = SA * k
     group(9)

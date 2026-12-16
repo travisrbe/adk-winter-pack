@@ -50,9 +50,17 @@
 <text x="448.0" y="244.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">two rows through</text>
 <text x="448.0" y="261.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">everything</text>
 <text x="280.0" y="272.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#C9CDD3" text-anchor="middle">EXTERIOR BACK</text>
+<path d="M358.0,178.4 L358.0,334.4" fill="none" stroke="#FAF8F5" stroke-width="3.6" stroke-opacity="0.55"/>
+<path d="M358.0,178.4 L358.0,334.4" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-dasharray="16 4 3 4"/>
+<line x1="358.0" y1="178.4" x2="380.0" y2="178.4" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M380.0,178.4 L372.0,174.8 L372.0,182.0 Z" fill="#1F2328"/>
+<text x="392.0" y="183.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
+<line x1="358.0" y1="334.4" x2="380.0" y2="334.4" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M380.0,334.4 L372.0,330.8 L372.0,338.0 Z" fill="#1F2328"/>
+<text x="392.0" y="339.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
 <circle cx="611.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="611.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
-<text x="630.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Section at a lifter tab</text>
+<text x="630.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Cross section A–A, at a lifter tab</text>
 <g data-f="15">
 <path d="M780.0,431.6 L780.0,155.0 A6,6 0 0 0 768.0,155.0 L768.0,182.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
 <path d="M780.0,431.6 L780.0,155.0 A6,6 0 0 0 768.0,155.0 L768.0,182.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>

@@ -45,9 +45,17 @@
 <line x1="396.0" y1="344.0" x2="336.0" y2="296.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="396.0" cy="344.0" r="2.4" fill="#1F2328"/>
 <text x="331.0" y="300.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">center pad</text>
+<path d="M420.0,299.0 L420.0,461.0" fill="none" stroke="#FAF8F5" stroke-width="3.6" stroke-opacity="0.55"/>
+<path d="M420.0,299.0 L420.0,461.0" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-dasharray="16 4 3 4"/>
+<line x1="420.0" y1="299.0" x2="398.0" y2="299.0" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M398.0,299.0 L406.0,302.6 L406.0,295.4 Z" fill="#1F2328"/>
+<text x="386.0" y="304.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
+<line x1="420.0" y1="461.0" x2="398.0" y2="461.0" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M398.0,461.0 L406.0,464.6 L406.0,457.4 Z" fill="#1F2328"/>
+<text x="386.0" y="466.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
 <circle cx="31.0" cy="515.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="31.0" y="519.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">c</text>
-<text x="50.0" y="520.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Opening's edges in, held with basting tape</text>
+<text x="50.0" y="520.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Cross section A–A: the opening's edges in, basting tape between</text>
 <g data-f="14">
 <rect x="142.0" y="560.0" width="56.0" height="60.0" fill="#BFC3C9" stroke="#80848A" stroke-width="1"/>
 <path d="M136.0,550.0 L136.0,670.0 Q136.0,676.0 142.0,676.0 L144.0,676.0 L144.0,644.0" fill="none" stroke="#93402A" stroke-width="6"/>

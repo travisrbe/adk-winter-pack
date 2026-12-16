@@ -30,6 +30,14 @@
 <line x1="79.8" y1="351.9" x2="220.0" y2="438.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="79.8" cy="351.9" r="2.4" fill="#1F2328"/>
 <text x="225.0" y="442.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">UltraGrid shell</text>
+<path d="M67.9,309.0 L142.3,318.8" fill="none" stroke="#FAF8F5" stroke-width="3.6" stroke-opacity="0.55"/>
+<path d="M67.9,309.0 L142.3,318.8" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-dasharray="16 4 3 4"/>
+<line x1="67.9" y1="309.0" x2="65.0" y2="330.8" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M65.0,330.8 L69.7,323.4 L62.5,322.4 Z" fill="#1F2328"/>
+<text x="63.5" y="347.7" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
+<line x1="142.3" y1="318.8" x2="139.4" y2="340.6" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M139.4,340.6 L144.0,333.1 L136.9,332.2 Z" fill="#1F2328"/>
+<text x="137.9" y="357.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
 <circle cx="331.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="331.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
 <text x="350.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Backing on; foam in from the top</text>
@@ -57,7 +65,8 @@
 <text x="515.0" y="428.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the edge</text>
 <circle cx="631.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="631.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">c</text>
-<text x="650.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Bar tack, backing side up</text>
+<text x="650.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Cross section A–A: bar tack</text>
+<text x="650.0" y="60.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">backing side up</text>
 <g data-f="12">
 <path d="M640.0,226.2 L703.0,226.2 L719.8,235.2 L770.2,235.2 L787.0,226.2 L850.0,226.2 L850.0,233.2 L787.0,233.2 L770.2,242.2 L719.8,242.2 L703.0,233.2 L640.0,233.2 Z" fill="#34363A" stroke="#151515" stroke-width="1"/>
 <path d="M640.0,233.2 L703.0,233.2 L719.8,242.2 L770.2,242.2 L787.0,233.2 L850.0,233.2 L850.0,266.8 L787.0,266.8 L703.0,266.8 L640.0,266.8 Z" fill="#BFC3C9" stroke="#80848A" stroke-width="1"/>

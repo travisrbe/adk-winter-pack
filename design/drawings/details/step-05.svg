@@ -30,9 +30,17 @@
 <text x="200.0" y="158.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="middle">inner edge: tucks</text>
 <text x="200.0" y="174.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="middle">3/4 under the door</text>
 <text x="30.0" y="500.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Finished: the flap laps 7/8 past the zip line, all the way around.</text>
+<path d="M200.0,400.3 L200.0,320.0" fill="none" stroke="#FAF8F5" stroke-width="3.6" stroke-opacity="0.55"/>
+<path d="M200.0,400.3 L200.0,320.0" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-dasharray="16 4 3 4"/>
+<line x1="200.0" y1="400.3" x2="178.0" y2="400.3" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M178.0,400.3 L186.0,403.9 L186.0,396.7 Z" fill="#1F2328"/>
+<text x="166.0" y="405.3" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
+<line x1="200.0" y1="320.0" x2="178.0" y2="320.0" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M178.0,320.0 L186.0,323.6 L186.0,316.4 Z" fill="#1F2328"/>
+<text x="166.0" y="325.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
 <circle cx="481.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="481.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
-<text x="500.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Section at the magnet</text>
+<text x="500.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Cross section A–A, at the magnet</text>
 <g data-f="5">
 <path d="M382.0,200.0 L789.0,200.0 A11.0,11.0 0 0 1 789.0,222.0 L695.0,222.0 A5,5 0 0 1 695.0,212.5 L745.0,212.5" fill="none" stroke="#1C1D20" stroke-width="9" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M382.0,200.0 L789.0,200.0 A11.0,11.0 0 0 1 789.0,222.0 L695.0,222.0 A5,5 0 0 1 695.0,212.5 L745.0,212.5" fill="none" stroke="#4A4D53" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>

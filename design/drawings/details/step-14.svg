@@ -24,9 +24,17 @@
 <circle cx="253.1" cy="117.8" r="2.4" fill="#1F2328"/>
 <text x="298.1" y="84.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">front sleeve, 1 x 19</text>
 <text x="30.0" y="313.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">The back sleeve waits for the tube (step 26): it crosses both back corner seams.</text>
+<path d="M213.1,94.0 L213.1,265.0" fill="none" stroke="#FAF8F5" stroke-width="3.6" stroke-opacity="0.55"/>
+<path d="M213.1,94.0 L213.1,265.0" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-dasharray="16 4 3 4"/>
+<line x1="213.1" y1="94.0" x2="235.1" y2="94.0" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M235.1,94.0 L227.1,90.4 L227.1,97.6 Z" fill="#1F2328"/>
+<text x="247.1" y="99.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
+<line x1="213.1" y1="265.0" x2="235.1" y2="265.0" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M235.1,265.0 L227.1,261.4 L227.1,268.6 Z" fill="#1F2328"/>
+<text x="247.1" y="270.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
 <circle cx="531.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="531.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
-<text x="550.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Section at the top edge</text>
+<text x="550.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Cross section A–A, at the top edge</text>
 <g data-f="17">
 <path d="M640.0,372.0 L640.0,124.0 A4,4 0 0 1 648.0,124.0 L648.0,146.2" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
 <path d="M640.0,372.0 L640.0,124.0 A4,4 0 0 1 648.0,124.0 L648.0,146.2" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>

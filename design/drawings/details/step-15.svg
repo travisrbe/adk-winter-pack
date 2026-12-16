@@ -39,10 +39,18 @@
 <text x="453.0" y="240.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">allowance below</text>
 <text x="315.0" y="140.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#C9CDD3" text-anchor="middle">TOP BAND</text>
 <text x="185.0" y="252.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#C9CDD3" text-anchor="middle">FRONT</text>
-<text x="107.0" y="297.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="middle">front corner</text>
+<text x="107.0" y="315.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="middle">front corner</text>
+<path d="M133.0,117.2 L133.0,288.8" fill="none" stroke="#FAF8F5" stroke-width="3.6" stroke-opacity="0.55"/>
+<path d="M133.0,117.2 L133.0,288.8" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-dasharray="16 4 3 4"/>
+<line x1="133.0" y1="117.2" x2="155.0" y2="117.2" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M155.0,117.2 L147.0,113.6 L147.0,120.8 Z" fill="#1F2328"/>
+<text x="167.0" y="122.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
+<line x1="133.0" y1="288.8" x2="155.0" y2="288.8" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M155.0,288.8 L147.0,285.2 L147.0,292.4 Z" fill="#1F2328"/>
+<text x="167.0" y="293.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
 <circle cx="571.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="571.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
-<text x="590.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Section at a loop</text>
+<text x="590.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Cross section A–A, at a loop</text>
 <g data-f="17">
 <path d="M700.0,74.0 L700.0,200.0 L710.0,206.0 L710.0,235.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
 <path d="M700.0,74.0 L700.0,200.0 L710.0,206.0 L710.0,235.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>

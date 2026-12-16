@@ -82,6 +82,7 @@ const PAPER = "#FAF8F5";
 // Design drawings: the annotation colors only. Everything else is the pack itself.
 const ANNOTATION: string[] = [
   `[fill="${PAPER}"] { fill: var(--sheet); }`,
+  `[stroke="${PAPER}"] { stroke: var(--sheet); }`,
   `[fill="#1F2328"] { fill: var(--ink); }`,
   `[stroke="#1F2328"] { stroke: var(--ink); }`,
   `circle[fill="#FFFFFF"] { fill: var(--chip); }`,

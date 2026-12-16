@@ -47,10 +47,19 @@
 <text x="162.0" y="164.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#C9CDD3" text-anchor="middle">SIDE</text>
 <text x="276.8" y="164.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#C9CDD3" text-anchor="middle">FRONT</text>
 <text x="162.0" y="492.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#F3E7DD" text-anchor="middle">bottom (Cordura)</text>
+<path d="M85.5,317.0 L332.0,317.0" fill="none" stroke="#FAF8F5" stroke-width="3.6" stroke-opacity="0.55"/>
+<path d="M85.5,317.0 L332.0,317.0" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-dasharray="16 4 3 4"/>
+<line x1="85.5" y1="317.0" x2="85.5" y2="339.0" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M85.5,339.0 L89.1,331.0 L81.9,331.0 Z" fill="#1F2328"/>
+<text x="85.5" y="356.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
+<line x1="332.0" y1="317.0" x2="332.0" y2="339.0" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M332.0,339.0 L335.6,331.0 L328.4,331.0 Z" fill="#1F2328"/>
+<text x="332.0" y="356.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
 <circle cx="551.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="551.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
 <text x="570.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Pressing at the band: a call at the machine</text>
 <text x="580.0" y="92.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2328" text-anchor="start">1. Press toward the front center</text>
+<text x="580.0" y="110.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start">cross section A–A, from above</text>
 <g data-f="9">
 <path d="M600.0,288.0 L600.0,150.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
 <path d="M600.0,288.0 L600.0,150.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>
@@ -70,9 +79,9 @@
 <text x="738.0" y="138.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6B6F76" text-anchor="middle">outside</text>
 <text x="738.0" y="196.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6B6F76" text-anchor="middle">inside: the band across the front</text>
 <text x="580.0" y="302.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6B6F76" text-anchor="middle">side</text>
-<text x="606.0" y="232.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">From above. The band bends once, but the</text>
-<text x="606.0" y="248.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">allowance lies over the zip tape's outer</text>
-<text x="606.0" y="264.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">edge: only 5/8 from the corner to the U.</text>
+<text x="606.0" y="232.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">The band bends once, but the allowance</text>
+<text x="606.0" y="248.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">lies over the zip tape's outer edge: only</text>
+<text x="606.0" y="264.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">5/8 from the corner to the U.</text>
 <text x="560.0" y="338.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2328" text-anchor="start">2. Clip, and press only the band's stretch</text>
 <g data-f="9">
 <rect x="598.8" y="380.0" width="101.2" height="119.6" fill="#4A4D53" stroke="#1C1D20"/>

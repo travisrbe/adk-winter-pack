@@ -18,7 +18,8 @@
 <line x1="191.8" y1="221.0" x2="268.2" y2="221.0" stroke="#1F2328" stroke-width="1"/>
 <line x1="191.8" y1="216.0" x2="191.8" y2="226.0" stroke="#1F2328" stroke-width="1"/>
 <line x1="268.2" y1="216.0" x2="268.2" y2="226.0" stroke="#1F2328" stroke-width="1"/>
-<text x="230.0" y="214.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">ends 1 in apart (P)</text>
+<text x="230.0" y="214.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle"></text>
+<text x="183.8" y="225.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="end">ends 1 in apart (P)</text>
 <line x1="386.4" y1="247.0" x2="437.0" y2="247.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="386.4" cy="247.0" r="2.4" fill="#1F2328"/>
 <text x="442.0" y="251.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">Cordura seam [2]</text>
@@ -33,9 +34,17 @@
 <circle cx="257.6" cy="297.4" r="2.4" fill="#1F2328"/>
 <text x="342.6" y="328.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">axe loop, about 5-6 in</text>
 <text x="342.6" y="344.9" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">around, hanging free</text>
+<path d="M257.6,76.4 L257.6,331.4" fill="none" stroke="#FAF8F5" stroke-width="3.6" stroke-opacity="0.55"/>
+<path d="M257.6,76.4 L257.6,331.4" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-dasharray="16 4 3 4"/>
+<line x1="257.6" y1="76.4" x2="279.6" y2="76.4" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M279.6,76.4 L271.6,72.8 L271.6,80.0 Z" fill="#1F2328"/>
+<text x="291.6" y="81.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
+<line x1="257.6" y1="331.4" x2="279.6" y2="331.4" stroke="#1F2328" stroke-width="1.8"/>
+<path d="M279.6,331.4 L271.6,327.8 L271.6,335.0 Z" fill="#1F2328"/>
+<text x="291.6" y="336.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
 <circle cx="571.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="571.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
-<text x="590.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Section at the loop</text>
+<text x="590.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Cross section A–A, at the loop</text>
 <g data-f="17">
 <path d="M690.0,102.0 L690.0,228.0 L714.0,228.0" fill="none" stroke="#1C1D20" stroke-width="9" stroke-linejoin="round"/>
 <path d="M690.0,102.0 L690.0,228.0 L714.0,228.0" fill="none" stroke="#4A4D53" stroke-width="7" stroke-linejoin="round"/>
