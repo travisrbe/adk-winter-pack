@@ -48,7 +48,7 @@ Side panels 8 in deep. Women’s Lightning Ascent 22 (22 x 7.4 in, \~6 in across
 
 ### 10. Removable stays
 
-Two aluminum flat-bar stays, 1/2 x \~22 in, \~6 in apart on centers, in sleeves inside the pack on the interior back, from the bottom seam, which catches each sleeve's turned-up bottom end so the stay bottoms out on a seam, to the exterior's top seam, which catches their top flaps. Each flap is one strip: its tail runs 1 1/2 in down under its sleeve's top, tacked with a box stitch and caught by the sleeve's edge stitching, then up through both rows of the top seam, where the load lifter tab is caught too, and folds back down over the sleeve's top. So the lifters pull on the whole length of the sleeve's stitching, not only on the body fabric at the seam. Each comes out to bend on its own, like the older Long Haul's (not the newer one's tensioned rods).
+Two aluminum flat-bar stays, 1/2 x \~22 in, \~6 in apart on centers, in sleeves inside the pack on the interior back, from the bottom seam, which catches each sleeve's turned-up bottom end so the stay bottoms out on a seam, to the exterior's top seam, which catches their top flaps. Each flap is one strip: its tail runs 1 1/2 in down under its sleeve's top, caught by the sleeve's edge stitching, then up through both rows of the top seam, where the load lifter tab is caught too, and folds back down over the sleeve's top. So the lifters pull on the whole length of the sleeve's stitching, not only on the body fabric at the seam. Each comes out to bend on its own, like the older Long Haul's (not the newer one's tensioned rods).
 
 ### 11. Load lifters
 

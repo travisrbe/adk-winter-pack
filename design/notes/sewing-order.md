@@ -57,7 +57,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 ## Joining
 
 20. Bottom seam: the Cordura's back edge to the exterior and interior backs together, catching the stay sleeves' turned-up bottom ends. Stop on the dots.
-21. Stay sleeves, with the exterior folded out of the way. First box-stitch each top flap's tail onto the inside of the interior back, 1 1/2 in under where its sleeve's top will be; this is only a tack. Then sew the sleeves up both edges over it, so their edge stitching catches the tail.
+21. Stay sleeves, with the exterior folded out of the way. Lay each top flap's tail on the inside of the interior back, 1 1/2 in under where its sleeve's top will be, then sew the sleeves up both edges over it, so their edge stitching catches the tail.
 22. Foam in between the two backs.
 23. Exterior top edge: fold it 1/2 in under with the lifter tabs, grab handle and back top-strap loops tucked in. Sew two rows through the interior and the sleeves' top flaps.
 24. First back corner seam, from the dot up:

@@ -18,7 +18,6 @@ FONT = "Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif"
 PAPER, INK, MUTED = "#FAF8F5", "#1F2328", "#6B6F76"
 ULTRA, ULTRA_E = "#4A4D53", "#1C1D20"          # Challenge Ultra 200X, black
 STRETCH, STRETCH_E = "#34363A", "#151515"      # stretch woven backing / lining, black
-MAROON = "#7A2E2E"                                  # a tack: box or outline stitching, not load-bearing
 FOAM, FOAM_E = "#BFC3C9", "#80848A"            # closed-cell foam
 WEB, WEB_E = "#262626", "#5A5A5A"              # 16 mm webbing, black
 GRID_E = "#24120D"                             # UltraGrid's grid lines
@@ -1682,7 +1681,7 @@ def step20():
 # ============================== STEP 21: stay sleeves up the interior back ========================================
 def step21():
     W, H = 900, 540
-    start(W, H, "Step 21: box-stitch each top flap's tail where its sleeve's top will cover it, then sew the stay "
+    start(W, H, "Step 21: lay each top flap's tail where its sleeve's top will cover it, then sew the stay "
                 "sleeves up the inside of the interior back over it, both edges, from the bottom seam to the top of the "
                 "webbing at 22 1/2, with the exterior folded out of the way.")
     K = 15.0
@@ -1705,13 +1704,12 @@ def step21():
         for xx in (x0 + 2.5, x1 - 2.5):
             stitch(f"M{xx:.1f},{T(0, 22.3)[1]:.1f} L{xx:.1f},{T(0, 0.3)[1]:.1f}", w=1.2, dash="4 3")
         add(f'<rect x="{x0 + 2:.1f}" y="{T(0, 22.5)[1]:.1f}" width="{x1 - x0 - 4:.1f}" height="{3.0 * K:.1f}" fill="{HW}" fill-opacity="0.5"/>')
-        # the top flap: its tail under the sleeve's top, box-stitched first and caught by the sleeve's edges; the rest
+        # the top flap: its tail under the sleeve's top, caught only by the sleeve's edge stitching; the rest
         # points up, loose until the exterior's top seam catches it (step 23), then folds down over the sleeve's top
         add(f'<rect x="{x0:.1f}" y="{T(0, 27.0)[1]:.1f}" width="{x1 - x0:.1f}" height="{4.5 * K:.1f}" fill="{WEB}" stroke="{WEB_E}" '
             f'stroke-dasharray="3 2" fill-opacity="0.6"/>')
         add(f'<rect x="{x0:.1f}" y="{T(0, 22.5)[1]:.1f}" width="{x1 - x0:.1f}" height="{1.5 * K:.1f}" fill="none" stroke="{THREAD}" '
             f'stroke-width="1" stroke-dasharray="3 2"/>')
-        add(f'<rect x="{x0 + 3:.1f}" y="{T(0, 22.3)[1]:.1f}" width="{x1 - x0 - 6:.1f}" height="{1.1 * K:.1f}" fill="none" stroke="{MAROON}" stroke-width="1.6"/>')
     end()
     xr = T(3.5, 0)[0]
     leader(xr - 2, T(0, 12)[1], T(5.5, 0)[0] + 30, T(0, 12)[1], "", rows=["both edges stitched, bottom", "seam to the top of the", "webbing [22 1/2]; nothing", "across the sleeve itself"])
@@ -1720,7 +1718,7 @@ def step21():
     leader(T(-4.5, 0)[0], T(0, 23)[1], T(-5.5, 0)[0] - 20, T(0, 23.6)[1], "", anchor="end", rows=["[23]: the exterior's", "top seam, step 23"])
     leader(T(-1.0, 0)[0], T(0, 27.2)[1], T(-5.5, 0)[0] - 20, T(0, 28.0)[1], "", anchor="end", rows=["interior back, on", "up to the top [32]"])
     leader(T(-3.0, 0)[0], T(0, 21.75)[1], T(-5.5, 0)[0] - 20, T(0, 20.6)[1], "", anchor="end",
-           rows=["flap's tail, 1 1/2 under the", "sleeve's top: box-stitched", "first (a tack), then caught", "by the sleeve's edge stitching"])
+           rows=["flap's tail, 1 1/2 under the", "sleeve's top, caught by the", "sleeve's edge stitching"])
     text(T(0, 0)[0], T(0, 0)[1] + 12, "bottom seam (20)", size=11, anchor="middle", fill="#F3E7DD")
     leader(T(-3.5, 0)[0] + 2, T(0, 8)[1], T(-5.5, 0)[0] - 20, T(0, 8)[1], "", anchor="end", rows=["1 in webbing, edges", "2 1/2 and 3 1/2", "from center"])
     lines(T(5.5, 0)[0] + 30, T(0, 5)[1], ["Stitch from the bottom seam up, with", "the sleeve flat on the fabric; the", "stays slide in from the top later."], fill=MUTED)
@@ -1805,8 +1803,6 @@ def step23():
         f'stroke="#2A2C30" stroke-width="0.8"/>')                                                              # hook-and-loop, mated
     web_line(f"M{xi - 5:.1f},{ty + 2.0 * k:.1f} L{xi - 5:.1f},{ty - 0.2 * k:.1f} A13,13 0 0 0 {xf:.1f},{ty - 0.2 * k:.1f} "
              f"L{xf:.1f},{ty + 3.6 * k:.1f}", 4)   # top flap: tail under the sleeve, up through the seam, folded down over it
-    for y in (ty + 0.72 * k, ty + 1.9 * k):     # the tail's box stitch (a tack), through the tail and the interior
-        add(f'<line x1="{xi - 9:.1f}" y1="{y:.1f}" x2="{xi + 5:.1f}" y2="{y:.1f}" stroke="{MAROON}" stroke-width="2.4"/>')
     end()
     for y in (ty + 0.12 * k, ty + 0.34 * k):
         hstitch(xi - 9, cx + 6, y)
@@ -1816,7 +1812,7 @@ def step23():
     leader(xi, ty - 1.1 * k, L, ty - 1.35 * k, "", anchor="end", rows=["interior back,", "on up to [32]"])
     leader((xi - 5 + xf) / 2, ty - 0.2 * k - 13, L, ty - 0.7 * k, "", anchor="end", rows=["top flap: one strip,", "up through both rows"])
     leader(xv, ty + 0.75 * k, L, ty + 0.1 * k, "", anchor="end", rows=["sleeve, 1 in web-", "bing: top 22 1/2"])
-    leader(xi - 5, ty + 1.3 * k, L, ty + 0.8 * k, "", anchor="end", rows=["its tail, under the", "sleeve: box-stitched,", "caught by its edges"])
+    leader(xi - 5, ty + 1.3 * k, L, ty + 0.8 * k, "", anchor="end", rows=["its tail, under the", "sleeve, caught by", "its edge stitching"])
     leader((xv + xf) / 2, ty + 2.2 * k, L, ty + 1.85 * k, "", anchor="end", rows=["hook-and-loop, 3 in"])
     leader(xs, ty + 2.8 * k, L, ty + 2.45 * k, "", anchor="end", rows=["stay, its top", "at ~22"])
     leader(xf, ty + 3.4 * k, L, ty + 3.2 * k, "", anchor="end", rows=["flap, folded down", "over the sleeve's top"])

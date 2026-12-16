@@ -96,7 +96,7 @@
    "id": 10,
    "name": "Removable stays",
    "group": "Sides and harness",
-   "noteHtml": "<p>Two aluminum flat-bar stays, 1/2 x ~22 in, ~6 in apart on centers, in sleeves inside the pack on the interior back, from the bottom seam, which catches each sleeve's turned-up bottom end so the stay bottoms out on a seam, to the exterior's top seam, which catches their top flaps. Each flap is one strip: its tail runs 1 1/2 in down under its sleeve's top, tacked with a box stitch and caught by the sleeve's edge stitching, then up through both rows of the top seam, where the load lifter tab is caught too, and folds back down over the sleeve's top. So the lifters pull on the whole length of the sleeve's stitching, not only on the body fabric at the seam. Each comes out to bend on its own, like the older Long Haul's (not the newer one's tensioned rods).</p>",
+   "noteHtml": "<p>Two aluminum flat-bar stays, 1/2 x ~22 in, ~6 in apart on centers, in sleeves inside the pack on the interior back, from the bottom seam, which catches each sleeve's turned-up bottom end so the stay bottoms out on a seam, to the exterior's top seam, which catches their top flaps. Each flap is one strip: its tail runs 1 1/2 in down under its sleeve's top, caught by the sleeve's edge stitching, then up through both rows of the top seam, where the load lifter tab is caught too, and folds back down over the sleeve's top. So the lifters pull on the whole length of the sleeve's stitching, not only on the body fabric at the seam. Each comes out to bend on its own, like the older Long Haul's (not the newer one's tensioned rods).</p>",
    "spec": "Two removable aluminum stays.",
    "parts": [
     "padding-frame-and-stiffener-aluminum-flat-bar-6061-t6-1-2-x-",
@@ -1362,7 +1362,7 @@
      },
      {
       "n": 21,
-      "html": "Stay sleeves, with the exterior folded out of the way. First box-stitch each top flap's tail onto the inside of the interior back, 1 1/2 in under where its sleeve's top will be; this is only a tack. Then sew the sleeves up both edges over it, so their edge stitching catches the tail.",
+      "html": "Stay sleeves, with the exterior folded out of the way. Lay each top flap's tail on the inside of the interior back, 1 1/2 in under where its sleeve's top will be, then sew the sleeves up both edges over it, so their edge stitching catches the tail.",
       "sub": [],
       "features": [
        10

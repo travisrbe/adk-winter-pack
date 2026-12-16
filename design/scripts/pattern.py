@@ -1692,7 +1692,7 @@ notes = [
     "marks. At the bottom it wraps under the stay and "
     "back up 2 in, and the turn runs into the bottom seam allowance, so the bottom seam catches it and the stay "
     "bottoms out on a seam. At the top a separate strip folds over the stay and closes with 3 in of hook and loop: "
-    "its tail tucks 1 1/2 in under the sleeve's top, tacked and caught by the sleeve's edge stitching, and it runs up "
+    "its tail tucks 1 1/2 in under the sleeve's top, caught by the sleeve's edge stitching, and it runs up "
     "through the exterior's top seam with the lifter tab, so the lifters pull on the whole sleeve. Nothing else may stitch across a sleeve, so the "
     "stay can still come out for shaping. That takes about 1 2/3 yd of webbing and two "
     "3 in hook-and-loop pairs.",
