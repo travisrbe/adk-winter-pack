@@ -24,6 +24,7 @@ GRID_E = "#24120D"                             # UltraGrid's grid lines
 THREAD = "#C9CDD3"                             # stitching, drawn over the fabric
 HW = "#9A9EA4"                                 # metal
 MAGNET = "#6A6E74"
+CORDURA = "#96402F"                            # 1000D Cordura, brick red
 
 # from pattern.py
 SA = 0.5
@@ -928,5 +929,330 @@ def step10():
     lines(470, H - 50, ["Allowances drawn standing, to show the layers; the", "seam goes in with the door closed."], fill=MUTED)
     finish(10)
 
-for fn in (step1, step2, step4, step5, step6, step8, step9, step10):
+
+# ============================== STEP 3: webbing parts =============================================================
+def web_line(d, w=7.0):
+    """16 mm webbing seen edge on (or narrow), along path d."""
+    add(f'<path d="{d}" fill="none" stroke="{WEB_E}" stroke-width="{w + 2:.1f}" stroke-linejoin="round" stroke-linecap="butt"/>')
+    add(f'<path d="{d}" fill="none" stroke="{WEB}" stroke-width="{w:.1f}" stroke-linejoin="round" stroke-linecap="butt"/>')
+
+
+def edge_line(x0, x1, y, label):
+    """The seam or folded edge a part's ends go into: a dash-dot line, labelled."""
+    add(f'<line x1="{x0:.1f}" y1="{y:.1f}" x2="{x1:.1f}" y2="{y:.1f}" stroke="{INK}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
+    text(x1 + 6, y + 4, label, size=12, fill=MUTED)
+
+
+def ladder(cx, cy, w=30, h=16):
+    """A plastic buckle / ladder lock, face on."""
+    add(f'<rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w}" height="{h}" rx="3" fill="{HW}" stroke="#2A2C30" stroke-width="1.2"/>')
+    add(f'<rect x="{cx - w / 2 + 4:.1f}" y="{cy - h / 2 + 4:.1f}" width="{w - 8}" height="{h - 8}" fill="{PAPER}" stroke="#2A2C30" stroke-width="0.8"/>')
+
+
+def step3():
+    W, H = 900, 690
+    start(W, H, "Step 3: webbing parts, each ready to sew in: snowshoe tabs, lifter tab loops with their buckles, the "
+                "grab handle, the short loops, the lower strap webbing in its wedge, and the stay sleeves with their "
+                "hook-and-loop.")
+    K = 44.0
+    ww = 0.625 * K
+
+    def loop(x, y, up, tuck, f=None):
+        """A loop of 16 mm webbing face on: folded, standing `up` above the edge line at y, its ends `tuck` below."""
+        add(f'<path d="M{x - ww / 2:.1f},{y + tuck * K:.1f} L{x - ww / 2:.1f},{y - up * K + 5:.1f} Q{x - ww / 2:.1f},{y - up * K:.1f} '
+            f'{x - ww / 2 + 5:.1f},{y - up * K:.1f} L{x + ww / 2 - 5:.1f},{y - up * K:.1f} Q{x + ww / 2:.1f},{y - up * K:.1f} '
+            f'{x + ww / 2:.1f},{y - up * K + 5:.1f} L{x + ww / 2:.1f},{y + tuck * K:.1f} Z" fill="{WEB}" stroke="{WEB_E}" stroke-width="1"/>')
+        add(f'<rect x="{x - ww / 2:.1f}" y="{y:.1f}" width="{ww:.1f}" height="{tuck * K:.1f}" fill="{PAPER}" fill-opacity="0.45"/>')
+
+    def edge(x0, x1, y, label=None):
+        add(f'<line x1="{x0:.1f}" y1="{y:.1f}" x2="{x1:.1f}" y2="{y:.1f}" stroke="{INK}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
+        if label:
+            text(x1 + 6, y + 4, label, size=12, fill=MUTED)
+
+    # 1: snowshoe tabs, lying flat: folded in half, ends together
+    panel(20, 40, "1", "Snowshoe tabs (4)")
+    x0, y = 50, 130
+    group(8)
+    L = 2.6 * K
+    add(f'<path d="M{x0:.1f},{y - ww / 2:.1f} L{x0 + L - 8:.1f},{y - ww / 2:.1f} Q{x0 + L:.1f},{y - ww / 2:.1f} {x0 + L:.1f},{y:.1f} '
+        f'Q{x0 + L:.1f},{y + ww / 2:.1f} {x0 + L - 8:.1f},{y + ww / 2:.1f} L{x0:.1f},{y + ww / 2:.1f} Z" fill="{WEB}" stroke="{WEB_E}"/>')
+    end()
+    add(f'<line x1="{x0 + SA * K:.1f}" y1="{y - 34:.1f}" x2="{x0 + SA * K:.1f}" y2="{y + 34:.1f}" stroke="{INK}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
+    text(x0 + L + 8, y - 2, "fold", size=12, fill=MUTED)
+    lines(x0 - 10, y + 52, ["ends together, 1/2 into the", "back corner seam (S); no", "hardware sewn in. The strap's", "G-hook clips on after (step 28)."], fill=INK)
+
+    # 2: lifter tab loops with their buckles
+    panel(320, 40, "2", "Lifter tab loops (2)")
+    x, y = 380, 160
+    group(11)
+    loop(x, y, 1.0, 0.5)
+    add(f'<rect x="{x - 26:.1f}" y="{y - 1.0 * K - 8:.1f}" width="52" height="20" rx="4" fill="{HW}" stroke="#2A2C30" stroke-width="1.2"/>')
+    add(f'<rect x="{x - 20:.1f}" y="{y - 1.0 * K - 3:.1f}" width="40" height="5" fill="{PAPER}" stroke="#2A2C30" stroke-width="0.8"/>')
+    end()
+    edge(x - 40, x + 40, y)
+    lines(x + 48, y - 40, ["buckle on the loop;", "stands 1 above the edge"], fill=INK)
+    lines(x + 48, y + 10, ["ends tuck 1/2 under", "the exterior's top fold"], fill=INK)
+
+    # 3: grab handle
+    panel(620, 40, "3", "Grab handle (1)")
+    x, y = 730, 170
+    hx = 1.875 * K
+    group(13)
+    for sg in (-1, 1):
+        add(f'<rect x="{x + sg * hx - ww / 2:.1f}" y="{y - 26:.1f}" width="{ww:.1f}" height="{26 + 0.5 * K:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
+    add(f'<path d="M{x - hx:.1f},{y - 24:.1f} C{x - hx:.1f},{y - 120:.1f} {x + hx:.1f},{y - 120:.1f} {x + hx:.1f},{y - 24:.1f}" '
+        f'fill="none" stroke="{WEB_E}" stroke-width="{ww + 2:.1f}"/>')
+    add(f'<path d="M{x - hx:.1f},{y - 24:.1f} C{x - hx:.1f},{y - 120:.1f} {x + hx:.1f},{y - 120:.1f} {x + hx:.1f},{y - 24:.1f}" '
+        f'fill="none" stroke="{WEB}" stroke-width="{ww:.1f}"/>')
+    end()
+    edge(x - hx - 30, x + hx + 30, y)
+    dim_h(x - hx, x + hx, y + 0.5 * K + 16, "3 3/4 apart, on center")
+    lines(x - hx - 30, y + 0.5 * K + 54, ["a full-hand loop; the ends tuck", "1/2 under the top edge's fold"])
+
+    # 4: short loops
+    panel(20, 300, "4", "Short loops (6)")
+    y = 400
+    groups = (((80, 140), 2, ["back top-strap", "loops (2)"]), ((220, 280), 2, ["front top-strap", "loops (2)"]),
+              ((360, 420), 19, ["axe shaft", "loops (2)"]))
+    for xs, f, lab in groups:
+        group(f)
+        for x in xs:
+            loop(x, y, 0.75, 0.5)
+        end()
+        lines(sum(xs) / 2, y + 0.5 * K + 22, lab, anchor="middle", fill=INK)
+    edge(50, 450, y)
+    lines(30, y + 98, ["Each stands 3/4 above its edge. The back pair tuck 1/2",
+                       "under the exterior's top fold (step 23); the front pair",
+                       "and the axe loops sit in the band seam's allowance (15)."])
+
+    # 5: lower strap webbing in its wedge
+    panel(500, 300, "5", "Lower strap webbing in its wedge (2)")
+    WG_L, WG_W0, WG_W1 = 5.0, 1.75, 1.25
+    k5 = 40.0
+    x0, y = 520, 400
+    group(12)
+    add(f'<rect x="{x0 + 1.6 * k5:.1f}" y="{y - 0.3125 * k5:.1f}" width="{(WG_L - 1.6) * k5 + 90:.1f}" height="{0.625 * k5:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
+    wedge = [(x0, y - WG_W0 / 2 * k5), (x0 + WG_L * k5, y - WG_W1 / 2 * k5), (x0 + WG_L * k5, y + WG_W1 / 2 * k5), (x0, y + WG_W0 / 2 * k5)]
+    add(f'<path d="{path(wedge)}" fill="{ULTRA}" fill-opacity="0.9" stroke="{ULTRA_E}" stroke-width="1.4"/>')
+    stitch(path([(x0 + 0.1 * k5 + 4, y - WG_W0 / 2 * k5 + 5), (x0 + WG_L * k5 - 5, y - WG_W1 / 2 * k5 + 4),
+                 (x0 + WG_L * k5 - 5, y + WG_W1 / 2 * k5 - 4)], close=False))
+    add(f'<rect x="{x0 + 1.6 * k5:.1f}" y="{y - 0.3125 * k5:.1f}" width="{(WG_L - 1.6) * k5:.1f}" height="{0.625 * k5:.1f}" '
+        f'fill="none" stroke="{THREAD}" stroke-width="1" stroke-dasharray="3 3"/>')
+    end()
+    add(f'<line x1="{x0 + SA * k5:.1f}" y1="{y - 50:.1f}" x2="{x0 + SA * k5:.1f}" y2="{y + 50:.1f}" stroke="{INK}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
+    leader(x0 + 4, y + 30, x0 - 4, y + 74, "", anchor="start", rows=["wide end: 1/2 into the back corner seam"])
+    lines(x0 + WG_L * k5 - 10, y - 34, ["webbing out of the tip"], fill=INK)
+    lines(x0, y + 112, ["Folded along its long edge over the webbing, which", "runs a few inches inside; stitched along the open", "edges (dashed), catching it."])
+
+    # 6: stay sleeves
+    panel(20, 580, "6", "Stay sleeves (2): hook-and-loop")
+    x, y = 60, 640
+    group(10)
+    add(f'<rect x="{x}" y="{y - 0.5 * K:.1f}" width="{6 * K:.1f}" height="{1.0 * K:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
+    add(f'<rect x="{x + 3 * K:.1f}" y="{y - 0.5 * K + 4:.1f}" width="{3 * K - 4:.1f}" height="{1.0 * K - 8:.1f}" fill="{HW}" '
+        f'fill-opacity="0.65" stroke="#2A2C30" stroke-dasharray="2 2"/>')
+    end()
+    lines(x + 6 * K + 14, y - 6, ["1 in webbing; 3 in of hook-and-loop at the sleeve's top end, and the", "mating 3 in on its top flap, which the top seam catches (step 23)."], fill=INK)
+    finish(3)
+
+
+# ============================== STEP 11: tack the storm flap over the zip ends ====================================
+def step11():
+    W, H = 900, 450
+    start(W, H, "Step 11: tack the storm flap's top ends down over the zip ends, just below the hinge line.")
+    K = 60.0
+    ox, oy = 300, 150                         # the hinge line, at the right-hand zip end
+    T = lambda p: (ox + (p[0] - ZX) * K, oy + (ZT - p[1]) * K)
+    panel(20, 40, "a", "One top corner, from outside (both sides alike)")
+    # the front beyond the zip, the door inside it
+    group(17)
+    add(f'<rect x="{T((ZX - 1.6, 0))[0]:.1f}" y="{T((0, ZT + 0.9))[1]:.1f}" width="{4.2 * K:.1f}" height="{4.1 * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
+    end()
+    zip_path(f"M{T((ZX, ZT))[0]:.1f},{T((0, ZT))[1]:.1f} L{T((ZX, ZT - 3.3))[0]:.1f},{T((0, ZT - 3.3))[1]:.1f}", w=2 * ZIP_TAPE * K * 0.6)
+    add(f'<rect x="{T((ZX, 0))[0] - 8:.1f}" y="{T((0, ZT))[1] - 4:.1f}" width="16" height="8" fill="{HW}" stroke="#2A2C30"/>')
+    group(3)
+    add(f'<rect x="{T((ZX - 1.6, 0))[0]:.1f}" y="{T((0, ZT))[1]:.1f}" width="{(1.6 - ZFOLD) * K:.1f}" height="{3.2 * K:.1f}" fill="#3A3D42" stroke="{ULTRA_E}"/>')
+    end()
+    group(5)
+    fx0, fx1 = T((ZX - FLAP_TUCK, 0))[0], T((ZX + FLAP, 0))[0]
+    add(f'<rect x="{fx0:.1f}" y="{T((0, ZT + 0.0))[1]:.1f}" width="{fx1 - fx0:.1f}" height="{3.2 * K:.1f}" fill="#3A3D42" '
+        f'fill-opacity="0.85" stroke="{ULTRA_E}" stroke-width="1.4"/>')
+    ty = T((0, ZT - 0.25))[1]
+    tx0, tx1 = T((ZX + 0.1, 0))[0], T((ZX + FLAP - 0.1, 0))[0]
+    bar_tack((tx0 + tx1) / 2, ty, tx1 - tx0, 7)
+    end()
+    hy = T((0, ZT))[1]
+    add(f'<line x1="{T((ZX - 1.8, 0))[0]:.1f}" y1="{hy:.1f}" x2="{T((ZX + 2.8, 0))[0]:.1f}" y2="{hy:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
+    leader(tx1, ty, tx1 + 120, ty - 30, "", rows=["tack across the flap, 1/4", "below the hinge line, over", "the zip end"])
+    leader(T((ZX + 2.4, 0))[0], hy, T((ZX + 2.8, 0))[0] + 10, hy - 50, "", rows=["hinge line [19 1/4]"])
+    leader(fx1 - 10, ty + 80, fx1 + 120, ty + 80, "", rows=["storm flap, lapping", "over the zip"])
+    leader(T((ZX - 1.2, 0))[0], ty + 120, T((ZX - 1.2, 0))[0] - 40, ty + 170, "", anchor="end", rows=["door"])
+    leader(T((ZX + 2.2, 0))[0], ty + 150, T((ZX + 2.8, 0))[0] + 10, ty + 170, "", rows=["front"])
+    lines(560, 400, ["The tack holds the flap's end down where the", "zip stops, so it can't lift and catch."], fill=MUTED)
+    finish(11)
+
+
+# ============================== STEP 12: front to the Cordura, the axe loop caught ================================
+def step12():
+    W, H = 900, 470
+    start(W, H, "Step 12: the front to the Cordura's front edge, catching the axe loop's ends; the ends turn down "
+                "inside and sew into the Cordura.")
+    CORD_UP, AXL_X = 2.0, 0.8125
+    K = 34.0
+    ox, oy = 230, 90
+    T = lambda p: (ox + p[0] * K, oy + (6.5 - p[1]) * K)
+    panel(20, 40, "a", "From outside: the loop over the Cordura")
+    group(17)
+    add(f'<rect x="{T((-5.5, 0))[0]:.1f}" y="{T((0, 6.5))[1]:.1f}" width="{11 * K:.1f}" height="{4.5 * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
+    end()
+    group(18)
+    add(f'<rect x="{T((-5.5, 0))[0]:.1f}" y="{T((0, CORD_UP))[1]:.1f}" width="{11 * K:.1f}" height="{CORD_UP * K:.1f}" fill="{CORDURA}" stroke="{ULTRA_E}"/>')
+    end()
+    sy_ = T((0, CORD_UP))[1]
+    stitch(f"M{T((-5.5, 0))[0]:.1f},{sy_ + 4:.1f} L{T((5.5, 0))[0]:.1f},{sy_ + 4:.1f}")
+    group(19)
+    lx = AXL_X * K
+    d = (f"M{ox - lx:.1f},{sy_:.1f} L{ox - lx:.1f},{sy_ + 1.4 * K:.1f} A{lx:.1f},{lx:.1f} 0 0 0 {ox + lx:.1f},{sy_ + 1.4 * K:.1f} "
+         f"L{ox + lx:.1f},{sy_:.1f}")
+    add(f'<path d="{d}" fill="none" stroke="{WEB_E}" stroke-width="{0.625 * K + 2:.1f}"/>')
+    add(f'<path d="{d}" fill="none" stroke="{WEB}" stroke-width="{0.625 * K:.1f}"/>')
+    end()
+    dim_h(ox - lx - 0.3125 * K, ox + lx + 0.3125 * K, sy_ - 22, "ends 1 in apart (P)", below=False)
+    leader(T((4.6, 0))[0], sy_ + 4, T((5.5, 0))[0] + 20, sy_ + 4, "", rows=["Cordura seam [2]"])
+    leader(T((3, 4.5))[0], T((3, 4.5))[1], T((5.5, 0))[0] + 20, T((0, 4.5))[1], "", rows=["front"])
+    leader(T((3, 1.0))[0], T((3, 1.0))[1], T((5.5, 0))[0] + 20, T((0, 0.8))[1] + 10, "", rows=["Cordura bottom,", "2 in up the front"])
+    leader(ox + lx, sy_ + 1.6 * K, ox + lx + 80, sy_ + 2.4 * K, "", rows=["axe loop, about 5-6 in", "around, hanging free"])
+
+    # b: section at the loop
+    k = 40.0
+    sx, sy = 690, 230                          # the seam
+    panel(560, 40, "b", "Section at the loop")
+    t = 7
+    group(17)
+    layer(f"M{sx:.1f},{sy - 3.2 * k:.1f} L{sx:.1f},{sy - 2:.1f} L{sx + SA * k + 4:.1f},{sy - 2:.1f}", ULTRA, ULTRA_E, t)
+    end()
+    group(18)
+    layer(f"M{sx:.1f},{sy + 2.4 * k:.1f} L{sx:.1f},{sy + 14:.1f} L{sx + SA * k + 4:.1f},{sy + 14:.1f}", CORDURA, ULTRA_E, t)
+    end()
+    group(19)
+    # outside: the loop hangs down over the Cordura; its end runs through the seam and turns down inside
+    d = (f"M{sx - 8:.1f},{sy + 6:.1f} L{sx - 14:.1f},{sy + 6:.1f} Q{sx - 30:.1f},{sy + 6:.1f} {sx - 30:.1f},{sy + 30:.1f} "
+         f"L{sx - 30:.1f},{sy + 1.6 * k:.1f} M{sx - 8:.1f},{sy + 6:.1f} L{sx + SA * k + 4:.1f},{sy + 6:.1f} "
+         f"Q{sx + SA * k + 14:.1f},{sy + 6:.1f} {sx + SA * k + 14:.1f},{sy + 20:.1f} L{sx + 14:.1f},{sy + 20:.1f} L{sx + 14:.1f},{sy + 1.5 * k:.1f}")
+    web_line(d, 5)
+    end()
+    thread_through_h = lambda y_: (add(f'<line x1="{sx - 4:.1f}" y1="{y_:.1f}" x2="{sx + 22:.1f}" y2="{y_:.1f}" stroke="{INK}" stroke-width="3.4"/>'),
+                                   add(f'<line x1="{sx - 4:.1f}" y1="{y_:.1f}" x2="{sx + 22:.1f}" y2="{y_:.1f}" stroke="{THREAD}" stroke-width="1.6"/>'))
+    thread_through_h(sy + 1.2 * k)
+    add(f'<line x1="{sx + 0.4 * k:.1f}" y1="{sy - 12:.1f}" x2="{sx + 0.4 * k:.1f}" y2="{sy + 26:.1f}" stroke="{INK}" stroke-width="3.4"/>')
+    add(f'<line x1="{sx + 0.4 * k:.1f}" y1="{sy - 12:.1f}" x2="{sx + 0.4 * k:.1f}" y2="{sy + 26:.1f}" stroke="{THREAD}" stroke-width="1.6"/>')
+    text(sx - 70, sy - 2.6 * k, "outside", size=12.5, fill=MUTED, anchor="end")
+    text(sx + 60, sy - 2.6 * k, "inside", size=12.5, fill=MUTED)
+    leader(sx, sy - 1.8 * k, sx - 40, sy - 1.9 * k, "", anchor="end", rows=["front"])
+    leader(sx, sy + 2.0 * k, sx - 40, sy + 2.3 * k, "", anchor="end", rows=["Cordura"])
+    leader(sx - 30, sy + 1.4 * k, sx - 50, sy + 1.2 * k, "", anchor="end", rows=["loop, outside"])
+    leader(sx + 0.4 * k, sy - 10, sx + 50, sy - 50, "", rows=["the seam catches", "the end"])
+    leader(sx + 20, sy + 1.2 * k, sx + 50, sy + 1.9 * k, "", rows=["end turned down", "inside, sewn into", "the Cordura"])
+    finish(12)
+
+
+# ============================== STEP 13: front corner seams =======================================================
+def step13():
+    W, H = 900, 640
+    start(W, H, "Step 13: front corner seams, one side at a time. a, the side's front edge to the front and the "
+                "Cordura's wrap-up, catching the upper base at 21 in and passing the belly band through at 9 in, then "
+                "pivoting at the Cordura's fold along the side's bottom edge; b, from above at 9 in: the band through "
+                "the seam, and the two ways to press it.")
+    K = 17.0
+    # a: the corner opened flat: the side panel on the left, the front on the right, the bottom below the side
+    cx, gy = 230, 470                          # the corner line, and the ground (the Cordura's fold)
+    T = lambda u, h: (cx + u * K, gy - h * K)  # u: across, + toward the front's center; h: up
+    panel(20, 40, "a", "The corner, opened out")
+    group(9)
+    add(f'<path d="{path([T(-DEP, 0), T(0, 0), T(0, 22), T(-DEP, 22)])}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
+    end()
+    group(17)
+    add(f'<path d="{path([T(0, 2), T(5.5, 2), T(5.5, 22), T(0, 22)])}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
+    end()
+    group(18)
+    add(f'<path d="{path([T(0, 0), T(5.5, 0), T(5.5, 2), T(0, 2)])}" fill="{CORDURA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
+    add(f'<path d="{path([T(-DEP, 0), T(0, 0), T(0, -2.2), T(-DEP, -2.2)])}" fill="{CORDURA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
+    end()
+    # the seam: up the corner, and from the fold along the side's bottom edge
+    stitch(path([T(-DEP + 0.4, -0.05), T(0, -0.05), T(0, 22)], close=False), w=2.2, dash="7 4")
+    add(f'<circle cx="{T(-DEP + 0.4, 0)[0]:.1f}" cy="{T(0, 0)[1]:.1f}" r="4" fill="{INK}"/>')
+    group(8)
+    for h, ln in ((21.0, -2.75), (9.0, -2.75)):
+        add(f'<rect x="{T(-DEP - 0.2, 0)[0]:.1f}" y="{T(0, h + 0.3125)[1]:.1f}" width="{(DEP + 0.2) * K:.1f}" height="{0.625 * K:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
+        add(f'<rect x="{T(ln, 0)[0]:.1f}" y="{T(0, h + 0.3125)[1] + 2:.1f}" width="{2.75 * K:.1f}" height="{0.625 * K - 4:.1f}" fill="#3A3A3A" stroke="{WEB_E}"/>')
+    end()
+    group(20)
+    add(f'<rect x="{T(0, 0)[0]:.1f}" y="{T(0, 9.3125)[1]:.1f}" width="{5.5 * K:.1f}" height="{0.625 * K:.1f}" fill="{WEB}" '
+        f'fill-opacity="0.35" stroke="{WEB_E}" stroke-dasharray="4 3"/>')
+    end()
+    leader(T(0, 21)[0], T(0, 21)[1], T(5.5, 0)[0] + 20, T(0, 21.6)[1], "", rows=["upper base's front end,", "caught at 21"])
+    leader(T(2.5, 9)[0], T(2.5, 9)[1], T(5.5, 0)[0] + 20, T(0, 9.6)[1], "", rows=["belly band: passes", "through, across the", "inside of the front"])
+    leader(T(0, 15)[0], T(0, 15)[1], T(5.5, 0)[0] + 20, T(0, 15)[1], "", rows=["front corner seam"])
+    leader(T(0, 0)[0], T(0, 0)[1], T(5.5, 0)[0] + 20, T(0, 0.3)[1] + 10, "", rows=["pivot at the", "Cordura's fold"])
+    leader(T(-DEP + 0.4, 0)[0], T(0, 0)[1], T(-DEP, 0)[0] - 6, T(0, -3.2)[1], "", anchor="start", rows=["on to the back-bottom dot"])
+    text(T(-DEP / 2, 0)[0], T(0, 18)[1], "SIDE", size=12.5, weight=700, anchor="middle", fill=THREAD)
+    text(T(2.75, 0)[0], T(0, 18)[1], "FRONT", size=12.5, weight=700, anchor="middle", fill=THREAD)
+    text(T(-DEP / 2, 0)[0], T(0, -1.3)[1], "bottom (Cordura)", size=11, anchor="middle", fill="#F3E7DD")
+
+    # b: the two ways to press at the band
+    panel(540, 40, "b", "Pressing at the band: a call at the machine")
+    t = 6
+    k = 46.0
+    # 1: from above, allowances pressed toward the front: the band, between them, bends once
+    ox, oy = 600, 150
+    text(ox - 20, 92, "1. Press toward the front center", size=13, weight=600)
+    group(9)
+    layer(f"M{ox:.1f},{oy + 3.0 * k:.1f} L{ox:.1f},{oy:.1f}", ULTRA, ULTRA_E, t)
+    end()
+    group(17)
+    layer(f"M{ox:.1f},{oy:.1f} L{ox + 5.4 * k:.1f},{oy:.1f}", ULTRA, ULTRA_E, t)
+    layer(f"M{ox + 4:.1f},{oy + 10:.1f} L{ox + SA * k + 8:.1f},{oy + 10:.1f}", ULTRA, ULTRA_E, t)
+    layer(f"M{ox + 4:.1f},{oy + 28:.1f} L{ox + SA * k + 8:.1f},{oy + 28:.1f}", ULTRA, ULTRA_E, t)
+    end()
+    group(20)
+    web_line(f"M{ox - 12:.1f},{oy + 3.0 * k:.1f} L{ox - 12:.1f},{oy + 19:.1f} L{ox + 5.4 * k:.1f},{oy + 19:.1f}", 4)
+    end()
+    text(ox + 3.0 * k, oy - 12, "outside", size=11.5, fill=MUTED, anchor="middle")
+    text(ox + 3.0 * k, oy + 46, "inside: the band across the front", size=11.5, fill=MUTED, anchor="middle")
+    text(ox - 20, oy + 3.0 * k + 14, "side", size=11.5, fill=MUTED, anchor="middle")
+    lines(ox + 30, oy + 82, ["From above. The band bends once, but the", "allowance lies over the zip tape's outer", "edge: only 5/8 from the corner to the U."], fill=INK)
+
+    # 2: from inside, the seam's allowance pressed toward the side, clipped above and below the band, and
+    #    only that stretch pressed toward the front
+    ox, oy = 700, 380
+    text(560, 338, "2. Clip, and press only the band's stretch", size=13, weight=600)
+    sh = 2.6 * k
+    group(9)
+    add(f'<rect x="{ox - 2.2 * k:.1f}" y="{oy:.1f}" width="{2.2 * k:.1f}" height="{sh:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
+    end()
+    group(17)
+    add(f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{2.2 * k:.1f}" height="{sh:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
+    end()
+    by0, by1 = oy + sh / 2 - 0.3125 * k - 6, oy + sh / 2 + 0.3125 * k + 6
+    a_ = SA * k
+    # pressed toward the side, above and below the band
+    for y0_, y1_ in ((oy, by0), (by1, oy + sh)):
+        add(f'<rect x="{ox - a_:.1f}" y="{y0_:.1f}" width="{a_:.1f}" height="{y1_ - y0_:.1f}" fill="#3A3D42" stroke="{ULTRA_E}"/>')
+    # the clipped stretch, toward the front, with the band coming out of the seam across the front
+    group(20)
+    add(f'<rect x="{ox:.1f}" y="{oy + sh / 2 - 0.3125 * k:.1f}" width="{2.2 * k:.1f}" height="{0.625 * k:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
+    end()
+    add(f'<rect x="{ox:.1f}" y="{by0:.1f}" width="{a_:.1f}" height="{by1 - by0:.1f}" fill="#3A3D42" fill-opacity="0.85" stroke="{ULTRA_E}"/>')
+    for yc in (by0, by1):
+        add(f'<path d="M{ox - a_:.1f},{yc:.1f} L{ox - 3:.1f},{yc:.1f}" stroke="{INK}" stroke-width="2"/>')
+    stitch(f"M{ox:.1f},{oy:.1f} L{ox:.1f},{oy + sh:.1f}", w=1.8)
+    text(ox - 1.1 * k, oy - 8, "side", size=11.5, fill=MUTED, anchor="middle")
+    text(ox + 1.1 * k, oy - 8, "front", size=11.5, fill=MUTED, anchor="middle")
+    leader(ox - a_, by0, ox - 2.2 * k - 10, by0 - 26, "", anchor="end", rows=["clips"])
+    add(f'<line x1="{ox - a_:.1f}" y1="{by1:.1f}" x2="{ox - 2.2 * k - 10:.1f}" y2="{by0 - 26:.1f}" stroke="{INK}" stroke-width="1"/>')
+    leader(ox + a_ * 0.5, by1 - 4, ox + 0.4 * k, oy + sh + 22, "", rows=["this stretch toward the front"])
+    lines(560, oy + sh + 56, ["From inside. Elsewhere the allowance presses toward", "the side, clear of the zip. Either way, welt after."], fill=INK)
+    finish(13)
+
+for fn in (step1, step2, step3, step4, step5, step6, step8, step9, step10, step11, step12, step13):
     fn()

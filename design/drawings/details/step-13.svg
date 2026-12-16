@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640" role="img" aria-label="Step 13: front corner seams, one side at a time. a, the side's front edge to the front and the Cordura's wrap-up, catching the upper base at 21 in and passing the belly band through at 9 in, then pivoting at the Cordura's fold along the side's bottom edge; b, from above at 9 in: the band through the seam, and the two ways to press it.">
+<defs><pattern id="chiliD" width="9.84" height="9.84" patternUnits="userSpaceOnUse"><rect width="9.84" height="9.84" fill="#93402A"/><path d="M0,0.79 H9.84 M0,2.16 H9.84 M0.79,0 V9.84 M2.16,0 V9.84" stroke="#24120D" stroke-width="0.64" fill="none"/></pattern></defs>
+<rect width="900" height="640" fill="#FAF8F5"/>
+<circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">a</text>
+<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">The corner, opened out</text>
+<g data-f="9">
+<path d="M94.0,470.0 L230.0,470.0 L230.0,96.0 L94.0,96.0 Z" fill="#4A4D53" stroke="#1C1D20" stroke-width="1.4"/>
+</g>
+<g data-f="17">
+<path d="M230.0,436.0 L323.5,436.0 L323.5,96.0 L230.0,96.0 Z" fill="#4A4D53" stroke="#1C1D20" stroke-width="1.4"/>
+</g>
+<g data-f="18">
+<path d="M230.0,470.0 L323.5,470.0 L323.5,436.0 L230.0,436.0 Z" fill="#96402F" stroke="#1C1D20" stroke-width="1.4"/>
+<path d="M94.0,470.0 L230.0,470.0 L230.0,507.4 L94.0,507.4 Z" fill="#96402F" stroke="#1C1D20" stroke-width="1.4"/>
+</g>
+<path d="M100.8,470.9 L230.0,470.9 L230.0,96.0" fill="none" stroke="#C9CDD3" stroke-width="2.2" stroke-dasharray="7 4"/>
+<circle cx="100.8" cy="470.0" r="4" fill="#1F2328"/>
+<g data-f="8">
+<rect x="90.6" y="107.7" width="139.4" height="10.6" fill="#262626" stroke="#5A5A5A"/>
+<rect x="183.2" y="109.7" width="46.8" height="6.6" fill="#3A3A3A" stroke="#5A5A5A"/>
+<rect x="90.6" y="311.7" width="139.4" height="10.6" fill="#262626" stroke="#5A5A5A"/>
+<rect x="183.2" y="313.7" width="46.8" height="6.6" fill="#3A3A3A" stroke="#5A5A5A"/>
+</g>
+<g data-f="20">
+<rect x="230.0" y="311.7" width="93.5" height="10.6" fill="#262626" fill-opacity="0.35" stroke="#5A5A5A" stroke-dasharray="4 3"/>
+</g>
+<line x1="230.0" y1="113.0" x2="343.5" y2="102.8" stroke="#1F2328" stroke-width="1"/>
+<circle cx="230.0" cy="113.0" r="2.4" fill="#1F2328"/>
+<text x="348.5" y="106.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">upper base's front end,</text>
+<text x="348.5" y="123.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">caught at 21</text>
+<line x1="272.5" y1="317.0" x2="343.5" y2="306.8" stroke="#1F2328" stroke-width="1"/>
+<circle cx="272.5" cy="317.0" r="2.4" fill="#1F2328"/>
+<text x="348.5" y="310.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">belly band: passes</text>
+<text x="348.5" y="327.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">through, across the</text>
+<text x="348.5" y="343.3" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">inside of the front</text>
+<line x1="230.0" y1="215.0" x2="343.5" y2="215.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="230.0" cy="215.0" r="2.4" fill="#1F2328"/>
+<text x="348.5" y="219.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">front corner seam</text>
+<line x1="230.0" y1="470.0" x2="343.5" y2="474.9" stroke="#1F2328" stroke-width="1"/>
+<circle cx="230.0" cy="470.0" r="2.4" fill="#1F2328"/>
+<text x="348.5" y="478.9" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">pivot at the</text>
+<text x="348.5" y="495.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">Cordura's fold</text>
+<line x1="100.8" y1="470.0" x2="88.0" y2="524.4" stroke="#1F2328" stroke-width="1"/>
+<circle cx="100.8" cy="470.0" r="2.4" fill="#1F2328"/>
+<text x="93.0" y="528.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">on to the back-bottom dot</text>
+<text x="162.0" y="164.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#C9CDD3" text-anchor="middle">SIDE</text>
+<text x="276.8" y="164.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#C9CDD3" text-anchor="middle">FRONT</text>
+<text x="162.0" y="492.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#F3E7DD" text-anchor="middle">bottom (Cordura)</text>
+<circle cx="551.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="551.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
+<text x="570.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Pressing at the band: a call at the machine</text>
+<text x="580.0" y="92.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2328" text-anchor="start">1. Press toward the front center</text>
+<g data-f="9">
+<path d="M600.0,288.0 L600.0,150.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M600.0,288.0 L600.0,150.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g data-f="17">
+<path d="M600.0,150.0 L848.4,150.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M600.0,150.0 L848.4,150.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>
+<path d="M604.0,160.0 L631.0,160.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M604.0,160.0 L631.0,160.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>
+<path d="M604.0,178.0 L631.0,178.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M604.0,178.0 L631.0,178.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g data-f="20">
+<path d="M588.0,288.0 L588.0,169.0 L848.4,169.0" fill="none" stroke="#5A5A5A" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M588.0,288.0 L588.0,169.0 L848.4,169.0" fill="none" stroke="#262626" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="butt"/>
+</g>
+<text x="738.0" y="138.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6B6F76" text-anchor="middle">outside</text>
+<text x="738.0" y="196.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6B6F76" text-anchor="middle">inside: the band across the front</text>
+<text x="580.0" y="302.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6B6F76" text-anchor="middle">side</text>
+<text x="630.0" y="232.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">From above. The band bends once, but the</text>
+<text x="630.0" y="248.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">allowance lies over the zip tape's outer</text>
+<text x="630.0" y="264.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">edge: only 5/8 from the corner to the U.</text>
+<text x="560.0" y="338.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2328" text-anchor="start">2. Clip, and press only the band's stretch</text>
+<g data-f="9">
+<rect x="598.8" y="380.0" width="101.2" height="119.6" fill="#4A4D53" stroke="#1C1D20"/>
+</g>
+<g data-f="17">
+<rect x="700.0" y="380.0" width="101.2" height="119.6" fill="#5A5D63" stroke="#1C1D20"/>
+</g>
+<rect x="677.0" y="380.0" width="23.0" height="39.4" fill="#3A3D42" stroke="#1C1D20"/>
+<rect x="677.0" y="460.2" width="23.0" height="39.4" fill="#3A3D42" stroke="#1C1D20"/>
+<g data-f="20">
+<rect x="700.0" y="425.4" width="101.2" height="28.8" fill="#262626" stroke="#5A5A5A"/>
+</g>
+<rect x="700.0" y="419.4" width="23.0" height="40.8" fill="#3A3D42" fill-opacity="0.85" stroke="#1C1D20"/>
+<path d="M677.0,419.4 L697.0,419.4" stroke="#1F2328" stroke-width="2"/>
+<path d="M677.0,460.2 L697.0,460.2" stroke="#1F2328" stroke-width="2"/>
+<path d="M700.0,380.0 L700.0,499.6" fill="none" stroke="#C9CDD3" stroke-width="1.8" stroke-dasharray="5 3"/>
+<text x="649.4" y="372.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6B6F76" text-anchor="middle">side</text>
+<text x="750.6" y="372.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6B6F76" text-anchor="middle">front</text>
+<line x1="677.0" y1="419.4" x2="588.8" y2="393.4" stroke="#1F2328" stroke-width="1"/>
+<circle cx="677.0" cy="419.4" r="2.4" fill="#1F2328"/>
+<text x="583.8" y="397.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">clips</text>
+<line x1="677.0" y1="460.2" x2="588.8" y2="393.4" stroke="#1F2328" stroke-width="1"/>
+<line x1="711.5" y1="456.2" x2="718.4" y2="521.6" stroke="#1F2328" stroke-width="1"/>
+<circle cx="711.5" cy="456.2" r="2.4" fill="#1F2328"/>
+<text x="723.4" y="525.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">this stretch toward the front</text>
+<text x="560.0" y="555.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">From inside. Elsewhere the allowance presses toward</text>
+<text x="560.0" y="571.9" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the side, clear of the zip. Either way, welt after.</text>
+</svg>
