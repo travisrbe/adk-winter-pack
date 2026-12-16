@@ -1355,7 +1355,7 @@ def step14():
     text(xc0 - 4, oy + band_h * k1 + 22, "front corner folds", size=12, fill=MUTED, anchor="middle")
     leader(sx1 - 4, oy + 0.5 * K, sx1 + 30, oy + 0.5 * K + 70, "", rows=["ends open: the Rigilene", "goes in at step 27"])
     leader((sx0 + sx1) / 2, oy + 0.3 * K, (sx0 + sx1) / 2 + 40, oy - 30, "", rows=["front roll-top sleeve, 1 x 19:", "the Rigilene's channel"])
-    lines(30, oy + band_h * k1 + 60, ["The back roll-top sleeve waits for the tube (step 26): it crosses both back corner seams."])
+    lines(30, oy + band_h * k1 + 60, ["The back roll-top sleeve waits for the bucket (step 26): it crosses both back corner seams."])
 
     cx14 = (sx0 + sx1) / 2 - 40
     cut_line((cx14, oy - 16), (cx14, oy + band_h * k1 + 12), (1, 0))
@@ -1945,9 +1945,9 @@ def step24():
 # ============================== STEP 25: second back corner seam, in runs =========================================
 def step25():
     W, H = 900, 540
-    start(W, H, "Step 25: the second back corner seam closes the tube. Two passes, each one continuous line with no "
+    start(W, H, "Step 25: the second back corner seam closes the body into a bucket. Two passes, each one continuous line with no "
                 "thread cuts: the face seam with the pack inside out, then the welt from the right side, paused with the "
-                "needle down while the next stretch of tube is folded back over the arm.")
+                "needle down while the next stretch of the wall is folded back over the arm.")
     K = 12.0
     ox, oy = 170, 490
     T = lambda u, h: (ox + u * K, oy - h * K)
@@ -1969,23 +1969,23 @@ def step25():
         text(xx, ym + 4, str(n), size=11, weight=700, anchor="middle")
     text(T(-2, 0)[0], T(0, 0)[1] + 18, "side", size=11.5, fill=MUTED, anchor="middle")
     text(T(2, 0)[0], T(0, 0)[1] + 18, "back", size=11.5, fill=MUTED, anchor="middle")
-    leader(xw, T(0, 18)[1], T(4, 0)[0] + 80, T(0, 24)[1], "", rows=["pause, needle down: fold", "the next stretch of tube", "back over the arm (an", "example spacing)"])
+    leader(xw, T(0, 18)[1], T(4, 0)[0] + 80, T(0, 24)[1], "", rows=["pause, needle down: fold", "the next stretch of the", "wall back over the arm", "(an example spacing)"])
     lines(T(4, 0)[0] + 80, T(0, 15)[1], ["1. Face seam, right sides together with", "the pack inside out: one go, corner to top.", "",
                                          "2. Turn it right side out; welt from the", "outside, one continuous line from the", "corner up."], fill=INK)
 
-    # b: why: the tube, from above, around the machine's free arm
+    # b: why: the bucket, from above, around the machine's free arm
     k = 22.0
     bx, by = 560, 150
-    panel(520, 40, "b", "The welt: the pack is a tube now")
+    panel(520, 40, "b", "The welt: the pack is a bucket now")
     add(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{WID * k:.1f}" height="{DEP * k:.1f}" fill="none" stroke="{ULTRA}" stroke-width="7"/>')
     add(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{WID * k:.1f}" height="{DEP * k:.1f}" fill="none" stroke="{ULTRA_E}" stroke-width="1"/>')
     # the machine's arm, reaching in from the open top toward the last corner
     add(f'<rect x="{bx + WID * k - 70:.1f}" y="{by + DEP * k - 44:.1f}" width="60" height="34" rx="8" fill="{HW}" fill-opacity="0.6" stroke="#2A2C30"/>')
     add(f'<circle cx="{bx + WID * k:.1f}" cy="{by + DEP * k:.1f}" r="5" fill="{INK}"/>')
     leader(bx + WID * k, by + DEP * k, bx + WID * k - 10, by + DEP * k + 50, "", anchor="end", rows=["the last corner's welt: needle here"])
-    leader(bx + WID * k - 40, by + DEP * k - 27, bx + 40, by - 30, "", rows=["machine's arm, inside the tube"])
-    lines(bx, by + DEP * k + 90, ["Seen from above. The welt is sewn from outside, with", "the arm inside the tube: fold a short stretch of the",
-                                  "tube back on itself, inside out, and roll that fold down", "the tube as you go. Awkward, but doable.",
+    leader(bx + WID * k - 40, by + DEP * k - 27, bx + 40, by - 30, "", rows=["machine's arm, inside the bucket"])
+    lines(bx, by + DEP * k + 90, ["Seen from above. The bottom is already in, so the arm", "reaches in from the top. The welt is sewn from outside:",
+                                  "fold a short stretch of the wall back on itself, inside", "out, and roll that fold down as you go. Awkward, but", "doable.",
                                   "A machine that feeds along its arm would sew it in one", "pass, from the top down into the bag to the corner."], fill=MUTED)
     finish(25)
 
@@ -1994,7 +1994,7 @@ def step25():
 def step26():
     W, H = 900, 330
     start(W, H, "Step 26: the back roll-top sleeve, the Rigilene's channel along the top edge, across the interior back and "
-                "the top band's ends, from one side's center to the other's. It waits for the tube because it crosses both back corner seams.")
+                "the top band's ends, from one side's center to the other's. It waits for the bucket because it crosses both back corner seams.")
     K = 21.0
     ox, oy = 50, 150
     panel(20, 40, "a", "Roll-top sleeves: the top edge from inside, opened out around the pack")

@@ -2,7 +2,7 @@
 
 Dec 9, 2026
 
-The order the pack goes together in. Subassemblies are built flat first, the bottom goes on early, and the tube closes last. Item numbers and measurements live in the construction notes and the reference pattern; this doc only holds the sequence.
+The order the pack goes together in. Subassemblies are built flat first, the bottom goes on early, and the last back corner seam closes the body into a bucket. Item numbers and measurements live in the construction notes and the reference pattern; this doc only holds the sequence.
 
 ## Before sewing
 
@@ -63,13 +63,13 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 24. First back corner seam, from the dot up:
     - catch the lower strap webbing and wedge at the bottom, their 45° ends along the seam so the strap leaves it angled up, with a strap backer (UltraGrid, folded) behind them on the side panel's wrong side, and at 9 and 21 in each base's end, with its snowshoe tab's two ends just above and just below it
     - welt it
-25. Second back corner seam, which closes the tube: same catches, two passes, each one continuous line with no thread cuts:
+25. Second back corner seam, which closes the body into a bucket (the bottom is already in): same catches, two passes, each one continuous line with no thread cuts:
     - the face seam, right sides together with the pack inside out, in one go from the bottom corner up
-    - turn it right side out and welt it from the outside, from the corner up, with the machine's arm inside the tube: stop with the needle down every few inches, fold the next short stretch of tube back on itself and roll it down the arm, and carry on. A machine that feeds along its arm would do it in one pass, from the top down into the bag to the corner.
+    - turn it right side out and welt it from the outside, from the corner up, with the machine's arm inside the bucket: stop with the needle down every few inches, fold the next short stretch of the wall back on itself and roll it down the arm, and carry on. A machine that feeds along its arm would do it in one pass, from the top down into the bag to the corner.
 
 ## Finishing
 
-26. Back roll-top sleeve, the Rigilene's channel along the top edge, across the interior back and the top band's ends. It's the only part that has to wait for the tube, because it crosses both back corner seams.
+26. Back roll-top sleeve, the Rigilene's channel along the top edge, across the interior back and the top band's ends. It's the only part that has to wait for the bucket, because it crosses both back corner seams.
 27. Rigilene into both roll-top sleeves. Then at each corner, pass a short piece of 1/2 in webbing through the buckle's bar and push one end 3/4 in into each sleeve's open end; sew across each sleeve's end through the webbing and the top edge, closing the sleeve and hiding the webbing's cut ends.
 28. Thread the hardware:
     - snowshoe straps and their G-hooks
@@ -81,4 +81,4 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 ## Calls made at the machine
 
 - **Front corner seams at the belly band (step 13):** press toward the front center for a single bend in the webbing, or clip the allowance above and below the band and press only that stretch toward the front.
-- **Closing seam run length (step 25):** each run as long as the machine allows before the tube bunches around the arm.
+- **Closing seam welt (step 25):** how far to sew between pauses, as far as the machine allows before the wall bunches around the arm.
