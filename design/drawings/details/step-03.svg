@@ -82,6 +82,7 @@
 <path d="M540.0,428.0 L610.0,358.0 L760.0,378.0 L760.0,428.0 Z" fill="#4A4D53" fill-opacity="0.9" stroke="#1C1D20" stroke-width="1.4"/>
 <path d="M617.0,363.0 L755.0,382.0 L755.0,424.0" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
 <path d="M577.5,390.5 L760.0,390.5 L760.0,415.5 L552.5,415.5 Z" fill="none" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M620.0,392.5 L670.0,392.5 L670.0,413.5 L620.0,413.5 Z M620.0,392.5 L670.0,413.5 M670.0,392.5 L620.0,413.5" fill="none" stroke="#C9CDD3" stroke-width="1.4"/>
 </g>
 <line x1="546.3" y1="450.0" x2="660.3" y2="336.0" stroke="#FAF8F5" stroke-width="3.4" stroke-opacity="0.55"/>
 <line x1="546.3" y1="450.0" x2="660.3" y2="336.0" stroke="#1F2328" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>
@@ -91,11 +92,14 @@
 <circle cx="554.0" cy="412.0" r="2.4" fill="#1F2328"/>
 <text x="527.0" y="472.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">45° end: 1/2 into the back corner</text>
 <text x="527.0" y="488.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">seam, the webbing's end with it</text>
-<text x="750.0" y="360.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">webbing out of the tip</text>
+<line x1="645.0" y1="392.5" x2="682.0" y2="336.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="645.0" cy="392.5" r="2.4" fill="#1F2328"/>
+<text x="687.0" y="340.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">box-X: wedge and webbing as one</text>
+<text x="766.0" y="442.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">webbing out of the tip</text>
 <text x="520.0" y="524.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Folded along its long edge over the webbing; both ends cut</text>
 <text x="520.0" y="540.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">at 45°, so the strap leaves the seam angled up, the way it</text>
-<text x="520.0" y="556.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">pulls when worn. Stitched along the open edges (dashed),</text>
-<text x="520.0" y="572.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">catching the webbing. Flip it over for the other corner.</text>
+<text x="520.0" y="556.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">pulls when worn. Box-X them together just outside the seam,</text>
+<text x="520.0" y="572.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">stitch the open edges (dashed); flip it for the other corner.</text>
 <circle cx="31.0" cy="575.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="31.0" y="579.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">6</text>
 <text x="50.0" y="580.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Stay sleeves (2): hook-and-loop</text>

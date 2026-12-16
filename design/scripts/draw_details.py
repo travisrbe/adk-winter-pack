@@ -1078,6 +1078,9 @@ def step3():
     add(f'<path d="{path([A, B, C, D])}" fill="{ULTRA}" fill-opacity="0.9" stroke="{ULTRA_E}" stroke-width="1.4"/>')
     stitch(path([(B[0] + 7, B[1] + 5), (C[0] - 5, C[1] + 4), (D[0] - 5, D[1] - 4)], close=False))
     add(f'<path d="{path(web(D[0]))}" fill="none" stroke="{THREAD}" stroke-width="1" stroke-dasharray="3 3"/>')
+    bx0, bx1, by0, by1 = x0 + 80, x0 + 130, wc - ww / 2 + 2, wc + ww / 2 - 2      # box-X: wedge and webbing as one, outside the seam
+    add(f'<path d="M{bx0:.1f},{by0:.1f} L{bx1:.1f},{by0:.1f} L{bx1:.1f},{by1:.1f} L{bx0:.1f},{by1:.1f} Z M{bx0:.1f},{by0:.1f} '
+        f'L{bx1:.1f},{by1:.1f} M{bx1:.1f},{by0:.1f} L{bx0:.1f},{by1:.1f}" fill="none" stroke="{THREAD}" stroke-width="1.4"/>')
     end()
     sx = x0 + 0.5 * k5 * r2                        # the seam line: 1/2 in from the 45 end, square to it
     sl = f'x1="{sx - 22:.1f}" y1="{yf + 22:.1f}" x2="{sx + WG_W0 * k5 + 22:.1f}" y2="{yf - WG_W0 * k5 - 22:.1f}"'
@@ -1087,9 +1090,10 @@ def step3():
     text(x0 + 52, yf - 2, "45\u00b0", size=11, fill=THREAD)
     leader(x0 + 14, yf - 16, x0 - 18, yf + 40, "", anchor="start",
            rows=["45\u00b0 end: 1/2 into the back corner", "seam, the webbing's end with it"])
-    lines(D[0] - 10, C[1] - 18, ["webbing out of the tip"], fill=INK)
+    leader((bx0 + bx1) / 2, by0, bx0 + 62, 336, "", anchor="start", rows=["box-X: wedge and webbing as one"])
+    lines(D[0] + 6, yf + 14, ["webbing out of the tip"], fill=INK)
     lines(x0 - 20, yf + 96, ["Folded along its long edge over the webbing; both ends cut", "at 45\u00b0, so the strap leaves the seam angled up, the way it",
-                             "pulls when worn. Stitched along the open edges (dashed),", "catching the webbing. Flip it over for the other corner."])
+                             "pulls when worn. Box-X them together just outside the seam,", "stitch the open edges (dashed); flip it for the other corner."])
 
     # 6: stay sleeves
     panel(20, 580, "6", "Stay sleeves (2): hook-and-loop")
@@ -1832,6 +1836,9 @@ def step24():
     web = [web[0], at(8.5, WG_W1 / 2 - 0.3125), at(8.5, WG_W1 / 2 + 0.3125), web[1]]
     add(f'<path d="{path(web)}" fill="{WEB}" stroke="{WEB_E}"/>')
     add(f'<path d="{path([at(0, 0), at(WG_W0, WG_W0), at(WG_L, WG_W1), at(WG_L, 0)])}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.2"/>')
+    bq = [at(2.0, 0.36), at(3.25, 0.36), at(3.25, 0.89), at(2.0, 0.89)]                 # its box-X (step 3)
+    add(f'<path d="{path(bq)} M{bq[0][0]:.1f},{bq[0][1]:.1f} L{bq[2][0]:.1f},{bq[2][1]:.1f} M{bq[1][0]:.1f},{bq[1][1]:.1f} '
+        f'L{bq[3][0]:.1f},{bq[3][1]:.1f}" fill="none" stroke="{THREAD}" stroke-width="1.1"/>')
     end()
     R = T(7, 0)[0] + 20
     leader(*T(-1.5, 21), T(-DEP, 0)[0] - 10, T(0, 21)[1], "", anchor="end", rows=["21: upper base end", "and snowshoe tab"])

@@ -119,7 +119,7 @@
    "id": 12,
    "name": "Shoulder straps",
    "group": "Sides and harness",
-   "noteHtml": "<p>S-shaped shoulder straps, like the Long Haul: 3 in wide at the top, tapering to 2 in at the rounded bottom, inner top corners 4 in apart. Each strap's end sandwiches 1/2 in into the exterior back's strap seam, whose allowance is bound with 1 in webbing and topstitched down, so the strap pulls on two rows of stitching in shear; its foam stops 1/2 in short of the seam. Padded with 1/2 in closed-cell foam, 18 in (straight line) to the webbing; a daisy chain sewn taut down each through the shell, foam and backing, so its bar tacks spread the load and hold the layers together. Its webbing runs from the load lifter buckle down the strap and ends in the strap's adjustment buckle, through which the lower webbing from the bottom corner of the back runs; that webbing and the folded fabric wedge over it are caught at the bottom of the back corner seam, the one that holds the snowshoe straps (item 8). Both ends are cut at 45°, so the webbing leaves the seam angled up toward the strap, the way it pulls when worn. Plus a sternum strap, copied from SWD's except the buckle: a Dutchware Magic Twist buckle and two curved ladder locks, one on each side.</p>",
+   "noteHtml": "<p>S-shaped shoulder straps, like the Long Haul: 3 in wide at the top, tapering to 2 in at the rounded bottom, inner top corners 4 in apart. Each strap's end sandwiches 1/2 in into the exterior back's strap seam, whose allowance is bound with 1 in webbing and topstitched down, so the strap pulls on two rows of stitching in shear; its foam stops 1/2 in short of the seam. Padded with 1/2 in closed-cell foam, 18 in (straight line) to the webbing; a daisy chain sewn taut down each through the shell, foam and backing, so its bar tacks spread the load and hold the layers together. Its webbing runs from the load lifter buckle down the strap and ends in the strap's adjustment buckle, through which the lower webbing from the bottom corner of the back runs; that webbing and the folded fabric wedge over it are caught at the bottom of the back corner seam, the one that holds the snowshoe straps (item 8). Both ends are cut at 45°, so the webbing leaves the seam angled up toward the strap, the way it pulls when worn, and a box-X just outside the seam ties the wedge to the webbing, so the pull spreads along the wedge's whole length of seam. Plus a sternum strap, copied from SWD's except the buckle: a Dutchware Magic Twist buckle and two curved ladder locks, one on each side.</p>",
    "spec": "S-shaped shoulder straps with daisy chains; sternum strap.",
    "parts": [
     "cloth-ultragrid-rockywoods-dark-chili",
@@ -1082,7 +1082,7 @@
        "lifter tab loops with their buckles",
        "grab handle",
        "back top-strap loops, front top-strap loops and axe shaft loops",
-       "lower shoulder strap webbing and its wedges, the webbing's end and the wedge's cut at 45°",
+       "lower shoulder strap webbing and its wedges, the webbing's end and the wedge's cut at 45°; box-X each wedge to its webbing just outside the seam allowance",
        "hook-and-loop on the stay sleeves and their top flaps"
       ],
       "features": [
