@@ -462,7 +462,7 @@ def step2():
     arrow(ox, oy_ + 44, ox, oy_ - 12)
     text(ox, oy_ + 60, "in through the opening", size=12.5, anchor="middle")
     hx, hy = T((BELT_PIV, 2.0))
-    leader(hx, hy - 8, hx + 30, by - 84, "", rows=["H: 1/2 in gap at each pivot"])
+    leader(hx, hy - 8, hx + 30, by - 96, "", rows=["H: 1/2 in gap at each pivot; not sewn", "now: stitched later, in step 18"])
     wx_, wy_ = T((9.5, -0.4))
     leader(wx_, wy_, wx_ + 20, by + 96, "", anchor="end", rows=["wing pad, out to the tip"])
     leader(*T((-1.8, 1.2)), T((-1.8, 1.2))[0] - 60, by - 84, "", anchor="end", rows=["center pad"])
