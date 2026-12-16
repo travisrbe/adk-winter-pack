@@ -27,8 +27,8 @@
 <line x1="555.0" y1="86.0" x2="555.0" y2="290.0" stroke="#C9CDD3" stroke-width="0.9" stroke-dasharray="3 3"/>
 <line x1="558.8" y1="164.0" x2="708.8" y2="98.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="558.8" cy="164.0" r="2.4" fill="#1F2328"/>
-<text x="713.8" y="102.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">H: pivot lines, top to bottom, in</text>
-<text x="713.8" y="118.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the foam gaps beside the stays</text>
+<text x="713.8" y="102.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">H: pivot lines, in the foam</text>
+<text x="713.8" y="118.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">gaps beside the stays</text>
 <line x1="414.0" y1="256.2" x2="255.0" y2="324.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="414.0" cy="256.2" r="2.4" fill="#1F2328"/>
 <text x="250.0" y="328.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">L: bottom edge line;</text>

@@ -92,9 +92,9 @@
 <circle cx="681.0" cy="220.0" r="2.4" fill="#1F2328"/>
 <text x="645.0" y="214.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">tab and base,</text>
 <text x="645.0" y="230.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">pointing forward</text>
-<line x1="820.0" y1="300.0" x2="820.0" y2="334.0" stroke="#1F2328" stroke-width="1"/>
+<line x1="820.0" y1="300.0" x2="790.0" y2="334.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="820.0" cy="300.0" r="2.4" fill="#1F2328"/>
-<text x="825.0" y="338.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">exterior back</text>
+<text x="795.0" y="338.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">exterior back</text>
 <line x1="835.0" y1="291.0" x2="845.0" y2="250.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="835.0" cy="291.0" r="2.4" fill="#1F2328"/>
 <text x="850.0" y="254.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">interior</text>

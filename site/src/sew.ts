@@ -15,6 +15,16 @@ for (const [file, svg] of Object.entries(files)) {
   // the site sizes it; class "spec" gives it the drawings' font, highlighting and dark-theme colors
   detail.set(n, (svg as string).replace(/<svg ([^>]*?) width="\d+" height="\d+"/, '<svg class="spec detail" $1'));
 }
+// Each drawing defines its own pattern (the UltraGrid fill, id "chiliD"), and the same drawing sits in both views. A
+// url(#id) resolves to the first element with that id in the page, which may be in a hidden view and then paints
+// nothing, so every copy gets its own ids.
+let copies = 0;
+function figure(n: number): string | undefined {
+  const svg = detail.get(n);
+  if (!svg) return undefined;
+  const tag = `-d${++copies}`;
+  return svg.replace(/id="([^"]+)"/g, `id="$1${tag}"`).replace(/url\(#([^)]+)\)/g, `url(#$1${tag})`);
+}
 const callFor = new Map(pack.sew.calls.map((c) => [c.step, c]));
 
 function lastStep(): number {
@@ -45,7 +55,7 @@ export function renderSew(root: HTMLElement, open: (id: string, note: string | n
         <ol class="steps">${g.steps
           .map((s) => {
             const st = steps[s.n - 1];
-            const fig = detail.get(s.n);
+            const fig = figure(s.n);
             return `<li id="sew-${s.n}" class="${fig ? "has-fig" : ""}">
               <a class="step-n" href="#step-${s.n}" title="Step ${s.n}, step by step">${s.n}</a>
               <div class="step-text"><p>${s.html}</p>${sub(st)}${call(s.n)}${uses(st)}</div>
@@ -114,7 +124,7 @@ export function showSew(root: HTMLElement, step: number | null): void {
     ${sub(s)}
     ${call(step)}
     ${uses(s)}
-    ${detail.has(step) ? `<figure class="sheet step-fig">${detail.get(step)}</figure>` : ""}
+    ${detail.has(step) ? `<figure class="sheet step-fig">${figure(step)}</figure>` : ""}
     <nav class="step-nav">${prev}${next}</nav>
     <p class="hint">← and → keys step through.</p>`;
 }

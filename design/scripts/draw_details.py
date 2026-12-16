@@ -904,7 +904,7 @@ def step10():
     hy = T((0, ZT))[1]
     stitch(f"M{T((-ZX - 0.6, 0))[0]:.1f},{hy:.1f} L{T((ZX + 0.6, 0))[0]:.1f},{hy:.1f}", w=1.8)
     leader(T((PKT_HW + 0.8, 0))[0], hy, T((PKT_HW + 0.8, 0))[0] + 70, hy - 40, "", rows=["hinge seam [19 1/4]"])
-    leader(T((-1.0, 0))[0], hy + 30, T((-ZX - 2, 0))[0] - 6, hy + 70, "", anchor="end", rows=["pocket, zip", "facing you"])
+    leader(T((-1.0, 0))[0], hy + 30, T((-ZX - 2, 0))[0] + 10, hy + 70, "", anchor="end", rows=["pocket, zip", "facing you"])
     leader(T((-2.0, 0))[0], T((0, 9))[1], T((-ZX - 2, 0))[0] - 6, T((0, 9))[1] + 20, "", anchor="end", rows=["door"])
 
     # b: section through the hinge seam at the center
@@ -932,7 +932,7 @@ def step10():
     leader(sx, sy - 1.2 * k, sx - 40, sy - 1.3 * k, "", anchor="end", rows=["front, above", "the opening"])
     leader(sx, sy + 2.4 * k, sx - 40, sy + 2.5 * k, "", anchor="end", rows=["door"])
     leader(sx + 40, sy + 2.3 * k, sx + 110, sy + 2.0 * k, "", rows=["pocket, hanging", "inside the door"])
-    leader(pf + 4, sy + gap + 14, pf + 60, sy + 10, "", rows=["its top fold, caught", "between the allowances (E)"])
+    leader(pf + 4, sy + gap + 14, pf + 30, sy + 10, "", rows=["its top fold, caught", "between the allowances (E)"])
     leader(sx + 0.38 * k, sy - 10, sx + 90, sy - 60, "", rows=["the hinge seam"])
     lines(470, H - 50, ["Allowances drawn standing, to show the layers; the", "seam goes in with the door closed."], fill=MUTED)
     finish(10)
@@ -1228,7 +1228,7 @@ def step13():
     text(ox + 3.0 * k, oy - 12, "outside", size=11.5, fill=MUTED, anchor="middle")
     text(ox + 3.0 * k, oy + 46, "inside: the band across the front", size=11.5, fill=MUTED, anchor="middle")
     text(ox - 20, oy + 3.0 * k + 14, "side", size=11.5, fill=MUTED, anchor="middle")
-    lines(ox + 30, oy + 82, ["From above. The band bends once, but the", "allowance lies over the zip tape's outer", "edge: only 5/8 from the corner to the U."], fill=INK)
+    lines(ox + 6, oy + 82, ["From above. The band bends once, but the", "allowance lies over the zip tape's outer", "edge: only 5/8 from the corner to the U."], fill=INK)
 
     # 2: from inside, the seam's allowance pressed toward the side, clipped above and below the band, and
     #    only that stretch pressed toward the front
@@ -1478,7 +1478,7 @@ def step18():
     for u in (-SLV_X1_, -SLV_X0_, SLV_X0_, SLV_X1_):
         x = T(u, 0)[0]
         add(f'<line x1="{x:.1f}" y1="{T(0, 6.8)[1]:.1f}" x2="{x:.1f}" y2="{T(0, 0)[1]:.1f}" stroke="{THREAD}" stroke-width="0.9" stroke-dasharray="3 3"/>')
-    leader(*T(BELT_PIV, 4.2), T(BELT_PIV, 0)[0] + 150, T(0, 6.4)[1], "", rows=["H: pivot lines, top to bottom, in", "the foam gaps beside the stays"])
+    leader(*T(BELT_PIV, 4.2), T(BELT_PIV, 0)[0] + 150, T(0, 6.4)[1], "", rows=["H: pivot lines, in the foam", "gaps beside the stays"])
     leader(*T(-1.2, 1.125), T(-6.5, 0)[0], T(0, 0)[1] + 34, "", anchor="end", rows=["L: bottom edge line;", "closes the opening"])
     leader(*T(-1.2, 4.875), T(-6.5, 0)[0], T(0, 5.8)[1], "", anchor="end", rows=["L: top edge line"])
     leader(*T(SLV_X0_, 0.3), T(1.2, 0)[0], T(0, 0)[1] + 34, "", rows=["where the stay sleeves", "will sit: dotted"])
@@ -1726,7 +1726,7 @@ def step23():
     text(cx - 50, ty + 4.7 * k, "inside", size=12, fill=MUTED, anchor="end")
     leader(cx, ty + 2.0 * k, cx + 30, ty + 2.2 * k, "", rows=["exterior back"])
     leader(cx + 4, ty + 0.4 * k, cx + 30, ty + 0.9 * k, "", rows=["two rows"])
-    leader(cx - 6, ty - 0.5 * k, cx + 30, ty - 0.5 * k, "", rows=["tab: ends", "1/2 in the fold"])
+    leader(cx - 6, ty - 0.5 * k, cx + 18, ty - 0.5 * k, "", rows=["tab: ends", "1/2 in the fold"])
     leader(cx - 46, ty + 0.3 * k, cx - 90, ty + 0.1 * k, "", anchor="end", rows=["interior, top", "folded 3/8 (19)"])
     leader(cx - 20, ty + 3.0 * k, cx - 90, ty + 2.4 * k, "", anchor="end", rows=["sleeve's top flap"])
     leader(cx - 23, ty + 1.6 * k, cx - 90, ty + 1.5 * k, "", anchor="end", rows=["hook-and-loop"])
@@ -1812,7 +1812,7 @@ def step24():
     text(cx + 2.0 * k, cy - 2.4 * k, "inside", size=12, fill=MUTED, anchor="middle")
     leader(cx, cy - 2.2 * k, cx + 40, cy - 2.0 * k - 10, "", rows=["side panel"])
     leader(cx - 9, cy - 1.6 * k, cx - 40, cy - 1.8 * k, "", anchor="end", rows=["tab and base,", "pointing forward"])
-    leader(cx + 2.6 * k, cy, cx + 2.6 * k, cy + 34, "", rows=["exterior back"])
+    leader(cx + 2.6 * k, cy, cx + 2.0 * k, cy + 34, "", rows=["exterior back"])
     leader(cx + 2.9 * k, cy - 9, cx + 2.9 * k + 10, cy - 50, "", rows=["interior"])
     leader(cx + a * 0.6, cy + 6, cx + 20, cy + 70, "", rows=["welt, through the allowances", "and the backs"])
     lines(560, H - 50, ["Lay the tabs and base ends on the side panel and", "the strap webbing on the exterior, so each comes out", "on its own side."], fill=INK)
