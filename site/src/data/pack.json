@@ -96,7 +96,7 @@
    "id": 10,
    "name": "Removable stays",
    "group": "Sides and harness",
-   "noteHtml": "<p>Two aluminum flat-bar stays, 1/2 x ~22 in, ~6 in apart on centers, in sleeves inside the pack on the interior back, from the bottom seam, which catches each sleeve's turned-up bottom end so the stay bottoms out on a seam, to the exterior's top seam, which catches their top flaps. Each comes out to bend on its own, like the older Long Haul's (not the newer one's tensioned rods).</p>",
+   "noteHtml": "<p>Two aluminum flat-bar stays, 1/2 x ~22 in, ~6 in apart on centers, in sleeves inside the pack on the interior back, from the bottom seam, which catches each sleeve's turned-up bottom end so the stay bottoms out on a seam, to the exterior's top seam, which catches their top flaps. Each flap is one strip: its tail runs 1 1/2 in down under its sleeve's top, tacked with a box stitch and caught by the sleeve's edge stitching, then up through both rows of the top seam, where the load lifter tab is caught too, and folds back down over the sleeve's top. So the lifters pull on the whole length of the sleeve's stitching, not only on the body fabric at the seam. Each comes out to bend on its own, like the older Long Haul's (not the newer one's tensioned rods).</p>",
    "spec": "Two removable aluminum stays.",
    "parts": [
     "padding-frame-and-stiffener-aluminum-flat-bar-6061-t6-1-2-x-",
@@ -159,7 +159,7 @@
    "id": 15,
    "name": "Double back panel",
    "group": "Back, body and axe carry",
-   "noteHtml": "<p>Back panel: double. The interior back runs the full height and carries the stay sleeves on its inside (item 10). Over it, against you, the exterior back is three pieces: an upper piece from the strap seam up to a top edge at ~23 in, just over the stay tops; a main piece from the strap seam down to a lumbar seam at ~5 1/2 in, both of Ultra; and below that a lumbar panel of brick red 1000D Cordura, matching the bottom, which the hipbelt sews onto. The strap seam is two straight slopes along the strap folds, meeting at a peak at the center (~20 1/2 in; ~19 3/4 at the sides), and its allowance is bound with 1 in webbing on the inside. The exterior joins the interior only around its edge: the back corner seams, the bottom seam, and the top edge, which folds 1/2 in under and stitches through the interior in two rows, across the stay sleeves' top flaps just below their fold. None of the exterior's own seams stitches through the interior. A thin (3-6 mm) closed-cell foam layer sits permanently between the two, cut 3/8 in inside the edge seams so no seam catches it.</p>",
+   "noteHtml": "<p>Back panel: double. The interior back runs the full height and carries the stay sleeves on its inside (item 10). Over it, against you, the exterior back is three pieces: an upper piece from the strap seam up to a top edge at ~23 in, just over the stay tops; a main piece from the strap seam down to a lumbar seam at ~5 1/2 in, both of Ultra; and below that a lumbar panel of brick red 1000D Cordura, matching the bottom, which the hipbelt sews onto. The strap seam is two straight slopes along the strap folds, meeting at a peak at the center (~20 1/2 in; ~19 3/4 at the sides), and its allowance is bound with 1 in webbing on the inside. The exterior joins the interior only around its edge: the back corner seams, the bottom seam, and the top edge, which folds 1/2 in under and stitches through the interior in two rows, across the stay sleeves' top flaps, below their fold. None of the exterior's own seams stitches through the interior. A thin (3-6 mm) closed-cell foam layer sits permanently between the two, cut 3/8 in inside the edge seams so no seam catches it.</p>",
    "spec": "Double back panel with built-in foam.",
    "parts": [
     "cloth-1000d-cordura-brick-red",
@@ -1362,7 +1362,7 @@
      },
      {
       "n": 21,
-      "html": "Sew the stay sleeves up the inside of the interior back, with the exterior folded out of the way.",
+      "html": "Stay sleeves, with the exterior folded out of the way. First box-stitch each top flap's tail onto the inside of the interior back, 1 1/2 in under where its sleeve's top will be; this is only a tack. Then sew the sleeves up both edges over it, so their edge stitching catches the tail.",
       "sub": [],
       "features": [
        10
