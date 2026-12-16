@@ -1254,5 +1254,233 @@ def step13():
     lines(560, oy + sh + 56, ["From inside. Elsewhere the allowance presses toward", "the side, clear of the zip. Either way, welt after."], fill=INK)
     finish(13)
 
-for fn in (step1, step2, step3, step4, step5, step6, step8, step9, step10, step11, step12, step13):
+
+def hstitch(x0, x1, y):
+    """A stitch seen in section, running across (horizontal) through the layers."""
+    add(f'<line x1="{x0:.1f}" y1="{y:.1f}" x2="{x1:.1f}" y2="{y:.1f}" stroke="{INK}" stroke-width="3.4"/>')
+    add(f'<line x1="{x0:.1f}" y1="{y:.1f}" x2="{x1:.1f}" y2="{y:.1f}" stroke="{THREAD}" stroke-width="1.6"/>')
+
+
+# ============================== STEP 14: top band: hem and front sleeve ==========================================
+def step14():
+    W, H = 900, 470
+    start(W, H, "Step 14: top band. Fold the top edge 3/8 to the inside, then sew on the front roll-top sleeve with "
+                "its channel, ends left open for the Rigilene.")
+    # a: the band's front stretch from inside, the sleeve along the top
+    K = 26.0
+    ox, oy = 60, 110
+    panel(20, 40, "a", "From inside: the front sleeve along the top")
+    band_h = 32.0 - 22.0
+    group(17)
+    add(f'<rect x="{ox}" y="{oy}" width="{(WID + 2 * DEP) * K * 0.55:.1f}" height="{band_h * K * 0.55:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
+    end()
+    k1 = K * 0.55
+    sx0, sx1 = ox + (WID + 2 * DEP) * k1 / 2 - 9.5 * k1, ox + (WID + 2 * DEP) * k1 / 2 + 9.5 * k1
+    group(1)
+    add(f'<rect x="{sx0:.1f}" y="{oy:.1f}" width="{sx1 - sx0:.1f}" height="{1.0 * K:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
+    for yy in (oy + 0.08 * K, oy + 0.625 * K, oy + 0.875 * K):
+        stitch(f"M{sx0 + 4:.1f},{yy:.1f} L{sx1 - 4:.1f},{yy:.1f}", w=1.2)
+    end()
+    for xc in (ox + (WID + 2 * DEP) * k1 / 2 - 5.5 * k1, ox + (WID + 2 * DEP) * k1 / 2 + 5.5 * k1):
+        add(f'<line x1="{xc:.1f}" y1="{oy - 8:.1f}" x2="{xc:.1f}" y2="{oy + band_h * k1 + 8:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
+    xc0 = ox + (WID + 2 * DEP) * k1 / 2 - 5.5 * k1
+    text(xc0 - 4, oy + band_h * k1 + 22, "front corner folds", size=12, fill=MUTED, anchor="middle")
+    leader(sx1 - 4, oy + 0.5 * K, sx1 + 30, oy + 0.5 * K + 70, "", rows=["ends open: the Rigilene", "goes in at step 27"])
+    leader((sx0 + sx1) / 2, oy + 0.3 * K, (sx0 + sx1) / 2 + 40, oy - 30, "", rows=["front sleeve, 1 x 19"])
+    lines(30, oy + band_h * k1 + 60, ["The back sleeve waits for the tube (step 26): it crosses both back corner seams."])
+
+    # b: section through the top edge
+    k = 70.0
+    bx, by = 640, 120                          # the finished top edge, band's outer face at bx
+    panel(520, 40, "b", "Section at the top edge")
+    t = 6
+    group(17)
+    layer(f"M{bx:.1f},{by + 3.6 * k:.1f} L{bx:.1f},{by + 4:.1f} A4,4 0 0 1 {bx + 8:.1f},{by + 4:.1f} L{bx + 8:.1f},{by + 0.375 * k:.1f}", ULTRA, ULTRA_E, t)
+    end()
+    group(1)
+    # the sleeve: 1 in tall, its top fold at the finished top edge, against the inside
+    sx = bx + 18
+    layer(f"M{sx + 14:.1f},{by + 1.0 * k:.1f} L{sx + 14:.1f},{by + 6:.1f} A7,7 0 0 0 {sx:.1f},{by + 6:.1f} L{sx:.1f},{by + 1.0 * k:.1f}", "#5A5D63", ULTRA_E, 5)
+    add(f'<rect x="{sx + 3:.1f}" y="{by + 10:.1f}" width="8" height="{0.5 * k:.1f}" fill="{HW}" fill-opacity="0.5" stroke="#2A2C30" stroke-dasharray="2 2"/>')
+    end()
+    for yy, lab in ((by + 0.08 * k + 2, None), (by + 0.625 * k, "channel row, 5/8 down"), (by + 0.875 * k, "bottom row, 7/8 down")):
+        hstitch(bx - 6, sx + 22, yy)
+        if lab:
+            text(sx + 30, yy + 4, lab, size=12)
+    dim_h(bx - 30, bx - 30, by, "")
+    out.pop(); out.pop(); out.pop(); out.pop()
+    leader(bx + 8, by + 0.3 * k, bx - 50, by + 0.5 * k, "", anchor="end", rows=["top edge: 3/8", "folded inside"])
+    leader(sx + 7, by + 0.3 * k, sx + 50, by - 30, "", rows=["Rigilene's place,", "step 27"])
+    leader(bx, by + 2.6 * k, bx - 30, by + 2.8 * k, "", anchor="end", rows=["top band,", "outer face left"])
+    leader(sx + 14, by + 1.0 * k - 6, sx + 60, by + 1.6 * k, "", rows=["sleeve, folded: no", "raw edges show"])
+    finish(14)
+
+
+# ============================== STEP 15: band seam ================================================================
+def step15():
+    W, H = 900, 450
+    start(W, H, "Step 15: band seam. The top band to the side, front and side panels, catching the front top-strap "
+                "loops and the axe shaft loops; welted, the allowance pressed down.")
+    K = 26.0
+    ox, oy = 250, 190                          # front center at the band seam
+    T = lambda u, h: (ox + u * K, oy - (h - 22.0) * K)
+    panel(20, 40, "a", "From outside: the front at the band seam")
+    group(17)
+    add(f'<rect x="{T(-7, 0)[0]:.1f}" y="{T(0, 24.5)[1]:.1f}" width="{14 * K:.1f}" height="{2.5 * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
+    add(f'<rect x="{T(-7, 0)[0]:.1f}" y="{T(0, 22)[1]:.1f}" width="{14 * K:.1f}" height="{3.5 * K:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
+    end()
+    for u in (-5.5, 5.5):
+        add(f'<line x1="{T(u, 0)[0]:.1f}" y1="{T(0, 24.5)[1]:.1f}" x2="{T(u, 0)[0]:.1f}" y2="{T(0, 18.5)[1]:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
+    stitch(f"M{T(-7, 0)[0]:.1f},{T(0, 22)[1]:.1f} L{T(7, 0)[0]:.1f},{T(0, 22)[1]:.1f}", w=1.6)
+    stitch(f"M{T(-7, 0)[0]:.1f},{T(0, 21.75)[1]:.1f} L{T(7, 0)[0]:.1f},{T(0, 21.75)[1]:.1f}", w=1.2, dash="3 3")
+    ww = 0.625 * K
+    for u, f in ((-4.5, 2), (4.5, 2), (-0.5, 19), (0.5, 19)):
+        group(f)
+        x = T(u, 0)[0]
+        add(f'<path d="M{x - ww / 2:.1f},{T(0, 22)[1]:.1f} L{x - ww / 2:.1f},{T(0, 22.75)[1] + 4:.1f} Q{x - ww / 2:.1f},{T(0, 22.75)[1]:.1f} '
+            f'{x - ww / 2 + 4:.1f},{T(0, 22.75)[1]:.1f} L{x + ww / 2 - 4:.1f},{T(0, 22.75)[1]:.1f} Q{x + ww / 2:.1f},{T(0, 22.75)[1]:.1f} '
+            f'{x + ww / 2:.1f},{T(0, 22.75)[1] + 4:.1f} L{x + ww / 2:.1f},{T(0, 22)[1]:.1f} Z" fill="{WEB}" stroke="{WEB_E}"/>')
+        end()
+    leader(*T(-4.5, 22.6), T(-7, 0)[0], T(0, 24.5)[1] - 36, "", anchor="start", rows=["M: front top-strap loops, over the zip ends"])
+    leader(*T(0.5, 22.6), T(1.5, 0)[0], T(0, 24.5)[1] - 12, "", rows=["N: axe shaft loops"])
+    leader(*T(6.5, 22), T(7, 0)[0] + 16, T(0, 22)[1] - 6, "", rows=["band seam [22]"])
+    leader(*T(6.2, 21.75), T(7, 0)[0] + 16, T(0, 21.75)[1] + 24, "", rows=["welt, through the", "allowance below"])
+    text(T(2.5, 0)[0], T(0, 23.9)[1], "TOP BAND", size=12, weight=700, anchor="middle", fill=THREAD)
+    text(T(-2.5, 0)[0], T(0, 19.6)[1], "FRONT", size=12, weight=700, anchor="middle", fill=THREAD)
+    text(T(-5.5, 0)[0], T(0, 18.5)[1] + 16, "front corner", size=12, anchor="middle", fill=MUTED)
+
+    # b: section through a loop
+    k = 70.0
+    sx, sy = 700, 200
+    panel(560, 40, "b", "Section at a loop")
+    t = 6
+    group(17)
+    layer(f"M{sx:.1f},{sy - 1.8 * k:.1f} L{sx:.1f},{sy:.1f} L{sx + 10:.1f},{sy + 6:.1f} L{sx + 10:.1f},{sy + SA * k:.1f}", ULTRA, ULTRA_E, t)
+    layer(f"M{sx:.1f},{sy + 2.0 * k:.1f} L{sx:.1f},{sy + 14:.1f} L{sx + 18:.1f},{sy + 20:.1f} L{sx + 18:.1f},{sy + SA * k + 8:.1f}", "#5A5D63", ULTRA_E, t)
+    end()
+    group(2)
+    d = (f"M{sx + 2:.1f},{sy + SA * k - 4:.1f} L{sx + 2:.1f},{sy + 8:.1f} L{sx - 8:.1f},{sy + 2:.1f} L{sx - 8:.1f},{sy - 0.7 * k:.1f} "
+         f"A6,6 0 0 0 {sx - 20:.1f},{sy - 0.7 * k:.1f} L{sx - 20:.1f},{sy + 2:.1f}")
+    web_line(d, 4)
+    end()
+    hstitch(sx - 26, sx + 26, sy + 10)
+    hstitch(sx - 6, sx + 26, sy + 0.35 * k + 10)
+    text(sx - 60, sy - 1.5 * k, "outside", size=12, fill=MUTED, anchor="end")
+    text(sx + 60, sy - 1.5 * k, "inside", size=12, fill=MUTED)
+    leader(sx, sy - 1.2 * k, sx - 40, sy - 1.3 * k, "", anchor="end", rows=["top band"])
+    leader(sx, sy + 1.6 * k, sx - 40, sy + 1.7 * k, "", anchor="end", rows=["front"])
+    leader(sx - 14, sy - 0.75 * k, sx - 50, sy - 0.9 * k, "", anchor="end", rows=["loop, 3/4 up"])
+    leader(sx + 26, sy + 10, sx + 60, sy - 20, "", rows=["band seam"])
+    leader(sx + 26, sy + 0.35 * k + 10, sx + 60, sy + 0.35 * k + 30, "", rows=["welt: allowances", "pressed down"])
+    finish(15)
+
+
+# ============================== STEP 16: strap seam ===============================================================
+FA_X, FA_H = 2.0, 20.204          # the strap's fold at the seam: A (inner) and B (outer), from pattern.py
+FB_X, FB_H = 4.972, 19.796
+PEAK_H, EDGE_H = 20.479, 19.723   # the strap seam: a peak at center, down to the edges
+
+
+def step16():
+    W, H = 900, 500
+    start(W, H, "Step 16: strap seam. The upper and main exterior pieces, the strap ends sandwiched between them; the "
+                "allowance bound with 1 in webbing and topstitched down.")
+    K = 30.0
+    ox, oy = 250, 250
+    T = lambda u, h: (ox + u * K, oy - (h - 20.0) * K)
+    panel(20, 40, "a", "From the harness side")
+    group(15)
+    add(f'<path d="{path([T(-5.5, EDGE_H), T(0, PEAK_H), T(5.5, EDGE_H), T(5.5, 23), T(-5.5, 23)])}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
+    add(f'<path d="{path([T(-5.5, EDGE_H), T(0, PEAK_H), T(5.5, EDGE_H), T(5.5, 15.5), T(-5.5, 15.5)])}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
+    end()
+    stitch(path([T(-5.5, EDGE_H), T(0, PEAK_H), T(5.5, EDGE_H)], close=False), w=1.6)
+    stitch(path([T(-5.5, EDGE_H - 0.4), T(0, PEAK_H - 0.4), T(5.5, EDGE_H - 0.4)], close=False), w=1.2, dash="3 3")
+    group(12)
+    for sg in (-1, 1):
+        a, b = T(sg * FA_X, FA_H), T(sg * FB_X, FB_H)
+        # the strap hangs from the seam (only its top shown)
+        dn = 3.6 * K
+        add(f'<path d="M{a[0]:.1f},{a[1]:.1f} L{b[0]:.1f},{b[1]:.1f} L{b[0] + sg * 6:.1f},{b[1] + dn:.1f} L{a[0] + sg * 18:.1f},{a[1] + dn:.1f} Z" '
+            f'fill="url(#chiliD)" stroke="{ULTRA_E}" stroke-width="1.2"/>')
+    end()
+    leader(*T(0, PEAK_H), T(5.5, 0)[0] + 16, T(0, 22.6)[1], "", rows=["strap seam: a peak", "at center [20 1/2]"])
+    leader(*T(5.2, EDGE_H - 0.4), T(5.5, 0)[0] + 16, T(0, EDGE_H)[1] + 30, "", rows=["topstitch, holding the", "bound allowance down"])
+    leader(*T(3.2, 18.4), T(5.5, 0)[0] + 16, T(0, 17.0)[1], "", rows=["shoulder strap, its end", "1/2 into the seam"])
+    text(T(0, 0)[0], T(0, 22.2)[1] + 16, "UPPER", size=12, weight=700, anchor="middle", fill=THREAD)
+    text(T(0, 0)[0], T(0, 16.6)[1], "MAIN", size=12, weight=700, anchor="middle", fill=THREAD)
+
+    # b: section through a strap
+    k = 70.0
+    sx, sy = 680, 220
+    panel(560, 40, "b", "Section through a strap")
+    t = 6
+    group(15)
+    layer(f"M{sx:.1f},{sy - 2.0 * k:.1f} L{sx:.1f},{sy:.1f} L{sx + SA * k:.1f},{sy:.1f}", ULTRA, ULTRA_E, t)
+    layer(f"M{sx:.1f},{sy + 2.4 * k:.1f} L{sx:.1f},{sy + 20:.1f} L{sx + SA * k:.1f},{sy + 20:.1f}", "#5A5D63", ULTRA_E, t)
+    end()
+    group(12)
+    layer(f"M{sx - 22:.1f},{sy + 1.9 * k:.1f} L{sx - 22:.1f},{sy + 18:.1f} Q{sx - 22:.1f},{sy + 10:.1f} {sx - 8:.1f},{sy + 10:.1f} L{sx + SA * k:.1f},{sy + 10:.1f}",
+          "#93402A", ULTRA_E, 9)
+    end()
+    # 1 in webbing binding the raw edges, then folded down and topstitched to the main piece
+    group(15)
+    bx = sx + SA * k
+    web_line(f"M{sx + 10:.1f},{sy - 8:.1f} L{bx + 6:.1f},{sy - 8:.1f} A14,14 0 0 1 {bx + 6:.1f},{sy + 28:.1f} L{sx + 10:.1f},{sy + 28:.1f}", 4)
+    end()
+    hstitch(sx - 30, bx + 4, sy + 10)
+    hstitch(sx - 4, bx + 24, sy + 0.42 * k)
+    text(sx - 70, sy - 1.7 * k, "harness side", size=12, fill=MUTED, anchor="end")
+    text(sx + 60, sy - 1.7 * k, "inside", size=12, fill=MUTED)
+    leader(sx, sy - 1.3 * k, sx - 40, sy - 1.4 * k, "", anchor="end", rows=["upper"])
+    leader(sx, sy + 2.1 * k, sx - 40, sy + 2.2 * k, "", anchor="end", rows=["main"])
+    leader(sx - 22, sy + 1.4 * k, sx - 46, sy + 1.2 * k, "", anchor="end", rows=["strap"])
+    leader(bx + 18, sy + 10, bx + 40, sy - 40, "", rows=["1 in webbing", "binding"])
+    leader(bx + 4, sy + 0.42 * k, bx + 40, sy + 0.9 * k, "", rows=["pressed down and", "topstitched: the strap", "pulls on two rows"])
+    finish(16)
+
+
+# ============================== STEP 18: hipbelt onto the lumbar panel ============================================
+def step18():
+    W, H = 900, 470
+    start(W, H, "Step 18: the hipbelt onto the Cordura lumbar panel, through the exterior only: pivot lines (H) and "
+                "edge lines (L) across the middle; the bottom edge line closes the belt's opening.")
+    K = 30.0
+    ox, oy = 450, 110
+    T = lambda u, h: (ox + u * K, oy + (6.0 - h) * K)
+    panel(20, 40, "a", "From the harness side, belt over the lumbar")
+    group(18)
+    add(f'<rect x="{T(-5.5, 0)[0]:.1f}" y="{T(0, 5.5)[1]:.1f}" width="{11 * K:.1f}" height="{5.5 * K:.1f}" fill="{CORDURA}" stroke="{ULTRA_E}"/>')
+    end()
+    group(15)
+    add(f'<rect x="{T(-5.5, 0)[0]:.1f}" y="{T(0, 7.0)[1]:.1f}" width="{11 * K:.1f}" height="{1.5 * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
+    end()
+    group(14)
+    belt = [(u, 3.0 + v) for u, v in belt_outline(0.0)]
+    add(f'<path d="{path([T(u, h) for u, h in belt])}" fill="url(#chiliD)" fill-opacity="0.9" stroke="{ULTRA_E}" stroke-width="1.4"/>')
+    for sg in (-1, 1):
+        x = T(sg * BELT_PIV, 0)[0]
+        bar = f"M{x:.1f},{T(0, 5.0)[1]:.1f} L{x:.1f},{T(0, 1.0)[1]:.1f}"
+        add(f'<path d="{bar}" stroke="{INK}" stroke-width="3.4"/>')
+        add(f'<path d="{bar}" stroke="{THREAD}" stroke-width="1.6"/>')
+    for h in (1.125, 4.875):
+        ln = f"M{T(-BELT_LH, 0)[0]:.1f},{T(0, h)[1]:.1f} L{T(BELT_LH, 0)[0]:.1f},{T(0, h)[1]:.1f}"
+        add(f'<path d="{ln}" stroke="{INK}" stroke-width="3.4"/>')
+        add(f'<path d="{ln}" stroke="{THREAD}" stroke-width="1.6"/>')
+    end()
+    for u in (-SLV_X1_, -SLV_X0_, SLV_X0_, SLV_X1_):
+        x = T(u, 0)[0]
+        add(f'<line x1="{x:.1f}" y1="{T(0, 6.8)[1]:.1f}" x2="{x:.1f}" y2="{T(0, 0)[1]:.1f}" stroke="{THREAD}" stroke-width="0.9" stroke-dasharray="3 3"/>')
+    leader(*T(BELT_PIV, 4.2), T(BELT_PIV, 0)[0] + 150, T(0, 6.4)[1], "", rows=["H: pivot lines, top to bottom, in", "the foam gaps beside the stays"])
+    leader(*T(-1.2, 1.125), T(-6.5, 0)[0], T(0, 0)[1] + 34, "", anchor="end", rows=["L: bottom edge line;", "closes the opening"])
+    leader(*T(-1.2, 4.875), T(-6.5, 0)[0], T(0, 5.8)[1], "", anchor="end", rows=["L: top edge line"])
+    leader(*T(SLV_X0_, 0.3), T(1.2, 0)[0], T(0, 0)[1] + 34, "", rows=["where the stay sleeves", "will sit: dotted"])
+    leader(*T(8.5, 3.0), T(9.5, 0)[0], T(0, 0)[1] + 34, "", rows=["wings free past H"])
+    lines(30, H - 40, ["Through the belt and the lumbar panel only; the interior back is not on yet, so nothing reaches it.",
+                       "No stitching through foam."], fill=MUTED)
+    finish(18)
+
+
+SLV_X0_, SLV_X1_ = 2.5, 3.5
+
+for fn in (step1, step2, step3, step4, step5, step6, step8, step9, step10, step11, step12, step13, step14, step15, step16, step18):
     fn()

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-label="Step 14: top band. Fold the top edge 3/8 to the inside, then sew on the front roll-top sleeve with its channel, ends left open for the Rigilene.">
+<defs><pattern id="chiliD" width="9.84" height="9.84" patternUnits="userSpaceOnUse"><rect width="9.84" height="9.84" fill="#93402A"/><path d="M0,0.79 H9.84 M0,2.16 H9.84 M0.79,0 V9.84 M2.16,0 V9.84" stroke="#24120D" stroke-width="0.64" fill="none"/></pattern></defs>
+<rect width="900" height="470" fill="#FAF8F5"/>
+<circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">a</text>
+<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">From inside: the front sleeve along the top</text>
+<g data-f="17">
+<rect x="60" y="110" width="386.1" height="143.0" fill="#4A4D53" stroke="#1C1D20"/>
+</g>
+<g data-f="1">
+<rect x="117.2" y="110.0" width="271.7" height="26.0" fill="#5A5D63" stroke="#1C1D20"/>
+<path d="M121.2,112.1 L384.9,112.1" fill="none" stroke="#C9CDD3" stroke-width="1.2" stroke-dasharray="5 3"/>
+<path d="M121.2,126.2 L384.9,126.2" fill="none" stroke="#C9CDD3" stroke-width="1.2" stroke-dasharray="5 3"/>
+<path d="M121.2,132.8 L384.9,132.8" fill="none" stroke="#C9CDD3" stroke-width="1.2" stroke-dasharray="5 3"/>
+</g>
+<line x1="174.4" y1="102.0" x2="174.4" y2="261.0" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+<line x1="331.7" y1="102.0" x2="331.7" y2="261.0" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+<text x="170.4" y="275.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="middle">front corner folds</text>
+<line x1="384.9" y1="123.0" x2="418.9" y2="193.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="384.9" cy="123.0" r="2.4" fill="#1F2328"/>
+<text x="423.9" y="197.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">ends open: the Rigilene</text>
+<text x="423.9" y="213.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">goes in at step 27</text>
+<line x1="253.1" y1="117.8" x2="293.1" y2="80.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="253.1" cy="117.8" r="2.4" fill="#1F2328"/>
+<text x="298.1" y="84.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">front sleeve, 1 x 19</text>
+<text x="30.0" y="313.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">The back sleeve waits for the tube (step 26): it crosses both back corner seams.</text>
+<circle cx="531.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="531.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
+<text x="550.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Section at the top edge</text>
+<g data-f="17">
+<path d="M640.0,372.0 L640.0,124.0 A4,4 0 0 1 648.0,124.0 L648.0,146.2" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M640.0,372.0 L640.0,124.0 A4,4 0 0 1 648.0,124.0 L648.0,146.2" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g data-f="1">
+<path d="M672.0,190.0 L672.0,126.0 A7,7 0 0 0 658.0,126.0 L658.0,190.0" fill="none" stroke="#1C1D20" stroke-width="7" stroke-linejoin="round"/>
+<path d="M672.0,190.0 L672.0,126.0 A7,7 0 0 0 658.0,126.0 L658.0,190.0" fill="none" stroke="#5A5D63" stroke-width="5" stroke-linejoin="round"/>
+<rect x="661.0" y="130.0" width="8" height="35.0" fill="#9A9EA4" fill-opacity="0.5" stroke="#2A2C30" stroke-dasharray="2 2"/>
+</g>
+<line x1="634.0" y1="127.6" x2="680.0" y2="127.6" stroke="#1F2328" stroke-width="3.4"/>
+<line x1="634.0" y1="127.6" x2="680.0" y2="127.6" stroke="#C9CDD3" stroke-width="1.6"/>
+<line x1="634.0" y1="163.8" x2="680.0" y2="163.8" stroke="#1F2328" stroke-width="3.4"/>
+<line x1="634.0" y1="163.8" x2="680.0" y2="163.8" stroke="#C9CDD3" stroke-width="1.6"/>
+<text x="688.0" y="167.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="start">channel row, 5/8 down</text>
+<line x1="634.0" y1="181.2" x2="680.0" y2="181.2" stroke="#1F2328" stroke-width="3.4"/>
+<line x1="634.0" y1="181.2" x2="680.0" y2="181.2" stroke="#C9CDD3" stroke-width="1.6"/>
+<text x="688.0" y="185.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="start">bottom row, 7/8 down</text>
+<line x1="648.0" y1="141.0" x2="590.0" y2="155.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="648.0" cy="141.0" r="2.4" fill="#1F2328"/>
+<text x="585.0" y="159.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">top edge: 3/8</text>
+<text x="585.0" y="175.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">folded inside</text>
+<line x1="665.0" y1="141.0" x2="708.0" y2="90.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="665.0" cy="141.0" r="2.4" fill="#1F2328"/>
+<text x="713.0" y="94.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">Rigilene's place,</text>
+<text x="713.0" y="110.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">step 27</text>
+<line x1="640.0" y1="302.0" x2="610.0" y2="316.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="640.0" cy="302.0" r="2.4" fill="#1F2328"/>
+<text x="605.0" y="320.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">top band,</text>
+<text x="605.0" y="336.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">outer face left</text>
+<line x1="672.0" y1="184.0" x2="718.0" y2="232.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="672.0" cy="184.0" r="2.4" fill="#1F2328"/>
+<text x="723.0" y="236.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">sleeve, folded: no</text>
+<text x="723.0" y="252.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">raw edges show</text>
+</svg>

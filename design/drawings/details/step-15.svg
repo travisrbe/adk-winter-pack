@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="900" height="450" role="img" aria-label="Step 15: band seam. The top band to the side, front and side panels, catching the front top-strap loops and the axe shaft loops; welted, the allowance pressed down.">
+<defs><pattern id="chiliD" width="9.84" height="9.84" patternUnits="userSpaceOnUse"><rect width="9.84" height="9.84" fill="#93402A"/><path d="M0,0.79 H9.84 M0,2.16 H9.84 M0.79,0 V9.84 M2.16,0 V9.84" stroke="#24120D" stroke-width="0.64" fill="none"/></pattern></defs>
+<rect width="900" height="450" fill="#FAF8F5"/>
+<circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">a</text>
+<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">From outside: the front at the band seam</text>
+<g data-f="17">
+<rect x="68.0" y="125.0" width="364.0" height="65.0" fill="#4A4D53" stroke="#1C1D20"/>
+<rect x="68.0" y="190.0" width="364.0" height="91.0" fill="#5A5D63" stroke="#1C1D20"/>
+</g>
+<line x1="107.0" y1="125.0" x2="107.0" y2="281.0" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+<line x1="393.0" y1="125.0" x2="393.0" y2="281.0" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+<path d="M68.0,190.0 L432.0,190.0" fill="none" stroke="#C9CDD3" stroke-width="1.6" stroke-dasharray="5 3"/>
+<path d="M68.0,196.5 L432.0,196.5" fill="none" stroke="#C9CDD3" stroke-width="1.2" stroke-dasharray="3 3"/>
+<g data-f="2">
+<path d="M124.9,190.0 L124.9,174.5 Q124.9,170.5 128.9,170.5 L137.1,170.5 Q141.1,170.5 141.1,174.5 L141.1,190.0 Z" fill="#262626" stroke="#5A5A5A"/>
+</g>
+<g data-f="2">
+<path d="M358.9,190.0 L358.9,174.5 Q358.9,170.5 362.9,170.5 L371.1,170.5 Q375.1,170.5 375.1,174.5 L375.1,190.0 Z" fill="#262626" stroke="#5A5A5A"/>
+</g>
+<g data-f="19">
+<path d="M228.9,190.0 L228.9,174.5 Q228.9,170.5 232.9,170.5 L241.1,170.5 Q245.1,170.5 245.1,174.5 L245.1,190.0 Z" fill="#262626" stroke="#5A5A5A"/>
+</g>
+<g data-f="19">
+<path d="M254.9,190.0 L254.9,174.5 Q254.9,170.5 258.9,170.5 L267.1,170.5 Q271.1,170.5 271.1,174.5 L271.1,190.0 Z" fill="#262626" stroke="#5A5A5A"/>
+</g>
+<line x1="133.0" y1="174.4" x2="68.0" y2="89.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="133.0" cy="174.4" r="2.4" fill="#1F2328"/>
+<text x="73.0" y="93.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">M: front top-strap loops, over the zip ends</text>
+<line x1="263.0" y1="174.4" x2="289.0" y2="113.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="263.0" cy="174.4" r="2.4" fill="#1F2328"/>
+<text x="294.0" y="117.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">N: axe shaft loops</text>
+<line x1="419.0" y1="190.0" x2="448.0" y2="184.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="419.0" cy="190.0" r="2.4" fill="#1F2328"/>
+<text x="453.0" y="188.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">band seam [22]</text>
+<line x1="411.2" y1="196.5" x2="448.0" y2="220.5" stroke="#1F2328" stroke-width="1"/>
+<circle cx="411.2" cy="196.5" r="2.4" fill="#1F2328"/>
+<text x="453.0" y="224.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">welt, through the</text>
+<text x="453.0" y="240.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">allowance below</text>
+<text x="315.0" y="140.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#C9CDD3" text-anchor="middle">TOP BAND</text>
+<text x="185.0" y="252.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#C9CDD3" text-anchor="middle">FRONT</text>
+<text x="107.0" y="297.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="middle">front corner</text>
+<circle cx="571.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="571.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
+<text x="590.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Section at a loop</text>
+<g data-f="17">
+<path d="M700.0,74.0 L700.0,200.0 L710.0,206.0 L710.0,235.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M700.0,74.0 L700.0,200.0 L710.0,206.0 L710.0,235.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>
+<path d="M700.0,340.0 L700.0,214.0 L718.0,220.0 L718.0,243.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M700.0,340.0 L700.0,214.0 L718.0,220.0 L718.0,243.0" fill="none" stroke="#5A5D63" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g data-f="2">
+<path d="M702.0,231.0 L702.0,208.0 L692.0,202.0 L692.0,151.0 A6,6 0 0 0 680.0,151.0 L680.0,202.0" fill="none" stroke="#5A5A5A" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M702.0,231.0 L702.0,208.0 L692.0,202.0 L692.0,151.0 A6,6 0 0 0 680.0,151.0 L680.0,202.0" fill="none" stroke="#262626" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="butt"/>
+</g>
+<line x1="674.0" y1="210.0" x2="726.0" y2="210.0" stroke="#1F2328" stroke-width="3.4"/>
+<line x1="674.0" y1="210.0" x2="726.0" y2="210.0" stroke="#C9CDD3" stroke-width="1.6"/>
+<line x1="694.0" y1="234.5" x2="726.0" y2="234.5" stroke="#1F2328" stroke-width="3.4"/>
+<line x1="694.0" y1="234.5" x2="726.0" y2="234.5" stroke="#C9CDD3" stroke-width="1.6"/>
+<text x="640.0" y="95.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="end">outside</text>
+<text x="760.0" y="95.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start">inside</text>
+<line x1="700.0" y1="116.0" x2="660.0" y2="109.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="700.0" cy="116.0" r="2.4" fill="#1F2328"/>
+<text x="655.0" y="113.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">top band</text>
+<line x1="700.0" y1="312.0" x2="660.0" y2="319.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="700.0" cy="312.0" r="2.4" fill="#1F2328"/>
+<text x="655.0" y="323.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">front</text>
+<line x1="686.0" y1="147.5" x2="650.0" y2="137.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="686.0" cy="147.5" r="2.4" fill="#1F2328"/>
+<text x="645.0" y="141.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">loop, 3/4 up</text>
+<line x1="726.0" y1="210.0" x2="760.0" y2="180.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="726.0" cy="210.0" r="2.4" fill="#1F2328"/>
+<text x="765.0" y="184.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">band seam</text>
+<line x1="726.0" y1="234.5" x2="760.0" y2="254.5" stroke="#1F2328" stroke-width="1"/>
+<circle cx="726.0" cy="234.5" r="2.4" fill="#1F2328"/>
+<text x="765.0" y="258.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">welt: allowances</text>
+<text x="765.0" y="274.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">pressed down</text>
+</svg>
