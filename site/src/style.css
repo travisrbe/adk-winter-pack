@@ -7,6 +7,17 @@
   --chili: #93402a;
   --hl: #ffd400;
   --hl-soft: #fff3b0;
+  --on-hl: #1f2328;   /* text on the yellow highlight, dark in both themes */
+  --ink-2: #3d4148;
+  --edge: #cfc8be;
+  --tab: #e3ddd4;
+  --tab-hover: #ebe6de;
+  --tab-ink: #50545a;
+  --chip: #fff;
+  --sheet: var(--paper); /* the drawings' paper */
+  --row-rule: #ebe6de;
+  --lift: 0 1px 2px #0000000f;
+  color-scheme: light;
   font-family: "Inter Variable", Inter, Helvetica, Arial, sans-serif;
   color: var(--ink);
   background: var(--ground);
@@ -34,11 +45,11 @@ h1, h2, h3, h4 { line-height: 1.25; }
 /* top-level tabs: outlined and shaded; the active one takes the page color and opens onto the page below */
 .tabs { margin-bottom: -1.5px; }
 .tabs a {
-  border: 1.5px solid #cfc8be; border-bottom-color: var(--rule); background: #e3ddd4; color: #50545a;
+  border: 1.5px solid var(--edge); border-bottom-color: var(--rule); background: var(--tab); color: var(--tab-ink);
   padding: 9px 22px;
 }
-.tabs a:hover { background: #ebe6de; color: var(--ink); }
-.tabs a.active { background: var(--ground); color: var(--ink); border-color: #cfc8be; border-bottom-color: var(--ground); }
+.tabs a:hover { background: var(--tab-hover); color: var(--ink); }
+.tabs a.active { background: var(--ground); color: var(--ink); border-color: var(--edge); border-bottom-color: var(--ground); }
 .tabs a:focus-visible { outline: 2px solid var(--chili); outline-offset: 2px; }
 .subtabs a:hover { color: var(--ink); }
 
@@ -46,11 +57,11 @@ h1, h2, h3, h4 { line-height: 1.25; }
 .num {
   display: inline-grid; place-items: center; flex: none;
   min-width: 26px; height: 26px; padding: 0 5px; border-radius: 13px;
-  border: 1.6px solid var(--ink); background: #fff; color: var(--ink);
+  border: 1.6px solid var(--ink); background: var(--chip); color: var(--ink);
   font: 700 12px/1 inherit; font-family: inherit; font-variant-numeric: tabular-nums;
 }
 button.num { cursor: pointer; }
-.num.hl, [data-key].hl > .num { background: var(--hl); }
+.num.hl, [data-key].hl > .num { background: var(--hl); color: var(--on-hl); border-color: var(--on-hl); }
 button.num:focus-visible, [data-key]:focus-visible { outline: 2px solid var(--chili); outline-offset: 2px; }
 
 /* ---- design tab ----------------------------------------------------------------------- */
@@ -63,7 +74,7 @@ button.num:focus-visible, [data-key]:focus-visible { outline: 2px solid var(--ch
 .toolbar label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .toolbar input { accent-color: var(--chili); width: 16px; height: 16px; margin: 0; }
 
-.sheet { margin: 0; background: var(--paper); border-radius: 10px; box-shadow: 0 1px 2px #0000000f; overflow: hidden; }
+.sheet { margin: 0; background: var(--sheet); border-radius: 10px; box-shadow: var(--lift); overflow: hidden; }
 .sheet svg { display: block; width: 100%; height: auto; }
 .sheet-title { display: flex; align-items: center; gap: 10px; margin: 48px 0 14px; font-size: 20px; }
 .legend { margin: 10px 2px 22px; color: var(--muted); font-size: 14px; }
@@ -95,7 +106,7 @@ body.hide-items svg.spec [data-layer="items"] { display: none; }
 
 .tip {
   position: fixed; left: 0; top: 0; z-index: 30; max-width: 300px; padding: 7px 10px; border-radius: 7px;
-  background: var(--ink); color: #fff; font-size: 13px; line-height: 1.4; pointer-events: none;
+  background: var(--ink); color: var(--paper); font-size: 13px; line-height: 1.4; pointer-events: none;
   opacity: 0; transition: opacity 0.1s;
 }
 .tip.show { opacity: 1; }
@@ -115,10 +126,10 @@ body { transition: padding-right 0.2s ease; }
   .drawer { box-shadow: -1px 0 0 var(--rule), -8px 0 24px #00000014; }
 }
 .drawer h2 { display: flex; align-items: center; gap: 10px; margin: 0 36px 14px 0; font-size: 21px; }
-.drawer h2 .num { background: var(--hl); }
+.drawer h2 .num { background: var(--hl); color: var(--on-hl); border-color: var(--on-hl); }
 .drawer .spec { font-size: 17px; margin: 0 0 16px; }
-.drawer .detail { margin: 0 0 16px; font-size: 15px; color: #3d4148; }
-.drawer .part-note { padding: 10px 12px; border-left: 3px solid var(--hl); background: #fff; font-size: 14.5px; }
+.drawer .detail { margin: 0 0 16px; font-size: 15px; color: var(--ink-2); }
+.drawer .part-note { padding: 10px 12px; border-left: 3px solid var(--hl); background: var(--chip); font-size: 14.5px; }
 .drawer .part-note span { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase;
   letter-spacing: 0.04em; color: var(--muted); }
 .drawer .more { margin-top: 22px; font-weight: 600; }
@@ -147,7 +158,7 @@ body { transition: padding-right 0.2s ease; }
 .section-note { margin: -2px 0 10px; color: var(--muted); font-size: 14.5px; }
 .parts-table { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: 8px; overflow: hidden; font-size: 14.5px; }
 .parts-table th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 10px 14px; border-bottom: 1.5px solid var(--rule); }
-.parts-table td { padding: 10px 14px; border-bottom: 1px solid #e9e4dc; vertical-align: top; }
+.parts-table td { padding: 10px 14px; border-bottom: 1px solid var(--row-rule); vertical-align: top; }
 .parts-table tr:last-child td { border-bottom: 0; }
 .parts-table .part-name { font-weight: 600; width: 34%; }
 .parts-table .qty { width: 22%; }
@@ -162,14 +173,47 @@ body { transition: padding-right 0.2s ease; }
   .sheet { overflow-x: auto; }
   .sheet svg { width: 1100px; max-width: none; }
   .parts-table thead { display: none; }
-  .parts-table tr { display: block; padding: 10px 14px; border-bottom: 1px solid #e9e4dc; }
+  .parts-table tr { display: block; padding: 10px 14px; border-bottom: 1px solid var(--row-rule); }
   .parts-table td { display: block; padding: 2px 0; border: 0; width: auto !important; }
 }
+
+/* ---- dark theme (screen only: print stays on white paper) ------------------------------ */
+/* The drawings are recolored by theme.ts, which maps every color they use to a dark-theme twin. */
+@media screen {
+  :root[data-theme="dark"] {
+    --ground: #16181b;
+    --paper: #1e2125;
+    --ink: #e4e1dc;
+    --ink-2: #c4c1bb;
+    --muted: #9a9ea5;
+    --rule: #34383e;
+    --chili: #e0937a;
+    --hl-soft: #4a4119;
+    --edge: #3c4047;
+    --tab: #24272c;
+    --tab-hover: #2b2f35;
+    --tab-ink: #a9adb3;
+    --chip: #2a2d32;
+    --sheet: #2a2d32;
+    --row-rule: #2a2e33;
+    --lift: 0 1px 2px #00000066;
+    color-scheme: dark;
+  }
+  :root[data-theme="dark"] .drawer { box-shadow: -1px 0 0 var(--rule), -8px 0 32px #0000008a; }
+  /* the yellow bubble keeps dark text, whatever the theme */
+  :root[data-theme="dark"] svg.spec .callout.hl text { fill: var(--on-hl); }
+}
+
+/* theme switch, top right of the header */
+.site-head { position: relative; }
+.theme { position: absolute; top: 30px; right: 24px; }
+.theme .seg { margin: 0; }
+.theme .seg button { font-size: 12.5px; padding: 4px 10px; }
 
 /* ---- print: each tab on its own, without the controls --------------------------------- */
 @media print {
   :root { background: #fff; }
-  .tabs, .toolbar, .subtabs, .drawer, .tip, .legend { display: none !important; }
+  .tabs, .toolbar, .subtabs, .drawer, .tip, .legend, .theme { display: none !important; }
   .site-head { border: 0; padding-top: 0; }
   main { padding: 0; max-width: none; }
   .sheet { box-shadow: none; border: 1px solid var(--rule); break-inside: avoid; }
@@ -193,7 +237,7 @@ main:has(> #tab-pattern:not([hidden])) { max-width: 1760px; }
 .pat-grid { display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 28px; align-items: start; }
 .pat-side {
   position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; margin-top: 34px;
-  padding: 4px 16px 14px; background: var(--paper); border-radius: 10px; box-shadow: 0 1px 2px #0000000f;
+  padding: 4px 16px 14px; background: var(--paper); border-radius: 10px; box-shadow: var(--lift);
 }
 .pat-side .pat-h { margin-top: 12px; }
 .pat-proto { max-width: 620px; }
@@ -210,21 +254,21 @@ svg.pattern [data-p], svg.pattern [data-m] { cursor: default; }
 .cuts td:nth-child(3) { white-space: nowrap; }
 .cuts small { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
 .cuts .fab { color: var(--muted); font-size: 12px; }
-.cuts tbody tr[data-p], .marks tbody tr { border-bottom: 1px solid #ece7df; }
+.cuts tbody tr[data-p], .marks tbody tr { border-bottom: 1px solid var(--row-rule); }
 .cuts tr.hl, .marks tr.hl { background: var(--hl-soft); }
 .mk {
   display: inline-grid; place-items: center; width: 19px; height: 19px; border: 1px solid var(--ink);
   border-radius: 50%; font-size: 11px; font-weight: 700; background: var(--paper);
 }
-.marks tr.hl .mk { background: var(--hl); }
+.marks tr.hl .mk { background: var(--hl); color: var(--on-hl); border-color: var(--on-hl); }
 
 .place-grid { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); gap: 28px; align-items: start; }
 
-.seg { display: inline-flex; border: 1px solid #cfc8be; border-radius: 8px; overflow: hidden; margin-bottom: 4px; }
+.seg { display: inline-flex; border: 1px solid var(--edge); border-radius: 8px; overflow: hidden; margin-bottom: 4px; }
 .seg button {
-  font: inherit; font-size: 13.5px; padding: 5px 12px; border: 0; background: #e3ddd4; color: var(--ink); cursor: pointer;
+  font: inherit; font-size: 13.5px; padding: 5px 12px; border: 0; background: var(--tab); color: var(--ink); cursor: pointer;
 }
-.seg button + button { border-left: 1px solid #cfc8be; }
+.seg button + button { border-left: 1px solid var(--edge); }
 .seg button[aria-pressed="true"] { background: var(--paper); font-weight: 600; }
 
 /* zoom and pan */
@@ -234,10 +278,10 @@ svg.pattern [data-p], svg.pattern [data-m] { cursor: default; }
 .pz.dragging svg { cursor: grabbing; }
 .pz-ctl { position: absolute; bottom: 8px; right: 8px; display: flex; gap: 4px; }
 .pz-ctl button {
-  font: inherit; font-size: 14px; min-width: 30px; height: 30px; padding: 0 8px; border: 1px solid #cfc8be;
-  border-radius: 6px; background: #ffffffd9; color: var(--ink); cursor: pointer;
+  font: inherit; font-size: 14px; min-width: 30px; height: 30px; padding: 0 8px; border: 1px solid var(--edge);
+  border-radius: 6px; background: color-mix(in srgb, var(--chip) 85%, transparent); color: var(--ink); cursor: pointer;
 }
-.pz-ctl button:hover { background: #fff; }
+.pz-ctl button:hover { background: var(--chip); }
 
 @media (max-width: 1100px) {
   .pat-grid, .place-grid { grid-template-columns: minmax(0, 1fr); }

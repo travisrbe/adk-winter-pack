@@ -5,6 +5,7 @@ import { renderBuild, showBuildView } from "./build";
 import { renderDesign } from "./design";
 import { closeDrawer, onDrawerClose, openDrawer } from "./drawer";
 import { renderPattern } from "./pattern";
+import { initTheme, themeDrawings } from "./theme";
 
 type Tab = "design" | "pattern" | "build";
 
@@ -25,6 +26,8 @@ function open(id: string, note: string | null): void {
 renderDesign(tabs.design, open);
 renderPattern(tabs.pattern);
 renderBuild(tabs.build, open);
+initTheme();
+themeDrawings();
 
 function show(t: Tab): void {
   tab = t;

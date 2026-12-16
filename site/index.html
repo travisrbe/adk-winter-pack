@@ -4,6 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Winter Peak Pack</title>
+  <meta name="color-scheme" content="light dark">
+  <!-- theme before first paint: the saved choice, or the system setting -->
+  <script>
+    (function () {
+      var p = localStorage.getItem("theme");
+      var dark = p === "dark" || (p !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
   <meta name="description" content="A winter daypack for snowshoe peak bagging: drawings, construction notes and parts.">
 </head>
 <body>
