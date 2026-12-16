@@ -4,7 +4,7 @@
    "id": 1,
    "name": "Roll-top closure",
    "group": "Top and front",
-   "noteHtml": "<p>Roll-top, drawn closed but not rolled: ~10 in above the stay tops (~32 in overall). Closing it, the side panels fold out gradually from ~24 in up to a flat ~19 in top edge, which rolls 2-3 times. The ends clip to each other over the top, dry-bag style; no side buckles.</p>\n<p>The top edge folds 3/8 in to the inside, and two sleeves cover it there, one along each 19 in side of the flat top. Each is a 2 1/2 x 20 in strip of Ultra with its long edges folded 1/4 in to the middle, then folded in half to 1 in, its ends turned under to 19 in, so no raw edges show. A channel 5/8 in below its top fold holds a 1/2 in (12 mm) Rigilene strip, ~17 in, its ends melted and rounded, curving the way the top rolls. Each sleeve stitches on along its top and bottom edges. At each corner, a short piece of 1/2 in webbing passes through one half of the buckle, and its ends go 3/4 in into the two sleeves' open ends, one into each; stitching across each sleeve's end catches it, closing the sleeve and hiding the webbing's cut ends. Closed, the sleeves lie together and the webbing folds over the buckle's bar. The Rigilene stops ~1 in short of that stitching.</p>",
+   "noteHtml": "<p>Roll-top, drawn closed but not rolled: ~10 in above the stay tops (~32 in overall). Closing it, the side panels fold out gradually from ~24 in up to a flat ~19 in top edge, which rolls 2-3 times. The ends clip to each other over the top, dry-bag style; no side buckles.</p>\n<p>The top edge folds 3/8 in to the inside, and two sleeves cover it there, one along each 19 in side of the flat top. Each is a 2 1/2 x 20 in strip of Ultra with its long edges folded 1/4 in to the middle, then folded in half to 1 in, its ends turned under to 19 in, so no raw edges show. A channel 5/8 in below its top fold holds a 1/2 in (12 mm) Rigilene strip, ~17 in, its ends melted and rounded, curving the way the top rolls. Each sleeve stitches on along its top and bottom edges. At each corner, a short piece of 1/2 in webbing passes through one half of the buckle, and its ends go 3/4 in into the two sleeves' open ends, one into each; stitching across each sleeve's end, through the top edge as well, catches it, closing the sleeve and hiding the webbing's cut ends. Closed, the sleeves lie together and the webbing folds over the buckle's bar. The Rigilene stops ~1 in short of that stitching.</p>",
    "spec": "Roll-top closure, ends clipping over the top.",
    "parts": [
     "padding-frame-and-stiffener-rigilene-1-2-in-12-mm",
@@ -1459,7 +1459,7 @@
      },
      {
       "n": 27,
-      "html": "Rigilene into both roll-top sleeves. Then at each corner, pass a short piece of 1/2 in webbing through the buckle's bar and push one end 3/4 in into each sleeve's open end; sew across each sleeve's end through the webbing, closing the sleeve and hiding the webbing's cut ends.",
+      "html": "Rigilene into both roll-top sleeves. Then at each corner, pass a short piece of 1/2 in webbing through the buckle's bar and push one end 3/4 in into each sleeve's open end; sew across each sleeve's end through the webbing and the top edge, closing the sleeve and hiding the webbing's cut ends.",
       "sub": [],
       "features": [
        1
