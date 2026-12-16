@@ -179,13 +179,14 @@ body { transition: padding-right 0.2s ease; }
 
 /* ---- sew tab --------------------------------------------------------------------------- */
 #tab-sew .view { display: none; }
-#tab-sew[data-view="list"] .view-list { display: block; max-width: 900px; }
+#tab-sew[data-view="list"] .view-list { display: block; max-width: 1320px; }
+#tab-sew .view-list > p { max-width: 900px; }
 #tab-sew[data-view="step"] .view-step { display: grid; }
 #tab-sew .before { padding: 10px 14px; border-left: 3px solid var(--chili); background: var(--paper); border-radius: 0 8px 8px 0; }
 .view-list h2 { margin: 36px 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .view-list h2 span { text-transform: none; letter-spacing: 0; font-weight: 400; }
 .steps { list-style: none; margin: 0; padding: 0; }
-.steps > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
+.steps > li { display: grid; grid-template-columns: 44px minmax(0, 840px) 380px; gap: 14px 22px; padding: 14px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; }
 .steps p { margin: 4px 0 0; }
 .steps ul, .step-card ul { margin: 6px 0 0; padding-left: 20px; }
 .steps ul li { margin: 3px 0; }
@@ -194,6 +195,11 @@ body { transition: padding-right 0.2s ease; }
   background: var(--paper); color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; border: 1px solid var(--edge);
 }
 .step-n:hover { border-color: var(--chili); color: var(--chili); }
+.step-fig { display: block; margin: 0; }
+.steps .step-fig { align-self: start; margin-top: 4px; }
+.steps .step-fig:hover { box-shadow: 0 0 0 1.5px var(--chili); }
+.step-card .step-fig { margin: 26px 0 0 74px; max-width: 900px; }
+svg.detail { display: block; width: 100%; height: auto; }
 .uses { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 10px; }
 .uses .chips { margin: 0; }
 .pieces { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -219,7 +225,7 @@ body { transition: padding-right 0.2s ease; }
 .rail a:hover { border-color: var(--chili); }
 .rail a.active { background: var(--ink); border-color: var(--ink); color: var(--ground); }
 .rail a.has-call { box-shadow: inset 0 -3px 0 var(--hl); }
-.step-card { max-width: 860px; }
+.step-card { max-width: 980px; }
 .step-card .where { margin: 0 0 8px; color: var(--muted); font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; }
 .step-card h2 { display: flex; gap: 18px; align-items: flex-start; margin: 0 0 8px; font-size: 28px; font-weight: 600; line-height: 1.3; }
 .big-n {
@@ -241,10 +247,14 @@ body { transition: padding-right 0.2s ease; }
 .drawer .sewn { font-size: 14.5px; }
 .drawer .sewn span { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
 
+@media (max-width: 1200px) {
+  .steps > li { grid-template-columns: 44px minmax(0, 1fr); }
+  .steps .step-fig { grid-column: 2; max-width: 560px; }
+}
 @media (max-width: 800px) {
   .view-step { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .rail { position: static; }
-  .step-card ul, .step-card .call, .step-card .uses, .step-nav, .step-card .hint { margin-left: 0; }
+  .step-card ul, .step-card .call, .step-card .uses, .step-nav, .step-card .hint, .step-card .step-fig { margin-left: 0; }
 }
 
 /* ---- dark theme (screen only: print stays on white paper) ------------------------------ */

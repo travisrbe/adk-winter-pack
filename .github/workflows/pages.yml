@@ -28,6 +28,7 @@ jobs:
           python design/scripts/draw_pack.py design/drawings/spec.svg
           python design/scripts/pattern.py design/drawings/pattern.svg
           python design/scripts/draw_belt.py design/drawings/hipbelt.svg
+          python design/scripts/draw_details.py design/drawings/details
       - name: Site data is up to date
         run: |
           python tools/build_data.py

@@ -6,7 +6,7 @@ This repository holds the design and the site that presents it.
 
 | Folder | Contents |
 | --- | --- |
-| `design/` | The design: `scripts/` generate `drawings/` (spec, pattern, hipbelt); `notes/` are the master copies of the construction notes, sewing order, prototyping notes and design baseline. |
+| `design/` | The design: `scripts/` generate `drawings/` (spec, pattern, hipbelt, and the sewing steps' detail drawings in `drawings/details/`); `notes/` are the master copies of the construction notes, sewing order, prototyping notes and design baseline. |
 | `site/` | The static site (Vite + TypeScript), published to GitHub Pages. |
 | `tools/build_data.py` | Builds the site's data (`site/src/data/pack.json`) and interactive drawings from `design/`. |
 | `handoff/` | The design as first handed over, kept as the starting point. |
@@ -20,6 +20,7 @@ python -m venv .venv && .venv/bin/pip install -r design/requirements.txt   # Win
 python design/scripts/draw_pack.py design/drawings/spec.svg       # reads view34.py from the same folder
 python design/scripts/pattern.py   design/drawings/pattern.svg
 python design/scripts/draw_belt.py design/drawings/hipbelt.svg
+python design/scripts/draw_details.py design/drawings/details   # one step-NN.svg per sewing step drawn
 ```
 
 `draw_pack.py` and `draw_belt.py` also take `--interactive`, which writes the site's version: the views only, with each feature's shapes tagged by feature number and layer.

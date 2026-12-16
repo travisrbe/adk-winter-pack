@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-label="Step 5: storm flap. Hem the outer edge, 1/4 in under then a 1/2 in hem, with the disc magnet inside it at the bottom center.">
+<defs><pattern id="chiliD" width="9.84" height="9.84" patternUnits="userSpaceOnUse"><rect width="9.84" height="9.84" fill="#93402A"/><path d="M0,0.79 H9.84 M0,2.16 H9.84 M0.79,0 V9.84 M2.16,0 V9.84" stroke="#24120D" stroke-width="0.64" fill="none"/></pattern></defs>
+<rect width="900" height="520" fill="#FAF8F5"/>
+<circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">a</text>
+<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Hem the outer edge</text>
+<g data-f="5">
+<path d="M97.9,64.0 L97.9,268.2 L98.1,274.9 L98.7,281.6 L99.8,288.2 L101.4,294.7 L103.3,301.1 L105.6,307.3 L108.4,313.4 L111.6,319.3 L115.1,325.0 L119.0,330.4 L123.2,335.6 L127.8,340.5 L132.7,345.0 L137.8,349.3 L143.3,353.2 L148.9,356.7 L154.8,359.8 L160.9,362.6 L167.2,365.0 L173.6,366.9 L180.1,368.4 L186.7,369.5 L193.3,370.2 L200.0,370.4 L206.7,370.2 L213.3,369.5 L219.9,368.4 L226.4,366.9 L232.8,365.0 L239.1,362.6 L245.2,359.8 L251.1,356.7 L256.7,353.2 L262.2,349.3 L267.3,345.0 L272.2,340.5 L276.8,335.6 L281.0,330.4 L284.9,325.0 L288.4,319.3 L291.6,313.4 L294.4,307.3 L296.7,301.1 L298.6,294.7 L300.2,288.2 L301.3,281.6 L301.9,274.9 L302.1,268.2 L302.1,64.0 L271.2,64.0 L271.2,268.2 L271.1,272.9 L270.6,277.5 L269.9,282.2 L268.8,286.7 L267.5,291.2 L265.8,295.5 L263.9,299.8 L261.7,303.9 L259.2,307.8 L256.5,311.6 L253.6,315.2 L250.4,318.6 L247.0,321.8 L243.4,324.8 L239.6,327.5 L235.6,330.0 L231.5,332.2 L227.3,334.1 L222.9,335.7 L218.4,337.1 L213.9,338.1 L209.3,338.9 L204.7,339.3 L200.0,339.5 L195.3,339.3 L190.7,338.9 L186.1,338.1 L181.6,337.1 L177.1,335.7 L172.7,334.1 L168.5,332.2 L164.4,330.0 L160.4,327.5 L156.6,324.8 L153.0,321.8 L149.6,318.6 L146.4,315.2 L143.5,311.6 L140.8,307.8 L138.3,303.9 L136.1,299.8 L134.2,295.5 L132.5,291.2 L131.2,286.7 L130.1,282.2 L129.4,277.5 L128.9,272.9 L128.8,268.2 L128.8,64.0 Z" fill="#4A4D53" stroke="#1C1D20" stroke-width="1.4"/>
+<path d="M106.4,64.0 L106.4,268.2 L106.6,274.4 L107.2,280.5 L108.2,286.5 L109.6,292.5 L111.4,298.3 L113.5,304.1 L116.1,309.6 L119.0,315.0 L122.2,320.2 L125.8,325.2 L129.6,329.9 L133.8,334.4 L138.3,338.6 L143.0,342.5 L148.0,346.1 L153.2,349.3 L158.6,352.2 L164.2,354.7 L169.9,356.9 L175.8,358.6 L181.7,360.0 L187.8,361.0 L193.9,361.6 L200.0,361.8 L206.1,361.6 L212.2,361.0 L218.3,360.0 L224.2,358.6 L230.1,356.9 L235.8,354.7 L241.4,352.2 L246.8,349.3 L252.0,346.1 L257.0,342.5 L261.7,338.6 L266.2,334.4 L270.4,329.9 L274.2,325.2 L277.8,320.2 L281.0,315.0 L283.9,309.6 L286.5,304.1 L288.6,298.3 L290.4,292.5 L291.8,286.5 L292.8,280.5 L293.4,274.4 L293.6,268.2 L293.6,64.0" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
+<circle cx="200.0" cy="365.6" r="5.1" fill="#6A6E74" stroke="#C9CDD3" stroke-width="1.2"/>
+</g>
+<path d="M114.5,64.0 L114.5,268.2 L114.7,273.8 L115.2,279.4 L116.1,284.9 L117.4,290.4 L119.0,295.7 L121.0,301.0 L123.3,306.1 L126.0,311.0 L128.9,315.8 L132.2,320.3 L135.7,324.6 L139.5,328.7 L143.6,332.5 L148.0,336.1 L152.5,339.3 L157.2,342.3 L162.2,344.9 L167.3,347.2 L172.5,349.2 L177.9,350.8 L183.3,352.1 L188.8,353.0 L194.4,353.6 L200.0,353.8 L205.6,353.6 L211.2,353.0 L216.7,352.1 L222.1,350.8 L227.5,349.2 L232.7,347.2 L237.8,344.9 L242.8,342.3 L247.5,339.3 L252.0,336.1 L256.4,332.5 L260.5,328.7 L264.3,324.6 L267.8,320.3 L271.1,315.8 L274.0,311.0 L276.7,306.1 L279.0,301.0 L281.0,295.7 L282.6,290.4 L283.9,284.9 L284.8,279.4 L285.3,273.8 L285.5,268.2 L285.5,64.0" fill="none" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+<line x1="200.0" y1="365.6" x2="310.0" y2="409.6" stroke="#1F2328" stroke-width="1"/>
+<circle cx="200.0" cy="365.6" r="2.4" fill="#1F2328"/>
+<text x="315.0" y="413.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">magnet, inside the hem</text>
+<text x="315.0" y="429.9" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">at the bottom center</text>
+<line x1="169.9" y1="356.9" x2="109.9" y2="426.9" stroke="#1F2328" stroke-width="1"/>
+<circle cx="169.9" cy="356.9" r="2.4" fill="#1F2328"/>
+<text x="104.9" y="430.9" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">hem stitching,</text>
+<text x="104.9" y="447.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">1/2 from the edge</text>
+<line x1="285.5" y1="104.0" x2="355.5" y2="94.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="285.5" cy="104.0" r="2.4" fill="#1F2328"/>
+<text x="360.5" y="98.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">door's zip line, for</text>
+<text x="360.5" y="114.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">reference (step 9)</text>
+<line x1="271.2" y1="214.0" x2="200.0" y2="174.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="271.2" cy="214.0" r="2.4" fill="#1F2328"/>
+<text x="200.0" y="158.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="middle">inner edge: tucks</text>
+<text x="200.0" y="174.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="middle">3/4 under the door</text>
+<text x="30.0" y="500.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Finished: the flap laps 7/8 past the zip line, all the way around.</text>
+<circle cx="481.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="481.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
+<text x="500.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Section at the magnet</text>
+<g data-f="5">
+<path d="M382.0,200.0 L789.0,200.0 A11.0,11.0 0 0 1 789.0,222.0 L695.0,222.0 A5,5 0 0 1 695.0,212.5 L745.0,212.5" fill="none" stroke="#1C1D20" stroke-width="9" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M382.0,200.0 L789.0,200.0 A11.0,11.0 0 0 1 789.0,222.0 L695.0,222.0 A5,5 0 0 1 695.0,212.5 L745.0,212.5" fill="none" stroke="#4A4D53" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="702.5" y="204.5" width="82.5" height="13.0" rx="2" fill="#6A6E74" stroke="#1C1D20" stroke-width="1"/>
+</g>
+<line x1="699.0" y1="191.5" x2="699.0" y2="230.5" stroke="#1F2328" stroke-width="3.4"/>
+<line x1="699.0" y1="191.5" x2="699.0" y2="230.5" stroke="#C9CDD3" stroke-width="1.6"/>
+<line x1="690.0" y1="266.0" x2="801.0" y2="266.0" stroke="#1F2328" stroke-width="1"/>
+<line x1="690.0" y1="261.0" x2="690.0" y2="271.0" stroke="#1F2328" stroke-width="1"/>
+<line x1="801.0" y1="261.0" x2="801.0" y2="271.0" stroke="#1F2328" stroke-width="1"/>
+<text x="745.5" y="282.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">hem, 1/2</text>
+<line x1="690.0" y1="160.0" x2="745.0" y2="160.0" stroke="#1F2328" stroke-width="1"/>
+<line x1="690.0" y1="155.0" x2="690.0" y2="165.0" stroke="#1F2328" stroke-width="1"/>
+<line x1="745.0" y1="155.0" x2="745.0" y2="165.0" stroke="#1F2328" stroke-width="1"/>
+<text x="717.5" y="153.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">1/4 turned under</text>
+<line x1="743.8" y1="211.0" x2="760.0" y2="100.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="743.8" cy="211.0" r="2.4" fill="#1F2328"/>
+<text x="765.0" y="104.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">disc magnet, 3/8 in</text>
+<line x1="699.0" y1="229.5" x2="620.0" y2="302.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="699.0" cy="229.5" r="2.4" fill="#1F2328"/>
+<text x="615.0" y="306.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">stitch along the</text>
+<text x="615.0" y="322.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">hem's inner edge</text>
+<line x1="448.0" y1="200.0" x2="426.0" y2="140.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="448.0" cy="200.0" r="2.4" fill="#1F2328"/>
+<text x="431.0" y="144.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">flap, top face up</text>
+<text x="500.0" y="372.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Not to scale through the thickness. The hem folds</text>
+<text x="500.0" y="388.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">to the underside, toward the zip.</text>
+</svg>

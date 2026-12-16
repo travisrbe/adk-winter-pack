@@ -6,6 +6,15 @@ import { wire } from "./highlight";
 import { esc, num } from "./util";
 
 const KEY = "sew-step";
+
+// Detail drawings, one per step that has one: design/drawings/details/step-NN.svg (draw_details.py).
+const files = import.meta.glob("../../design/drawings/details/step-*.svg", { query: "?raw", import: "default", eager: true });
+const detail = new Map<number, string>();
+for (const [file, svg] of Object.entries(files)) {
+  const n = Number(file.match(/step-(\d+)\.svg$/)![1]);
+  // the site sizes it; class "spec" gives it the drawings' font, highlighting and dark-theme colors
+  detail.set(n, (svg as string).replace(/<svg ([^>]*?) width="\d+" height="\d+"/, '<svg class="spec detail" $1'));
+}
 const callFor = new Map(pack.sew.calls.map((c) => [c.step, c]));
 
 function lastStep(): number {
@@ -36,9 +45,11 @@ export function renderSew(root: HTMLElement, open: (id: string, note: string | n
         <ol class="steps">${g.steps
           .map((s) => {
             const st = steps[s.n - 1];
-            return `<li id="sew-${s.n}" class="${callFor.has(s.n) ? "has-call" : ""}">
+            const fig = detail.get(s.n);
+            return `<li id="sew-${s.n}" class="${fig ? "has-fig" : ""}">
               <a class="step-n" href="#step-${s.n}" title="Step ${s.n}, step by step">${s.n}</a>
               <div class="step-text"><p>${s.html}</p>${sub(st)}${call(s.n)}${uses(st)}</div>
+              ${fig ? `<a class="sheet step-fig" href="#step-${s.n}" title="Step ${s.n}, step by step">${fig}</a>` : ""}
             </li>`;
           })
           .join("")}</ol>`,
@@ -103,6 +114,7 @@ export function showSew(root: HTMLElement, step: number | null): void {
     ${sub(s)}
     ${call(step)}
     ${uses(s)}
+    ${detail.has(step) ? `<figure class="sheet step-fig">${detail.get(step)}</figure>` : ""}
     <nav class="step-nav">${prev}${next}</nav>
     <p class="hint">← and → keys step through.</p>`;
 }
