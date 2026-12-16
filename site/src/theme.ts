@@ -88,7 +88,7 @@ const ANNOTATION: string[] = [
   `circle[fill="#FFFFFF"] { fill: var(--chip); }`,
   `text[fill="#6B6F76"] { fill: var(--muted); }`,
   `text[fill="#8A8F98"] { fill: #858a92; }`,
-  `[stroke="#D9D4CC"], [stroke="#CFC8BE"] { stroke: var(--edge); }`,
+  `[stroke="#D9D4CC"], [stroke="#CFC8BE"] { stroke: #5a5f67; }`,
 ];
 
 /** Call once every drawing is in the page: writes the dark-theme rules for the colors they use. */

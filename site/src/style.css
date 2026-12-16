@@ -274,7 +274,7 @@ svg.detail { display: block; width: 100%; height: auto; }
     --tab-hover: #2b2f35;
     --tab-ink: #a9adb3;
     --chip: #2a2d32;
-    --sheet: #2a2d32;
+    --sheet: #3d4148; /* light enough for black webbing to read against it */
     --row-rule: #2a2e33;
     --lift: 0 1px 2px #00000066;
     color-scheme: dark;
