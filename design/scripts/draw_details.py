@@ -1733,5 +1733,215 @@ def step23():
     leader(cx - 27, ty + 4.0 * k, cx - 90, ty + 3.2 * k, "", anchor="end", rows=["sleeve, top at", "22 1/2"])
     finish(23)
 
-for fn in (step1, step2, step3, step4, step5, step6, step7, step8, step9, step10, step11, step12, step13, step14, step15, step16, step18, step20, step21, step23):
+
+def vstitch(x, y0, y1):
+    """A stitch seen in section, running up and down through the layers."""
+    add(f'<line x1="{x:.1f}" y1="{y0:.1f}" x2="{x:.1f}" y2="{y1:.1f}" stroke="{INK}" stroke-width="3.4"/>')
+    add(f'<line x1="{x:.1f}" y1="{y0:.1f}" x2="{x:.1f}" y2="{y1:.1f}" stroke="{THREAD}" stroke-width="1.6"/>')
+
+
+# ============================== STEP 24: first back corner seam ===================================================
+def step24():
+    W, H = 900, 560
+    start(W, H, "Step 24: the first back corner seam, from the dot up. It catches the lower strap webbing and its "
+                "wedge at the bottom, laid on the exterior, and the snowshoe tabs and the base ends at 9 and 21 in, "
+                "laid on the side panel; then it is welted.")
+    K = 14.0
+    ox, oy = 250, 500                          # the corner at the ground
+    T = lambda u, h: (ox + u * K, oy - h * K)
+    panel(20, 40, "a", "The corner, opened out")
+    group(9)
+    add(f'<rect x="{T(-DEP, 0)[0]:.1f}" y="{T(0, 22)[1]:.1f}" width="{DEP * K:.1f}" height="{22 * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
+    add(f'<rect x="{T(-DEP, 0)[0]:.1f}" y="{T(0, 32)[1]:.1f}" width="{DEP * K:.1f}" height="{10 * K:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
+    end()
+    group(15)
+    for h0, h1, fill in ((0, 5.5, CORDURA), (5.5, 19.9, "#5A5D63"), (19.9, 23, ULTRA), (23, 32, "#3A3D42")):
+        add(f'<rect x="{T(0, 0)[0]:.1f}" y="{T(0, h1)[1]:.1f}" width="{7 * K:.1f}" height="{(h1 - h0) * K:.1f}" fill="{fill}" stroke="{ULTRA_E}"/>')
+    end()
+    stitch(f"M{T(0, 0)[0]:.1f},{T(0, 0.02)[1]:.1f} L{T(0, 0)[0]:.1f},{T(0, 32)[1]:.1f}", w=2.2, dash="7 4")
+    add(f'<circle cx="{T(0, 0)[0]:.1f}" cy="{T(0, 0)[1]:.1f}" r="4.5" fill="{INK}" stroke="{PAPER}" stroke-width="1"/>')
+    ww = 0.625 * K
+    group(8)
+    for h in (9.0, 21.0):
+        add(f'<rect x="{T(-DEP, 0)[0]:.1f}" y="{T(0, h)[1] - ww / 2:.1f}" width="{DEP * K:.1f}" height="{ww:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
+        add(f'<path d="M{T(0, 0)[0]:.1f},{T(0, h)[1] - ww / 2 + 1:.1f} L{T(-2.4, 0)[0]:.1f},{T(0, h)[1] - ww / 2 + 1:.1f} '
+            f'A{ww / 2 - 1:.1f},{ww / 2 - 1:.1f} 0 0 0 {T(-2.4, 0)[0]:.1f},{T(0, h)[1] + ww / 2 - 1:.1f} L{T(0, 0)[0]:.1f},{T(0, h)[1] + ww / 2 - 1:.1f}" '
+            f'fill="#3A3A3A" stroke="{THREAD}" stroke-width="0.8"/>')
+    end()
+    group(12)
+    wy = T(0, 2.2)[1]
+    add(f'<rect x="{T(2.0, 0)[0]:.1f}" y="{wy - 0.3125 * K:.1f}" width="{6.5 * K:.1f}" height="{0.625 * K:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
+    wedge = [T(0, 2.2 + 0.875), T(5.0, 2.2 + 0.625), T(5.0, 2.2 - 0.625), T(0, 2.2 - 0.875)]
+    add(f'<path d="{path(wedge)}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.2"/>')
+    end()
+    R = T(7, 0)[0] + 20
+    leader(*T(-1.5, 21), T(-DEP, 0)[0] - 10, T(0, 21)[1], "", anchor="end", rows=["21: upper base end", "and snowshoe tab"])
+    leader(*T(-1.5, 9), T(-DEP, 0)[0] - 10, T(0, 9)[1], "", anchor="end", rows=["9: lower base end", "and snowshoe tab"])
+    leader(*T(3.0, 2.4), R, T(0, 3.6)[1], "", rows=["strap webbing in its wedge,", "laid on the exterior: comes", "out on the harness side"])
+    leader(*T(0, 14), R, T(0, 14)[1], "", rows=["back corner seam, from", "the dot to the top"])
+    leader(*T(0, 0), R, T(0, 0)[1] + 6, "", rows=["dot: where the bottom", "seam stopped"])
+    leader(*T(-3, 26), T(-DEP, 0)[0] - 10, T(0, 27)[1], "", anchor="end", rows=["top band"])
+    leader(*T(3.5, 27.5), R, T(0, 27.5)[1], "", rows=["interior back alone", "above the exterior's", "top edge [23]"])
+    text(T(-DEP / 2, 0)[0], T(0, 15)[1], "SIDE", size=12, weight=700, anchor="middle", fill=THREAD)
+    text(T(3.5, 0)[0], T(0, 12)[1], "BACK", size=12, weight=700, anchor="middle", fill=THREAD)
+    text(T(3.5, 0)[0], T(0, 12)[1] + 15, "(exterior)", size=11, anchor="middle", fill=THREAD)
+
+    # b: from above at 9 in
+    k = 50.0
+    cx, cy = 690, 300
+    panel(560, 40, "b", "From above, at 9 in, welted")
+    t = 6
+    a = SA * k
+    group(9)
+    layer(f"M{cx:.1f},{cy - 3.0 * k:.1f} L{cx:.1f},{cy:.1f}", ULTRA, ULTRA_E, t)
+    end()
+    group(15)
+    layer(f"M{cx:.1f},{cy:.1f} L{cx + 3.6 * k:.1f},{cy:.1f}", ULTRA, ULTRA_E, t)
+    layer(f"M{cx + 6:.1f},{cy - 9:.1f} L{cx + 3.6 * k:.1f},{cy - 9:.1f}", "#5A5D63", ULTRA_E, t)
+    # the allowances, pressed toward the back and welted down
+    layer(f"M{cx + 6:.1f},{cy - 17:.1f} L{cx + a + 8:.1f},{cy - 17:.1f}", ULTRA, ULTRA_E, t)
+    layer(f"M{cx + 6:.1f},{cy - 25:.1f} L{cx + a + 8:.1f},{cy - 25:.1f}", "#5A5D63", ULTRA_E, t)
+    layer(f"M{cx + 6:.1f},{cy - 33:.1f} L{cx + a + 8:.1f},{cy - 33:.1f}", ULTRA, ULTRA_E, t)
+    end()
+    group(8)
+    # tab and base end: from the allowance, out at the corner, forward along the side's outer face
+    web_line(f"M{cx + a + 4:.1f},{cy - 29:.1f} L{cx + 2:.1f},{cy - 29:.1f} Q{cx - 9:.1f},{cy - 29:.1f} {cx - 9:.1f},{cy - 40:.1f} L{cx - 9:.1f},{cy - 2.6 * k:.1f}", 4)
+    end()
+    vstitch(cx + a * 0.6, cy - 40, cy + 6)
+    text(cx - 30, cy + 30, "outside", size=12, fill=MUTED, anchor="end")
+    text(cx + 2.0 * k, cy - 2.4 * k, "inside", size=12, fill=MUTED, anchor="middle")
+    leader(cx, cy - 2.2 * k, cx + 40, cy - 2.0 * k - 10, "", rows=["side panel"])
+    leader(cx - 9, cy - 1.6 * k, cx - 40, cy - 1.8 * k, "", anchor="end", rows=["tab and base,", "pointing forward"])
+    leader(cx + 2.6 * k, cy, cx + 2.6 * k, cy + 34, "", rows=["exterior back"])
+    leader(cx + 2.9 * k, cy - 9, cx + 2.9 * k + 10, cy - 50, "", rows=["interior"])
+    leader(cx + a * 0.6, cy + 6, cx + 20, cy + 70, "", rows=["welt, through the allowances", "and the backs"])
+    lines(560, H - 50, ["Lay the tabs and base ends on the side panel and", "the strap webbing on the exterior, so each comes out", "on its own side."], fill=INK)
+    finish(24)
+
+
+# ============================== STEP 25: second back corner seam, in runs =========================================
+def step25():
+    W, H = 900, 540
+    start(W, H, "Step 25: the second back corner seam closes the tube, so it is sewn in runs from the bottom corner "
+                "up: a run of face seam, then the welt over the same stretch, then the next run.")
+    K = 12.0
+    ox, oy = 170, 490
+    T = lambda u, h: (ox + u * K, oy - h * K)
+    panel(20, 40, "a", "Runs, from the bottom corner up")
+    group(9)
+    add(f'<rect x="{T(-4, 0)[0]:.1f}" y="{T(0, 32)[1]:.1f}" width="{4 * K:.1f}" height="{32 * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
+    end()
+    group(15)
+    add(f'<rect x="{T(0, 0)[0]:.1f}" y="{T(0, 32)[1]:.1f}" width="{4 * K:.1f}" height="{32 * K:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
+    end()
+    runs = [0, 6, 12, 18, 24, 32]
+    n = 1
+    for i in range(len(runs) - 1):
+        h0, h1 = runs[i], runs[i + 1]
+        for x, lab in ((T(0, 0)[0], "face"), (T(0.8, 0)[0], "welt")):
+            dash = "7 4" if lab == "face" else "3 3"
+            stitch(f"M{x:.1f},{T(0, h0)[1] - 3:.1f} L{x:.1f},{T(0, h1)[1] + 3:.1f}", w=2.0, dash=dash)
+            ym = (T(0, h0)[1] + T(0, h1)[1]) / 2
+            xx = x - 34 if lab == "face" else x + 34 + 10
+            add(f'<circle cx="{xx:.1f}" cy="{ym:.1f}" r="10" fill="{PAPER}" stroke="{INK}" stroke-width="1.2"/>')
+            text(xx, ym + 4, str(n), size=11, weight=700, anchor="middle")
+            n += 1
+        add(f'<line x1="{T(-4, 0)[0]:.1f}" y1="{T(0, h1)[1]:.1f}" x2="{T(4, 0)[0]:.1f}" y2="{T(0, h1)[1]:.1f}" stroke="{THREAD}" stroke-width="0.8" stroke-dasharray="2 3"/>')
+    text(T(-4, 0)[0] - 4, T(0, 32)[1] - 12, "odd: face seam", size=12)
+    text(T(4, 0)[0] + 4, T(0, 32)[1] - 12, "even: welt", size=12)
+    text(T(-2, 0)[0], T(0, 0)[1] + 18, "side", size=11.5, fill=MUTED, anchor="middle")
+    text(T(2, 0)[0], T(0, 0)[1] + 18, "back", size=11.5, fill=MUTED, anchor="middle")
+    lines(T(4, 0)[0] + 80, T(0, 20)[1], ["Each run as long as the", "machine allows before", "the tube bunches around", "the arm (a call at the", "machine). The runs here", "are only an example."], fill=INK)
+
+    # b: why: the tube, from above, around the machine's free arm
+    k = 22.0
+    bx, by = 560, 150
+    panel(520, 40, "b", "Why: the pack is a tube now")
+    add(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{WID * k:.1f}" height="{DEP * k:.1f}" fill="none" stroke="{ULTRA}" stroke-width="7"/>')
+    add(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{WID * k:.1f}" height="{DEP * k:.1f}" fill="none" stroke="{ULTRA_E}" stroke-width="1"/>')
+    # the machine's arm, reaching in from the open top toward the last corner
+    add(f'<rect x="{bx + WID * k - 70:.1f}" y="{by + DEP * k - 44:.1f}" width="60" height="34" rx="8" fill="{HW}" fill-opacity="0.6" stroke="#2A2C30"/>')
+    add(f'<circle cx="{bx + WID * k:.1f}" cy="{by + DEP * k:.1f}" r="5" fill="{INK}"/>')
+    leader(bx + WID * k, by + DEP * k, bx + WID * k - 10, by + DEP * k + 50, "", anchor="end", rows=["the last corner: needle here"])
+    leader(bx + WID * k - 40, by + DEP * k - 27, bx + 40, by - 30, "", rows=["machine's arm, inside the tube"])
+    lines(bx, by + DEP * k + 90, ["Seen from above. Every other seam was sewn", "with the body open flat; this one can only be", "reached from inside the tube, a stretch at a time."], fill=MUTED)
+    finish(25)
+
+
+# ============================== STEP 26: back sleeve ==============================================================
+def step26():
+    W, H = 900, 330
+    start(W, H, "Step 26: the back roll-top sleeve, across the interior back and the top band's ends, from one side's "
+                "center to the other's. It waits for the tube because it crosses both back corner seams.")
+    K = 21.0
+    ox, oy = 50, 150
+    panel(20, 40, "a", "The top edge from inside, opened out around the pack")
+    segs = [("side, half", 4, "#5A5D63"), ("back", 11, "#3A3D42"), ("side", 8, "#5A5D63"), ("front", 11, "#5A5D63"), ("side, half", 4, "#5A5D63")]
+    x = ox
+    xs = [ox]
+    for name, w, fill in segs:
+        add(f'<rect x="{x:.1f}" y="{oy:.1f}" width="{w * K:.1f}" height="{3.5 * K:.1f}" fill="{fill}" stroke="{ULTRA_E}"/>')
+        text(x + w * K / 2, oy + 3.5 * K - 10, name, size=11.5, anchor="middle", fill=THREAD)
+        x += w * K
+        xs.append(x)
+    for xc in xs[1:-1]:
+        add(f'<line x1="{xc:.1f}" y1="{oy - 6:.1f}" x2="{xc:.1f}" y2="{oy + 3.5 * K + 6:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
+    group(1)
+    # the front sleeve, on since step 14; the back sleeve now
+    add(f'<rect x="{xs[3] - 4 * K:.1f}" y="{oy:.1f}" width="{19 * K:.1f}" height="{1.0 * K:.1f}" fill="#6A6D73" stroke="{ULTRA_E}" fill-opacity="0.7"/>')
+    add(f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{19 * K:.1f}" height="{1.0 * K:.1f}" fill="#7A7D83" stroke="{INK}" stroke-width="1.4"/>')
+    for yy in (oy + 2, oy + 0.875 * K):
+        stitch(f"M{ox + 4:.1f},{yy:.1f} L{ox + 19 * K - 4:.1f},{yy:.1f}", w=1.4)
+    end()
+    text(ox + 19 * K / 2, oy + 0.62 * K, "BACK SLEEVE, now", size=11, weight=700, anchor="middle", fill=INK)
+    text(xs[3] + 7 * K / 2 - 50, oy + 0.62 * K, "front sleeve (14)", size=11, anchor="middle", fill=PAPER)
+    for xc in (xs[1], xs[2]):
+        leader(xc, oy + 2.0 * K, xc + 20, oy + 4.6 * K, "", rows=["back corner seam"])
+    leader(ox, oy + 0.5 * K, ox + 10, oy - 40, "", rows=["ends meet the front sleeve's at each side's center"])
+    lines(30, oy + 6.2 * K, ["Stitched along its top and bottom edges, as the front sleeve was (section in step 14); its ends stay",
+                             "open for the Rigilene. Sew it with the top edge turned out, a stretch at a time, as in step 25."])
+    finish(26)
+
+
+# ============================== STEP 27: Rigilene and buckle tabs =================================================
+def step27():
+    W, H = 900, 360
+    start(W, H, "Step 27: slide the Rigilene into both sleeves, then sew a buckle tab across the two sleeve ends at "
+                "each side's center.")
+    K = 46.0
+    cx, oy = 300, 130                          # a side's center line, the top edge
+    panel(20, 40, "a", "At a side's center, from inside")
+    add(f'<rect x="{cx - 5 * K:.1f}" y="{oy:.1f}" width="{10 * K:.1f}" height="{3.2 * K:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
+    group(1)
+    for sg in (-1, 1):
+        x0 = cx + (2 if sg > 0 else -5 * K)
+        add(f'<rect x="{min(cx + sg * 2, cx + sg * 5 * K):.1f}" y="{oy:.1f}" width="{5 * K - 2:.1f}" height="{1.0 * K:.1f}" fill="#6A6D73" stroke="{ULTRA_E}"/>')
+        # the Rigilene in its channel, stopping 1 in short of the sleeve's end
+        rx0, rx1 = sorted((cx + sg * 1.0 * K, cx + sg * 5 * K))
+        add(f'<rect x="{rx0:.1f}" y="{oy + 0.08 * K:.1f}" width="{rx1 - rx0:.1f}" height="{0.5 * K:.1f}" fill="#9FB8CC" fill-opacity="0.75"/>')
+        for yy in (oy + 0.625 * K, oy + 0.875 * K):
+            sx0, sx1 = sorted((cx + sg * 4, cx + sg * 5 * K))
+            stitch(f"M{sx0:.1f},{yy:.1f} L{sx1:.1f},{yy:.1f}", w=1.2)
+    end()
+    add(f'<line x1="{cx:.1f}" y1="{oy - 8:.1f}" x2="{cx:.1f}" y2="{oy + 3.2 * K + 8:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
+    ww = 0.625 * K
+    # the buckle tab: a loop of webbing standing up out of the top edge, its ends sewn down across both sleeves' ends
+    add(f'<path d="M{cx - 0.75 * K:.1f},{oy + 1.0 * K:.1f} L{cx - 0.75 * K:.1f},{oy - 0.9 * K:.1f} L{cx + 0.75 * K:.1f},{oy - 0.9 * K:.1f} '
+        f'L{cx + 0.75 * K:.1f},{oy + 1.0 * K:.1f} Z" fill="{WEB}" stroke="{WEB_E}"/>')
+    add(f'<rect x="{cx - 0.95 * K:.1f}" y="{oy - 1.35 * K:.1f}" width="{1.9 * K:.1f}" height="{0.6 * K:.1f}" rx="5" fill="{HW}" stroke="#2A2C30" stroke-width="1.2"/>')
+    add(f'<path d="{path([(cx - 0.65 * K, oy + 0.1 * K), (cx + 0.65 * K, oy + 0.1 * K), (cx + 0.65 * K, oy + 0.9 * K), (cx - 0.65 * K, oy + 0.9 * K)])}" '
+        f'fill="none" stroke="{THREAD}" stroke-width="1.4"/>')
+    add(f'<path d="M{cx - 0.65 * K:.1f},{oy + 0.1 * K:.1f} L{cx + 0.65 * K:.1f},{oy + 0.9 * K:.1f} M{cx + 0.65 * K:.1f},{oy + 0.1 * K:.1f} '
+        f'L{cx - 0.65 * K:.1f},{oy + 0.9 * K:.1f}" fill="none" stroke="{THREAD}" stroke-width="1.4"/>')
+    R = cx + 5 * K + 20
+    leader(cx + 0.95 * K, oy - 1.05 * K, R, oy - 1.2 * K, "", rows=["buckle on the tab"])
+    leader(cx + 0.5 * K, oy + 0.5 * K, R, oy + 0.1 * K, "", rows=["tab sewn across both", "sleeve ends: box and X"])
+    leader(cx + 2.5 * K, oy + 0.33 * K, R, oy + 1.2 * K, "", rows=["Rigilene, ~17 in: about", "1 in short of each end"])
+    leader(cx - 3.5 * K, oy + 0.75 * K, cx - 3.5 * K, oy + 3.2 * K + 34, "", rows=["back sleeve"])
+    leader(cx + 3.5 * K, oy + 0.75 * K, cx + 3.5 * K, oy + 3.2 * K + 34, "", rows=["front sleeve"])
+    text(cx, oy + 3.2 * K + 24, "side's center", size=11.5, anchor="middle", fill=MUTED)
+    lines(R, oy + 2.4 * K, ["Closed, each side folds out", "here, so the two sleeves", "lie together as one flat", "top, 19 in wide, and roll."], fill=MUTED)
+    finish(27)
+
+for fn in (step1, step2, step3, step4, step5, step6, step7, step8, step9, step10, step11, step12, step13, step14, step15, step16, step18, step20, step21, step23, step24, step25, step26, step27):
     fn()

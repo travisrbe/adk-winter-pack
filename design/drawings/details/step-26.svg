@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" role="img" aria-label="Step 26: the back roll-top sleeve, across the interior back and the top band's ends, from one side's center to the other's. It waits for the tube because it crosses both back corner seams.">
+<defs><pattern id="chiliD" width="9.84" height="9.84" patternUnits="userSpaceOnUse"><rect width="9.84" height="9.84" fill="#93402A"/><path d="M0,0.79 H9.84 M0,2.16 H9.84 M0.79,0 V9.84 M2.16,0 V9.84" stroke="#24120D" stroke-width="0.64" fill="none"/></pattern></defs>
+<rect width="900" height="330" fill="#FAF8F5"/>
+<circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">a</text>
+<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">The top edge from inside, opened out around the pack</text>
+<rect x="50.0" y="150.0" width="84.0" height="73.5" fill="#5A5D63" stroke="#1C1D20"/>
+<text x="92.0" y="213.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C9CDD3" text-anchor="middle">side, half</text>
+<rect x="134.0" y="150.0" width="231.0" height="73.5" fill="#3A3D42" stroke="#1C1D20"/>
+<text x="249.5" y="213.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C9CDD3" text-anchor="middle">back</text>
+<rect x="365.0" y="150.0" width="168.0" height="73.5" fill="#5A5D63" stroke="#1C1D20"/>
+<text x="449.0" y="213.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C9CDD3" text-anchor="middle">side</text>
+<rect x="533.0" y="150.0" width="231.0" height="73.5" fill="#5A5D63" stroke="#1C1D20"/>
+<text x="648.5" y="213.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C9CDD3" text-anchor="middle">front</text>
+<rect x="764.0" y="150.0" width="84.0" height="73.5" fill="#5A5D63" stroke="#1C1D20"/>
+<text x="806.0" y="213.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C9CDD3" text-anchor="middle">side, half</text>
+<line x1="134.0" y1="144.0" x2="134.0" y2="229.5" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+<line x1="365.0" y1="144.0" x2="365.0" y2="229.5" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+<line x1="533.0" y1="144.0" x2="533.0" y2="229.5" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+<line x1="764.0" y1="144.0" x2="764.0" y2="229.5" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+<g data-f="1">
+<rect x="449.0" y="150.0" width="399.0" height="21.0" fill="#6A6D73" stroke="#1C1D20" fill-opacity="0.7"/>
+<rect x="50.0" y="150.0" width="399.0" height="21.0" fill="#7A7D83" stroke="#1F2328" stroke-width="1.4"/>
+<path d="M54.0,152.0 L445.0,152.0" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
+<path d="M54.0,168.4 L445.0,168.4" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
+</g>
+<text x="249.5" y="163.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1F2328" text-anchor="middle">BACK SLEEVE, now</text>
+<text x="556.5" y="163.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#FAF8F5" text-anchor="middle">front sleeve (14)</text>
+<line x1="134.0" y1="192.0" x2="154.0" y2="246.6" stroke="#1F2328" stroke-width="1"/>
+<circle cx="134.0" cy="192.0" r="2.4" fill="#1F2328"/>
+<text x="159.0" y="250.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">back corner seam</text>
+<line x1="365.0" y1="192.0" x2="385.0" y2="246.6" stroke="#1F2328" stroke-width="1"/>
+<circle cx="365.0" cy="192.0" r="2.4" fill="#1F2328"/>
+<text x="390.0" y="250.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">back corner seam</text>
+<line x1="50.0" y1="160.5" x2="60.0" y2="110.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="50.0" cy="160.5" r="2.4" fill="#1F2328"/>
+<text x="65.0" y="114.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">ends meet the front sleeve's at each side's center</text>
+<text x="30.0" y="280.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Stitched along its top and bottom edges, as the front sleeve was (section in step 14); its ends stay</text>
+<text x="30.0" y="296.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">open for the Rigilene. Sew it with the top edge turned out, a stretch at a time, as in step 25.</text>
+</svg>

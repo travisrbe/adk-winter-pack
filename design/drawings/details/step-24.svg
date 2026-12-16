@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-label="Step 24: the first back corner seam, from the dot up. It catches the lower strap webbing and its wedge at the bottom, laid on the exterior, and the snowshoe tabs and the base ends at 9 and 21 in, laid on the side panel; then it is welted.">
+<defs><pattern id="chiliD" width="9.84" height="9.84" patternUnits="userSpaceOnUse"><rect width="9.84" height="9.84" fill="#93402A"/><path d="M0,0.79 H9.84 M0,2.16 H9.84 M0.79,0 V9.84 M2.16,0 V9.84" stroke="#24120D" stroke-width="0.64" fill="none"/></pattern></defs>
+<rect width="900" height="560" fill="#FAF8F5"/>
+<circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">a</text>
+<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">The corner, opened out</text>
+<g data-f="9">
+<rect x="138.0" y="192.0" width="112.0" height="308.0" fill="#4A4D53" stroke="#1C1D20"/>
+<rect x="138.0" y="52.0" width="112.0" height="140.0" fill="#5A5D63" stroke="#1C1D20"/>
+</g>
+<g data-f="15">
+<rect x="250.0" y="423.0" width="98.0" height="77.0" fill="#96402F" stroke="#1C1D20"/>
+<rect x="250.0" y="221.4" width="98.0" height="201.6" fill="#5A5D63" stroke="#1C1D20"/>
+<rect x="250.0" y="178.0" width="98.0" height="43.4" fill="#4A4D53" stroke="#1C1D20"/>
+<rect x="250.0" y="52.0" width="98.0" height="126.0" fill="#3A3D42" stroke="#1C1D20"/>
+</g>
+<path d="M250.0,499.7 L250.0,52.0" fill="none" stroke="#C9CDD3" stroke-width="2.2" stroke-dasharray="7 4"/>
+<circle cx="250.0" cy="500.0" r="4.5" fill="#1F2328" stroke="#FAF8F5" stroke-width="1"/>
+<g data-f="8">
+<rect x="138.0" y="369.6" width="112.0" height="8.8" fill="#262626" stroke="#5A5A5A"/>
+<path d="M250.0,370.6 L216.4,370.6 A3.4,3.4 0 0 0 216.4,377.4 L250.0,377.4" fill="#3A3A3A" stroke="#C9CDD3" stroke-width="0.8"/>
+<rect x="138.0" y="201.6" width="112.0" height="8.8" fill="#262626" stroke="#5A5A5A"/>
+<path d="M250.0,202.6 L216.4,202.6 A3.4,3.4 0 0 0 216.4,209.4 L250.0,209.4" fill="#3A3A3A" stroke="#C9CDD3" stroke-width="0.8"/>
+</g>
+<g data-f="12">
+<rect x="278.0" y="464.8" width="91.0" height="8.8" fill="#262626" stroke="#5A5A5A"/>
+<path d="M250.0,456.9 L320.0,460.4 L320.0,477.9 L250.0,481.4 Z" fill="#4A4D53" stroke="#1C1D20" stroke-width="1.2"/>
+</g>
+<line x1="229.0" y1="206.0" x2="128.0" y2="206.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="229.0" cy="206.0" r="2.4" fill="#1F2328"/>
+<text x="123.0" y="210.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">21: upper base end</text>
+<text x="123.0" y="226.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">and snowshoe tab</text>
+<line x1="229.0" y1="374.0" x2="128.0" y2="374.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="229.0" cy="374.0" r="2.4" fill="#1F2328"/>
+<text x="123.0" y="378.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">9: lower base end</text>
+<text x="123.0" y="394.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">and snowshoe tab</text>
+<line x1="292.0" y1="466.4" x2="368.0" y2="449.6" stroke="#1F2328" stroke-width="1"/>
+<circle cx="292.0" cy="466.4" r="2.4" fill="#1F2328"/>
+<text x="373.0" y="453.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">strap webbing in its wedge,</text>
+<text x="373.0" y="469.9" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">laid on the exterior: comes</text>
+<text x="373.0" y="486.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">out on the harness side</text>
+<line x1="250.0" y1="304.0" x2="368.0" y2="304.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="250.0" cy="304.0" r="2.4" fill="#1F2328"/>
+<text x="373.0" y="308.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">back corner seam, from</text>
+<text x="373.0" y="324.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the dot to the top</text>
+<line x1="250.0" y1="500.0" x2="368.0" y2="506.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="250.0" cy="500.0" r="2.4" fill="#1F2328"/>
+<text x="373.0" y="510.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">dot: where the bottom</text>
+<text x="373.0" y="526.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">seam stopped</text>
+<line x1="208.0" y1="136.0" x2="128.0" y2="122.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="208.0" cy="136.0" r="2.4" fill="#1F2328"/>
+<text x="123.0" y="126.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">top band</text>
+<line x1="299.0" y1="115.0" x2="368.0" y2="115.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="299.0" cy="115.0" r="2.4" fill="#1F2328"/>
+<text x="373.0" y="119.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">interior back alone</text>
+<text x="373.0" y="135.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">above the exterior's</text>
+<text x="373.0" y="151.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">top edge [23]</text>
+<text x="194.0" y="290.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#C9CDD3" text-anchor="middle">SIDE</text>
+<text x="299.0" y="332.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#C9CDD3" text-anchor="middle">BACK</text>
+<text x="299.0" y="347.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C9CDD3" text-anchor="middle">(exterior)</text>
+<circle cx="571.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="571.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
+<text x="590.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">From above, at 9 in, welted</text>
+<g data-f="9">
+<path d="M690.0,150.0 L690.0,300.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M690.0,150.0 L690.0,300.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g data-f="15">
+<path d="M690.0,300.0 L870.0,300.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M690.0,300.0 L870.0,300.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>
+<path d="M696.0,291.0 L870.0,291.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M696.0,291.0 L870.0,291.0" fill="none" stroke="#5A5D63" stroke-width="6" stroke-linejoin="round"/>
+<path d="M696.0,283.0 L723.0,283.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M696.0,283.0 L723.0,283.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>
+<path d="M696.0,275.0 L723.0,275.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M696.0,275.0 L723.0,275.0" fill="none" stroke="#5A5D63" stroke-width="6" stroke-linejoin="round"/>
+<path d="M696.0,267.0 L723.0,267.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M696.0,267.0 L723.0,267.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g data-f="8">
+<path d="M719.0,271.0 L692.0,271.0 Q681.0,271.0 681.0,260.0 L681.0,170.0" fill="none" stroke="#5A5A5A" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M719.0,271.0 L692.0,271.0 Q681.0,271.0 681.0,260.0 L681.0,170.0" fill="none" stroke="#262626" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="butt"/>
+</g>
+<line x1="705.0" y1="260.0" x2="705.0" y2="306.0" stroke="#1F2328" stroke-width="3.4"/>
+<line x1="705.0" y1="260.0" x2="705.0" y2="306.0" stroke="#C9CDD3" stroke-width="1.6"/>
+<text x="660.0" y="330.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="end">outside</text>
+<text x="790.0" y="180.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="middle">inside</text>
+<line x1="690.0" y1="190.0" x2="730.0" y2="190.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="690.0" cy="190.0" r="2.4" fill="#1F2328"/>
+<text x="735.0" y="194.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">side panel</text>
+<line x1="681.0" y1="220.0" x2="650.0" y2="210.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="681.0" cy="220.0" r="2.4" fill="#1F2328"/>
+<text x="645.0" y="214.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">tab and base,</text>
+<text x="645.0" y="230.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">pointing forward</text>
+<line x1="820.0" y1="300.0" x2="820.0" y2="334.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="820.0" cy="300.0" r="2.4" fill="#1F2328"/>
+<text x="825.0" y="338.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">exterior back</text>
+<line x1="835.0" y1="291.0" x2="845.0" y2="250.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="835.0" cy="291.0" r="2.4" fill="#1F2328"/>
+<text x="850.0" y="254.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">interior</text>
+<line x1="705.0" y1="306.0" x2="710.0" y2="370.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="705.0" cy="306.0" r="2.4" fill="#1F2328"/>
+<text x="715.0" y="374.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">welt, through the allowances</text>
+<text x="715.0" y="390.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">and the backs</text>
+<text x="560.0" y="510.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">Lay the tabs and base ends on the side panel and</text>
+<text x="560.0" y="526.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the strap webbing on the exterior, so each comes out</text>
+<text x="560.0" y="542.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">on its own side.</text>
+</svg>
