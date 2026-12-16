@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-label="Step 23: the exterior back's top edge folds 1/2 in under, with the lifter tabs, grab handle and back top-strap loops tucked in; two rows through the interior and the sleeves' top flaps.">
+<defs><pattern id="chiliD" width="9.84" height="9.84" patternUnits="userSpaceOnUse"><rect width="9.84" height="9.84" fill="#93402A"/><path d="M0,0.79 H9.84 M0,2.16 H9.84 M0.79,0 V9.84 M2.16,0 V9.84" stroke="#24120D" stroke-width="0.64" fill="none"/></pattern></defs>
+<rect width="900" height="520" fill="#FAF8F5"/>
+<circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">a</text>
+<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">From the harness side</text>
+<g data-f="15">
+<rect x="137.0" y="220.0" width="286.0" height="104.0" fill="#4A4D53" stroke="#1C1D20"/>
+</g>
+<path d="M137.0,223.9 L423.0,223.9" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
+<path d="M137.0,230.4 L423.0,230.4" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
+<g data-f="11">
+<path d="M193.9,220.0 L193.9,198.0 Q193.9,194.0 197.9,194.0 L206.1,194.0 Q210.1,194.0 210.1,198.0 L210.1,220.0 Z" fill="#262626" stroke="#5A5A5A"/>
+</g>
+<g data-f="11">
+<rect x="187.0" y="188.0" width="30" height="12" rx="3" fill="#9A9EA4" stroke="#2A2C30"/>
+</g>
+<g data-f="2">
+<path d="M167.9,220.0 L167.9,204.5 Q167.9,200.5 171.9,200.5 L180.1,200.5 Q184.1,200.5 184.1,204.5 L184.1,220.0 Z" fill="#262626" stroke="#5A5A5A"/>
+</g>
+<g data-f="11">
+<path d="M349.9,220.0 L349.9,198.0 Q349.9,194.0 353.9,194.0 L362.1,194.0 Q366.1,194.0 366.1,198.0 L366.1,220.0 Z" fill="#262626" stroke="#5A5A5A"/>
+</g>
+<g data-f="11">
+<rect x="343.0" y="188.0" width="30" height="12" rx="3" fill="#9A9EA4" stroke="#2A2C30"/>
+</g>
+<g data-f="2">
+<path d="M375.9,220.0 L375.9,204.5 Q375.9,200.5 379.9,200.5 L388.1,200.5 Q392.1,200.5 392.1,204.5 L392.1,220.0 Z" fill="#262626" stroke="#5A5A5A"/>
+</g>
+<g data-f="13">
+<rect x="223.1" y="209.6" width="16.2" height="10.4" fill="#262626" stroke="#5A5A5A"/>
+<rect x="320.6" y="209.6" width="16.2" height="10.4" fill="#262626" stroke="#5A5A5A"/>
+<path d="M231.2,209.6 C231.2,152.4 328.8,152.4 328.8,209.6" fill="none" stroke="#5A5A5A" stroke-width="18.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M231.2,209.6 C231.2,152.4 328.8,152.4 328.8,209.6" fill="none" stroke="#262626" stroke-width="16.2" stroke-linejoin="round" stroke-linecap="butt"/>
+</g>
+<line x1="187.0" y1="194.0" x2="127.0" y2="168.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="187.0" cy="194.0" r="2.4" fill="#1F2328"/>
+<text x="122.0" y="172.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">G: lifter tab</text>
+<text x="122.0" y="188.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">and buckle, at 3</text>
+<line x1="167.9" y1="209.6" x2="127.0" y2="222.8" stroke="#1F2328" stroke-width="1"/>
+<circle cx="167.9" cy="209.6" r="2.4" fill="#1F2328"/>
+<text x="122.0" y="226.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">K: top-strap</text>
+<text x="122.0" y="243.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">loop, at 4</text>
+<line x1="303.4" y1="168.0" x2="443.0" y2="147.2" stroke="#1F2328" stroke-width="1"/>
+<circle cx="303.4" cy="168.0" r="2.4" fill="#1F2328"/>
+<text x="448.0" y="151.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">J: grab handle,</text>
+<text x="448.0" y="167.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">ends at 1 7/8</text>
+<line x1="415.2" y1="230.4" x2="443.0" y2="240.8" stroke="#1F2328" stroke-width="1"/>
+<circle cx="415.2" cy="230.4" r="2.4" fill="#1F2328"/>
+<text x="448.0" y="244.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">two rows through</text>
+<text x="448.0" y="261.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">everything</text>
+<text x="280.0" y="272.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#C9CDD3" text-anchor="middle">EXTERIOR BACK</text>
+<circle cx="611.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="611.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
+<text x="630.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Section at a lifter tab</text>
+<g data-f="15">
+<path d="M780.0,431.6 L780.0,155.0 A6,6 0 0 0 768.0,155.0 L768.0,182.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M780.0,431.6 L780.0,155.0 A6,6 0 0 0 768.0,155.0 L768.0,182.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g data-f="11">
+<path d="M774.0,182.0 L774.0,102.0" fill="none" stroke="#5A5A5A" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M774.0,182.0 L774.0,102.0" fill="none" stroke="#262626" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="764.0" y="86.0" width="20" height="14" rx="3" fill="#9A9EA4" stroke="#2A2C30"/>
+</g>
+<g data-f="10">
+<path d="M760.0,152.0 L760.0,367.6" fill="none" stroke="#5A5A5A" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M760.0,152.0 L760.0,367.6" fill="none" stroke="#262626" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M753.0,182.0 L753.0,431.6" fill="none" stroke="#5A5A5A" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M753.0,182.0 L753.0,431.6" fill="none" stroke="#262626" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="754.5" y="188.4" width="4" height="172.8" fill="#9A9EA4"/>
+</g>
+<g data-f="15">
+<path d="M744.0,431.6 L744.0,155.0 A5,5 0 0 0 734.0,155.0 L734.0,174.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M744.0,431.6 L744.0,155.0 A5,5 0 0 0 734.0,155.0 L734.0,174.0" fill="none" stroke="#5A5D63" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<line x1="728.0" y1="157.7" x2="786.0" y2="157.7" stroke="#1F2328" stroke-width="3.4"/>
+<line x1="728.0" y1="157.7" x2="786.0" y2="157.7" stroke="#C9CDD3" stroke-width="1.6"/>
+<line x1="728.0" y1="175.6" x2="786.0" y2="175.6" stroke="#1F2328" stroke-width="3.4"/>
+<line x1="728.0" y1="175.6" x2="786.0" y2="175.6" stroke="#C9CDD3" stroke-width="1.6"/>
+<text x="794.0" y="450.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start">harness side</text>
+<text x="730.0" y="450.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="end">inside</text>
+<line x1="780.0" y1="278.0" x2="810.0" y2="290.8" stroke="#1F2328" stroke-width="1"/>
+<circle cx="780.0" cy="278.0" r="2.4" fill="#1F2328"/>
+<text x="815.0" y="294.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">exterior back</text>
+<line x1="784.0" y1="175.6" x2="810.0" y2="207.6" stroke="#1F2328" stroke-width="1"/>
+<circle cx="784.0" cy="175.6" r="2.4" fill="#1F2328"/>
+<text x="815.0" y="211.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">two rows</text>
+<line x1="774.0" y1="118.0" x2="810.0" y2="118.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="774.0" cy="118.0" r="2.4" fill="#1F2328"/>
+<text x="815.0" y="122.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">tab: ends</text>
+<text x="815.0" y="138.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">1/2 in the fold</text>
+<line x1="734.0" y1="169.2" x2="690.0" y2="156.4" stroke="#1F2328" stroke-width="1"/>
+<circle cx="734.0" cy="169.2" r="2.4" fill="#1F2328"/>
+<text x="685.0" y="160.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">interior, top</text>
+<text x="685.0" y="176.7" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">folded 3/8 (19)</text>
+<line x1="760.0" y1="342.0" x2="690.0" y2="303.6" stroke="#1F2328" stroke-width="1"/>
+<circle cx="760.0" cy="342.0" r="2.4" fill="#1F2328"/>
+<text x="685.0" y="307.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">sleeve's top flap</text>
+<line x1="757.0" y1="252.4" x2="690.0" y2="246.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="757.0" cy="252.4" r="2.4" fill="#1F2328"/>
+<text x="685.0" y="250.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">hook-and-loop</text>
+<line x1="753.0" y1="406.0" x2="690.0" y2="354.8" stroke="#1F2328" stroke-width="1"/>
+<circle cx="753.0" cy="406.0" r="2.4" fill="#1F2328"/>
+<text x="685.0" y="358.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">sleeve, top at</text>
+<text x="685.0" y="375.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">22 1/2</text>
+</svg>

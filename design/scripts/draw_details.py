@@ -1490,5 +1490,248 @@ def step18():
 
 SLV_X0_, SLV_X1_ = 2.5, 3.5
 
-for fn in (step1, step2, step3, step4, step5, step6, step8, step9, step10, step11, step12, step13, step14, step15, step16, step18):
+
+def magnet(cx, cy, r):
+    add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{MAGNET}" stroke="#2A2C30" stroke-width="1.2"/>')
+
+
+# ============================== STEP 7: magnet patch ==============================================================
+def step7():
+    W, H = 900, 440
+    start(W, H, "Step 7: the magnet patch on the inside of the front at 3 in, under where the storm flap's magnet "
+                "lands; the front's magnet sits between the front and the patch.")
+    MPD, MG_H = 1.25, ZB - FLARE - FLAP + 0.25
+    K = 30.0
+    ox, oy = 220, 110
+    T = lambda u, h: (ox + u * K, oy + (6.0 - h) * K)
+    panel(20, 40, "a", "From inside, the front's lower middle")
+    group(17)
+    add(f'<rect x="{T(-6, 0)[0]:.1f}" y="{T(0, 6.0)[1]:.1f}" width="{12 * K:.1f}" height="{(6.0 - CORD_UP_) * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
+    end()
+    # the door's U bottom and the flap's edge, through the fabric (dotted)
+    u = u_pts(ZX, 6.0)
+    add(f'<path d="{path([T(a, b) for a, b in u if b <= 6.0], False)}" fill="none" stroke="{THREAD}" stroke-width="1" stroke-dasharray="3 3"/>')
+    uf = u_pts(ZX + FLAP, 6.0, flare=FLARE)
+    add(f'<path d="{path([T(a, b) for a, b in uf if b <= 6.0], False)}" fill="none" stroke="{THREAD}" stroke-width="1" stroke-dasharray="8 3 2 3"/>')
+    group(5)
+    cx_, cy_ = T(0, MG_H)
+    add(f'<circle cx="{cx_:.1f}" cy="{cy_:.1f}" r="{MPD / 2 * K:.1f}" fill="#5A5D63" stroke="{ULTRA_E}" stroke-width="1.4"/>')
+    add(f'<circle cx="{cx_:.1f}" cy="{cy_:.1f}" r="{(MPD / 2 - 0.125) * K:.1f}" fill="none" stroke="{THREAD}" stroke-width="1.4" stroke-dasharray="5 3"/>')
+    add(f'<circle cx="{cx_:.1f}" cy="{cy_:.1f}" r="{MAG_D / 2 * K:.1f}" fill="none" stroke="{THREAD}" stroke-width="1" stroke-dasharray="2 2"/>')
+    end()
+    R = T(6, 0)[0] + 20
+    leader(*T(3.4, 5.2), R, T(0, 6.4)[1], "", rows=["door's zip line, other", "side: dotted"])
+    leader(cx_ + MPD / 2 * K - 2, cy_ - 6, R, T(0, 4.4)[1], "", rows=["patch, 1 1/4 circle,", "edge turned under"])
+    leader(cx_ + (MPD / 2 - 0.125) * K, cy_ + 4, R, T(0, 2.9)[1], "", rows=["stitched 1/8 in", "from its edge"])
+    leader(*T(4.4, 3.3), R, T(0, 1.4)[1], "", rows=["storm flap's edge"])
+    text(T(0, 0)[0], T(0, MG_H)[1] + MPD / 2 * K + 22, f"[3]", size=12, anchor="middle", fill=MUTED)
+
+    # b: section through both magnets, flap closed
+    k = 60.0
+    sx, sy = 760, 230
+    panel(600, 40, "b", "Section, flap closed over it")
+    t = 6
+    group(17)
+    layer(f"M{sx:.1f},{sy - 2.2 * k:.1f} L{sx:.1f},{sy + 2.0 * k:.1f}", ULTRA, ULTRA_E, t)
+    end()
+    group(5)
+    layer(f"M{sx + 8:.1f},{sy - 0.5 * k:.1f} Q{sx + 22:.1f},{sy - 0.5 * k:.1f} {sx + 22:.1f},{sy - 0.3 * k:.1f} L{sx + 22:.1f},{sy + 0.3 * k:.1f} "
+          f"Q{sx + 22:.1f},{sy + 0.5 * k:.1f} {sx + 8:.1f},{sy + 0.5 * k:.1f}", "#5A5D63", ULTRA_E, 5)
+    add(f'<rect x="{sx + 7:.1f}" y="{sy - MAG_D / 2 * k:.1f}" width="9" height="{MAG_D * k:.1f}" fill="{MAGNET}" stroke="#2A2C30"/>')
+    end()
+    # the storm flap's hem, outside, with its own magnet
+    layer(f"M{sx - 14:.1f},{sy - 2.0 * k:.1f} L{sx - 14:.1f},{sy + 0.55 * k:.1f} Q{sx - 14:.1f},{sy + 0.7 * k:.1f} {sx - 28:.1f},{sy + 0.7 * k:.1f} "
+          f"Q{sx - 42:.1f},{sy + 0.7 * k:.1f} {sx - 42:.1f},{sy + 0.55 * k:.1f} L{sx - 42:.1f},{sy - 0.3 * k:.1f}", ULTRA, ULTRA_E, 5)
+    add(f'<rect x="{sx - 33:.1f}" y="{sy - MAG_D / 2 * k:.1f}" width="9" height="{MAG_D * k:.1f}" fill="{MAGNET}" stroke="#2A2C30"/>')
+    text(sx - 70, sy - 1.9 * k, "outside", size=12, fill=MUTED, anchor="end")
+    text(sx + 60, sy - 1.9 * k, "inside", size=12, fill=MUTED)
+    leader(sx, sy + 1.4 * k, sx + 50, sy + 1.6 * k, "", rows=["front"])
+    leader(sx + 22, sy + 0.2 * k, sx + 60, sy + 0.4 * k, "", rows=["patch"])
+    leader(sx + 16, sy - 0.1 * k, sx + 24, sy - 1.3 * k, "", rows=["magnet, between", "front and patch"])
+    leader(sx - 42, sy + 0.2 * k, sx - 60, sy + 1.2 * k, "", anchor="end", rows=["flap's magnet,", "in its hem (5)"])
+    lines(600, H - 40, ["Check the pair attracts through the front", "before stitching the patch down."], fill=INK)
+    finish(7)
+
+
+CORD_UP_, FO_ = 2.0, 0.0
+
+
+# ============================== STEP 20: bottom seam ==============================================================
+def step20():
+    W, H = 900, 480
+    start(W, H, "Step 20: bottom seam. The Cordura's back edge to the exterior and interior backs together, catching "
+                "the stay sleeves' turned-up bottom ends; dot to dot, 1/2 in short of each end.")
+    K = 26.0
+    ox, oy = 300, 290
+    T = lambda u, h: (ox + u * K, oy - h * K)
+    panel(20, 40, "a", "From inside, the interior back laid down")
+    group(15)
+    add(f'<rect x="{T(-5.5 - SA, 0)[0]:.1f}" y="{T(0, 6)[1]:.1f}" width="{(WID + 2 * SA) * K:.1f}" height="{6 * K:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
+    end()
+    group(18)
+    add(f'<rect x="{T(-5.5 - SA, 0)[0]:.1f}" y="{T(0, 0)[1]:.1f}" width="{(WID + 2 * SA) * K:.1f}" height="{3 * K:.1f}" fill="{CORDURA}" stroke="{ULTRA_E}"/>')
+    end()
+    group(10)
+    for sg in (-1, 1):
+        x0, x1 = sorted((T(sg * 2.5, 0)[0], T(sg * 3.5, 0)[0]))
+        add(f'<rect x="{x0:.1f}" y="{T(0, 6)[1]:.1f}" width="{x1 - x0:.1f}" height="{(6 + SA) * K:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
+        add(f'<line x1="{x0:.1f}" y1="{T(0, 0.15)[1]:.1f}" x2="{x1:.1f}" y2="{T(0, 0.15)[1]:.1f}" stroke="{WEB_E}" stroke-width="1.2"/>')
+    end()
+    sy_ = T(0, 0)[1] - SA * K
+    stitch(f"M{T(-5.5, 0)[0]:.1f},{sy_:.1f} L{T(5.5, 0)[0]:.1f},{sy_:.1f}", w=1.8, dash="7 4")
+    for sg in (-1, 1):
+        add(f'<circle cx="{T(sg * 5.5, 0)[0]:.1f}" cy="{sy_:.1f}" r="4.5" fill="{INK}" stroke="{PAPER}" stroke-width="1"/>')
+    leader(T(5.5, 0)[0], sy_, T(4.0, 0)[0], T(0, -3)[1] + 30, "", rows=["dot: stop 1/2 from the end"])
+    leader(*T(-3.0, 3.5), T(-5.5 - SA, 0)[0] - 10, T(0, 4.5)[1], "", anchor="end", rows=["stay sleeve:", "1 in webbing"])
+    leader(*T(-0.5, 1.5), T(-5.5 - SA, 0)[0] - 10, T(0, 1.2)[1], "", anchor="end", rows=["interior back"])
+    leader(*T(-1.0, -1.8), T(-5.5 - SA, 0)[0] - 10, T(0, -2.0)[1], "", anchor="end", rows=["bottom", "(Cordura)"])
+    lines(T(-6, 0)[0], T(0, -3)[1] + 60, ["The exterior back lies under the interior, face to the Cordura."])
+
+    # b: section, side on
+    k = 60.0
+    cx, cy = 770, 330                          # the outside corner
+    panel(600, 40, "b", "Section through a sleeve")
+    t = 6
+    a = SA * k
+    group(15)   # exterior back: down the harness side, its allowance turned up inside
+    layer(f"M{cx:.1f},{cy - 3.4 * k:.1f} L{cx:.1f},{cy - 4:.1f} Q{cx:.1f},{cy:.1f} {cx - 6:.1f},{cy:.1f} L{cx - 8:.1f},{cy:.1f} "
+          f"Q{cx - 12:.1f},{cy:.1f} {cx - 12:.1f},{cy - 6:.1f} L{cx - 12:.1f},{cy - a:.1f}", ULTRA, ULTRA_E, t)
+    end()
+    group(18)   # the bottom: along the ground, turned up beside it
+    layer(f"M{cx - 2.6 * k:.1f},{cy:.1f} L{cx - 20:.1f},{cy:.1f} Q{cx - 20:.1f},{cy:.1f} {cx - 20:.1f},{cy - 6:.1f} L{cx - 20:.1f},{cy - a:.1f}",
+          CORDURA, ULTRA_E, t)
+    end()
+    group(10)   # the sleeve, its bottom end turned up on itself
+    web_line(f"M{cx - 30:.1f},{cy - 3.0 * k:.1f} L{cx - 30:.1f},{cy - 8:.1f} A4,4 0 0 1 {cx - 38:.1f},{cy - 8:.1f} L{cx - 38:.1f},{cy - a + 4:.1f}", 4)
+    end()
+    group(15)   # interior back
+    layer(f"M{cx - 46:.1f},{cy - 3.4 * k:.1f} L{cx - 46:.1f},{cy - 6:.1f}", "#5A5D63", ULTRA_E, t)
+    end()
+    hstitch(cx - 52, cx - 6, cy - a / 2 - 2)
+    text(cx + 16, cy - 3.0 * k, "harness side", size=12, fill=MUTED)
+    text(cx - 2.6 * k, cy - 3.0 * k, "inside", size=12, fill=MUTED)
+    leader(cx, cy - 2.4 * k, cx + 30, cy - 2.2 * k, "", rows=["exterior back"])
+    leader(cx - 46, cy - 2.4 * k, cx - 90, cy - 2.2 * k, "", anchor="end", rows=["interior back"])
+    leader(cx - 30, cy - 1.6 * k, cx - 90, cy - 1.4 * k, "", anchor="end", rows=["stay sleeve"])
+    leader(cx - 38, cy - a + 10, cx - 90, cy - 0.5 * k, "", anchor="end", rows=["its end turned up"])
+    leader(cx - 6, cy - a / 2 - 2, cx + 30, cy - 0.9 * k, "", rows=["bottom seam:", "all four layers"])
+    leader(cx - 1.6 * k, cy, cx - 1.6 * k, cy + 36, "", rows=["bottom (Cordura)"])
+    finish(20)
+
+
+# ============================== STEP 21: stay sleeves up the interior back ========================================
+def step21():
+    W, H = 900, 520
+    start(W, H, "Step 21: sew the stay sleeves up the inside of the interior back, both edges, from the bottom seam "
+                "to the top of the webbing at 22 1/2, with the exterior folded out of the way.")
+    K = 15.0
+    ox, oy = 330, 480
+    T = lambda u, h: (ox + u * K, oy - h * K)
+    panel(20, 40, "a", "Exterior folded down; the interior back's inside face")
+    group(15)
+    add(f'<rect x="{T(-5.5, 0)[0]:.1f}" y="{T(0, 23)[1]:.1f}" width="{WID * K:.1f}" height="{23 * K:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
+    end()
+    group(18)
+    add(f'<rect x="{T(-5.5, 0)[0]:.1f}" y="{T(0, 0)[1]:.1f}" width="{WID * K:.1f}" height="16" fill="{CORDURA}" stroke="{ULTRA_E}"/>')
+    end()
+    group(10)
+    for sg in (-1, 1):
+        x0, x1 = sorted((T(sg * 2.5, 0)[0], T(sg * 3.5, 0)[0]))
+        add(f'<rect x="{x0:.1f}" y="{T(0, 22.5)[1]:.1f}" width="{x1 - x0:.1f}" height="{22.5 * K:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
+        for xx in (x0 + 2.5, x1 - 2.5):
+            stitch(f"M{xx:.1f},{T(0, 22.3)[1]:.1f} L{xx:.1f},{T(0, 0.3)[1]:.1f}", w=1.2, dash="4 3")
+        # the top flap, hanging loose for now; the exterior's top seam catches it (step 23)
+        add(f'<rect x="{x0:.1f}" y="{T(0, 24.6)[1]:.1f}" width="{x1 - x0:.1f}" height="{2.0 * K:.1f}" fill="{WEB}" stroke="{WEB_E}" '
+            f'stroke-dasharray="3 2" fill-opacity="0.6"/>')
+        add(f'<rect x="{x0 + 2:.1f}" y="{T(0, 22.5)[1]:.1f}" width="{x1 - x0 - 4:.1f}" height="{3.0 * K:.1f}" fill="{HW}" fill-opacity="0.5"/>')
+    end()
+    xr = T(3.5, 0)[0]
+    leader(xr - 2, T(0, 12)[1], T(5.5, 0)[0] + 30, T(0, 12)[1], "", rows=["both edges stitched, bottom", "seam to the top of the", "webbing [22 1/2]: no box"])
+    leader(xr - 4, T(0, 21)[1], T(5.5, 0)[0] + 30, T(0, 21.4)[1], "", rows=["hook-and-loop, 3 in,", "at the sleeve's top"])
+    leader(xr - 4, T(0, 24)[1], T(5.5, 0)[0] + 30, T(0, 25.2)[1], "", rows=["top flap, loose until", "the top seam (23)"])
+    text(T(0, 0)[0], T(0, 0)[1] + 12, "bottom seam (20)", size=11, anchor="middle", fill="#F3E7DD")
+    leader(T(-3.5, 0)[0] + 2, T(0, 8)[1], T(-5.5, 0)[0] - 20, T(0, 8)[1], "", anchor="end", rows=["1 in webbing, edges", "2 1/2 and 3 1/2", "from center"])
+    lines(T(5.5, 0)[0] + 30, T(0, 5)[1], ["Stitch from the bottom seam up, with", "the sleeve flat on the fabric; the", "stays slide in from the top later."], fill=MUTED)
+    finish(21)
+
+
+# ============================== STEP 23: exterior top edge ========================================================
+def step23():
+    W, H = 900, 520
+    start(W, H, "Step 23: the exterior back's top edge folds 1/2 in under, with the lifter tabs, grab handle and back "
+                "top-strap loops tucked in; two rows through the interior and the sleeves' top flaps.")
+    # a: from the harness side
+    K = 26.0
+    ox, oy = 280, 220
+    T = lambda u, h: (ox + u * K, oy - (h - 23.0) * K)
+    panel(20, 40, "a", "From the harness side")
+    group(15)
+    add(f'<rect x="{T(-5.5, 0)[0]:.1f}" y="{T(0, 23)[1]:.1f}" width="{WID * K:.1f}" height="{4.0 * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
+    end()
+    for h in (22.85, 22.6):
+        stitch(f"M{T(-5.5, 0)[0]:.1f},{T(0, h)[1]:.1f} L{T(5.5, 0)[0]:.1f},{T(0, h)[1]:.1f}", w=1.4)
+    ww = 0.625 * K
+
+    def tab(u, up, f):
+        x = T(u, 0)[0]
+        group(f)
+        add(f'<path d="M{x - ww / 2:.1f},{T(0, 23)[1]:.1f} L{x - ww / 2:.1f},{T(0, 23 + up)[1] + 4:.1f} Q{x - ww / 2:.1f},{T(0, 23 + up)[1]:.1f} '
+            f'{x - ww / 2 + 4:.1f},{T(0, 23 + up)[1]:.1f} L{x + ww / 2 - 4:.1f},{T(0, 23 + up)[1]:.1f} Q{x + ww / 2:.1f},{T(0, 23 + up)[1]:.1f} '
+            f'{x + ww / 2:.1f},{T(0, 23 + up)[1] + 4:.1f} L{x + ww / 2:.1f},{T(0, 23)[1]:.1f} Z" fill="{WEB}" stroke="{WEB_E}"/>')
+        end()
+    for sg in (-1, 1):
+        tab(sg * 3.0, 1.0, 11)
+        x = T(sg * 3.0, 0)[0]
+        group(11)
+        add(f'<rect x="{x - 15:.1f}" y="{T(0, 24.0)[1] - 6:.1f}" width="30" height="12" rx="3" fill="{HW}" stroke="#2A2C30"/>')
+        end()
+        tab(sg * 4.0, 0.75, 2)
+    group(13)
+    for sg in (-1, 1):
+        x = T(sg * 1.875, 0)[0]
+        add(f'<rect x="{x - ww / 2:.1f}" y="{T(0, 23.4)[1]:.1f}" width="{ww:.1f}" height="{0.4 * K:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
+    hd = (f"M{T(-1.875, 0)[0]:.1f},{T(0, 23.4)[1]:.1f} C{T(-1.875, 0)[0]:.1f},{T(0, 25.6)[1]:.1f} "
+          f"{T(1.875, 0)[0]:.1f},{T(0, 25.6)[1]:.1f} {T(1.875, 0)[0]:.1f},{T(0, 23.4)[1]:.1f}")
+    web_line(hd, ww)
+    end()
+    leader(T(-3.0, 0)[0] - 15, T(0, 24.0)[1], T(-5.5, 0)[0] - 10, T(0, 25.0)[1], "", anchor="end", rows=["G: lifter tab", "and buckle, at 3"])
+    leader(T(-4.0, 0)[0] - ww / 2, T(0, 23.4)[1], T(-5.5, 0)[0] - 10, T(0, 23.2)[1] + 8, "", anchor="end", rows=["K: top-strap", "loop, at 4"])
+    leader(*T(0.9, 25.0), T(5.5, 0)[0] + 20, T(0, 25.8)[1], "", rows=["J: grab handle,", "ends at 1 7/8"])
+    leader(T(5.2, 0)[0], T(0, 22.6)[1], T(5.5, 0)[0] + 20, T(0, 22.2)[1], "", rows=["two rows through", "everything"])
+    text(T(0, 0)[0], T(0, 21.0)[1], "EXTERIOR BACK", size=12, weight=700, anchor="middle", fill=THREAD)
+
+    # b: section
+    k = 64.0
+    cx, ty = 780, 150                          # the folded top edge
+    panel(600, 40, "b", "Section at a lifter tab")
+    t = 6
+    group(15)   # exterior: up the harness side, folded 1/2 under (inward, to the left)
+    layer(f"M{cx:.1f},{ty + 4.4 * k:.1f} L{cx:.1f},{ty + 5:.1f} A6,6 0 0 0 {cx - 12:.1f},{ty + 5:.1f} L{cx - 12:.1f},{ty + 0.5 * k:.1f}", ULTRA, ULTRA_E, t)
+    end()
+    group(11)   # the tab: its ends tucked 1/2 between the exterior and its fold
+    web_line(f"M{cx - 6:.1f},{ty + 0.5 * k:.1f} L{cx - 6:.1f},{ty - 0.75 * k:.1f}", 4)
+    add(f'<rect x="{cx - 16:.1f}" y="{ty - 1.0 * k:.1f}" width="20" height="14" rx="3" fill="{HW}" stroke="#2A2C30"/>')
+    end()
+    group(10)   # the sleeve's top flap, caught here, hanging down over the sleeve's top
+    web_line(f"M{cx - 20:.1f},{ty + 2:.1f} L{cx - 20:.1f},{ty + 3.4 * k:.1f}", 4)
+    web_line(f"M{cx - 27:.1f},{ty + 0.5 * k:.1f} L{cx - 27:.1f},{ty + 4.4 * k:.1f}", 4)
+    add(f'<rect x="{cx - 25.5:.1f}" y="{ty + 0.6 * k:.1f}" width="4" height="{2.7 * k:.1f}" fill="{HW}"/>')
+    end()
+    group(15)   # interior back, its top folded 3/8 inside
+    layer(f"M{cx - 36:.1f},{ty + 4.4 * k:.1f} L{cx - 36:.1f},{ty + 5:.1f} A5,5 0 0 0 {cx - 46:.1f},{ty + 5:.1f} L{cx - 46:.1f},{ty + 0.375 * k:.1f}", "#5A5D63", ULTRA_E, t)
+    end()
+    for y in (ty + 0.12 * k, ty + 0.4 * k):
+        hstitch(cx - 52, cx + 6, y)
+    text(cx + 14, ty + 4.7 * k, "harness side", size=12, fill=MUTED)
+    text(cx - 50, ty + 4.7 * k, "inside", size=12, fill=MUTED, anchor="end")
+    leader(cx, ty + 2.0 * k, cx + 30, ty + 2.2 * k, "", rows=["exterior back"])
+    leader(cx + 4, ty + 0.4 * k, cx + 30, ty + 0.9 * k, "", rows=["two rows"])
+    leader(cx - 6, ty - 0.5 * k, cx + 30, ty - 0.5 * k, "", rows=["tab: ends", "1/2 in the fold"])
+    leader(cx - 46, ty + 0.3 * k, cx - 90, ty + 0.1 * k, "", anchor="end", rows=["interior, top", "folded 3/8 (19)"])
+    leader(cx - 20, ty + 3.0 * k, cx - 90, ty + 2.4 * k, "", anchor="end", rows=["sleeve's top flap"])
+    leader(cx - 23, ty + 1.6 * k, cx - 90, ty + 1.5 * k, "", anchor="end", rows=["hook-and-loop"])
+    leader(cx - 27, ty + 4.0 * k, cx - 90, ty + 3.2 * k, "", anchor="end", rows=["sleeve, top at", "22 1/2"])
+    finish(23)
+
+for fn in (step1, step2, step3, step4, step5, step6, step7, step8, step9, step10, step11, step12, step13, step14, step15, step16, step18, step20, step21, step23):
     fn()

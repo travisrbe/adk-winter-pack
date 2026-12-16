@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-label="Step 20: bottom seam. The Cordura's back edge to the exterior and interior backs together, catching the stay sleeves' turned-up bottom ends; dot to dot, 1/2 in short of each end.">
+<defs><pattern id="chiliD" width="9.84" height="9.84" patternUnits="userSpaceOnUse"><rect width="9.84" height="9.84" fill="#93402A"/><path d="M0,0.79 H9.84 M0,2.16 H9.84 M0.79,0 V9.84 M2.16,0 V9.84" stroke="#24120D" stroke-width="0.64" fill="none"/></pattern></defs>
+<rect width="900" height="480" fill="#FAF8F5"/>
+<circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">a</text>
+<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">From inside, the interior back laid down</text>
+<g data-f="15">
+<rect x="144.0" y="134.0" width="312.0" height="156.0" fill="#5A5D63" stroke="#1C1D20"/>
+</g>
+<g data-f="18">
+<rect x="144.0" y="290.0" width="312.0" height="78.0" fill="#96402F" stroke="#1C1D20"/>
+</g>
+<g data-f="10">
+<rect x="209.0" y="134.0" width="26.0" height="169.0" fill="#262626" stroke="#5A5A5A"/>
+<line x1="209.0" y1="286.1" x2="235.0" y2="286.1" stroke="#5A5A5A" stroke-width="1.2"/>
+<rect x="365.0" y="134.0" width="26.0" height="169.0" fill="#262626" stroke="#5A5A5A"/>
+<line x1="365.0" y1="286.1" x2="391.0" y2="286.1" stroke="#5A5A5A" stroke-width="1.2"/>
+</g>
+<path d="M157.0,277.0 L443.0,277.0" fill="none" stroke="#C9CDD3" stroke-width="1.8" stroke-dasharray="7 4"/>
+<circle cx="157.0" cy="277.0" r="4.5" fill="#1F2328" stroke="#FAF8F5" stroke-width="1"/>
+<circle cx="443.0" cy="277.0" r="4.5" fill="#1F2328" stroke="#FAF8F5" stroke-width="1"/>
+<line x1="443.0" y1="277.0" x2="404.0" y2="398.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="443.0" cy="277.0" r="2.4" fill="#1F2328"/>
+<text x="409.0" y="402.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">dot: stop 1/2 from the end</text>
+<line x1="222.0" y1="199.0" x2="134.0" y2="173.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="222.0" cy="199.0" r="2.4" fill="#1F2328"/>
+<text x="129.0" y="177.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">stay sleeve:</text>
+<text x="129.0" y="193.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">1 in webbing</text>
+<line x1="287.0" y1="251.0" x2="134.0" y2="258.8" stroke="#1F2328" stroke-width="1"/>
+<circle cx="287.0" cy="251.0" r="2.4" fill="#1F2328"/>
+<text x="129.0" y="262.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">interior back</text>
+<line x1="274.0" y1="336.8" x2="134.0" y2="342.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="274.0" cy="336.8" r="2.4" fill="#1F2328"/>
+<text x="129.0" y="346.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">bottom</text>
+<text x="129.0" y="362.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">(Cordura)</text>
+<text x="144.0" y="428.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">The exterior back lies under the interior, face to the Cordura.</text>
+<circle cx="611.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="611.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
+<text x="630.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Section through a sleeve</text>
+<g data-f="15">
+<path d="M770.0,126.0 L770.0,326.0 Q770.0,330.0 764.0,330.0 L762.0,330.0 Q758.0,330.0 758.0,324.0 L758.0,300.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M770.0,126.0 L770.0,326.0 Q770.0,330.0 764.0,330.0 L762.0,330.0 Q758.0,330.0 758.0,324.0 L758.0,300.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g data-f="18">
+<path d="M614.0,330.0 L750.0,330.0 Q750.0,330.0 750.0,324.0 L750.0,300.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M614.0,330.0 L750.0,330.0 Q750.0,330.0 750.0,324.0 L750.0,300.0" fill="none" stroke="#96402F" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g data-f="10">
+<path d="M740.0,150.0 L740.0,322.0 A4,4 0 0 1 732.0,322.0 L732.0,304.0" fill="none" stroke="#5A5A5A" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M740.0,150.0 L740.0,322.0 A4,4 0 0 1 732.0,322.0 L732.0,304.0" fill="none" stroke="#262626" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="butt"/>
+</g>
+<g data-f="15">
+<path d="M724.0,126.0 L724.0,324.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M724.0,126.0 L724.0,324.0" fill="none" stroke="#5A5D63" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<line x1="718.0" y1="313.0" x2="764.0" y2="313.0" stroke="#1F2328" stroke-width="3.4"/>
+<line x1="718.0" y1="313.0" x2="764.0" y2="313.0" stroke="#C9CDD3" stroke-width="1.6"/>
+<text x="786.0" y="150.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start">harness side</text>
+<text x="614.0" y="150.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start">inside</text>
+<line x1="770.0" y1="186.0" x2="800.0" y2="198.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="770.0" cy="186.0" r="2.4" fill="#1F2328"/>
+<text x="805.0" y="202.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">exterior back</text>
+<line x1="724.0" y1="186.0" x2="680.0" y2="198.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="724.0" cy="186.0" r="2.4" fill="#1F2328"/>
+<text x="675.0" y="202.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">interior back</text>
+<line x1="740.0" y1="234.0" x2="680.0" y2="246.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="740.0" cy="234.0" r="2.4" fill="#1F2328"/>
+<text x="675.0" y="250.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">stay sleeve</text>
+<line x1="732.0" y1="310.0" x2="680.0" y2="300.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="732.0" cy="310.0" r="2.4" fill="#1F2328"/>
+<text x="675.0" y="304.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">its end turned up</text>
+<line x1="764.0" y1="313.0" x2="800.0" y2="276.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="764.0" cy="313.0" r="2.4" fill="#1F2328"/>
+<text x="805.0" y="280.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">bottom seam:</text>
+<text x="805.0" y="296.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">all four layers</text>
+<line x1="674.0" y1="330.0" x2="674.0" y2="366.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="674.0" cy="330.0" r="2.4" fill="#1F2328"/>
+<text x="679.0" y="370.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">bottom (Cordura)</text>
+</svg>

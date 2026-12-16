@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-label="Step 21: sew the stay sleeves up the inside of the interior back, both edges, from the bottom seam to the top of the webbing at 22 1/2, with the exterior folded out of the way.">
+<defs><pattern id="chiliD" width="9.84" height="9.84" patternUnits="userSpaceOnUse"><rect width="9.84" height="9.84" fill="#93402A"/><path d="M0,0.79 H9.84 M0,2.16 H9.84 M0.79,0 V9.84 M2.16,0 V9.84" stroke="#24120D" stroke-width="0.64" fill="none"/></pattern></defs>
+<rect width="900" height="520" fill="#FAF8F5"/>
+<circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">a</text>
+<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Exterior folded down; the interior back's inside face</text>
+<g data-f="15">
+<rect x="247.5" y="135.0" width="165.0" height="345.0" fill="#5A5D63" stroke="#1C1D20"/>
+</g>
+<g data-f="18">
+<rect x="247.5" y="480.0" width="165.0" height="16" fill="#96402F" stroke="#1C1D20"/>
+</g>
+<g data-f="10">
+<rect x="277.5" y="142.5" width="15.0" height="337.5" fill="#262626" stroke="#5A5A5A"/>
+<path d="M280.0,145.5 L280.0,475.5" fill="none" stroke="#C9CDD3" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M290.0,145.5 L290.0,475.5" fill="none" stroke="#C9CDD3" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="277.5" y="111.0" width="15.0" height="30.0" fill="#262626" stroke="#5A5A5A" stroke-dasharray="3 2" fill-opacity="0.6"/>
+<rect x="279.5" y="142.5" width="11.0" height="45.0" fill="#9A9EA4" fill-opacity="0.5"/>
+<rect x="367.5" y="142.5" width="15.0" height="337.5" fill="#262626" stroke="#5A5A5A"/>
+<path d="M370.0,145.5 L370.0,475.5" fill="none" stroke="#C9CDD3" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M380.0,145.5 L380.0,475.5" fill="none" stroke="#C9CDD3" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="367.5" y="111.0" width="15.0" height="30.0" fill="#262626" stroke="#5A5A5A" stroke-dasharray="3 2" fill-opacity="0.6"/>
+<rect x="369.5" y="142.5" width="11.0" height="45.0" fill="#9A9EA4" fill-opacity="0.5"/>
+</g>
+<line x1="380.5" y1="300.0" x2="442.5" y2="300.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="380.5" cy="300.0" r="2.4" fill="#1F2328"/>
+<text x="447.5" y="304.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">both edges stitched, bottom</text>
+<text x="447.5" y="320.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">seam to the top of the</text>
+<text x="447.5" y="336.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">webbing [22 1/2]: no box</text>
+<line x1="378.5" y1="165.0" x2="442.5" y2="159.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="378.5" cy="165.0" r="2.4" fill="#1F2328"/>
+<text x="447.5" y="163.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">hook-and-loop, 3 in,</text>
+<text x="447.5" y="179.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">at the sleeve's top</text>
+<line x1="378.5" y1="120.0" x2="442.5" y2="102.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="378.5" cy="120.0" r="2.4" fill="#1F2328"/>
+<text x="447.5" y="106.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">top flap, loose until</text>
+<text x="447.5" y="122.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the top seam (23)</text>
+<text x="330.0" y="492.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#F3E7DD" text-anchor="middle">bottom seam (20)</text>
+<line x1="279.5" y1="360.0" x2="227.5" y2="360.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="279.5" cy="360.0" r="2.4" fill="#1F2328"/>
+<text x="222.5" y="364.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">1 in webbing, edges</text>
+<text x="222.5" y="380.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">2 1/2 and 3 1/2</text>
+<text x="222.5" y="396.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">from center</text>
+<text x="442.5" y="405.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Stitch from the bottom seam up, with</text>
+<text x="442.5" y="421.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">the sleeve flat on the fabric; the</text>
+<text x="442.5" y="437.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">stays slide in from the top later.</text>
+</svg>
