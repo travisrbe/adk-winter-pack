@@ -26,16 +26,16 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
    - lower shoulder strap webbing and its wedges, the webbing's end and the wedge's cut at 45°; box-X each wedge to its webbing just outside the seam allowance
    - hook-and-loop on the stay sleeves and their top flaps
 4. Daisy chains onto their bases: the two upper bases, and the long lower piece with a daisy chain just behind each front corner. Mark where the long piece crosses each corner.
-5. Storm flap: hem it with its magnet inside.
+5. Storm flap: fold the UltraGrid strip in half along its length and sew the Rigilene channel 5/8 in from the fold, through both layers. Press the raw edges 1/4 in under together.
 6. Door pocket: wrap it, add the zip, sew the side seams.
 
 ## Front
 
-7. Magnet patch on the inside of the front, at 3 in.
-8. Zip onto the front's opening: fold 3/8 under onto the tape.
-9. Storm flap and door onto the zip's other tape, easing the door's flare between the notches.
-10. Hinge seam: door top to the opening's top, catching the pocket's top fold.
-11. Tack the storm flap's top ends over the zip ends.
+7. Zip onto the front's opening: fold 3/8 under onto the tape.
+8. Door and storm flap onto the zip's other tape, in one seam: the door's edge folds 3/8 under onto the tape, and the flap lies on top with its rolled edge over the door's fold, pointing out over the zip. Ease the door's flare between the match marks; two rows through all three.
+9. Hinge seam: door top to the opening's top, catching the pocket's top fold.
+10. Rigilene into the storm flap's channel: cut it to run tack to tack (about 35 in), seal the cut ends, and slide it in from one end.
+11. Tack the storm flap's top ends over the zip ends, 1/4 in below the hinge line, each end turned under 1/2 in, catching the Rigilene.
 12. Front to the Cordura's front edge, catching the axe loop's ends. Turn the ends down inside and sew them into the Cordura.
 
 ## Body below the band

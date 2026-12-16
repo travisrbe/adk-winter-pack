@@ -26,7 +26,7 @@ Zip ends just below shoulder-strap-top height. Panel hinges here, so the roll-to
 
 ### 5. Storm flap
 
-Storm flap sewn to the opening panel's edge, lapping outward 7/8 in over the zip all the way around. Across the bottom it hangs over the proud edge, held to the front by a pair of 3/8 in disc magnets at center: the flap's sits in its 1/2 in outer hem, the front's under a small circular patch on the inside at \~3 in. Its top ends are tacked down over the zip ends.
+Storm flap of UltraGrid, for looks: one straight strip folded in half along its length, the fold its outer edge, 7/8 in past the door's zip line all the way around. Its raw edges roll 1/4 in under together and lie over the door's fold, so the same seam that sews the door to the zip tape catches the flap; nothing raw shows outside. Along the sides it lies over the zip. Around the curve, where the door stands proud and the zip stands on edge, it hangs down over the zip, or pops up to stand like a collar for access. A 1/2 in Rigilene strip in a channel along the fold holds it in either place, bending the easy way like the zip. The Rigilene runs tack to tack: the flap's top ends turn under and tack down over the zip ends, catching it, so it holds its arch around the U. No magnets: the geometry keeps it down.
 
 ### 6. Lip below the zip
 
@@ -102,11 +102,11 @@ Everything for the finished pack, with the spec item numbers each part serves. Q
 
 | Material | Amount | For |
 | --- | --- | --- |
-| Challenge Ultra 200X, black | 1 1/2 yd, 56 in wide | Top band, front and side panels, door, storm flap, interior back, upper and main exterior backs, door pocket, roll-top sleeves, strap wedges, magnet patch (17) |
-| UltraGrid (Rockywoods), Dark Chili | 2 ft, 55-59 in wide; sold by the foot | Shoulder strap shells, hipbelt shell, strap backers (12, 14, 17) |
+| Challenge Ultra 200X, black | 1 1/2 yd, 56 in wide | Top band, front and side panels, door, interior back, upper and main exterior backs, door pocket, roll-top sleeves, strap wedges (17) |
+| UltraGrid (Rockywoods), Dark Chili | 2 ft, 55-59 in wide; sold by the foot | Shoulder strap shells, hipbelt shell, strap backers, storm flap (5, 12, 14, 17) |
 | 1000D Cordura, brick red | a 12 x 17 1/2 in piece | Bottom (18); exterior lumbar panel (15) |
 | Stretch woven, nylon with elastane | 3/4 yd, any width over 18 in | Shoulder strap backings, hipbelt lining (12, 14) |
-| 210D nylon pack cloth (prototype) | 1 3/4 yd, 56-60 in wide | Every cloth part of the prototype, standing in for the Ultra, Cordura and stretch woven |
+| 210D nylon pack cloth (prototype) | 1 7/8 yd, 56-60 in wide | Every cloth part of the prototype, standing in for the Ultra, Cordura and stretch woven |
 
 ### Padding, frame and stiffener
 
@@ -115,7 +115,7 @@ Everything for the finished pack, with the spec item numbers each part serves. Q
 | Closed-cell foam, 1/2 in | about 12 x 24 in | Shoulder strap pads; the hipbelt's three pads (12, 14) |
 | Closed-cell foam, 3-6 mm | about 11 x 23 in | Back foam, permanent (15) |
 | Aluminum flat bar, 6061-T6, 1/2 x 1/8 in ([Zoro, 6 ft bar](https://www.zoro.com/zoro-select-flat-bar-stock-aluminum-12-in-over-w-61f125x5-72/i/G601840545/)) | 2, about 22 in each, cut from one 6 ft bar | Stays (10) |
-| Rigilene, 1/2 in (12 mm) | about 1 yd | Roll-top sleeves, two \~17 in strips (1) |
+| Rigilene, 1/2 in (12 mm) | about 2 yd | Roll-top sleeves, two \~17 in strips (1); storm flap, one \~35 in strip (5) |
 
 ### Webbing, cord and thread
 
@@ -151,7 +151,6 @@ Everything for the finished pack, with the spec item numbers each part serves. Q
 | Adjustable gated G-hook for 16 mm webbing, e.g. the G-Hook Gatekeeper ([Mozet Supplies](https://mozetsupplies.ca/products/g-hook-gatekeeper)) | 4: 2 left, 2 right | Snowshoe straps, hooking onto their tabs (8) |
 | Magic Twist buckle ([Dutchware](https://dutchwaregear.com/product/magic-twist/)) and 2 curved ladder locks | 1 buckle; 2 ladder locks, sized as SWD's | Sternum strap (12) |
 | Mini-combo-hook ([Dutchware](https://dutchwaregear.com/product/mini-combo-hook/)) | 1 | Axe shaft anchor (19) |
-| Neodymium disc magnets, 3/8 in (10 mm) | 1 pair | Storm flap hem and the front (5) |
 
 ### Accessories
 

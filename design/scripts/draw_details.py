@@ -25,7 +25,7 @@ WEB, WEB_E = "#262626", "#5A5A5A"              # 16 mm webbing, black
 GRID_E = "#24120D"                             # UltraGrid's grid lines
 THREAD = "#C9CDD3"                             # stitching, drawn over the fabric
 HW = "#9A9EA4"                                 # metal
-MAGNET = "#6A6E74"
+RIGIL = "#9FB8CC"                              # Rigilene
 CORDURA = "#96402F"                            # 1000D Cordura, brick red
 
 # from pattern.py
@@ -36,8 +36,9 @@ BELT_TIP, WING_HF = 12.5, 3.0   # hipbelt tips this far each side of center, tap
 BELT_PIV, BELT_GAP = 3.625, 0.5
 BELT_LH = 2.375                 # bottom edge stitch line across the middle (step 18): the opening sits inside it
 FOAM_IN = 0.25
-FLAP, FLAP_HEM, FLAP_TUCK = 0.875, 0.75, 0.75
-MAG_D = 0.375
+FLAP = 0.875                    # storm flap: its fold, this far past the door's zip line
+FLAP_IN = 0.625                 # its rolled edge, this far inside it, over the door's fold
+FLAP_CH = 0.625                 # its Rigilene channel, this far in from the fold
 ZX, ZB, ZT = 4.5, 4.0, 19.25    # zip centerline: half-width, bottom, top (the hinge seam)
 ZR = ZX
 ZC = ZB + ZR                    # where the U's straight sides meet its half-circle
@@ -598,77 +599,72 @@ def step4():
     finish(4)
 
 
-# ============================== STEP 5: storm flap hem ============================================================
+def flap_section(xr, E, y1, y2, rig=True, rig_dash=True):
+    """The storm flap in section: folded at E (right), both raw edges rolled under together at xr (left), toward the
+    side its bottom layer y2 faces; the Rigilene in its channel beside the fold."""
+    s_ = 6.0
+    t = 5
+    d = (f"M{xr + 0.25 * (E - xr) / 1.5:.1f},{y2 + 2 * s_:.1f} L{xr:.1f},{y2 + 2 * s_:.1f} "
+         f"A{(y2 + 2 * s_ - y1) / 2:.1f},{(y2 + 2 * s_ - y1) / 2:.1f} 0 0 1 {xr:.1f},{y1:.1f} "
+         f"L{E - (y2 - y1) / 2:.1f},{y1:.1f} A{(y2 - y1) / 2:.1f},{(y2 - y1) / 2:.1f} 0 0 1 {E - (y2 - y1) / 2:.1f},{y2:.1f} "
+         f"L{xr + 5:.1f},{y2:.1f} A{s_ / 2:.1f},{s_ / 2:.1f} 0 0 0 {xr + 5:.1f},{y2 + s_:.1f} "
+         f"L{xr + 0.25 * (E - xr) / 1.5 - 4:.1f},{y2 + s_:.1f}")
+    add(f'<path d="{d}" fill="none" stroke="{GRID_E}" stroke-width="{t + 2}" stroke-linejoin="round"/>')
+    add(f'<path d="{d}" fill="none" stroke="#93402A" stroke-width="{t}" stroke-linejoin="round"/>')
+    k_ = (E - xr) / (FLAP + FLAP_IN)
+    xc = E - FLAP_CH * k_
+    if rig:
+        add(f'<rect x="{xc + 3:.1f}" y="{y1 + t / 2 + 1.5:.1f}" width="{E - (y2 - y1) / 2 - xc - 3:.1f}" '
+            f'height="{y2 - y1 - t - 3:.1f}" rx="1.5" fill="{RIGIL}" '
+            + (f'fill-opacity="0.35" stroke="{RIGIL}" stroke-dasharray="3 2"' if rig_dash else f'stroke="#56738A"') + '/>')
+    return xc
+
+
+# ============================== STEP 5: storm flap ================================================================
 def step5():
-    W, H = 900, 520
-    start(W, H, "Step 5: storm flap. Hem the outer edge, 1/4 in under then a 1/2 in hem, with the disc magnet inside "
-                "it at the bottom center.")
-    # a: the flap, flat: a U along the door's zip line, its outer edge hemmed; the magnet at the bottom center
-    K = 19.0
-    ox, oy = 200, 64
+    W, H = 900, 560
+    start(W, H, "Step 5: storm flap. Fold the UltraGrid strip in half along its length and sew the Rigilene channel "
+                "5/8 in from the fold, through both layers; press the raw edges 1/4 in under together. The Rigilene "
+                "goes in at step 10.")
+    # a: the strip, opened flat, broken in the middle
+    K = 24.0
+    x0, x1, yt = 60, 840, 110
+    hh = 2 * (FLAP + FLAP_IN + 0.25) * K                                   # 3 1/2 in, cut
+    xb = (x0 + x1) / 2
+    panel(20, 40, "a", "The strip, opened flat (it runs ~36 in: broken here)")
+    zz_t = f"L{xb - 6:.1f},{yt:.1f} L{xb + 2:.1f},{yt - 6:.1f} L{xb + 10:.1f},{yt:.1f}"
+    zz_b = f"L{xb + 10:.1f},{yt + hh:.1f} L{xb + 2:.1f},{yt + hh + 6:.1f} L{xb - 6:.1f},{yt + hh:.1f}"
+    add(f'<path d="M{x0:.1f},{yt:.1f} {zz_t} L{x1:.1f},{yt:.1f} L{x1:.1f},{yt + hh:.1f} {zz_b} L{x0:.1f},{yt + hh:.1f} Z" '
+        f'fill="url(#chiliD)" stroke="{GRID_E}" stroke-width="1.4"/>')
+    add(f'<rect x="{xb - 3:.1f}" y="{yt - 8:.1f}" width="10" height="{hh + 16:.1f}" fill="{PAPER}"/>')
+    ym = yt + hh / 2
+    for y_, dash in ((ym, "10 3 2 3"), (yt + 0.25 * K, "10 3 2 3"), (yt + hh - 0.25 * K, "10 3 2 3")):
+        for xa, xz in ((x0, xb - 3), (xb + 7, x1)):
+            add(f'<line x1="{xa:.1f}" y1="{y_:.1f}" x2="{xz:.1f}" y2="{y_:.1f}" stroke="{THREAD}" stroke-width="1.1" stroke-dasharray="{dash}"/>')
+    for xe in (x0 + 0.5 * K, x1 - 0.5 * K):
+        add(f'<line x1="{xe:.1f}" y1="{yt:.1f}" x2="{xe:.1f}" y2="{yt + hh:.1f}" stroke="{THREAD}" stroke-width="1.1" stroke-dasharray="10 3 2 3"/>')
+    for y_ in (ym - FLAP_CH * K, ym + FLAP_CH * K):
+        for xa, xz in ((x0 + 0.5 * K, xb - 3), (xb + 7, x1 - 0.5 * K)):
+            stitch(f"M{xa:.1f},{y_:.1f} L{xz:.1f},{y_:.1f}", w=1.4)
+    leader(x0 + 160, ym, x0 + 140, yt + hh + 50, "", rows=["fold: the flap's outer edge"])
+    leader(x0 + 330, ym - FLAP_CH * K, x0 + 360, yt + hh + 50, "", rows=["channel, 5/8 each side of the fold:", "one line, sewn once it's folded"])
+    leader(x1 - 150, yt + 0.25 * K, x1 - 170, yt - 34, "", anchor="end", rows=["raw edges: press 1/4 under, together"])
+    leader(x1 - 0.5 * K, yt + hh - 10, x1 - 10, yt + hh + 50, "", anchor="end", rows=["ends: turn under 1/2", "at the tacks (step 11)"])
 
-    def u_line(off):
-        """The door's zip line (with its flare), offset outward by off."""
-        return u_pts(ZX + off, ZT, flare=FLARE)
-
-    T = lambda p: (ox + p[0] * K, oy + (ZT - p[1]) * K)
-    panel(20, 40, "a", "Hem the outer edge")
-    outer = u_line(FLAP)                      # finished: 7/8 past the zip line
-    inner = u_line(-FLAP_TUCK)
-    group(5)
-    add(f'<path d="{path([T(p) for p in outer] + [T(p) for p in inner[::-1]])}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
-    stitch(path([T(p) for p in u_line(FLAP - 0.45)], False))
-    mx, my = T((0, ZB - FLARE - FLAP + 0.25))
-    add(f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="{MAG_D / 2 * K + 1.5:.1f}" fill="{MAGNET}" stroke="{THREAD}" stroke-width="1.2"/>')
-    for sg in (-1, 1):          # stitched across the hem either side, so the magnet stays put
-        x0, y0 = T((sg * 0.4, ZB - FLARE - FLAP))
-        _, y1 = T((sg * 0.4, ZB - FLARE - FLAP + 0.5))
-        add(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x0:.1f}" y2="{y1:.1f}" stroke="{THREAD}" stroke-width="1.6"/>')
-    end()
-    zl = u_line(0.0)
-    add(f'<path d="{path([T(p) for p in zl], False)}" fill="none" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
-    leader(mx, my, mx + 110, my + 44, "", rows=["magnet, inside the hem at the", "bottom center; stitch across", "the hem either side of it"])
-    hx, hy = T(u_line(FLAP - 0.45)[22])
-    leader(hx, hy, ox, hy + 46, "", anchor="middle", rows=["hem stitching,", "1/2 from the edge"], dy=14)
-    zx_, zy_ = T(zl[-1])
-    leader(zx_, zy_ + 40, zx_ + 70, zy_ + 30, "", rows=["door's zip line, for", "reference (step 9)"])
-    ix, iy = T(inner[0])
-    ix2, iy2 = T(inner[-1])
-    leader(ix2, iy2 + 150, ox, iy2 + 110, "", anchor="middle", rows=["inner edge: tucks", "3/4 under the door"], dy=-16)
-    lines(30, H - 20, ["Finished: the flap laps 7/8 past the zip line, all the way around."], fill=MUTED)
-
-    cut_line(T((0.0, ZB - FLARE - FLAP - 1.2)), T((0.0, ZB - FLARE + FLAP_TUCK + 1.4)), (-1, 0))
-
-    # b: section through the hem at the magnet, the flap's outer edge to the right
-    k = 220.0
-    panel(470, 40, "b", "Cross section A–A, at the magnet")
-    t = 7
-    E = 800                    # the folded outer edge
-    y1 = 200                   # top layer's centerline
-    gap = 22                   # between the top and bottom layers: room for the magnet
-    y2 = y1 + gap              # bottom layer (the hem, folded under)
-    xh = E - 0.5 * k           # the hem's inner edge
-    xt = xh + 0.25 * k         # the raw edge, turned 1/4 under, inside the hem
-    r = gap / 2
-    d = (f"M{E - 1.9 * k:.1f},{y1:.1f} L{E - r:.1f},{y1:.1f} A{r:.1f},{r:.1f} 0 0 1 {E - r:.1f},{y2:.1f} "
-         f"L{xh + 5:.1f},{y2:.1f} A5,5 0 0 1 {xh + 5:.1f},{y2 - 10 + 0.5:.1f} L{xt:.1f},{y2 - 9.5:.1f}")
-    group(5)
-    add(f'<path d="{d}" fill="none" stroke="{ULTRA_E}" stroke-width="{t + 2}" stroke-linejoin="round" stroke-linecap="butt"/>')
-    add(f'<path d="{d}" fill="none" stroke="{ULTRA}" stroke-width="{t}" stroke-linejoin="round" stroke-linecap="butt"/>')
-    mw = MAG_D * k
-    add(f'<rect x="{E - r - 4 - mw:.1f}" y="{y1 + t / 2 + 1:.1f}" width="{mw:.1f}" height="{gap - t - 2:.1f}" rx="2" '
-        f'fill="{MAGNET}" stroke="{ULTRA_E}" stroke-width="1"/>')
-    end()
-    thread_through(xh + 9, y1 - t / 2 - 5, y2 + t / 2 + 5)
-    dim_h(xh, E + 1, y2 + 44, "hem, 1/2")
-    dim_h(xh, xt, y1 - 40, "1/4 turned under", below=False)
-    leader(E - r - 4 - mw / 2, y1 + gap / 2, E - 40, y1 - 100, "", rows=["disc magnet, 3/8 in"])
-    leader(xh + 9, y2 + t / 2 + 4, xh - 70, y2 + 80, "", anchor="end", rows=["stitch along the", "hem's inner edge"])
-    leader(E - 1.6 * k, y1, E - 1.7 * k, y1 - 60, "", rows=["flap, top face up"])
-    lines(500, y2 + 150, ["Not to scale through the thickness. The hem folds",
-                          "to the underside, toward the zip."], fill=MUTED)
+    # b: section, folded
+    k = 150.0
+    E, y1 = 640, 410
+    xr = E - (FLAP + FLAP_IN) * k
+    panel(20, 300, "b", "Cross section A\u2013A, folded")
+    xc = flap_section(xr, E, y1, y1 + 18)
+    thread_through(xc, y1 - 8, y1 + 26)
+    dim_h(xr, E, y1 + 64, f"1 1/2 finished")
+    leader(xc, y1 - 8, xc - 50, y1 - 60, "", anchor="end", rows=["channel stitch, 5/8 from", "the fold, both layers"])
+    leader(E - 30, y1 + 9, E + 50, y1 + 50, "", rows=["Rigilene, 1/2 in:", "in at step 10 (dashed)"])
+    leader(E, y1 + 9, E + 60, y1 - 30, "", rows=["fold: the outer edge"])
+    leader(xr + 4, y1 + 26, xr - 30, y1 + 70, "", anchor="end", rows=["raw edges rolled 1/4", "under together; they", "lie on the door (step 8)"])
+    lines(500, H - 30, ["Not to scale through the thickness."], fill=MUTED)
     finish(5)
-
 
 
 # ============================== STEP 6: door pocket ===============================================================
@@ -763,8 +759,13 @@ def step6():
     finish(6)
 
 
-# ============================== STEP 8: zip onto the front's opening ==============================================
+# ============================== STEP 7: zip onto the front's opening ==============================================
 FRONT_LO, FRONT_HI = 2.0 - SA, 22.0 + SA        # the front's cut edges: the Cordura seam and the band seam
+
+
+def match_mark(x, y):
+    """A match mark: drawn on the fabric, not cut."""
+    add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{INK}" stroke="{PAPER}" stroke-width="1"/>')
 
 
 def front_opening(T, fill=ULTRA):
@@ -775,9 +776,9 @@ def front_opening(T, fill=ULTRA):
     add(f'<path d="{path(outer)} {path(hole)}" fill="{fill}" fill-rule="evenodd" stroke="{ULTRA_E}" stroke-width="1.4"/>')
 
 
-def step8():
+def step7():
     W, H = 900, 520
-    start(W, H, "Step 8: zip onto the front's opening. a, the zip along the U opening, the front's edge folded 3/8 "
+    start(W, H, "Step 7: zip onto the front's opening. a, the zip along the U opening, the front's edge folded 3/8 "
                 "under onto the tape; b, cross section across the edge.")
     K = 19.0
     ox, oy = 190, 66
@@ -793,10 +794,9 @@ def step8():
     add(f'<path d="{path([T(p) for p in u_pts(ZX + ZFOLD, ZT)], close=False)}" fill="none" stroke="{THREAD}" '
         f'stroke-width="1" stroke-dasharray="10 3 2 3"/>')
     for sg in (-1, 1):
-        nx, ny = T((sg * ZX, ZC))
-        add(f'<path d="M{nx:.1f},{ny - 5:.1f} L{nx + sg * 9:.1f},{ny:.1f} L{nx:.1f},{ny + 5:.1f} Z" fill="{INK}"/>')
-    nx, ny = T((-ZX, ZC))
-    leader(nx + 8, ny, nx + 40, ny - 50, "", rows=["notch: the", "curve starts"])
+        match_mark(*T((sg * (ZX + 0.2), ZC)))
+    nx, ny = T((-ZX - 0.2, ZC))
+    leader(nx + 2, ny, nx + 40, ny - 50, "", rows=["match mark:", "the curve starts"])
     ax, ay = T((ZX, 14.0))
     leader(ax - 6, ay, ox, ay - 40, "", anchor="middle", rows=["zip, 36 in, closed", "end, #10 molded"], dy=-24)
     fx, fy = T((ZX + ZFOLD + 0.08, 11.0))
@@ -810,7 +810,7 @@ def step8():
     # b: section across the opening's edge
     k = 170.0
     sx, sy = 600, 230                      # the teeth
-    panel(470, 40, "b", "Cross section A–A, across the edge")
+    panel(470, 40, "b", "Cross section A\u2013A, across the edge")
     t = 8
     zip_section(sx, sy + 12, k, tape_l=True, tape_r=True)
     group(17)
@@ -824,93 +824,91 @@ def step8():
     leader(sx + 1.2 * k, sy, sx + 0.7 * k, sy - 70, "", rows=["front, outer face up"])
     leader(xf + 0.12 * k, sy + 22, xf + 60, sy + 80, "", rows=["topstitch through the fold", "and the tape"])
     leader(sx, sy + 18, sx - 30, sy + 80, "", anchor="end", rows=["teeth: the zip line;", "the edge was cut here"])
-    leader(sx - ZIP_TAPE * k + 10, sy + 12, sx - ZIP_TAPE * k - 10, sy - 40, "", anchor="end", rows=["other tape:", "the door (step 9)"])
+    leader(sx - ZIP_TAPE * k + 10, sy + 12, sx - ZIP_TAPE * k - 10, sy - 40, "", anchor="end", rows=["other tape: the door", "and storm flap (step 8)"])
     lines(470, sy + 170, ["Inside the U the door goes on the other tape. The zip's", "top ends stop at the hinge seam."], fill=MUTED)
-    finish(8)
+    finish(7)
 
 
-
-
-# ============================== STEP 9: storm flap and door onto the zip ==========================================
-def step9():
-    W, H = 900, 540
-    start(W, H, "Step 9: storm flap and door onto the zip's other tape. a, the door's flare eased between the notches; "
-                "b, cross section: the door's edge folded under, the storm flap tucked under it, all on the tape.")
+# ============================== STEP 8: door and storm flap onto the zip ==========================================
+def step8():
+    W, H = 900, 560
+    start(W, H, "Step 8: door and storm flap onto the zip's other tape, in one seam. a, the door's flare eased between "
+                "the match marks, the flap laid over its edge; b, cross section: the door folded 3/8 under onto the "
+                "tape, the flap's rolled edge over the door's fold, two rows through all three.")
     K = 19.0
     ox, oy = 210, 70
     T = lambda p: (ox + p[0] * K, oy + (ZT + 0.8 - p[1]) * K)
-    panel(20, 40, "a", "Ease the door's flare between the notches")
-    group(5)
-    FO = FLAP
-    band = [T(p) for p in u_pts(ZX + FO, ZT + 0.3, flare=FLARE)] + [T(p) for p in u_pts(ZX - FLAP_TUCK, ZT + 0.3, flare=FLARE)][::-1]
-    add(f'<path d="{path(band)}" fill="#3A3D42" stroke="{ULTRA_E}" stroke-width="1.2"/>')
-    end()
+    panel(20, 40, "a", "Ease the door's flare between the match marks")
     group(3)
     door = [T(p) for p in u_pts(ZX - ZFOLD, ZT + SA, flare=FLARE)]
     add(f'<path d="{path(door)}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
-    stitch(path([T(p) for p in u_pts(ZX - ZFOLD - 0.08, ZT, flare=FLARE)], close=False))
     end()
-    # the front's zip line, no flare, for comparison
+    group(5)
+    band = [T(p) for p in u_pts(ZX + FLAP, ZT, flare=FLARE)] + [T(p) for p in u_pts(ZX - FLAP_IN, ZT, flare=FLARE)][::-1]
+    add(f'<path d="{path(band)}" fill="url(#chiliD)" fill-opacity="0.85" stroke="{GRID_E}" stroke-width="1.2"/>')
+    stitch(path([T(p) for p in u_pts(ZX - ZFOLD - 0.1, ZT, flare=FLARE)], close=False))
+    stitch(path([T(p) for p in u_pts(ZX - ZFOLD - 0.2, ZT, flare=FLARE)], close=False))
+    end()
     add(f'<path d="{path([T(p) for p in u_pts(ZX, ZT)], close=False)}" fill="none" stroke="{THREAD}" stroke-width="1.2" '
         f'stroke-dasharray="10 3 2 3"/>')
     for sg in (-1, 1):
-        nx, ny = T((sg * (ZX + FLARE + FO), ZC))
-        add(f'<path d="M{nx:.1f},{ny - 5:.1f} L{nx - sg * 9:.1f},{ny:.1f} L{nx:.1f},{ny + 5:.1f} Z" fill="{INK}"/>')
-    # the eased stretch: below the notches, round the bottom
-    arc = [T(((ZX + FLARE + FO + 0.35) * math.cos(t), ZC + (ZX + FLARE + FO + 0.35) * math.sin(t)))
-           for t in (math.pi + math.pi * k / 40 for k in range(0, 41))]
+        match_mark(*T((sg * (ZX + FLAP + FLARE * flare_at(ZC) + 0.3), ZC)))
+    R_ = ZX + FLARE + FLAP + 0.45
+    arc = [T((R_ * math.cos(t), ZC + R_ * math.sin(t))) for t in (math.pi + math.pi * k / 40 for k in range(0, 41))]
     add(f'<path d="{path(arc, close=False)}" fill="none" stroke="{INK}" stroke-width="1.4"/>')
-    for p_ in (arc[0], arc[-1]):
-        add(f'<circle cx="{p_[0]:.1f}" cy="{p_[1]:.1f}" r="3" fill="{INK}"/>')
     bx_, by_ = arc[28]
-    leader(bx_, by_, bx_ + 60, by_ + 26, "", rows=["ease the door in here,", "notch to notch: it stands", "proud round the curve"])
-    nx, ny = T((-(ZX + FLARE + FO), ZC))
-    leader(nx - 4, ny, nx - 40, ny - 60, "", anchor="end", rows=["notch"])
-    sx_, sy_ = T((ZX + FO * 0.5, 15.0))
-    leader(sx_, sy_, sx_ + 70, sy_ - 30, "", rows=["storm flap,", "under the door's edge"])
+    leader(bx_, by_, bx_ + 60, by_ + 26, "", rows=["ease the door in here,", "mark to mark: it stands", "proud round the curve"])
+    nx, ny = T((ZX + FLAP + FLARE * flare_at(ZC) + 0.3, ZC))
+    leader(nx + 4, ny, nx + 40, ny + 30, "", rows=["match mark"])
+    sx_, sy_ = T((ZX + 0.25, 15.0))
+    leader(sx_, sy_, sx_ + 90, sy_ - 30, "", rows=["storm flap, over the door's", "edge and out over the zip"])
     dx_, dy_ = T((-1.5, 13.0))
     text(dx_ + 28, dy_, "DOOR", size=12.5, weight=700, anchor="middle", fill=THREAD)
     zx_, zy_ = T((ZX, 17.5))
     leader(zx_, zy_, zx_ + 90, zy_ - 56, "", rows=["the front's zip line", "(no flare)"])
 
-    cut_line(T((-(ZX + FO + 0.8), 12.5)), T((ZX + FO + 0.8, 12.5)), (0, 1))
+    cut_line(T((-(ZX + FLAP + 1.0), 12.5)), T((ZX + FLAP + 1.0, 12.5)), (0, 1))
 
-    # b: section across the door's side of the zip, the front (step 8) beyond the teeth
+    # b: section across the door's side of the zip, the front (step 7) beyond the teeth
     k = 150.0
-    sx, sy = 690, 250
-    panel(500, 40, "b", "Cross section A–A, at the door's edge")
+    sx, sy = 690, 270
+    panel(500, 40, "b", "Cross section A\u2013A, at the door's edge")
     t = 8
     zip_section(sx, sy + 24, k)
-    # the front, from step 8, faint
     xf = sx + ZFOLD * k
     df = (f"M{sx + 1.05 * k:.1f},{sy + 12:.1f} L{xf:.1f},{sy + 12:.1f} A{t / 2 + 1:.1f},{t / 2 + 1:.1f} 0 0 0 {xf:.1f},{sy + t + 14:.1f} "
           f"L{xf + ZFOLD * k:.1f},{sy + t + 14:.1f}")
     add(f'<g opacity="0.45">')
     layer(df, ULTRA, ULTRA_E, t)
     add("</g>")
-    # the storm flap: tucked under the door, out over the teeth and past the front's fold
-    group(5)
-    dflap = f"M{sx - FLAP_TUCK * k:.1f},{sy:.1f} L{sx - 0.1 * k:.1f},{sy:.1f} Q{sx + 0.1 * k:.1f},{sy - 14:.1f} {sx + 0.4 * k:.1f},{sy - 14:.1f} L{sx + FLAP * k:.1f},{sy - 14:.1f}"
-    layer(dflap, "#3A3D42", ULTRA_E, t)
-    end()
     group(3)
     xd = sx - ZFOLD * k                    # the door's fold
-    dd = (f"M{sx - 1.25 * k:.1f},{sy - 12:.1f} L{xd:.1f},{sy - 12:.1f} A{t / 2 + 1:.1f},{t / 2 + 1:.1f} 0 0 1 {xd:.1f},{sy - 12 + t + 2:.1f} "
-          f"L{xd - ZFOLD * k:.1f},{sy - 12 + t + 2:.1f}")
+    yd = sy + 6
+    dd = (f"M{sx - 1.25 * k:.1f},{yd:.1f} L{xd:.1f},{yd:.1f} A{t / 2 + 1:.1f},{t / 2 + 1:.1f} 0 0 1 {xd:.1f},{yd + t + 2:.1f} "
+          f"L{xd - ZFOLD * k:.1f},{yd + t + 2:.1f}")
     layer(dd, ULTRA, ULTRA_E, t)
     end()
-    thread_through(xd - 0.08 * k, sy - 22, sy + 34)
-    leader(sx - 1.1 * k, sy - 12, sx - 1.2 * k, sy - 84, "", rows=["door, folded", "3/8 under"])
-    leader(sx + 0.75 * k, sy - 14, W - 15, sy - 84, "", anchor="end", rows=["storm flap: 3/4 under", "the door, out 7/8 past", "the zip line"])
-    leader(xd - 0.08 * k, sy + 34, xd - 70, sy + 96, "", anchor="end", rows=["stitch at the door's fold:", "door, flap and tape"])
-    leader(sx + 0.85 * k, sy + 18, sx + 0.7 * k, sy + 96, "", rows=["front (step 8)"])
-    finish(9)
+    group(5)                               # the flap on top: rolled edge over the door's fold, out over the zip
+    yb = yd - t / 2 - 18
+    flap_section(sx - FLAP_IN * k, sx + FLAP * k, yb - 18, yb)
+    end()
+    for xs_ in (sx - 0.45 * k, sx - 0.58 * k):
+        thread_through(xs_, yb - 26, sy + 32)
+    leader(sx - 1.1 * k, yd, sx - 1.25 * k, yd + 70, "", rows=["door, folded", "3/8 under"])
+    leader(sx + 0.3 * k, yb - 18, W - 15, yb - 96, "", anchor="end", rows=["storm flap, lying out over the zip"])
+    leader(sx + (FLAP - 0.3) * k, yb - 9, W - 15, yb - 56, "", anchor="end", rows=["Rigilene channel:", "in at step 10"])
+    leader(sx - 0.66 * k, yb + 6, sx - 1.25 * k, yb - 60, "", anchor="end", rows=["flap's rolled edge,", "over the door's fold"])
+    leader(sx - 0.52 * k, sy + 32, sx - 0.15 * k, sy + 80, "", rows=["two rows: flap,", "door and tape"])
+    leader(sx + 0.85 * k, sy + 18, sx + 0.7 * k, sy + 110, "", rows=["front (step 7)"])
+    lines(500, H - 52, ["Along the sides the flap lies out over the zip, as here.", "Round the bottom, where the zip stands on edge, it",
+                        "hangs down over it, or pops up for access."], fill=MUTED)
+    finish(8)
 
 
-# ============================== STEP 10: hinge seam ===============================================================
-def step10():
+# ============================== STEP 9: hinge seam ================================================================
+def step9():
     W, H = 900, 520
-    start(W, H, "Step 10: hinge seam. a, inside view: the pocket hangs from the hinge seam; b, cross section: the door's top to "
+    start(W, H, "Step 9: hinge seam. a, inside view: the pocket hangs from the hinge seam; b, cross section: the door's top to "
                 "the opening's top, the pocket's top fold caught between them.")
     K = 20.0
     ox, oy = 210, 76
@@ -967,7 +965,7 @@ def step10():
     leader(pf + 4, sy + gap + 14, pf + 30, sy + 10, "", rows=["its top fold, caught", "between the allowances (E)"])
     leader(sx + 0.38 * k, sy - 10, sx + 90, sy - 60, "", rows=["the hinge seam"])
     lines(470, H - 50, ["Allowances drawn standing, to show the layers; the", "seam goes in with the door closed."], fill=MUTED)
-    finish(10)
+    finish(9)
 
 
 # ============================== STEP 3: webbing parts =============================================================
@@ -1118,15 +1116,63 @@ def step3():
     finish(3)
 
 
+# ============================== STEP 10: Rigilene into the storm flap =============================================
+def frac(v):
+    """Inches to the nearest 1/8, written the way a sewist reads a ruler."""
+    whole, rem = divmod(round(v * 8), 8)
+    if rem == 0:
+        return f"{whole}"
+    g = math.gcd(rem, 8)
+    return (f"{whole} " if whole else "") + f"{rem // g}/{8 // g}"
+
+
+def _ulen(pts):
+    return sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
+
+
+def step10():
+    W, H = 900, 520
+    rl = round((_ulen(u_pts(ZX - ZFOLD, ZT, flare=FLARE)) - 0.5) * 4) / 4
+    start(W, H, f"Step 10: the Rigilene into the storm flap's channel: cut it to run tack to tack, about {frac(rl)} in, "
+                "seal its cut ends, and slide it in from one end of the flap.")
+    K = 19.0
+    ox, oy = 240, 64
+    T = lambda p: (ox + p[0] * K, oy + (ZT + 0.8 - p[1]) * K)
+    panel(20, 40, "a", "From outside: the flap round the door, the Rigilene in its channel")
+    group(3)
+    add(f'<path d="{path([T(p) for p in u_pts(ZX - ZFOLD, ZT + SA, flare=FLARE)])}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
+    end()
+    group(5)
+    band = [T(p) for p in u_pts(ZX + FLAP, ZT, flare=FLARE)] + [T(p) for p in u_pts(ZX - FLAP_IN, ZT, flare=FLARE)][::-1]
+    add(f'<path d="{path(band)}" fill="url(#chiliD)" fill-opacity="0.85" stroke="{GRID_E}" stroke-width="1.2"/>')
+    end()
+    rig = [T(p) for p in u_pts(ZX + FLAP - 0.3, ZT - 0.25, flare=FLARE)]
+    add(f'<path d="{path(rig, close=False)}" fill="none" stroke="{RIGIL}" stroke-opacity="0.7" stroke-width="{0.5 * K:.1f}"/>')
+    add(f'<path d="{path(rig, close=False)}" fill="none" stroke="#56738A" stroke-width="1" stroke-dasharray="4 3"/>')
+    for sg in (-1, 1):
+        ty_ = T((0, ZT - 0.25))[1]
+        xa, xb = T((sg * (ZX - FLAP_IN + 0.1), 0))[0], T((sg * (ZX + FLAP - 0.1), 0))[0]
+        add(f'<line x1="{xa:.1f}" y1="{ty_:.1f}" x2="{xb:.1f}" y2="{ty_:.1f}" stroke="{INK}" stroke-width="1.2" stroke-dasharray="4 3"/>')
+    hx, hy = T((ZX + FLAP - 0.3, 12.0))
+    leader(hx + 4, hy, hx + 110, hy - 30, "", rows=[f"Rigilene, 1/2 in, ~{frac(rl)} in:", "in the channel by the fold"])
+    tx, ty = T((ZX + FLAP, ZT - 0.25))
+    leader(tx, ty, tx + 110, ty - 20, "", rows=["tack lines (step 11): it", "runs from one to the other"])
+    bx, by = T((0, ZB - FLARE - FLAP + 0.3))
+    leader(bx, by, bx + 150, by + 40, "", rows=["it bends round the U on its", "flat face, the way the zip does"])
+    lines(600, 330, ["Seal each cut end (melt it, or cap it) so it", "can't poke through the UltraGrid.",
+                     "", "Slide it in from one top end of the flap,", "with the flap lying flat."], fill=INK)
+    finish(10)
+
+
 # ============================== STEP 11: tack the storm flap over the zip ends ====================================
 def step11():
     W, H = 900, 450
-    start(W, H, "Step 11: tack the storm flap's top ends down over the zip ends, just below the hinge line.")
+    start(W, H, "Step 11: tack the storm flap's top ends down over the zip ends, 1/4 in below the hinge line, through "
+                "the flap's turned-under end and the Rigilene.")
     K = 60.0
     ox, oy = 300, 150                         # the hinge line, at the right-hand zip end
     T = lambda p: (ox + (p[0] - ZX) * K, oy + (ZT - p[1]) * K)
     panel(20, 40, "a", "One top corner, from outside (both sides alike)")
-    # the front beyond the zip, the door inside it
     group(17)
     add(f'<rect x="{T((ZX - 1.6, 0))[0]:.1f}" y="{T((0, ZT + 0.9))[1]:.1f}" width="{4.2 * K:.1f}" height="{4.1 * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
     end()
@@ -1136,21 +1182,28 @@ def step11():
     add(f'<rect x="{T((ZX - 1.6, 0))[0]:.1f}" y="{T((0, ZT))[1]:.1f}" width="{(1.6 - ZFOLD) * K:.1f}" height="{3.2 * K:.1f}" fill="#3A3D42" stroke="{ULTRA_E}"/>')
     end()
     group(5)
-    fx0, fx1 = T((ZX - FLAP_TUCK, 0))[0], T((ZX + FLAP, 0))[0]
-    add(f'<rect x="{fx0:.1f}" y="{T((0, ZT + 0.0))[1]:.1f}" width="{fx1 - fx0:.1f}" height="{3.2 * K:.1f}" fill="#3A3D42" '
-        f'fill-opacity="0.85" stroke="{ULTRA_E}" stroke-width="1.4"/>')
+    fx0, fx1 = T((ZX - FLAP_IN, 0))[0], T((ZX + FLAP, 0))[0]
+    add(f'<rect x="{fx0:.1f}" y="{T((0, ZT))[1]:.1f}" width="{fx1 - fx0:.1f}" height="{3.2 * K:.1f}" fill="url(#chiliD)" '
+        f'fill-opacity="0.9" stroke="{GRID_E}" stroke-width="1.4"/>')
+    ye = T((0, ZT - 0.5))[1]                  # its end, turned under 1/2 (hidden)
+    add(f'<line x1="{fx0:.1f}" y1="{ye:.1f}" x2="{fx1:.1f}" y2="{ye:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="4 3"/>')
+    rx0, rx1 = T((ZX + FLAP - 0.5 - 0.05, 0))[0], T((ZX + FLAP - 0.05, 0))[0]
+    add(f'<rect x="{rx0:.1f}" y="{T((0, ZT - 0.25))[1]:.1f}" width="{rx1 - rx0:.1f}" height="{2.95 * K:.1f}" fill="{RIGIL}" '
+        f'fill-opacity="0.45" stroke="#56738A" stroke-dasharray="4 3"/>')
     ty = T((0, ZT - 0.25))[1]
-    tx0, tx1 = T((ZX + 0.1, 0))[0], T((ZX + FLAP - 0.1, 0))[0]
+    tx0, tx1 = T((ZX - FLAP_IN + 0.1, 0))[0], T((ZX + FLAP - 0.1, 0))[0]
     bar_tack((tx0 + tx1) / 2, ty, tx1 - tx0, 7)
     end()
     hy = T((0, ZT))[1]
     add(f'<line x1="{T((ZX - 1.8, 0))[0]:.1f}" y1="{hy:.1f}" x2="{T((ZX + 2.8, 0))[0]:.1f}" y2="{hy:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
-    leader(tx1, ty, tx1 + 120, ty - 30, "", rows=["tack across the flap, 1/4", "below the hinge line, over", "the zip end"])
+    leader(tx1, ty, tx1 + 120, ty - 30, "", rows=["tack across the flap, 1/4", "below the hinge line: through", "its end and the Rigilene's"])
     leader(T((ZX + 2.4, 0))[0], hy, T((ZX + 2.8, 0))[0] + 10, hy - 50, "", rows=["hinge line [19 1/4]"])
-    leader(fx1 - 10, ty + 80, fx1 + 120, ty + 80, "", rows=["storm flap, lapping", "over the zip"])
+    leader((rx0 + rx1) / 2, ty + 110, fx1 + 120, ty + 90, "", rows=["Rigilene (hidden), its", "end under the tack"])
+    leader(fx0 + 8, ye, fx0 - 40, ye + 60, "", anchor="end", rows=["flap's end, turned", "under 1/2 (hidden)"])
     leader(T((ZX - 1.2, 0))[0], ty + 120, T((ZX - 1.2, 0))[0] - 40, ty + 170, "", anchor="end", rows=["door"])
     leader(T((ZX + 2.2, 0))[0], ty + 150, T((ZX + 2.8, 0))[0] + 10, ty + 170, "", rows=["front"])
-    lines(560, 400, ["The tack holds the flap's end down where the", "zip stops, so it can't lift and catch."], fill=MUTED)
+    lines(560, 380, ["The tacks hold the flap's ends down where the zip", "stops, and catch the Rigilene at both ends, so it",
+                     "holds its arch round the U."], fill=MUTED)
     finish(11)
 
 
@@ -1555,72 +1608,6 @@ def step18():
 
 
 SLV_X0_, SLV_X1_ = 2.5, 3.5
-
-
-def magnet(cx, cy, r):
-    add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{MAGNET}" stroke="#2A2C30" stroke-width="1.2"/>')
-
-
-# ============================== STEP 7: magnet patch ==============================================================
-def step7():
-    W, H = 900, 440
-    start(W, H, "Step 7: the magnet patch on the inside of the front at 3 in, under where the storm flap's magnet "
-                "lands; the front's magnet sits between the front and the patch.")
-    MPD, MG_H = 1.25, ZB - FLARE - FLAP + 0.25
-    K = 30.0
-    ox, oy = 220, 110
-    T = lambda u, h: (ox + u * K, oy + (6.0 - h) * K)
-    panel(20, 40, "a", "From inside, the front's lower middle")
-    group(17)
-    add(f'<rect x="{T(-6, 0)[0]:.1f}" y="{T(0, 6.0)[1]:.1f}" width="{12 * K:.1f}" height="{(6.0 - CORD_UP_) * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
-    end()
-    # the door's U bottom and the flap's edge, through the fabric (dotted)
-    u = u_pts(ZX, 6.0)
-    add(f'<path d="{path([T(a, b) for a, b in u if b <= 6.0], False)}" fill="none" stroke="{THREAD}" stroke-width="1" stroke-dasharray="3 3"/>')
-    uf = u_pts(ZX + FLAP, 6.0, flare=FLARE)
-    add(f'<path d="{path([T(a, b) for a, b in uf if b <= 6.0], False)}" fill="none" stroke="{THREAD}" stroke-width="1" stroke-dasharray="8 3 2 3"/>')
-    group(5)
-    cx_, cy_ = T(0, MG_H)
-    add(f'<circle cx="{cx_:.1f}" cy="{cy_:.1f}" r="{MPD / 2 * K:.1f}" fill="#5A5D63" stroke="{ULTRA_E}" stroke-width="1.4"/>')
-    add(f'<circle cx="{cx_:.1f}" cy="{cy_:.1f}" r="{(MPD / 2 - 0.125) * K:.1f}" fill="none" stroke="{THREAD}" stroke-width="1.4" stroke-dasharray="5 3"/>')
-    add(f'<circle cx="{cx_:.1f}" cy="{cy_:.1f}" r="{MAG_D / 2 * K:.1f}" fill="none" stroke="{THREAD}" stroke-width="1" stroke-dasharray="2 2"/>')
-    end()
-    R = T(6, 0)[0] + 20
-    leader(*T(3.4, 5.2), R, T(0, 6.4)[1], "", rows=["door's zip line, other", "side: dotted"])
-    leader(cx_ + MPD / 2 * K - 2, cy_ - 6, R, T(0, 4.4)[1], "", rows=["patch, 1 1/4 circle,", "edge turned under"])
-    leader(cx_ + (MPD / 2 - 0.125) * K, cy_ + 4, R, T(0, 2.9)[1], "", rows=["stitched 1/8 in", "from its edge"])
-    leader(*T(4.4, 3.3), R, T(0, 1.4)[1], "", rows=["storm flap's edge"])
-    text(T(0, 0)[0] - 10, T(0, MG_H)[1] + MPD / 2 * K + 22, f"[3]", size=12, anchor="end", fill=MUTED)
-    cut_line(T(0, 6.4), T(0, CORD_UP_ - 0.4), (1, 0))
-
-    # b: section through both magnets, flap closed
-    k = 60.0
-    sx, sy = 760, 230
-    panel(600, 40, "b", "Cross section A–A, flap closed")
-    t = 6
-    group(17)
-    layer(f"M{sx:.1f},{sy - 2.2 * k:.1f} L{sx:.1f},{sy + 2.0 * k:.1f}", ULTRA, ULTRA_E, t)
-    end()
-    group(5)
-    layer(f"M{sx + 8:.1f},{sy - 0.5 * k:.1f} Q{sx + 22:.1f},{sy - 0.5 * k:.1f} {sx + 22:.1f},{sy - 0.3 * k:.1f} L{sx + 22:.1f},{sy + 0.3 * k:.1f} "
-          f"Q{sx + 22:.1f},{sy + 0.5 * k:.1f} {sx + 8:.1f},{sy + 0.5 * k:.1f}", "#5A5D63", ULTRA_E, 5)
-    add(f'<rect x="{sx + 7:.1f}" y="{sy - MAG_D / 2 * k:.1f}" width="9" height="{MAG_D * k:.1f}" fill="{MAGNET}" stroke="#2A2C30"/>')
-    end()
-    # the storm flap's hem, outside, with its own magnet
-    layer(f"M{sx - 14:.1f},{sy - 2.0 * k:.1f} L{sx - 14:.1f},{sy + 0.55 * k:.1f} Q{sx - 14:.1f},{sy + 0.7 * k:.1f} {sx - 28:.1f},{sy + 0.7 * k:.1f} "
-          f"Q{sx - 42:.1f},{sy + 0.7 * k:.1f} {sx - 42:.1f},{sy + 0.55 * k:.1f} L{sx - 42:.1f},{sy - 0.3 * k:.1f}", ULTRA, ULTRA_E, 5)
-    add(f'<rect x="{sx - 33:.1f}" y="{sy - MAG_D / 2 * k:.1f}" width="9" height="{MAG_D * k:.1f}" fill="{MAGNET}" stroke="#2A2C30"/>')
-    text(sx - 70, sy - 1.9 * k, "outside", size=12, fill=MUTED, anchor="end")
-    text(sx + 60, sy - 1.9 * k, "inside", size=12, fill=MUTED)
-    leader(sx, sy + 1.4 * k, sx + 50, sy + 1.6 * k, "", rows=["front"])
-    leader(sx + 22, sy + 0.2 * k, sx + 60, sy + 0.4 * k, "", rows=["patch"])
-    leader(sx + 16, sy - 0.1 * k, sx + 24, sy - 1.3 * k, "", rows=["magnet, between", "front and patch"])
-    leader(sx - 42, sy + 0.2 * k, sx - 60, sy + 1.2 * k, "", anchor="end", rows=["flap's magnet,", "in its hem (5)"])
-    lines(600, H - 40, ["Check the pair attracts through the front", "before stitching the patch down."], fill=INK)
-    finish(7)
-
-
-CORD_UP_, FO_ = 2.0, 0.0
 
 
 # ============================== STEP 20: bottom seam ==============================================================

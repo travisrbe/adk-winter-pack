@@ -47,10 +47,11 @@
    "id": 5,
    "name": "Storm flap",
    "group": "Top and front",
-   "noteHtml": "<p>Storm flap sewn to the opening panel's edge, lapping outward 7/8 in over the zip all the way around. Across the bottom it hangs over the proud edge, held to the front by a pair of 3/8 in disc magnets at center: the flap's sits in its 1/2 in outer hem, the front's under a small circular patch on the inside at ~3 in. Its top ends are tacked down over the zip ends.</p>",
-   "spec": "Storm flap over the zip.",
+   "noteHtml": "<p>Storm flap of UltraGrid, for looks: one straight strip folded in half along its length, the fold its outer edge, 7/8 in past the door's zip line all the way around. Its raw edges roll 1/4 in under together and lie over the door's fold, so the same seam that sews the door to the zip tape catches the flap; nothing raw shows outside. Along the sides it lies over the zip. Around the curve, where the door stands proud and the zip stands on edge, it hangs down over the zip, or pops up to stand like a collar for access. A 1/2 in Rigilene strip in a channel along the fold holds it in either place, bending the easy way like the zip. The Rigilene runs tack to tack: the flap's top ends turn under and tack down over the zip ends, catching it, so it holds its arch around the U. No magnets: the geometry keeps it down.</p>",
+   "spec": "Storm flap over the zip: folded UltraGrid, Rigilene in its edge.",
    "parts": [
-    "hardware-neodymium-disc-magnets-3-8-in-10-mm"
+    "cloth-ultragrid-rockywoods-dark-chili",
+    "padding-frame-and-stiffener-rigilene-1-2-in-12-mm"
    ]
   },
   {
@@ -183,7 +184,7 @@
    "name": "Body fabric",
    "group": "Back, body and axe carry",
    "noteHtml": "<p>Body: Challenge Ultra 200X, black, in four pieces. A top band wraps the sides and front from the band seam (~22 in) up to the top edge, folding at the front corners. Below it, a front panel runs from the Cordura up and two side panels from the bottom seam up, joined by seams at the front corners. The band seam runs all the way around the sides and front. Shoulder strap and hipbelt shells, the outer faces: UltraGrid in Dark Chili, recycled 210D nylon with a 5 mm Ultra grid and a PU backing, chosen for tear resistance. The sides against you stay black stretch woven nylon.</p>",
-   "spec": "Ultra 200X body, black; Dark Chili UltraGrid strap and hipbelt shells.",
+   "spec": "Ultra 200X body, black; Dark Chili UltraGrid strap and hipbelt shells and storm flap.",
    "parts": [
     "cloth-challenge-ultra-200x-black",
     "cloth-ultragrid-rockywoods-dark-chili"
@@ -265,7 +266,7 @@
    "section": "cloth",
    "name": "Challenge Ultra 200X, black",
    "qty": "1 1/2 yd, 56 in wide",
-   "use": "Top band, front and side panels, door, storm flap, interior back, upper and main exterior backs, door pocket, roll-top sleeves, strap wedges, magnet patch",
+   "use": "Top band, front and side panels, door, interior back, upper and main exterior backs, door pocket, roll-top sleeves, strap wedges",
    "features": [
     17
    ]
@@ -275,8 +276,9 @@
    "section": "cloth",
    "name": "UltraGrid, Dark Chili",
    "qty": "2 ft, 55-59 in wide; sold by the foot",
-   "use": "Shoulder strap shells, hipbelt shell, strap backers",
+   "use": "Shoulder strap shells, hipbelt shell, strap backers, storm flap",
    "features": [
+    5,
     12,
     14,
     17
@@ -339,10 +341,11 @@
    "id": "padding-frame-and-stiffener-rigilene-1-2-in-12-mm",
    "section": "padding-frame-and-stiffener",
    "name": "Rigilene, 1/2 in (12 mm)",
-   "qty": "about 1 yd",
-   "use": "Roll-top sleeves, two ~17 in strips",
+   "qty": "about 2 yd",
+   "use": "Roll-top sleeves, two ~17 in strips; storm flap, one ~35 in strip",
    "features": [
-    1
+    1,
+    5
    ]
   },
   {
@@ -553,16 +556,6 @@
    ]
   },
   {
-   "id": "hardware-neodymium-disc-magnets-3-8-in-10-mm",
-   "section": "hardware",
-   "name": "Neodymium disc magnets, 3/8 in (10 mm)",
-   "qty": "1 pair",
-   "use": "Storm flap hem and the front",
-   "features": [
-    5
-   ]
-  },
-  {
    "id": "accessories-plastic-wire-gate-g-hook",
    "section": "accessories",
    "name": "Plastic wire-gate G-hook",
@@ -645,13 +638,13 @@
    "layout-final": [
     60,
     3787,
-    1074,
+    1058,
     794
    ],
    "layout-proto": [
-    1148,
+    1124,
     3787,
-    588,
+    626,
     580
    ]
   },
@@ -733,27 +726,18 @@
     "piece": "Door",
     "fabric": "Ultra 200X",
     "qty": "1",
-    "cut": "165 x 16 1/8",
+    "cut": "9 3/4 x 16 1/8",
     "finished": "zip lines 9-9 3/4",
     "note": "cut on the zip line; hinge at [19 1/4]"
    },
    {
     "id": "storm_flap",
     "piece": "Storm flap",
-    "fabric": "Ultra 200X",
+    "fabric": "UltraGrid",
     "qty": "1",
-    "cut": "13 x 17 3/4",
-    "finished": "laps 7/8",
-    "note": "1/2 hem holds the magnet; tack ends"
-   },
-   {
-    "id": "magnet_patch",
-    "piece": "Magnet patch",
-    "fabric": "Ultra 200X",
-    "qty": "1",
-    "cut": "1 1/4 circle",
-    "finished": "same",
-    "note": "inside the front at [3], over its magnet"
+    "cut": "3 1/2 x 36 5/8",
+    "finished": "1 1/2 x 35 5/8, folded",
+    "note": "in the zip seam; 1/2 in Rigilene; tack ends"
    },
    {
     "id": "roll_sleeve",
@@ -1128,7 +1112,7 @@
      },
      {
       "n": 5,
-      "html": "Storm flap: hem it with its magnet inside.",
+      "html": "Storm flap: fold the UltraGrid strip in half along its length and sew the Rigilene channel 5/8 in from the fold, through both layers. Press the raw edges 1/4 in under together.",
       "sub": [],
       "features": [
        5
@@ -1156,18 +1140,6 @@
     "steps": [
      {
       "n": 7,
-      "html": "Magnet patch on the inside of the front, at 3 in.",
-      "sub": [],
-      "features": [
-       5
-      ],
-      "pieces": [
-       "magnet_patch",
-       "front"
-      ]
-     },
-     {
-      "n": 8,
       "html": "Zip onto the front's opening: fold 3/8 under onto the tape.",
       "sub": [],
       "features": [
@@ -1178,8 +1150,8 @@
       ]
      },
      {
-      "n": 9,
-      "html": "Storm flap and door onto the zip's other tape, easing the door's flare between the notches.",
+      "n": 8,
+      "html": "Door and storm flap onto the zip's other tape, in one seam: the door's edge folds 3/8 under onto the tape, and the flap lies on top with its rolled edge over the door's fold, pointing out over the zip. Ease the door's flare between the match marks; two rows through all three.",
       "sub": [],
       "features": [
        3,
@@ -1191,7 +1163,7 @@
       ]
      },
      {
-      "n": 10,
+      "n": 9,
       "html": "Hinge seam: door top to the opening's top, catching the pocket's top fold.",
       "sub": [],
       "features": [
@@ -1205,8 +1177,19 @@
       ]
      },
      {
+      "n": 10,
+      "html": "Rigilene into the storm flap's channel: cut it to run tack to tack (about 35 in), seal the cut ends, and slide it in from one end.",
+      "sub": [],
+      "features": [
+       5
+      ],
+      "pieces": [
+       "storm_flap"
+      ]
+     },
+     {
       "n": 11,
-      "html": "Tack the storm flap's top ends over the zip ends.",
+      "html": "Tack the storm flap's top ends over the zip ends, 1/4 in below the hinge line, each end turned under 1/2 in, catching the Rigilene.",
       "sub": [],
       "features": [
        5

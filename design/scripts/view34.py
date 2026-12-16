@@ -338,15 +338,12 @@ def u_pts3(a, b, top, n=40):
     return [(-a, top), (-a, ZC3)] + arc + [(a, ZC3), (a, top)]
 
 
-_fo3 = u_pts3(ZX + 0.875, ZX + 0.375 + 0.875, ZTOP)   # storm flap 7/8 in; the panel stands proud 3/8 at the bottom
-poly3(front(_fo3 + u_pts3(ZX - 0.18, ZX + 0.375 - 0.18, ZTOP)[::-1]), FLAP, 'fill-opacity="0.55"')
-line3(front(_fo3), stroke=FLAP, w=1.6, extra='stroke-dasharray="5 3"')
+_fo3 = u_pts3(ZX + 0.875, ZX + 0.375 + 0.875, ZTOP)   # storm flap, UltraGrid, 7/8 past the zip line; the panel
+poly3(front(_fo3 + u_pts3(ZX - 0.625, ZX + 0.375 - 0.625, ZTOP)[::-1]), "url(#chili)", 'fill-opacity="0.8"')
+line3(front(_fo3), stroke="#24120D", w=1.6)                # stands proud 3/8 at the bottom
 for s_ in (-1, 1):                                # top ends tacked down over the zip ends
     line3(front([(s_ * (ZX + 0.1), ZTOP - 0.28), (s_ * (ZX + 0.78), ZTOP - 0.28)]), stroke="#9A9A9A", w=3)
 line3(front(u_pts3(ZX, ZX, ZTOP)), stroke=ZIP, w=9)
-_my = ZC3 - (ZX + 0.375 + 0.875) + 0.42             # pair of small magnets at bottom center
-poly3(front([(0.2 * _m.cos(t), _my + 0.2 * _m.sin(t)) for t in (2 * _m.pi * k / 16 for k in range(16))]), "#2E2E2E",
-      'stroke="#B9BDC3" stroke-width="1.4"')
 line3(front(u_pts3(ZX, ZX, ZTOP)), stroke="#5A5A5A", w=9, extra='stroke-dasharray="2 3"')
 line3(front([(-ZX, ZTOP), (ZX, ZTOP)]), stroke=STAY, w=2, extra='stroke-dasharray="3 5"')
 for xx in (-ZX, ZX):

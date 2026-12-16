@@ -4,7 +4,7 @@ Dec 4, 2026
 
 ## Fabric
 
-210D nylon pack cloth for every piece of the prototype. It stands in for all the final fabrics: the Ultra 200X body, the UltraGrid strap and hipbelt shells, the 1000D Cordura bottom and lumbar panel and the stretch woven linings. About 1 3/4 yd at 56-60 in wide covers every piece in the cut list; the reference pattern's cut layout shows how.
+210D nylon pack cloth for every piece of the prototype. It stands in for all the final fabrics: the Ultra 200X body, the UltraGrid strap and hipbelt shells, the 1000D Cordura bottom and lumbar panel and the stretch woven linings. About 1 7/8 yd at 56-60 in wide covers every piece in the cut list; the reference pattern's cut layout shows how.
 
 ## Webbing
 
@@ -38,8 +38,7 @@ Real parts, not stand-ins. Buckles and hooks are 5/8 in (16 mm) unless noted.
 | Closed-cell foam, 1/2 in | about 12 x 24 in | Shoulder strap pads; the hipbelt's 3 pads |
 | Closed-cell foam, 3-6 mm | about 11 x 23 in | Back foam, permanent between the back layers |
 | Aluminum flat bar, 6061-T6, 1/2 x 1/8 in | 2, about 22 in | Stays |
-| Rigilene, 1/2 in (12 mm) | about 1 yd | Roll-top sleeves, 2 strips of \~17 in |
-| Disc magnets, 3/8 in (10 mm) | 1 pair | Storm flap hem; under a patch inside the front at \[3\] |
+| Rigilene, 1/2 in (12 mm) | about 2 yd | Roll-top sleeves, 2 strips of \~17 in; storm flap, 1 strip of \~35 in |
 | Hook-and-loop | 2 pairs, 3 in | Stay sleeve tops |
 | Molded plastic zip, 6 in stop to stop, closed-end (YaHoGa 2-pack, [Amazon](https://www.amazon.com/YaHoGa-Plastic-Zippers-Molded-Clothes/dp/B08HJSFMJ4)) | 1 | Door pocket, across the top |
 | 1 1/2 in (38 mm) side-release buckle | 1 | Hipbelt |
@@ -69,5 +68,6 @@ A jeans needle, size 100/16, with Tex 70 bonded polyester thread, the same as th
 Things the design can't settle on paper; try each on the finished prototype.
 
 - [ ] **Zip around the curve:** with the flared door, the #10 molded zip stands on edge and both sliders run smoothly around the 4 1/2 in radius at the bottom of the U.
+- [ ] **Storm flap snap:** before cutting the flap, sew short test flaps, with real Rigilene, around a scrap curve that copies the door's proud bottom edge, folds at 3/4, 7/8 and 1 in past the zip line. Keep the width that snaps down over the zip and stays there, and pops up cleanly; too wide flops, too narrow won't stay down. Then check the real one round the whole U.
 - [ ] **Snowshoe straps pulling on the zip:** pack it full as for a real day, strap both snowshoes on, cinch the lower straps hard, then run both sliders around the U. Note whether the zip sticks or the storm flap gaps.
 - [ ] **Roll-top lip:** with one Rigilene strip per sleeve, the top rolls tight and the corners clip over it without the lip going wavy. If it's too soft, try two strips stacked in each channel.

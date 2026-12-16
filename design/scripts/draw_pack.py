@@ -759,20 +759,19 @@ with tag(4, "seams", note="Hinge seam: the door hinges here, below the roll-top.
 with tag(3, "hardware"):
     add(f'<path d="{zpath}" fill="none" stroke="{ZIP}" stroke-width="8"/>')
     add(f'<path d="{zpath}" fill="none" stroke="#5A5A5A" stroke-width="8" stroke-dasharray="2 3"/>')
-# storm flap: sewn to the opening panel's edge, lapping outward 7/8 in all the way around. The panel flares
-# 3/8 in toward the bottom and stands proud there, so its edge (and the flap) sits that much lower at the bottom.
+# storm flap: a folded UltraGrid strip, its rolled edge over the door's fold in the zip seam, its fold 7/8 in past the
+# zip line all the way around, Rigilene along the fold. The panel flares 3/8 in toward the bottom and stands proud
+# there, so its edge (and the flap) sits that much lower at the bottom.
 _PR = 0.375 * 22
 _fo = u_scr(99 + 0.875 * 22, 99 + _PR + 0.875 * 22, ZT)
-_fi = u_scr(95, 95 + _PR, ZT)
-with tag(5):
-    add(f'<path d="M{_ps(_fo)} L{_ps(_fi[::-1])} Z" fill="{FLAP}" fill-opacity="0.55"/>')
-    add(f'<path d="M{_ps(_fo)}" fill="none" stroke="{FLAP}" stroke-width="1.6" stroke-dasharray="5 3"/>')
+_fi = u_scr(99 - 0.625 * 22, 99 - 0.625 * 22 + _PR, ZT)
+with tag(5, note="Storm flap: a folded strip of UltraGrid with Rigilene along its edge. It lies over the zip down the "
+                 "sides and hangs over it where the door stands proud round the bottom; pop it up to reach the zip."):
+    add(f'<path d="M{_ps(_fo)} L{_ps(_fi[::-1])} Z" fill="url(#chili)" fill-opacity="0.62"/>')
+    add(f'<path d="M{_ps(_fo)}" fill="none" stroke="#24120D" stroke-width="1.6"/>')
 with tag(5, "seams"):
     for s in (-1, 1):                 # top ends tacked down over the zip ends
         add(f'<line x1="{fx + s * 101}" y1="{ZT + 6}" x2="{fx + s * 116}" y2="{ZT + 6}" stroke="#9A9A9A" stroke-width="3"/>')
-MAG_Y = ZYC + 99 + _PR + 0.875 * 22 - 9   # pair of small magnets at bottom center: flap and front
-with tag(5, "hardware", note="Disc magnets, one in the flap's hem and one on the front."):
-    add(f'<circle cx="{fx}" cy="{MAG_Y:.1f}" r="5.5" fill="#2E2E2E" stroke="#B9BDC3" stroke-width="1.6"/>')
 # zip ends / stops at the top of each leg
 with tag(4, "hardware", note="The zip's top ends, just below shoulder-strap height."):
     for xx in (ZL, ZR):
@@ -929,7 +928,7 @@ for cx_, lab, sub in ((CX_BACK, "BACK", "harness side"),
 callout(1, 1750, 250, [(fx + HALF_W + EAR + 30, COLLAR_TOP + 6)])
 callout(4, 1690, 420, [(fx + 70, ZT)])
 callout(3, 1690, 560, [(ZR + 2, 580)])
-callout(5, 1690, 676, [(ZR + 10, 640), (fx + 5, MAG_Y)])
+callout(5, 1690, 676, [(ZR + 10, 640), (fx + 5, ZYC + 99 + _PR + 0.875 * 22 - 8)])
 callout(6, 1690, 818, [(fx + 60, 824)])
 callout(2, 1690, 340, [(ZR + 6, BAND_Y - 9)])
 callout(17, 1250, 560, [(fx - 60, 600)])
@@ -973,7 +972,7 @@ key = [
     (2, "Top-strap loops, front and back, for detachable straps."),
     (3, "Front U-zip with two sliders."),
     (4, "Zip top below the roll-top."),
-    (5, "Storm flap over the zip."),
+    (5, "Storm flap over the zip: folded UltraGrid, Rigilene in its edge."),
     (6, "Lip below the zip opening."),
     (7, "Trekking pole carry."),
     (8, "Snowshoe straps; compression straps without snowshoes."),
@@ -985,7 +984,7 @@ key = [
     (14, "Padded one-piece hipbelt with bottle sleeve carry. See the hipbelt sheet."),
     (15, "Double back panel with built-in foam."),
     (16, "Zip pocket hanging inside the door, big enough for a car key fob."),
-    (17, "Ultra 200X body, black; Dark Chili UltraGrid strap and hipbelt shells."),
+    (17, "Ultra 200X body, black; Dark Chili UltraGrid strap and hipbelt shells and storm flap."),
     (18, "Brick red Cordura bottom and lumbar panel."),
     (19, "Ice axe carry loop and top anchor."),
     (20, "Belly band inside the front, tying the lower snowshoe straps together across the door."),

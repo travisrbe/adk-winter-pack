@@ -1,71 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-label="Step 5: storm flap. Hem the outer edge, 1/4 in under then a 1/2 in hem, with the disc magnet inside it at the bottom center.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-label="Step 5: storm flap. Fold the UltraGrid strip in half along its length and sew the Rigilene channel 5/8 in from the fold, through both layers; press the raw edges 1/4 in under together. The Rigilene goes in at step 10.">
 <defs><pattern id="chiliD" width="4.33" height="4.33" patternUnits="userSpaceOnUse"><rect width="4.33" height="4.33" fill="#93402A"/><path d="M0,0.35 H4.33 M0,0.95 H4.33 M0.35,0 V4.33 M0.95,0 V4.33" stroke="#24120D" stroke-width="0.28" fill="none"/></pattern></defs>
-<rect width="900" height="520" fill="#FAF8F5"/>
+<rect width="900" height="560" fill="#FAF8F5"/>
 <circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">a</text>
-<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Hem the outer edge</text>
-<g data-f="5">
-<path d="M97.9,64.0 L97.6,70.8 L97.4,77.6 L97.2,84.4 L96.9,91.2 L96.7,98.0 L96.5,104.8 L96.2,111.7 L96.0,118.5 L95.7,125.3 L95.5,132.1 L95.3,138.9 L95.0,145.7 L94.8,152.5 L94.5,159.3 L94.3,166.1 L94.1,172.9 L93.8,179.7 L93.6,186.5 L93.4,193.4 L93.1,200.2 L92.9,207.0 L92.6,213.8 L92.4,220.6 L92.2,227.4 L91.9,234.2 L91.7,241.0 L91.5,247.8 L91.2,254.6 L91.0,261.4 L90.8,268.2 L90.9,274.0 L91.3,279.7 L92.1,285.3 L93.1,291.0 L94.5,296.5 L96.1,302.0 L98.0,307.4 L100.2,312.7 L102.7,317.8 L105.4,322.9 L108.4,327.8 L111.6,332.5 L115.1,337.0 L118.8,341.4 L122.7,345.5 L126.9,349.4 L131.2,353.2 L135.8,356.6 L140.5,359.9 L145.4,362.9 L150.4,365.6 L155.6,368.1 L160.8,370.2 L166.2,372.2 L171.7,373.8 L177.3,375.1 L182.9,376.2 L188.6,376.9 L194.3,377.4 L200.0,377.5 L205.7,377.4 L211.4,376.9 L217.1,376.2 L222.7,375.1 L228.3,373.8 L233.8,372.2 L239.2,370.2 L244.4,368.1 L249.6,365.6 L254.6,362.9 L259.5,359.9 L264.2,356.6 L268.8,353.2 L273.1,349.4 L277.3,345.5 L281.2,341.4 L284.9,337.0 L288.4,332.5 L291.6,327.8 L294.6,322.9 L297.3,317.8 L299.8,312.7 L302.0,307.4 L303.9,302.0 L305.5,296.5 L306.9,291.0 L307.9,285.3 L308.7,279.7 L309.1,274.0 L309.2,268.2 L309.0,261.4 L308.8,254.6 L308.5,247.8 L308.3,241.0 L308.1,234.2 L307.8,227.4 L307.6,220.6 L307.4,213.8 L307.1,207.0 L306.9,200.2 L306.6,193.4 L306.4,186.5 L306.2,179.7 L305.9,172.9 L305.7,166.1 L305.4,159.3 L305.2,152.5 L305.0,145.7 L304.7,138.9 L304.5,132.1 L304.3,125.3 L304.0,118.5 L303.8,111.7 L303.6,104.8 L303.3,98.0 L303.1,91.2 L302.8,84.4 L302.6,77.6 L302.4,70.8 L302.1,64.0 L271.2,64.0 L271.5,70.8 L271.7,77.6 L272.0,84.4 L272.2,91.2 L272.4,98.0 L272.7,104.8 L272.9,111.7 L273.1,118.5 L273.4,125.3 L273.6,132.1 L273.9,138.9 L274.1,145.7 L274.3,152.5 L274.6,159.3 L274.8,166.1 L275.1,172.9 L275.3,179.7 L275.5,186.5 L275.8,193.4 L276.0,200.2 L276.2,207.0 L276.5,213.8 L276.7,220.6 L276.9,227.4 L277.2,234.2 L277.4,241.0 L277.7,247.8 L277.9,254.6 L278.1,261.4 L278.4,268.2 L278.3,272.4 L277.9,276.4 L277.4,280.5 L276.7,284.5 L275.7,288.5 L274.5,292.5 L273.2,296.3 L271.6,300.1 L269.8,303.8 L267.9,307.4 L265.7,310.9 L263.4,314.3 L260.9,317.6 L258.2,320.7 L255.4,323.7 L252.4,326.5 L249.3,329.2 L246.1,331.7 L242.7,334.0 L239.2,336.1 L235.6,338.1 L231.9,339.8 L228.1,341.4 L224.2,342.8 L220.3,344.0 L216.3,344.9 L212.3,345.7 L208.2,346.2 L204.1,346.5 L200.0,346.6 L195.9,346.5 L191.8,346.2 L187.7,345.7 L183.7,344.9 L179.7,344.0 L175.8,342.8 L171.9,341.4 L168.1,339.8 L164.4,338.1 L160.8,336.1 L157.3,334.0 L153.9,331.7 L150.7,329.2 L147.6,326.5 L144.6,323.7 L141.8,320.7 L139.1,317.6 L136.6,314.3 L134.3,310.9 L132.1,307.4 L130.2,303.8 L128.4,300.1 L126.8,296.3 L125.5,292.5 L124.3,288.5 L123.3,284.5 L122.6,280.5 L122.1,276.4 L121.7,272.4 L121.6,268.2 L121.9,261.4 L122.1,254.6 L122.3,247.8 L122.6,241.0 L122.8,234.2 L123.0,227.4 L123.3,220.6 L123.5,213.8 L123.8,207.0 L124.0,200.2 L124.2,193.4 L124.5,186.5 L124.7,179.7 L125.0,172.9 L125.2,166.1 L125.4,159.3 L125.7,152.5 L125.9,145.7 L126.1,138.9 L126.4,132.1 L126.6,125.3 L126.8,118.5 L127.1,111.7 L127.3,104.8 L127.6,98.0 L127.8,91.2 L128.0,84.4 L128.3,77.6 L128.5,70.8 L128.8,64.0 Z" fill="#4A4D53" stroke="#1C1D20" stroke-width="1.4"/>
-<path d="M106.4,64.0 L106.2,70.8 L106.0,77.6 L105.7,84.4 L105.5,91.2 L105.2,98.0 L105.0,104.8 L104.8,111.7 L104.5,118.5 L104.3,125.3 L104.0,132.1 L103.8,138.9 L103.6,145.7 L103.3,152.5 L103.1,159.3 L102.9,166.1 L102.6,172.9 L102.4,179.7 L102.2,186.5 L101.9,193.4 L101.7,200.2 L101.4,207.0 L101.2,213.8 L101.0,220.6 L100.7,227.4 L100.5,234.2 L100.2,241.0 L100.0,247.8 L99.8,254.6 L99.5,261.4 L99.3,268.2 L99.4,273.5 L99.9,278.8 L100.5,284.0 L101.5,289.2 L102.7,294.3 L104.2,299.4 L106.0,304.3 L108.0,309.2 L110.3,314.0 L112.8,318.6 L115.5,323.1 L118.5,327.4 L121.7,331.6 L125.2,335.6 L128.8,339.5 L132.6,343.1 L136.6,346.5 L140.8,349.7 L145.2,352.7 L149.6,355.5 L154.3,358.0 L159.0,360.2 L163.9,362.3 L168.9,364.0 L173.9,365.5 L179.1,366.7 L184.2,367.7 L189.5,368.4 L194.7,368.8 L200.0,368.9 L205.3,368.8 L210.5,368.4 L215.8,367.7 L220.9,366.7 L226.1,365.5 L231.1,364.0 L236.1,362.3 L241.0,360.2 L245.7,358.0 L250.3,355.5 L254.8,352.7 L259.2,349.7 L263.4,346.5 L267.4,343.1 L271.2,339.5 L274.8,335.6 L278.3,331.6 L281.5,327.4 L284.5,323.1 L287.2,318.6 L289.7,314.0 L292.0,309.2 L294.0,304.3 L295.8,299.4 L297.3,294.3 L298.5,289.2 L299.5,284.0 L300.1,278.8 L300.6,273.5 L300.7,268.2 L300.5,261.4 L300.2,254.6 L300.0,247.8 L299.8,241.0 L299.5,234.2 L299.3,227.4 L299.0,220.6 L298.8,213.8 L298.6,207.0 L298.3,200.2 L298.1,193.4 L297.9,186.5 L297.6,179.7 L297.4,172.9 L297.1,166.1 L296.9,159.3 L296.7,152.5 L296.4,145.7 L296.2,138.9 L295.9,132.1 L295.7,125.3 L295.5,118.5 L295.2,111.7 L295.0,104.8 L294.8,98.0 L294.5,91.2 L294.3,84.4 L294.1,77.6 L293.8,70.8 L293.6,64.0" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
-<circle cx="200.0" cy="372.8" r="5.1" fill="#6A6E74" stroke="#C9CDD3" stroke-width="1.2"/>
-<line x1="192.4" y1="377.5" x2="192.4" y2="368.0" stroke="#C9CDD3" stroke-width="1.6"/>
-<line x1="207.6" y1="377.5" x2="207.6" y2="368.0" stroke="#C9CDD3" stroke-width="1.6"/>
-</g>
-<path d="M114.5,64.0 L114.3,70.8 L114.0,77.6 L113.8,84.4 L113.5,91.2 L113.3,98.0 L113.1,104.8 L112.8,111.7 L112.6,118.5 L112.4,125.3 L112.1,132.1 L111.9,138.9 L111.6,145.7 L111.4,152.5 L111.2,159.3 L110.9,166.1 L110.7,172.9 L110.5,179.7 L110.2,186.5 L110.0,193.4 L109.8,200.2 L109.5,207.0 L109.3,213.8 L109.0,220.6 L108.8,227.4 L108.6,234.2 L108.3,241.0 L108.1,247.8 L107.9,254.6 L107.6,261.4 L107.4,268.2 L107.5,273.1 L107.9,277.9 L108.5,282.7 L109.4,287.5 L110.5,292.2 L111.9,296.9 L113.5,301.4 L115.4,305.9 L117.5,310.3 L119.8,314.6 L122.3,318.7 L125.1,322.7 L128.0,326.5 L131.2,330.2 L134.5,333.7 L138.0,337.1 L141.7,340.2 L145.6,343.2 L149.6,345.9 L153.7,348.5 L157.9,350.8 L162.3,352.9 L166.8,354.7 L171.4,356.3 L176.0,357.7 L180.7,358.9 L185.5,359.7 L190.3,360.4 L195.2,360.7 L200.0,360.9 L204.8,360.7 L209.7,360.4 L214.5,359.7 L219.3,358.9 L224.0,357.7 L228.6,356.3 L233.2,354.7 L237.7,352.9 L242.1,350.8 L246.3,348.5 L250.4,345.9 L254.4,343.2 L258.3,340.2 L262.0,337.1 L265.5,333.7 L268.8,330.2 L272.0,326.5 L274.9,322.7 L277.7,318.7 L280.2,314.6 L282.5,310.3 L284.6,305.9 L286.5,301.4 L288.1,296.9 L289.5,292.2 L290.6,287.5 L291.5,282.7 L292.1,277.9 L292.5,273.1 L292.6,268.2 L292.4,261.4 L292.1,254.6 L291.9,247.8 L291.7,241.0 L291.4,234.2 L291.2,227.4 L291.0,220.6 L290.7,213.8 L290.5,207.0 L290.2,200.2 L290.0,193.4 L289.8,186.5 L289.5,179.7 L289.3,172.9 L289.1,166.1 L288.8,159.3 L288.6,152.5 L288.4,145.7 L288.1,138.9 L287.9,132.1 L287.6,125.3 L287.4,118.5 L287.2,111.7 L286.9,104.8 L286.7,98.0 L286.4,91.2 L286.2,84.4 L286.0,77.6 L285.7,70.8 L285.5,64.0" fill="none" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
-<line x1="200.0" y1="372.8" x2="310.0" y2="416.8" stroke="#1F2328" stroke-width="1"/>
-<circle cx="200.0" cy="372.8" r="2.4" fill="#1F2328"/>
-<text x="315.0" y="420.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">magnet, inside the hem at the</text>
-<text x="315.0" y="437.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">bottom center; stitch across</text>
-<text x="315.0" y="453.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the hem either side of it</text>
-<line x1="101.2" y1="213.8" x2="200.0" y2="259.8" stroke="#1F2328" stroke-width="1"/>
-<circle cx="101.2" cy="213.8" r="2.4" fill="#1F2328"/>
-<text x="200.0" y="273.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="middle">hem stitching,</text>
-<text x="200.0" y="290.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="middle">1/2 from the edge</text>
-<line x1="285.5" y1="104.0" x2="355.5" y2="94.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="285.5" cy="104.0" r="2.4" fill="#1F2328"/>
-<text x="360.5" y="98.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">door's zip line, for</text>
-<text x="360.5" y="114.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">reference (step 9)</text>
-<line x1="271.2" y1="214.0" x2="200.0" y2="174.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="271.2" cy="214.0" r="2.4" fill="#1F2328"/>
-<text x="200.0" y="158.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="middle">inner edge: tucks</text>
-<text x="200.0" y="174.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="middle">3/4 under the door</text>
-<text x="30.0" y="500.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Finished: the flap laps 7/8 past the zip line, all the way around.</text>
-<path d="M200.0,400.3 L200.0,320.0" fill="none" stroke="#FAF8F5" stroke-width="3.6" stroke-opacity="0.55"/>
-<path d="M200.0,400.3 L200.0,320.0" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-dasharray="16 4 3 4"/>
-<line x1="200.0" y1="400.3" x2="178.0" y2="400.3" stroke="#1F2328" stroke-width="1.8"/>
-<path d="M178.0,400.3 L186.0,403.9 L186.0,396.7 Z" fill="#1F2328"/>
-<text x="166.0" y="405.3" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
-<line x1="200.0" y1="320.0" x2="178.0" y2="320.0" stroke="#1F2328" stroke-width="1.8"/>
-<path d="M178.0,320.0 L186.0,323.6 L186.0,316.4 Z" fill="#1F2328"/>
-<text x="166.0" y="325.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
-<circle cx="481.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
-<text x="481.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
-<text x="500.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Cross section A–A, at the magnet</text>
-<g data-f="5">
-<path d="M382.0,200.0 L789.0,200.0 A11.0,11.0 0 0 1 789.0,222.0 L695.0,222.0 A5,5 0 0 1 695.0,212.5 L745.0,212.5" fill="none" stroke="#1C1D20" stroke-width="9" stroke-linejoin="round" stroke-linecap="butt"/>
-<path d="M382.0,200.0 L789.0,200.0 A11.0,11.0 0 0 1 789.0,222.0 L695.0,222.0 A5,5 0 0 1 695.0,212.5 L745.0,212.5" fill="none" stroke="#4A4D53" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="702.5" y="204.5" width="82.5" height="13.0" rx="2" fill="#6A6E74" stroke="#1C1D20" stroke-width="1"/>
-</g>
-<line x1="699.0" y1="191.5" x2="699.0" y2="230.5" stroke="#1F2328" stroke-width="3.4"/>
-<line x1="699.0" y1="191.5" x2="699.0" y2="230.5" stroke="#C9CDD3" stroke-width="1.6"/>
-<line x1="690.0" y1="266.0" x2="801.0" y2="266.0" stroke="#1F2328" stroke-width="1"/>
-<line x1="690.0" y1="261.0" x2="690.0" y2="271.0" stroke="#1F2328" stroke-width="1"/>
-<line x1="801.0" y1="261.0" x2="801.0" y2="271.0" stroke="#1F2328" stroke-width="1"/>
-<text x="745.5" y="282.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">hem, 1/2</text>
-<line x1="690.0" y1="160.0" x2="745.0" y2="160.0" stroke="#1F2328" stroke-width="1"/>
-<line x1="690.0" y1="155.0" x2="690.0" y2="165.0" stroke="#1F2328" stroke-width="1"/>
-<line x1="745.0" y1="155.0" x2="745.0" y2="165.0" stroke="#1F2328" stroke-width="1"/>
-<text x="717.5" y="153.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">1/4 turned under</text>
-<line x1="743.8" y1="211.0" x2="760.0" y2="100.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="743.8" cy="211.0" r="2.4" fill="#1F2328"/>
-<text x="765.0" y="104.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">disc magnet, 3/8 in</text>
-<line x1="699.0" y1="229.5" x2="620.0" y2="302.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="699.0" cy="229.5" r="2.4" fill="#1F2328"/>
-<text x="615.0" y="306.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">stitch along the</text>
-<text x="615.0" y="322.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">hem's inner edge</text>
-<line x1="448.0" y1="200.0" x2="426.0" y2="140.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="448.0" cy="200.0" r="2.4" fill="#1F2328"/>
-<text x="431.0" y="144.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">flap, top face up</text>
-<text x="500.0" y="372.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Not to scale through the thickness. The hem folds</text>
-<text x="500.0" y="388.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">to the underside, toward the zip.</text>
+<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">The strip, opened flat (it runs ~36 in: broken here)</text>
+<path d="M60.0,110.0 L444.0,110.0 L452.0,104.0 L460.0,110.0 L840.0,110.0 L840.0,194.0 L460.0,194.0 L452.0,200.0 L444.0,194.0 L60.0,194.0 Z" fill="url(#chiliD)" stroke="#24120D" stroke-width="1.4"/>
+<rect x="447.0" y="102.0" width="10" height="100.0" fill="#FAF8F5"/>
+<line x1="60.0" y1="152.0" x2="447.0" y2="152.0" stroke="#C9CDD3" stroke-width="1.1" stroke-dasharray="10 3 2 3"/>
+<line x1="457.0" y1="152.0" x2="840.0" y2="152.0" stroke="#C9CDD3" stroke-width="1.1" stroke-dasharray="10 3 2 3"/>
+<line x1="60.0" y1="116.0" x2="447.0" y2="116.0" stroke="#C9CDD3" stroke-width="1.1" stroke-dasharray="10 3 2 3"/>
+<line x1="457.0" y1="116.0" x2="840.0" y2="116.0" stroke="#C9CDD3" stroke-width="1.1" stroke-dasharray="10 3 2 3"/>
+<line x1="60.0" y1="188.0" x2="447.0" y2="188.0" stroke="#C9CDD3" stroke-width="1.1" stroke-dasharray="10 3 2 3"/>
+<line x1="457.0" y1="188.0" x2="840.0" y2="188.0" stroke="#C9CDD3" stroke-width="1.1" stroke-dasharray="10 3 2 3"/>
+<line x1="72.0" y1="110.0" x2="72.0" y2="194.0" stroke="#C9CDD3" stroke-width="1.1" stroke-dasharray="10 3 2 3"/>
+<line x1="828.0" y1="110.0" x2="828.0" y2="194.0" stroke="#C9CDD3" stroke-width="1.1" stroke-dasharray="10 3 2 3"/>
+<path d="M72.0,137.0 L447.0,137.0" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
+<path d="M457.0,137.0 L828.0,137.0" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
+<path d="M72.0,167.0 L447.0,167.0" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
+<path d="M457.0,167.0 L828.0,167.0" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
+<line x1="220.0" y1="152.0" x2="200.0" y2="244.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="220.0" cy="152.0" r="2.4" fill="#1F2328"/>
+<text x="205.0" y="248.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">fold: the flap's outer edge</text>
+<line x1="390.0" y1="137.0" x2="420.0" y2="244.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="390.0" cy="137.0" r="2.4" fill="#1F2328"/>
+<text x="425.0" y="248.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">channel, 5/8 each side of the fold:</text>
+<text x="425.0" y="264.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">one line, sewn once it's folded</text>
+<line x1="690.0" y1="116.0" x2="670.0" y2="76.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="690.0" cy="116.0" r="2.4" fill="#1F2328"/>
+<text x="665.0" y="80.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">raw edges: press 1/4 under, together</text>
+<line x1="828.0" y1="184.0" x2="830.0" y2="244.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="828.0" cy="184.0" r="2.4" fill="#1F2328"/>
+<text x="825.0" y="248.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">ends: turn under 1/2</text>
+<text x="825.0" y="264.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">at the tacks (step 11)</text>
+<circle cx="31.0" cy="295.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="31.0" y="299.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
+<text x="50.0" y="300.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Cross section A–A, folded</text>
+<path d="M452.5,440.0 L415.0,440.0 A15.0,15.0 0 0 1 415.0,410.0 L631.0,410.0 A9.0,9.0 0 0 1 631.0,428.0 L420.0,428.0 A3.0,3.0 0 0 0 420.0,434.0 L448.5,434.0" fill="none" stroke="#24120D" stroke-width="7" stroke-linejoin="round"/>
+<path d="M452.5,440.0 L415.0,440.0 A15.0,15.0 0 0 1 415.0,410.0 L631.0,410.0 A9.0,9.0 0 0 1 631.0,428.0 L420.0,428.0 A3.0,3.0 0 0 0 420.0,434.0 L448.5,434.0" fill="none" stroke="#93402A" stroke-width="5" stroke-linejoin="round"/>
+<rect x="549.2" y="414.0" width="81.8" height="10.0" rx="1.5" fill="#9FB8CC" fill-opacity="0.35" stroke="#9FB8CC" stroke-dasharray="3 2"/>
+<line x1="546.2" y1="402.0" x2="546.2" y2="436.0" stroke="#1F2328" stroke-width="3.4"/>
+<line x1="546.2" y1="402.0" x2="546.2" y2="436.0" stroke="#C9CDD3" stroke-width="1.6"/>
+<line x1="415.0" y1="474.0" x2="640.0" y2="474.0" stroke="#1F2328" stroke-width="1"/>
+<line x1="415.0" y1="469.0" x2="415.0" y2="479.0" stroke="#1F2328" stroke-width="1"/>
+<line x1="640.0" y1="469.0" x2="640.0" y2="479.0" stroke="#1F2328" stroke-width="1"/>
+<text x="527.5" y="490.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">1 1/2 finished</text>
+<line x1="546.2" y1="402.0" x2="496.2" y2="350.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="546.2" cy="402.0" r="2.4" fill="#1F2328"/>
+<text x="491.2" y="354.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">channel stitch, 5/8 from</text>
+<text x="491.2" y="370.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">the fold, both layers</text>
+<line x1="610.0" y1="419.0" x2="690.0" y2="460.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="610.0" cy="419.0" r="2.4" fill="#1F2328"/>
+<text x="695.0" y="464.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">Rigilene, 1/2 in:</text>
+<text x="695.0" y="480.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">in at step 10 (dashed)</text>
+<line x1="640.0" y1="419.0" x2="700.0" y2="380.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="640.0" cy="419.0" r="2.4" fill="#1F2328"/>
+<text x="705.0" y="384.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">fold: the outer edge</text>
+<line x1="419.0" y1="436.0" x2="385.0" y2="480.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="419.0" cy="436.0" r="2.4" fill="#1F2328"/>
+<text x="380.0" y="484.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">raw edges rolled 1/4</text>
+<text x="380.0" y="500.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">under together; they</text>
+<text x="380.0" y="516.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">lie on the door (step 8)</text>
+<text x="500.0" y="530.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Not to scale through the thickness.</text>
 </svg>
