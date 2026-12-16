@@ -625,8 +625,8 @@ with tag(2, "webbing", note="Edge-on: the front top-strap loops, with the axe sh
     add(f'<rect x="{fx_edge - 4}" y="{GROUND - 22.75 * 22:.1f}" width="5" height="{0.75 * 22:.1f}" rx="1.5" fill="{WEB}" '
         f'stroke="#000" stroke-width="0.8"/>')
 
-# snowshoe straps (both alike; compression straps when no snowshoes are on): a short webbing tab out of the back-side
-# seam, and ~1 3/4 in forward of it the strap's adjustable gated G-hook (plastic), hooked onto the tab so the strap
+# snowshoe straps (both alike; compression straps when no snowshoes are on): a short webbing loop, its ends in the
+# back-side seam just above and just below the base's end, and ~1 3/4 in forward of it the strap's adjustable gated G-hook (plastic), hooked onto the tab so the strap
 # and its hardware come off whole; the strap runs forward across the snowshoe to a flat metal G-hook
 # that clips into a flush daisy chain near the front-side edge. The daisy sews onto the front end of a 16 mm webbing
 # base that runs across the side panel, caught in the front and back corner seams. Pull tail hangs down and forward.
@@ -646,8 +646,11 @@ for yy in (418, 682):
     hx = (tacks[1] + tacks[2]) / 2                                      # the G-hook, in the middle loop
     LLX = bx_edge - 38                                                  # gated G-hook, ~1 3/4 in from the back seam
     with tag(8, "webbing"):
-        add(f'<rect x="{LLX + 2}" y="{yy - 6}" width="{bx_edge - LLX - 2:.1f}" height="12" rx="2" fill="{WEB}" '
-            f'stroke="#000" stroke-width="0.8"/>')                                    # the tab, out of the seam
+        for sg in (-1, 1):                                                          # the tab: a loop, its ends in the
+            add(f'<line x1="{LLX + 4}" y1="{yy + sg * 3}" x2="{bx_edge}" y2="{yy + sg * 16.5}" '   # seam above and below
+                f'stroke="#000" stroke-width="12"/>')                                   # the base's end
+            add(f'<line x1="{LLX + 4}" y1="{yy + sg * 3}" x2="{bx_edge}" y2="{yy + sg * 16.5}" '
+                f'stroke="{WEB}" stroke-width="10.4"/>')
     with tag(8, "hardware"):
         ghook(hx, yy, 18, 19, mouth=-1)
     with tag(8, "webbing"):

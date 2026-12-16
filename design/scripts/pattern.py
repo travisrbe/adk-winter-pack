@@ -54,6 +54,7 @@ AXS_X = 0.5                     # axe shaft loops: two, out of the band seam, ce
 SEAM_LOOP_UP = 0.75             # loops out of the band seam stand this far above it; their ends lie in its allowance
 AXL_X = 0.8125                  # axe loop legs, centered this far each side of center (ends 1 in apart)
 SS_H = (9.0, 21.0)              # snowshoe straps, fixed ends in the back corner seams
+SS_SPLIT = 0.75                 # each tab's two ends: this far above and below its base's center, in the seam
 SSD_L, SSD_DROP = 2.75, 0.0     # their daisy chains: this long, just behind the front corner, level with the strap
 DSY_W = 0.625                   # daisy chain base: 16 mm webbing across the side panel, corner seam to corner seam
 BELLY_H = SS_H[0]               # belly band: the lower base carried on across the inside of the front, at this height
@@ -451,11 +452,12 @@ def _side(px, front_right, title):
     p.grain(p.w / 2, h2y(3.5), h2y(8.5))
     label(p, [(title[0], {"weight": 700}), (title[1], {"fill": MUTED})], h2y(16.6), size=12)
     sb = SA if front_right else p.w - SA                        # S: snowshoe straps' fixed ends, in the back corner seam
-    for h_ in SS_H:
+    for h_ in SS_H:                                             # the tab's two ends, one each side of its base's end
         gopen(m="S")
-        _mark(p, h2y, sb - 0.05, h_ - 0.3125, sb + 0.35, h_ + 0.3125) if front_right else \
-            _mark(p, h2y, sb - 0.35, h_ - 0.3125, sb + 0.05, h_ + 0.3125)
-        _lab(p, h2y, sb + (0.75 if front_right else -0.75), h_ - 0.2, "S")
+        for e in (h_ - SS_SPLIT, h_ + SS_SPLIT):
+            _mark(p, h2y, sb - 0.05, e - 0.3125, sb + 0.35, e + 0.3125) if front_right else \
+                _mark(p, h2y, sb - 0.35, e - 0.3125, sb + 0.05, e + 0.3125)
+        _lab(p, h2y, sb + (0.75 if front_right else -0.75), h_ + SS_SPLIT - 0.2, "S")
         gclose()
     cf = p.w - SA if front_right else SA                        # T: the straps' daisy chains, just behind the front corner,
     for h_ in SS_H:                                             # sewn onto a webbing base that runs edge to edge
@@ -1218,7 +1220,7 @@ rows_b = [
     ("N", "axe shaft loops, band seam", f"{frac(AXS_X)} each side, centered",
      f"{frac(BAND_H - SA - _TB0)} to {frac(BAND_H - _TB0)}", f"[{frac(BAND_H - SA)}] to [{frac(BAND_H)}]"),
     ("P", "axe loop ends, Cordura seam", "ends 1 in apart", frac(CORD_UP - _FR0), f"[{frac(CORD_UP)}]"),
-    ("S", "snowshoe strap tabs, back seam", "in the seam", f"{frac(SS_H[0] + SA)} and {frac(SS_H[1] + SA)}",
+    ("S", "snowshoe strap tabs, back seam", f"ends {frac(SS_SPLIT)} above and below", f"{frac(SS_H[0] + SA)} and {frac(SS_H[1] + SA)}",
      f"[{frac(SS_H[0])}] and [{frac(SS_H[1])}]"),
     ("T", "snowshoe daisy chains, on bases", f"front corner back ~{frac(SSD_L)}",
      f"{frac(SS_H[0] - SSD_DROP + SA)} and {frac(SS_H[1] - SSD_DROP + SA)}",
@@ -1279,9 +1281,10 @@ notes_b = [
     f"{frac(SEAM_LOOP_UP)} in above the seam, its ends in the allowance (dashed), caught by the seam. A shock-cord "
     "loop larks-heads onto one axe loop, crosses the shaft and hooks onto the other. P: the axe loop's ends pass "
     "into the Cordura seam 1 in apart.",
-    "S and T: each snowshoe strap's tab (S) is in the back corner seam. Its daisy chain (T) sews taut onto the front "
+    "S and T: each snowshoe strap's tab (S) is a loop whose two ends go into the back corner seam, one just above "
+    "and one just below its base's end, so the seam never stacks them. Its daisy chain (T) sews taut onto the front "
     "end of a base of 16 mm webbing that runs across the side panel (dash-dot), its back end caught in the back "
-    "corner seam beside the tab. The upper base ends in the front corner seam. Nothing sews a daisy chain or its "
+    "corner seam between the tab's ends. The upper base ends in the front corner seam. Nothing sews a daisy chain or its "
     "base to the panel between the seams.",
     f"Belly band: the lower base doesn't stop at the front corner. It passes through the front corner seam, runs "
     f"across the inside of the front at [{frac(BELLY_H)}], over the door opening, through the other front corner "

@@ -1011,15 +1011,23 @@ def step3():
 
     # 1: snowshoe tabs, lying flat: folded in half, ends together
     panel(20, 40, "1", "Snowshoe tabs (4)")
-    x0, y = 50, 130
+    x0, y = 50, 118
     group(8)
     L = 2.6 * K
-    add(f'<path d="M{x0:.1f},{y - ww / 2:.1f} L{x0 + L - 8:.1f},{y - ww / 2:.1f} Q{x0 + L:.1f},{y - ww / 2:.1f} {x0 + L:.1f},{y:.1f} '
-        f'Q{x0 + L:.1f},{y + ww / 2:.1f} {x0 + L - 8:.1f},{y + ww / 2:.1f} L{x0:.1f},{y + ww / 2:.1f} Z" fill="{WEB}" stroke="{WEB_E}"/>')
+    sp = 0.75 * K                              # each end this far from the base's center: one above it, one below
+    add(f'<rect x="{x0 - 6:.1f}" y="{y - ww / 2:.1f}" width="{L + 26:.1f}" height="{ww:.1f}" fill="none" stroke="{MUTED}" '
+        f'stroke-width="1" stroke-dasharray="4 3"/>')                                     # where the base will lie
+    for sg in (-1, 1):
+        for w_, c_ in ((ww + 1.6, WEB_E), (ww, WEB)):
+            add(f'<line x1="{x0:.1f}" y1="{y + sg * sp:.1f}" x2="{x0 + L:.1f}" y2="{y + sg * 2:.1f}" stroke="{c_}" stroke-width="{w_:.1f}"/>')
+    add(f'<circle cx="{x0 + L:.1f}" cy="{y:.1f}" r="{ww / 2 + 2:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
     end()
     add(f'<line x1="{x0 + SA * K:.1f}" y1="{y - 34:.1f}" x2="{x0 + SA * K:.1f}" y2="{y + 34:.1f}" stroke="{INK}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
-    text(x0 + L + 8, y - 2, "fold", size=12, fill=MUTED)
-    lines(x0 - 10, y + 52, ["ends together, 1/2 into the", "back corner seam (S); no", "hardware sewn in. The strap's", "G-hook clips on after (step 28)."], fill=INK)
+    add(f'<line x1="{x0 + SA * K:.1f}" y1="{y - 40:.1f}" x2="{x0 + SA * K:.1f}" y2="{y + 40:.1f}" stroke="{INK}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
+    text(x0 + L + 30, y - 10, "fold", size=12, fill=MUTED)
+    text(x0 + L + 30, y + 10, "base (dashed)", size=11, fill=MUTED)
+    lines(x0 - 10, y + 66, ["a loop: its ends 1/2 into the back", "corner seam (S), one just above and", "one just below the base's end; no",
+                            "hardware sewn in. The strap's G-hook", "clips on after (step 28)."], fill=INK)
 
     # 2: lifter tab loops with their buckles
     panel(320, 40, "2", "Lifter tab loops (2)")
@@ -1839,7 +1847,7 @@ def vstitch(x, y0, y1):
 def step24():
     W, H = 900, 560
     start(W, H, "Step 24: the first back corner seam, from the dot up. It catches the lower strap webbing and its "
-                "wedge at the bottom, laid on the exterior, and the snowshoe tabs and the base ends at 9 and 21 in, "
+                "wedge at the bottom, laid on the exterior, and the base ends at 9 and 21 in with the snowshoe tabs' ends just above and below them, "
                 "laid on the side panel; then it is welted.")
     K = 14.0
     ox, oy = 250, 500                          # the corner at the ground
@@ -1859,9 +1867,10 @@ def step24():
     group(8)
     for h in (9.0, 21.0):
         add(f'<rect x="{T(-DEP, 0)[0]:.1f}" y="{T(0, h)[1] - ww / 2:.1f}" width="{DEP * K:.1f}" height="{ww:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
-        add(f'<path d="M{T(0, 0)[0]:.1f},{T(0, h)[1] - ww / 2 + 1:.1f} L{T(-2.4, 0)[0]:.1f},{T(0, h)[1] - ww / 2 + 1:.1f} '
-            f'A{ww / 2 - 1:.1f},{ww / 2 - 1:.1f} 0 0 0 {T(-2.4, 0)[0]:.1f},{T(0, h)[1] + ww / 2 - 1:.1f} L{T(0, 0)[0]:.1f},{T(0, h)[1] + ww / 2 - 1:.1f}" '
-            f'fill="#3A3A3A" stroke="{THREAD}" stroke-width="0.8"/>')
+        for sg in (-1, 1):                     # the snowshoe tab: its ends 3/4 above and below the base's center
+            for w_, c_ in ((ww + 1.6, THREAD), (ww, "#3A3A3A")):
+                add(f'<line x1="{T(0, 0)[0]:.1f}" y1="{T(0, h + sg * 0.75)[1]:.1f}" x2="{T(-2.4, 0)[0]:.1f}" y2="{T(0, h)[1] - sg * 1.5:.1f}" '
+                    f'stroke="{c_}" stroke-width="{w_:.1f}"/>')
     end()
     group(12)                                  # the wedge's 45 end along the seam, pointing up and in, the fold below
     r2 = math.sqrt(2)
@@ -1880,8 +1889,8 @@ def step24():
         f'stroke="{THREAD}" stroke-width="1.2" stroke-dasharray="4 3"/>')
     end()
     R = T(7, 0)[0] + 20
-    leader(*T(-1.5, 21), T(-DEP, 0)[0] - 10, T(0, 21)[1], "", anchor="end", rows=["21: upper base end", "and snowshoe tab"])
-    leader(*T(-1.5, 9), T(-DEP, 0)[0] - 10, T(0, 9)[1], "", anchor="end", rows=["9: lower base end", "and snowshoe tab"])
+    leader(*T(-1.5, 21), T(-DEP, 0)[0] - 10, T(0, 21)[1], "", anchor="end", rows=["21: upper base end,", "the tab's ends either", "side of it"])
+    leader(*T(-1.5, 9), T(-DEP, 0)[0] - 10, T(0, 9)[1], "", anchor="end", rows=["9: lower base end,", "the tab's ends either", "side of it"])
     leader(*T(-0.5, 2.6), T(-DEP, 0)[0] - 10, T(0, 3.2)[1], "", anchor="end", rows=["strap backer, inside", "(hidden): UltraGrid,", "folded, 3 in"])
     leader(*at(3.0, 0.5), R, T(0, 4.6)[1], "", rows=["strap webbing in its wedge, 45\u00b0", "up from the seam, laid on the", "exterior: comes out on the", "harness side"])
     leader(*T(0, 14), R, T(0, 14)[1], "", rows=["back corner seam, from", "the dot to the top"])
@@ -1902,15 +1911,13 @@ def step24():
     t = 6
     a = SA * k
     xL, xR = cx - 1.9 * k, cx + 1.6 * k
-    ys, yb, yt0, yt1, yea, yia, yim, yem = (cy, cy - 11, cy - 20, cy - 29, cy - 40, cy - 51, cy - 62, cy - 73)
+    ys, yb, yea, yia, yim, yem = (cy, cy - 11, cy - 22, cy - 33, cy - 44, cy - 55)
     t = 4.5
     group(9)                                   # side panel: straight through, its allowance on under the backs
     layer(f"M{xL:.1f},{ys:.1f} L{cx + a:.1f},{ys:.1f}", ULTRA, ULTRA_E, t)
     end()
     group(8)                                   # webbing on its outside face, ends at the raw edge
     web_line(f"M{xL:.1f},{yb:.1f} L{cx + a - 2:.1f},{yb:.1f}", 4)                                   # lower base
-    tf = cx - 1.5 * k
-    web_line(f"M{cx + a - 2:.1f},{yt0:.1f} L{tf:.1f},{yt0:.1f} A4.5,4.5 0 0 1 {tf:.1f},{yt1:.1f} L{cx + a - 2:.1f},{yt1:.1f}", 4)  # tab
     end()
     group(15)                                  # the backs: allowances from the raw edge to the seam, folded back over them
     layer(f"M{cx + a:.1f},{yea:.1f} L{cx:.1f},{yea:.1f} A{(yea - yem) / 2:.1f},{(yea - yem) / 2:.1f} 0 0 1 {cx:.1f},{yem:.1f} L{xR:.1f},{yem:.1f}", ULTRA, ULTRA_E, t)
@@ -1919,17 +1926,19 @@ def step24():
     vstitch(cx + 2, yia - 4, ys + 4)           # face seam, inside the fold
     xw = cx + 0.3 * k
     vstitch(xw, yem - 5, ys + 5)               # welt, through everything
-    text(xL, cy - 110, "outside", size=12, fill=MUTED)
+    text(xL, cy - 30, "outside", size=12, fill=MUTED)
     text(xL, cy + 30, "inside", size=12, fill=MUTED)
     leader(cx + 1.1 * k, yem, cx + 0.9 * k, cy - 140, "", rows=["exterior back,", "folded back over"])
     leader(xR - 6, yim, xR + 10, cy - 90, "", rows=["interior"])
     leader(xw, yem - 5, cx + 0.1 * k, cy - 200, "", rows=["welt, from outside:", "through everything"])
-    leader(tf + 20, yt1, xL + 0.2 * k, cy - 160, "", anchor="middle", rows=["snowshoe tab,", "pointing forward"])
-    leader(xL + 60, yb, xL + 4, cy + 70, "", rows=["lower base end, on", "forward across the side"])
-    leader(xL + 0.9 * k, ys, xL + 0.9 * k, cy + 120, "", rows=["side panel"])
-    leader(cx + 2, ys + 4, cx + 0.15 * k, cy + 160, "", rows=["face seam, 1/2 in, in the", "fold: side, webbing, backs"])
+    lines(xL - 10, cy - 150, ["lower base: its end in", "the seam; on forward on", "the side's outside face"], fill=INK)
+    add(f'<line x1="{xL + 60:.1f}" y1="{yb:.1f}" x2="{xL + 60:.1f}" y2="{cy - 112:.1f}" stroke="{INK}" stroke-width="1"/>')
+    add(f'<circle cx="{xL + 60:.1f}" cy="{yb:.1f}" r="2.6" fill="{INK}"/>')
+    leader(xL + 0.9 * k, ys, xL + 0.5 * k, cy + 70, "", rows=["side panel"])
+    leader(cx + 2, ys + 4, cx + 0.15 * k, cy + 125, "", rows=["face seam, 1/2 in, in the", "fold: side, webbing, backs"])
     leader(cx + a - 4, (yea + yia) / 2, cx + 1.15 * k, cy + 60, "", rows=["allowances,", "pressed toward", "the back"])
-    lines(560, H - 50, ["Lay the tabs and base ends on the side panel and", "the strap webbing on the exterior, so each comes out", "on its own side."], fill=INK)
+    lines(560, H - 66, ["Lay the tabs and base ends on the side panel and", "the strap webbing on the exterior, so each comes out", "on its own side. The tab's two ends go in 3/4 above",
+                        "and below the base, out of this section."], fill=INK)
     finish(24)
 
 

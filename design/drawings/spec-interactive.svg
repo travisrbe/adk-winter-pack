@@ -282,7 +282,10 @@
 <line x1="876" y1="412" x2="876" y2="424" stroke="#9A9A9A" stroke-width="2.4"/>
 </g>
 <g data-f="8" data-layer="webbing">
-<rect x="952" y="412" width="36.0" height="12" rx="2" fill="#262626" stroke="#000" stroke-width="0.8"/>
+<line x1="954" y1="415" x2="988" y2="401.5" stroke="#000" stroke-width="12"/>
+<line x1="954" y1="415" x2="988" y2="401.5" stroke="#262626" stroke-width="10.4"/>
+<line x1="954" y1="421" x2="988" y2="434.5" stroke="#000" stroke-width="12"/>
+<line x1="954" y1="421" x2="988" y2="434.5" stroke="#262626" stroke-width="10.4"/>
 </g>
 <g data-f="8" data-layer="hardware">
 <g transform="rotate(0 846.0 418.0)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M843.8,409.9 L853.6,409.9 L853.6,426.1 L838.4,426.1 M847.4,409.9 L847.4,426.1" stroke="#6E737A" stroke-width="4.5"/><path d="M843.8,409.9 L853.6,409.9 L853.6,426.1 L838.4,426.1 M847.4,409.9 L847.4,426.1" stroke="#C9CCD1" stroke-width="2.9"/><path d="M838.4,426.1 L838.4,409.9 L840.5,409.9" stroke="#6E737A" stroke-width="4.5"/><path d="M838.4,426.1 L838.4,409.9 L840.5,409.9" stroke="#C9CCD1" stroke-width="2.9"/></g>
@@ -309,7 +312,10 @@
 <line x1="876" y1="676" x2="876" y2="688" stroke="#9A9A9A" stroke-width="2.4"/>
 </g>
 <g data-f="8" data-layer="webbing">
-<rect x="952" y="676" width="36.0" height="12" rx="2" fill="#262626" stroke="#000" stroke-width="0.8"/>
+<line x1="954" y1="679" x2="988" y2="665.5" stroke="#000" stroke-width="12"/>
+<line x1="954" y1="679" x2="988" y2="665.5" stroke="#262626" stroke-width="10.4"/>
+<line x1="954" y1="685" x2="988" y2="698.5" stroke="#000" stroke-width="12"/>
+<line x1="954" y1="685" x2="988" y2="698.5" stroke="#262626" stroke-width="10.4"/>
 </g>
 <g data-f="8" data-layer="hardware">
 <g transform="rotate(0 846.0 682.0)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M843.8,673.9 L853.6,673.9 L853.6,690.1 L838.4,690.1 M847.4,673.9 L847.4,690.1" stroke="#6E737A" stroke-width="4.5"/><path d="M843.8,673.9 L853.6,673.9 L853.6,690.1 L838.4,690.1 M847.4,673.9 L847.4,690.1" stroke="#C9CCD1" stroke-width="2.9"/><path d="M838.4,690.1 L838.4,673.9 L840.5,673.9" stroke="#6E737A" stroke-width="4.5"/><path d="M838.4,690.1 L838.4,673.9 L840.5,673.9" stroke="#C9CCD1" stroke-width="2.9"/></g>

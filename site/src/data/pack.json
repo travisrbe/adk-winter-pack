@@ -76,7 +76,7 @@
    "id": 8,
    "name": "Snowshoe straps",
    "group": "Sides and harness",
-   "noteHtml": "<p>Two snowshoe straps per side, which double as compression straps when no snowshoes are on. Each hangs from a short tab of 16 mm webbing caught in the back corner seam, where the exterior and interior backs meet the side panel; no hardware is sewn in. The strap's back end runs through an adjustable gated G-hook sized for the 16 mm strap, which hooks onto the tab about 1 3/4 in forward of the seam, the tab long enough to bend cleanly over the snowshoe's frame, so the strap comes off whole with its hardware. The pull tail hangs down and forward from it. From there the strap runs forward across the snowshoe and ends in a flat metal G-hook, which clips into a short flush daisy chain near the front-side edge: 3 loops of 16 mm webbing sewn taut onto the front end of a base of 16 mm webbing, so the bar tacks spread the load. The base runs across the side panel, its back end caught in the back corner seam beside the strap's tab. The upper base's front end is caught in the front corner seam; the lower base carries on through it as the belly band (item 20). Nothing sews a base or its daisy chain to the panel between the seams. Both pieces of hardware sit at the snowshoe's edges, where its frame gives them something firm to cinch against. The daisy chains also take the trekking-pole shock cords (item 7). Upper ~21 in up, crossing the toe ahead of the crampon. Lower ~9 in up, crossing ~5 in from the tail to snug the 6 in tail.</p>",
+   "noteHtml": "<p>Two snowshoe straps per side, which double as compression straps when no snowshoes are on. Each hangs from a short tab of 16 mm webbing, a loop whose two ends are caught in the back corner seam, where the exterior and interior backs meet the side panel, one just above and one just below its base's back end, so the seam never stacks the tab on the base; no hardware is sewn in. The strap's back end runs through an adjustable gated G-hook sized for the 16 mm strap, which hooks onto the tab about 1 3/4 in forward of the seam, the tab long enough to bend cleanly over the snowshoe's frame, so the strap comes off whole with its hardware. The pull tail hangs down and forward from it. From there the strap runs forward across the snowshoe and ends in a flat metal G-hook, which clips into a short flush daisy chain near the front-side edge: 3 loops of 16 mm webbing sewn taut onto the front end of a base of 16 mm webbing, so the bar tacks spread the load. The base runs across the side panel, its back end caught in the back corner seam between the tab's two ends. The upper base's front end is caught in the front corner seam; the lower base carries on through it as the belly band (item 20). Nothing sews a base or its daisy chain to the panel between the seams. Both pieces of hardware sit at the snowshoe's edges, where its frame gives them something firm to cinch against. The daisy chains also take the trekking-pole shock cords (item 7). Upper ~21 in up, crossing the toe ahead of the crampon. Lower ~9 in up, crossing ~5 in from the tail to snug the 6 in tail.</p>",
    "spec": "Snowshoe straps; compression straps without snowshoes.",
    "parts": [
     "webbing-cord-and-thread-webbing-16-mm-5-8-in",
@@ -638,19 +638,19 @@
    ],
    "zip": [
     100,
-    3046,
+    3065,
     880,
     493
    ],
    "layout-final": [
     60,
-    3768,
+    3787,
     1074,
     794
    ],
    "layout-proto": [
     1148,
-    3768,
+    3787,
     588,
     580
    ]
@@ -979,7 +979,7 @@
     "id": "S",
     "letter": "S",
     "what": "snowshoe strap tabs, back seam",
-    "across": "in the seam",
+    "across": "ends 3/4 above and below",
     "up": "9 1/2 and 21 1/2",
     "height": "[9] and [21]"
    },
@@ -1401,7 +1401,7 @@
       "n": 24,
       "html": "First back corner seam, from the dot up:",
       "sub": [
-       "catch the lower strap webbing and wedge at the bottom, their 45° ends along the seam so the strap leaves it angled up, with a strap backer (UltraGrid, folded) behind them on the side panel's wrong side, and the snowshoe tabs and base ends at 9 and 21 in",
+       "catch the lower strap webbing and wedge at the bottom, their 45° ends along the seam so the strap leaves it angled up, with a strap backer (UltraGrid, folded) behind them on the side panel's wrong side, and at 9 and 21 in each base's end, with its snowshoe tab's two ends just above and just below it",
        "welt it"
       ],
       "features": [

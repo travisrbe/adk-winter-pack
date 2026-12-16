@@ -61,7 +61,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 22. Foam in between the two backs.
 23. Exterior top edge: fold it 1/2 in under with the lifter tabs, grab handle and back top-strap loops tucked in. Sew two rows through the interior and the sleeves' top flaps.
 24. First back corner seam, from the dot up:
-    - catch the lower strap webbing and wedge at the bottom, their 45° ends along the seam so the strap leaves it angled up, with a strap backer (UltraGrid, folded) behind them on the side panel's wrong side, and the snowshoe tabs and base ends at 9 and 21 in
+    - catch the lower strap webbing and wedge at the bottom, their 45° ends along the seam so the strap leaves it angled up, with a strap backer (UltraGrid, folded) behind them on the side panel's wrong side, and at 9 and 21 in each base's end, with its snowshoe tab's two ends just above and just below it
     - welt it
 25. Second back corner seam, which closes the tube: same catches, two passes, each one continuous line with no thread cuts:
     - the face seam, right sides together with the pack inside out, in one go from the bottom corner up
