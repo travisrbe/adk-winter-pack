@@ -256,7 +256,7 @@ def strap_xy(ox, oy, k):
 # ============================== STEP 1: shoulder straps ===========================================================
 def step1():
     W, H = 900, 520
-    start(W, H, "Step 1: shoulder straps. a, baste the daisy chain onto the shell; b, sew the backing on, top end "
+    start(W, H, "Step 1: shoulder straps. a, baste the daisy chain onto the shell with a few short tacks where the bar tacks will go; b, sew the backing on, top end "
                 "open, and slide the foam in; c, bar tack through everything, backing side up.")
     K = 19.0
     top = 108
@@ -278,10 +278,18 @@ def step1():
     group(12)
     add(f'<path d="{path([T(p) for p in strap_outline()])}" fill="url(#chiliD)" stroke="{ULTRA_E}" stroke-width="1.4"/>')
     pts = strap_web(T, -1.2, S_CAP - 0.3)
-    stitch(path(pts, False), dash="3 4", w=1.2)
+    # short basting tacks, only where the bar tacks will go (step c): seven, spaced down the strap
+    marks = []
+    for i in range(7):
+        sv = 1.2 + (S_CAP - 2.2) * i / 6
+        (px, py), (tx, ty) = strap_pt(sv)
+        zz = [T((px + ty * u - tx * v, py - tx * u - ty * v))
+              for u, v in [(-0.45 + 0.9 * j / 12, 0.09 if j % 2 else -0.09) for j in range(13)]]
+        add(f'<path d="{path(zz, False)}" fill="none" stroke="{THREAD}" stroke-width="1.8" stroke-linejoin="round"/>')
+        marks.append(T((px, py)))
     end()
     leader(*T(strap_pt(1.2)[0]), ax + 120, top + 10, "", rows=["daisy chain,", "on past the top", "(the load lifter)"])
-    leader(*pts[38], ax + 150, pts[38][1] - 4, "", rows=["basting, down", "the middle"])
+    leader(*marks[3], ax + 150, marks[3][1] - 4, "", rows=["basting: a few", "stitches at each", "bar tack's place (7)"])
     leader(*T(strap_side(0, 13.5, 13.6, -1)[0]), ax + 150, top + 330, "", rows=["UltraGrid shell"])
 
     # b: backing on around the edge, the wide top end left open; the foam slides in from there
