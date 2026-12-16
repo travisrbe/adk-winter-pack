@@ -1030,5 +1030,458 @@
     "height": "[22]"
    }
   ]
+ },
+ "sew": {
+  "introHtml": "The order the pack goes together in. Subassemblies are built flat first, the bottom goes on early, and the tube closes last. Item numbers and measurements live in the construction notes and the reference pattern; this doc only holds the sequence.",
+  "beforeHtml": "Sew test bar tacks on scraps of the real layer stacks and settle the machine settings before starting on the pack.",
+  "groups": [
+   {
+    "name": "Prep",
+    "note": "all flat",
+    "steps": [
+     {
+      "n": 1,
+      "html": "Shoulder straps, each:",
+      "sub": [
+       "baste the daisy chain onto the UltraGrid shell",
+       "sew the backing on, leaving the wide top end open; slide the foam in from there. That end stays open and goes into the strap seam later",
+       "bar tack the daisy chain through everything, backing side up so the dimples fall on the body side. The tacks are about 1 in wide, wider than the 5/8 in webbing, so they find it from the back"
+      ],
+      "features": [
+       12
+      ],
+      "pieces": [
+       "strap",
+       "strap_backing",
+       "strap_pad"
+      ]
+     },
+     {
+      "n": 2,
+      "html": "Hipbelt, like the straps:",
+      "sub": [
+       "sew the lining to the shell all around, leaving an opening along the bottom edge of the middle section",
+       "slide the three pads in through it, the wing pads out to the wings",
+       "fold the opening's edges in like a hem and hold them with basting tape; the bottom edge stitching that sews the belt onto the lumbar panel (step 18) closes it"
+      ],
+      "features": [
+       14
+      ],
+      "pieces": [
+       "hipbelt",
+       "belt_lining",
+       "belt_center_pad",
+       "belt_wing_pad"
+      ]
+     },
+     {
+      "n": 3,
+      "html": "Webbing parts:",
+      "sub": [
+       "snowshoe tabs: short loops of webbing with no hardware sewn in. Each strap's adjustable gated G-hook takes the ladder lock's place and hooks onto its tab after the pack is sewn, so the strap comes off whole",
+       "lifter tab loops with their buckles",
+       "grab handle",
+       "back top-strap loops, front top-strap loops and axe shaft loops",
+       "lower shoulder strap webbing and its wedges",
+       "hook-and-loop on the stay sleeves and their top flaps"
+      ],
+      "features": [
+       8,
+       11,
+       13,
+       2,
+       19,
+       12,
+       10
+      ],
+      "pieces": [
+       "wedge"
+      ]
+     },
+     {
+      "n": 4,
+      "html": "Daisy chains onto their bases: the two upper bases, and the long lower piece with a daisy chain just behind each front corner. Mark where the long piece crosses each corner.",
+      "sub": [],
+      "features": [
+       8,
+       7
+      ],
+      "pieces": []
+     },
+     {
+      "n": 5,
+      "html": "Storm flap: hem it with its magnet inside.",
+      "sub": [],
+      "features": [
+       5
+      ],
+      "pieces": [
+       "storm_flap"
+      ]
+     },
+     {
+      "n": 6,
+      "html": "Door pocket: wrap it, add the zip, sew the side seams.",
+      "sub": [],
+      "features": [
+       16
+      ],
+      "pieces": [
+       "door_pocket"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Front",
+    "note": null,
+    "steps": [
+     {
+      "n": 7,
+      "html": "Magnet patch on the inside of the front, at 3 in.",
+      "sub": [],
+      "features": [
+       5
+      ],
+      "pieces": [
+       "magnet_patch",
+       "front"
+      ]
+     },
+     {
+      "n": 8,
+      "html": "Zip onto the front's opening: fold 3/8 under onto the tape.",
+      "sub": [],
+      "features": [
+       3
+      ],
+      "pieces": [
+       "front"
+      ]
+     },
+     {
+      "n": 9,
+      "html": "Storm flap and door onto the zip's other tape, easing the door's flare between the notches.",
+      "sub": [],
+      "features": [
+       3,
+       5
+      ],
+      "pieces": [
+       "storm_flap",
+       "door"
+      ]
+     },
+     {
+      "n": 10,
+      "html": "Hinge seam: door top to the opening's top, catching the pocket's top fold.",
+      "sub": [],
+      "features": [
+       4,
+       16
+      ],
+      "pieces": [
+       "door",
+       "front",
+       "door_pocket"
+      ]
+     },
+     {
+      "n": 11,
+      "html": "Tack the storm flap's top ends over the zip ends.",
+      "sub": [],
+      "features": [
+       5
+      ],
+      "pieces": [
+       "storm_flap"
+      ]
+     },
+     {
+      "n": 12,
+      "html": "Front to the Cordura's front edge, catching the axe loop's ends. Turn the ends down inside and sew them into the Cordura.",
+      "sub": [],
+      "features": [
+       18,
+       19,
+       6
+      ],
+      "pieces": [
+       "front",
+       "bottom"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Body below the band",
+    "note": null,
+    "steps": [
+     {
+      "n": 13,
+      "html": "Front corner seams, one side at a time:",
+      "sub": [
+       "the side's front edge to the front and the Cordura's wrap-up, catching the upper base's front end at 21 in and passing the belly band through at 9 in",
+       "pivot at the Cordura's fold and carry on along the side's bottom edge to the back-bottom dot",
+       "decide the press direction at the band, then welt"
+      ],
+      "features": [
+       9,
+       8,
+       20,
+       18
+      ],
+      "pieces": [
+       "side",
+       "front",
+       "bottom"
+      ]
+     },
+     {
+      "n": 14,
+      "html": "Top band: fold the top edge 3/8 in to the inside, then sew on the front sleeve with its channel. Leave the sleeve ends open.",
+      "sub": [],
+      "features": [
+       1
+      ],
+      "pieces": [
+       "top_band",
+       "roll_sleeve"
+      ]
+     },
+     {
+      "n": 15,
+      "html": "Band seam: top band to the side, front and side, catching the front top-strap loops and the axe loops. Welt it with the allowance pressed down.",
+      "sub": [],
+      "features": [
+       2,
+       19,
+       1
+      ],
+      "pieces": [
+       "top_band",
+       "side",
+       "front"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Back",
+    "note": null,
+    "steps": [
+     {
+      "n": 16,
+      "html": "Strap seam: upper and main exterior pieces with the strap ends sandwiched in. Bind the allowance with 1 in webbing and topstitch it down.",
+      "sub": [],
+      "features": [
+       12,
+       15
+      ],
+      "pieces": [
+       "upper_back",
+       "main_back",
+       "strap"
+      ]
+     },
+     {
+      "n": 17,
+      "html": "Lumbar seam: main piece to the Cordura lumbar panel.",
+      "sub": [],
+      "features": [
+       18,
+       15
+      ],
+      "pieces": [
+       "main_back",
+       "lumbar"
+      ]
+     },
+     {
+      "n": 18,
+      "html": "Hipbelt onto the lumbar panel, through the exterior only. The bottom edge stitching across the middle catches the belt's folded-in opening and closes it.",
+      "sub": [],
+      "features": [
+       14
+      ],
+      "pieces": [
+       "hipbelt",
+       "lumbar"
+      ]
+     },
+     {
+      "n": 19,
+      "html": "Interior back: fold its top edge 3/8 in to the inside.",
+      "sub": [],
+      "features": [
+       15,
+       1
+      ],
+      "pieces": [
+       "inner_back"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Joining",
+    "note": null,
+    "steps": [
+     {
+      "n": 20,
+      "html": "Bottom seam: the Cordura's back edge to the exterior and interior backs together, catching the stay sleeves' turned-up bottom ends. Stop on the dots.",
+      "sub": [],
+      "features": [
+       18,
+       15,
+       10
+      ],
+      "pieces": [
+       "bottom",
+       "lumbar",
+       "inner_back"
+      ]
+     },
+     {
+      "n": 21,
+      "html": "Sew the stay sleeves up the inside of the interior back, with the exterior folded out of the way.",
+      "sub": [],
+      "features": [
+       10
+      ],
+      "pieces": [
+       "inner_back"
+      ]
+     },
+     {
+      "n": 22,
+      "html": "Foam in between the two backs.",
+      "sub": [],
+      "features": [
+       15
+      ],
+      "pieces": [
+       "back_foam"
+      ]
+     },
+     {
+      "n": 23,
+      "html": "Exterior top edge: fold it 1/2 in under with the lifter tabs, grab handle and back top-strap loops tucked in. Sew two rows through the interior and the sleeves' top flaps.",
+      "sub": [],
+      "features": [
+       11,
+       13,
+       2,
+       10
+      ],
+      "pieces": [
+       "upper_back",
+       "inner_back"
+      ]
+     },
+     {
+      "n": 24,
+      "html": "First back corner seam, from the dot up:",
+      "sub": [
+       "catch the lower strap webbing and wedge at the bottom, and the snowshoe tabs and base ends at 9 and 21 in",
+       "welt it"
+      ],
+      "features": [
+       8,
+       12,
+       9
+      ],
+      "pieces": [
+       "side",
+       "upper_back",
+       "main_back",
+       "lumbar",
+       "inner_back",
+       "wedge"
+      ]
+     },
+     {
+      "n": 25,
+      "html": "Second back corner seam, which closes the tube: same catches, sewn in stages from the bottom corner up, alternating a run of face seam with a run of welt.",
+      "sub": [],
+      "features": [
+       8,
+       12,
+       9
+      ],
+      "pieces": [
+       "side",
+       "upper_back",
+       "main_back",
+       "lumbar",
+       "inner_back",
+       "wedge"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Finishing",
+    "note": null,
+    "steps": [
+     {
+      "n": 26,
+      "html": "Back sleeve across the interior back and the top band's ends. It's the only part that has to wait for the tube, because it crosses both back corner seams.",
+      "sub": [],
+      "features": [
+       1
+      ],
+      "pieces": [
+       "roll_sleeve",
+       "inner_back",
+       "top_band"
+      ]
+     },
+     {
+      "n": 27,
+      "html": "Rigilene into both sleeves, then the buckle tabs sewn across the sleeve ends at each corner.",
+      "sub": [],
+      "features": [
+       1
+      ],
+      "pieces": [
+       "roll_sleeve"
+      ]
+     },
+     {
+      "n": 28,
+      "html": "Thread the hardware:",
+      "sub": [
+       "snowshoe straps and their G-hooks",
+       "lower shoulder strap webbing through the adjust buckles",
+       "load lifters",
+       "sternum strap",
+       "pole holders and the axe cord"
+      ],
+      "features": [
+       8,
+       12,
+       11,
+       7,
+       19,
+       14
+      ],
+      "pieces": []
+     }
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "step": 13,
+    "title": "Front corner seams at the belly band",
+    "html": "press toward the front center for a single bend in the webbing, or clip the allowance above and below the band and press only that stretch toward the front."
+   },
+   {
+    "step": 25,
+    "title": "Closing seam run length",
+    "html": "each run as long as the machine allows before the tube bunches around the arm."
+   }
+  ]
  }
 }

@@ -2,13 +2,16 @@
 
     python tools/build_data.py
 
-Reads design/notes/construction-notes.md and the spec keys in design/scripts/draw_pack.py and draw_belt.py, runs
+Reads design/notes/construction-notes.md, design/notes/sewing-order.md and the spec keys in design/scripts/draw_pack.py and draw_belt.py, runs
 the drawing scripts in --interactive mode, and writes:
 
     design/drawings/spec-interactive.svg
     design/drawings/hipbelt-interactive.svg
     design/drawings/pattern-interactive.svg
     site/src/data/pack.json
+
+The sewing order goes into pack.json as "sew": its steps in their groups, each with the features and pattern
+pieces it works on (STEP_LINKS below, kept by hand), and the calls left to be made at the machine.
 
 pattern.py's interactive run also writes the cut list, placement marks and page sections as JSON; that goes into
 pack.json as "pattern".
@@ -28,6 +31,7 @@ import markdown
 ROOT = Path(__file__).resolve().parent.parent
 DESIGN = ROOT / "design"
 NOTES = DESIGN / "notes" / "construction-notes.md"
+SEWING = DESIGN / "notes" / "sewing-order.md"
 OUT_JSON = ROOT / "site" / "src" / "data" / "pack.json"
 
 # Stores: dropped with any parenthetical that names them, e.g. "(YaHoGa 2-pack, Amazon)".
@@ -102,6 +106,80 @@ def parse_notes():
     return features, parts, sections, md(intro)
 
 
+# Each sewing step's features (spec numbers) and pattern pieces (cut-list ids). The order doc holds only the
+# sequence, so these are kept here; the build checks every step has an entry and every id exists.
+STEP_LINKS = {
+    1: ([12], ["strap", "strap_backing", "strap_pad"]),
+    2: ([14], ["hipbelt", "belt_lining", "belt_center_pad", "belt_wing_pad"]),
+    3: ([8, 11, 13, 2, 19, 12, 10], ["wedge"]),
+    4: ([8, 7], []),
+    5: ([5], ["storm_flap"]),
+    6: ([16], ["door_pocket"]),
+    7: ([5], ["magnet_patch", "front"]),
+    8: ([3], ["front"]),
+    9: ([3, 5], ["storm_flap", "door"]),
+    10: ([4, 16], ["door", "front", "door_pocket"]),
+    11: ([5], ["storm_flap"]),
+    12: ([18, 19, 6], ["front", "bottom"]),
+    13: ([9, 8, 20, 18], ["side", "front", "bottom"]),
+    14: ([1], ["top_band", "roll_sleeve"]),
+    15: ([2, 19, 1], ["top_band", "side", "front"]),
+    16: ([12, 15], ["upper_back", "main_back", "strap"]),
+    17: ([18, 15], ["main_back", "lumbar"]),
+    18: ([14], ["hipbelt", "lumbar"]),
+    19: ([15, 1], ["inner_back"]),
+    20: ([18, 15, 10], ["bottom", "lumbar", "inner_back"]),
+    21: ([10], ["inner_back"]),
+    22: ([15], ["back_foam"]),
+    23: ([11, 13, 2, 10], ["upper_back", "inner_back"]),
+    24: ([8, 12, 9], ["side", "upper_back", "main_back", "lumbar", "inner_back", "wedge"]),
+    25: ([8, 12, 9], ["side", "upper_back", "main_back", "lumbar", "inner_back", "wedge"]),
+    26: ([1], ["roll_sleeve", "inner_back", "top_band"]),
+    27: ([1], ["roll_sleeve"]),
+    28: ([8, 12, 11, 7, 19, 14], []),
+}
+
+
+def inline(text: str) -> str:
+    """One line of markdown as inline HTML (no wrapping <p>)."""
+    html = md(text)
+    return re.sub(r"^<p>(.*)</p>$", r"\1", html, flags=re.S)
+
+
+def parse_sewing(feature_ids: set, cut_ids: set) -> dict:
+    src = SEWING.read_text(encoding="utf-8")
+    head, *blocks = re.split(r"\n## ", src)
+    intro = [ln for ln in head.splitlines()[1:] if ln.strip() and not re.match(r"^[A-Z][a-z]{2} \d+, \d{4}$", ln)]
+    groups, before, calls = [], "", []
+    for block in blocks:
+        title, _, rest = block.partition("\n")
+        title = title.strip()
+        if title == "Before sewing":
+            before = inline(rest.strip())
+        elif title.startswith("Calls made at the machine"):
+            for m in re.finditer(r"^- \*\*(.+?) \(step (\d+)\):\*\* (.+)$", rest, re.M):
+                calls.append({"step": int(m.group(2)), "title": m.group(1), "html": inline(m.group(3))})
+        else:
+            steps = []
+            for m in re.finditer(r"^(\d+)\. (.+?)\n((?:   +- .+\n?)*)", rest + "\n", re.M):
+                n = int(m.group(1))
+                sub = [inline(x) for x in re.findall(r"^ +- (.+)$", m.group(3), re.M)]
+                feats, pieces = STEP_LINKS.get(n, (None, None))
+                if feats is None:
+                    sys.exit(f"build_data: sewing step {n} has no STEP_LINKS entry")
+                if bad := [f for f in feats if f not in feature_ids] + [p for p in pieces if p not in cut_ids]:
+                    sys.exit(f"build_data: sewing step {n} links unknown {bad}")
+                steps.append({"n": n, "html": inline(m.group(2)), "sub": sub, "features": feats, "pieces": pieces})
+            groups.append({"name": re.sub(r"\s*\(.*\)$", "", title), "note": (re.search(r"\((.*)\)$", title) or [None, None])[1],
+                           "steps": steps})
+    ns = [s["n"] for g in groups for s in g["steps"]]
+    if ns != list(range(1, len(ns) + 1)) or sorted(STEP_LINKS) != ns:
+        sys.exit(f"build_data: sewing steps {ns} are out of order or STEP_LINKS disagrees")
+    if bad := [c["step"] for c in calls if c["step"] not in ns]:
+        sys.exit(f"build_data: machine calls name missing steps {bad}")
+    return {"introHtml": inline(" ".join(intro)), "beforeHtml": before, "groups": groups, "calls": calls}
+
+
 def slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
@@ -138,12 +216,14 @@ def main():
         "sections": sections,
         "partsIntroHtml": parts_intro,
         "pattern": pattern,
+        "sew": parse_sewing({f["id"] for f in features}, {c["id"] for c in pattern["cuts"]}),
     }
     check_clean(data)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {OUT_JSON.relative_to(ROOT)}: {len(features)} features, {len(parts)} parts, {len(belt)} belt parts, "
-          f"{len(pattern['cuts'])} pattern pieces, {len(pattern['marks'])} marks")
+          f"{len(pattern['cuts'])} pattern pieces, {len(pattern['marks'])} marks, "
+          f"{sum(len(g['steps']) for g in data['sew']['groups'])} sewing steps")
 
 
 if __name__ == "__main__":

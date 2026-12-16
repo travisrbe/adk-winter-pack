@@ -1,18 +1,21 @@
-// Hash routes: #design, #pattern, #build, #shopping, #build-12 (an item's construction notes), #item-12 / #item-14c (drawer).
+// Hash routes: #design, #pattern, #build, #sew, #step-13 (one sewing step), #shopping, #build-12 (an item's construction notes), #item-12 / #item-14c (drawer).
 import "@fontsource-variable/inter";
 import "./style.css";
 import { renderBuild, showBuildView } from "./build";
 import { renderDesign } from "./design";
+import { steps } from "./data";
 import { closeDrawer, onDrawerClose, openDrawer } from "./drawer";
 import { renderPattern } from "./pattern";
+import { renderSew, showSew } from "./sew";
 import { initTheme, themeDrawings } from "./theme";
 
-type Tab = "design" | "pattern" | "build";
+type Tab = "design" | "pattern" | "build" | "sew";
 
 const tabs: Record<Tab, HTMLElement> = {
   design: document.getElementById("tab-design")!,
   pattern: document.getElementById("tab-pattern")!,
   build: document.getElementById("tab-build")!,
+  sew: document.getElementById("tab-sew")!,
 };
 let tab: Tab = "design";
 let pendingNote: { id: string; note: string | null } | null = null;
@@ -26,6 +29,7 @@ function open(id: string, note: string | null): void {
 renderDesign(tabs.design, open);
 renderPattern(tabs.pattern);
 renderBuild(tabs.build, open);
+renderSew(tabs.sew, open);
 initTheme();
 themeDrawings();
 
@@ -57,6 +61,11 @@ function route(): void {
     showBuildView(tabs.build, h === "shopping" ? "shopping" : "notes");
     if (h.startsWith("build-")) document.getElementById(h)?.scrollIntoView({ block: "start" });
     else window.scrollTo({ top: 0 });
+  } else if (h === "sew" || /^step-\d+$/.test(h)) {
+    const n = h === "sew" ? null : Number(h.slice(5));
+    show("sew");
+    showSew(tabs.sew, n && n >= 1 && n <= steps.length ? n : null);
+    window.scrollTo({ top: 0 });
   } else if (h === "pattern") {
     show("pattern");
   } else {
@@ -65,7 +74,10 @@ function route(): void {
 }
 
 onDrawerClose(() => {
-  const back = tab === "build" ? (tabs.build.dataset.view === "shopping" ? "shopping" : "build") : tab;
+  const back =
+    tab === "build" ? (tabs.build.dataset.view === "shopping" ? "shopping" : "build")
+    : tab === "sew" && tabs.sew.dataset.view === "step" ? `step-${tabs.sew.dataset.step}`
+    : tab;
   history.replaceState(null, "", `#${back}`);
   route();
 });

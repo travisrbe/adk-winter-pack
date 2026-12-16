@@ -61,6 +61,23 @@ export interface Pattern {
   marks: Mark[];
 }
 
+/** A sewing step. Its features are spec numbers; its pieces are cut-list ids. */
+export interface Step {
+  n: number;
+  html: string;
+  sub: string[];
+  features: number[];
+  pieces: string[];
+}
+
+export interface Sew {
+  introHtml: string;
+  beforeHtml: string;
+  groups: { name: string; note: string | null; steps: Step[] }[];
+  /** Decisions left to be made at the machine, each on one step. */
+  calls: { step: number; title: string; html: string }[];
+}
+
 export interface Pack {
   features: Feature[];
   belt: BeltPart[];
@@ -68,9 +85,12 @@ export interface Pack {
   sections: Section[];
   partsIntroHtml: string;
   pattern: Pattern;
+  sew: Sew;
 }
 
 export const pack = raw as Pack;
 export const featureById = new Map(pack.features.map((f) => [String(f.id), f]));
 export const beltById = new Map(pack.belt.map((b) => [b.id, b]));
 export const partById = new Map(pack.parts.map((p) => [p.id, p]));
+export const cutById = new Map(pack.pattern.cuts.map((c) => [c.id, c]));
+export const steps = pack.sew.groups.flatMap((g) => g.steps.map((s) => ({ ...s, group: g.name })));
