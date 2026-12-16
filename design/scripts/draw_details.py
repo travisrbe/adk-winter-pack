@@ -1326,7 +1326,7 @@ def step14():
     # a: the band's front stretch from inside, the sleeve along the top
     K = 26.0
     ox, oy = 60, 110
-    panel(20, 40, "a", "From inside: the front sleeve along the top")
+    panel(20, 40, "a", "From inside: the front roll-top sleeve along the top")
     band_h = 32.0 - 22.0
     group(17)
     add(f'<rect x="{ox}" y="{oy}" width="{(WID + 2 * DEP) * K * 0.55:.1f}" height="{band_h * K * 0.55:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
@@ -1343,8 +1343,8 @@ def step14():
     xc0 = ox + (WID + 2 * DEP) * k1 / 2 - 5.5 * k1
     text(xc0 - 4, oy + band_h * k1 + 22, "front corner folds", size=12, fill=MUTED, anchor="middle")
     leader(sx1 - 4, oy + 0.5 * K, sx1 + 30, oy + 0.5 * K + 70, "", rows=["ends open: the Rigilene", "goes in at step 27"])
-    leader((sx0 + sx1) / 2, oy + 0.3 * K, (sx0 + sx1) / 2 + 40, oy - 30, "", rows=["front sleeve, 1 x 19"])
-    lines(30, oy + band_h * k1 + 60, ["The back sleeve waits for the tube (step 26): it crosses both back corner seams."])
+    leader((sx0 + sx1) / 2, oy + 0.3 * K, (sx0 + sx1) / 2 + 40, oy - 30, "", rows=["front roll-top sleeve, 1 x 19:", "the Rigilene's channel"])
+    lines(30, oy + band_h * k1 + 60, ["The back roll-top sleeve waits for the tube (step 26): it crosses both back corner seams."])
 
     cx14 = (sx0 + sx1) / 2 - 40
     cut_line((cx14, oy - 16), (cx14, oy + band_h * k1 + 12), (1, 0))
@@ -1944,11 +1944,11 @@ def step25():
 # ============================== STEP 26: back sleeve ==============================================================
 def step26():
     W, H = 900, 330
-    start(W, H, "Step 26: the back roll-top sleeve, across the interior back and the top band's ends, from one side's "
-                "center to the other's. It waits for the tube because it crosses both back corner seams.")
+    start(W, H, "Step 26: the back roll-top sleeve, the Rigilene's channel along the top edge, across the interior back and "
+                "the top band's ends, from one side's center to the other's. It waits for the tube because it crosses both back corner seams.")
     K = 21.0
     ox, oy = 50, 150
-    panel(20, 40, "a", "The top edge from inside, opened out around the pack")
+    panel(20, 40, "a", "Roll-top sleeves: the top edge from inside, opened out around the pack")
     segs = [("side, half", 4, "#5A5D63"), ("back", 11, "#3A3D42"), ("side", 8, "#5A5D63"), ("front", 11, "#5A5D63"), ("side, half", 4, "#5A5D63")]
     x = ox
     xs = [ox]
@@ -1966,8 +1966,8 @@ def step26():
     for yy in (oy + 2, oy + 0.875 * K):
         stitch(f"M{ox + 4:.1f},{yy:.1f} L{ox + 19 * K - 4:.1f},{yy:.1f}", w=1.4)
     end()
-    text(ox + 19 * K / 2, oy + 0.62 * K, "BACK SLEEVE, now", size=11, weight=700, anchor="middle", fill=INK)
-    text(xs[3] + 7 * K / 2 - 50, oy + 0.62 * K, "front sleeve (14)", size=11, anchor="middle", fill=PAPER)
+    text(ox + 19 * K / 2, oy + 0.62 * K, "BACK ROLL-TOP SLEEVE, now", size=11, weight=700, anchor="middle", fill=INK)
+    text(xs[3] + 7 * K / 2 - 50, oy + 0.62 * K, "front roll-top sleeve (14)", size=11, anchor="middle", fill=PAPER)
     for xc in (xs[1], xs[2]):
         leader(xc, oy + 2.0 * K, xc + 20, oy + 4.6 * K, "", rows=["back corner seam"])
     leader(ox, oy + 0.5 * K, ox + 10, oy - 40, "", rows=["ends meet the front sleeve's at each side's center"])
@@ -1979,7 +1979,7 @@ def step26():
 # ============================== STEP 27: Rigilene and buckle tabs =================================================
 def step27():
     W, H = 900, 360
-    start(W, H, "Step 27: slide the Rigilene into both sleeves, then sew a buckle tab across the two sleeve ends at "
+    start(W, H, "Step 27: slide the Rigilene into both roll-top sleeves, then sew a buckle tab across the two sleeve ends at "
                 "each side's center.")
     K = 46.0
     cx, oy = 300, 130                          # a side's center line, the top edge
@@ -2010,8 +2010,8 @@ def step27():
     leader(cx + 0.95 * K, oy - 1.05 * K, R, oy - 1.2 * K, "", rows=["buckle on the tab"])
     leader(cx + 0.5 * K, oy + 0.5 * K, R, oy + 0.1 * K, "", rows=["tab sewn across both", "sleeve ends: box and X"])
     leader(cx + 2.5 * K, oy + 0.33 * K, R, oy + 1.2 * K, "", rows=["Rigilene, ~17 in: about", "1 in short of each end"])
-    leader(cx - 3.5 * K, oy + 0.75 * K, cx - 3.5 * K, oy + 3.2 * K + 34, "", rows=["back sleeve"])
-    leader(cx + 3.5 * K, oy + 0.75 * K, cx + 3.5 * K, oy + 3.2 * K + 34, "", rows=["front sleeve"])
+    leader(cx - 3.5 * K, oy + 0.75 * K, cx - 3.5 * K, oy + 3.2 * K + 34, "", rows=["back roll-top sleeve"])
+    leader(cx + 3.5 * K, oy + 0.75 * K, cx + 3.5 * K, oy + 3.2 * K + 34, "", rows=["front roll-top sleeve"])
     text(cx, oy + 3.2 * K + 24, "side's center", size=11.5, anchor="middle", fill=MUTED)
     lines(R, oy + 2.4 * K, ["Closed, each side folds out", "here, so the two sleeves", "lie together as one flat", "top, 19 in wide, and roll."], fill=MUTED)
     finish(27)

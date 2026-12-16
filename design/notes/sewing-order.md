@@ -44,7 +44,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
     - the side's front edge to the front and the Cordura's wrap-up, catching the upper base's front end at 21 in and passing the belly band through at 9 in
     - pivot at the Cordura's fold and carry on along the side's bottom edge to the back-bottom dot
     - decide the press direction at the band, then welt
-14. Top band: fold the top edge 3/8 in to the inside, then sew on the front sleeve with its channel. Leave the sleeve ends open.
+14. Top band: fold the top edge 3/8 in to the inside, then sew on the front roll-top sleeve, the channel for the Rigilene. Leave its ends open.
 15. Band seam: top band to the side, front and side, catching the front top-strap loops and the axe loops. Welt it with the allowance pressed down.
 
 ## Back
@@ -67,8 +67,8 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 
 ## Finishing
 
-26. Back sleeve across the interior back and the top band's ends. It's the only part that has to wait for the tube, because it crosses both back corner seams.
-27. Rigilene into both sleeves, then the buckle tabs sewn across the sleeve ends at each corner.
+26. Back roll-top sleeve, the Rigilene's channel along the top edge, across the interior back and the top band's ends. It's the only part that has to wait for the tube, because it crosses both back corner seams.
+27. Rigilene into both roll-top sleeves, then the buckle tabs sewn across the sleeve ends at each corner.
 28. Thread the hardware:
     - snowshoe straps and their G-hooks
     - lower shoulder strap webbing through the adjust buckles
