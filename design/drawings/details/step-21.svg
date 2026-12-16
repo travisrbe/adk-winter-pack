@@ -5,8 +5,9 @@
 <text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">a</text>
 <text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Exterior folded down; the interior back's inside face</text>
 <g data-f="15">
-<rect x="247.5" y="135.0" width="165.0" height="345.0" fill="#5A5D63" stroke="#1C1D20"/>
+<path d="M247.5,480.0 L412.5,480.0 L412.5,78.5 L396.0,86.5 L379.5,78.5 L363.0,86.5 L346.5,78.5 L330.0,86.5 L313.5,78.5 L297.0,86.5 L280.5,78.5 L264.0,86.5 L247.5,78.5 Z" fill="#5A5D63" stroke="#1C1D20"/>
 </g>
+<line x1="247.5" y1="135.0" x2="412.5" y2="135.0" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
 <g data-f="18">
 <rect x="247.5" y="480.0" width="165.0" height="16" fill="#96402F" stroke="#1C1D20"/>
 </g>
@@ -35,6 +36,14 @@
 <circle cx="378.5" cy="120.0" r="2.4" fill="#1F2328"/>
 <text x="447.5" y="106.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">top flap, loose until</text>
 <text x="447.5" y="122.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the top seam (23)</text>
+<line x1="262.5" y1="135.0" x2="227.5" y2="126.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="262.5" cy="135.0" r="2.4" fill="#1F2328"/>
+<text x="222.5" y="130.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">[23]: the exterior's</text>
+<text x="222.5" y="146.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">top seam, step 23</text>
+<line x1="315.0" y1="96.0" x2="227.5" y2="81.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="315.0" cy="96.0" r="2.4" fill="#1F2328"/>
+<text x="222.5" y="85.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">interior back, on</text>
+<text x="222.5" y="101.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">up to the top [32]</text>
 <text x="330.0" y="492.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#F3E7DD" text-anchor="middle">bottom seam (20)</text>
 <line x1="279.5" y1="360.0" x2="227.5" y2="360.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="279.5" cy="360.0" r="2.4" fill="#1F2328"/>

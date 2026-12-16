@@ -58,57 +58,77 @@
 <line x1="358.0" y1="334.4" x2="380.0" y2="334.4" stroke="#1F2328" stroke-width="1.8"/>
 <path d="M380.0,334.4 L372.0,330.8 L372.0,338.0 Z" fill="#1F2328"/>
 <text x="392.0" y="339.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="middle">A</text>
-<circle cx="611.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
-<text x="611.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
-<text x="630.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Cross section A–A, at a lifter tab</text>
+<circle cx="581.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
+<text x="581.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
+<text x="600.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Cross section A–A, at a lifter tab</text>
 <g data-f="15">
-<path d="M780.0,431.6 L780.0,155.0 A6,6 0 0 0 768.0,155.0 L768.0,182.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
-<path d="M780.0,431.6 L780.0,155.0 A6,6 0 0 0 768.0,155.0 L768.0,182.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>
+<rect x="753.0" y="204.7" width="10" height="241.9" fill="#BFC3C9" stroke="#80848A"/>
+</g>
+<g data-f="15">
+<path d="M748.0,446.6 L748.0,81.8" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M748.0,446.6 L748.0,81.8" fill="none" stroke="#5A5D63" stroke-width="6" stroke-linejoin="round"/>
+<path d="M739.0,87.8 L745.0,82.8 L751.0,88.8 L757.0,83.8" fill="none" stroke="#1F2328" stroke-width="1.2"/>
+</g>
+<g data-f="15">
+<path d="M768.0,446.6 L768.0,170.0 A6,6 0 0 0 756.0,170.0 L756.0,197.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
+<path d="M768.0,446.6 L768.0,170.0 A6,6 0 0 0 756.0,170.0 L756.0,197.0" fill="none" stroke="#4A4D53" stroke-width="6" stroke-linejoin="round"/>
 </g>
 <g data-f="11">
-<path d="M774.0,182.0 L774.0,102.0" fill="none" stroke="#5A5A5A" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="butt"/>
-<path d="M774.0,182.0 L774.0,102.0" fill="none" stroke="#262626" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="764.0" y="86.0" width="20" height="14" rx="3" fill="#9A9EA4" stroke="#2A2C30"/>
+<path d="M762.0,197.0 L762.0,117.0" fill="none" stroke="#5A5A5A" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M762.0,197.0 L762.0,117.0" fill="none" stroke="#262626" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="752.0" y="101.0" width="20" height="14" rx="3" fill="#9A9EA4" stroke="#2A2C30"/>
 </g>
 <g data-f="10">
-<path d="M760.0,152.0 L760.0,367.6" fill="none" stroke="#5A5A5A" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="butt"/>
-<path d="M760.0,152.0 L760.0,367.6" fill="none" stroke="#262626" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="butt"/>
-<path d="M753.0,182.0 L753.0,431.6" fill="none" stroke="#5A5A5A" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="butt"/>
-<path d="M753.0,182.0 L753.0,431.6" fill="none" stroke="#262626" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="754.5" y="188.4" width="4" height="172.8" fill="#9A9EA4"/>
+<rect x="738.0" y="229.0" width="4" height="217.6" fill="#9A9EA4" stroke="#2A2C30" stroke-width="0.8"/>
+<path d="M733.0,446.6 L733.0,197.0" fill="none" stroke="#5A5A5A" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M733.0,446.6 L733.0,197.0" fill="none" stroke="#262626" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="719.5" y="203.4" width="11.0" height="192.0" fill="#9A9EA4" stroke="#2A2C30" stroke-width="0.8"/>
+<path d="M743.0,166.3 L743.0,188.0 Q743.0,193.2 735.0,193.2 L723.0,193.2 Q717.0,193.2 717.0,200.2 L717.0,395.4" fill="none" stroke="#5A5A5A" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M743.0,166.3 L743.0,188.0 Q743.0,193.2 735.0,193.2 L723.0,193.2 Q717.0,193.2 717.0,200.2 L717.0,395.4" fill="none" stroke="#262626" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="butt"/>
 </g>
-<g data-f="15">
-<path d="M744.0,431.6 L744.0,155.0 A5,5 0 0 0 734.0,155.0 L734.0,174.0" fill="none" stroke="#1C1D20" stroke-width="8" stroke-linejoin="round"/>
-<path d="M744.0,431.6 L744.0,155.0 A5,5 0 0 0 734.0,155.0 L734.0,174.0" fill="none" stroke="#5A5D63" stroke-width="6" stroke-linejoin="round"/>
-</g>
-<line x1="728.0" y1="157.7" x2="786.0" y2="157.7" stroke="#1F2328" stroke-width="3.4"/>
-<line x1="728.0" y1="157.7" x2="786.0" y2="157.7" stroke="#C9CDD3" stroke-width="1.6"/>
-<line x1="728.0" y1="175.6" x2="786.0" y2="175.6" stroke="#1F2328" stroke-width="3.4"/>
-<line x1="728.0" y1="175.6" x2="786.0" y2="175.6" stroke="#C9CDD3" stroke-width="1.6"/>
-<text x="794.0" y="450.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start">harness side</text>
-<text x="730.0" y="450.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="end">inside</text>
-<line x1="780.0" y1="278.0" x2="810.0" y2="290.8" stroke="#1F2328" stroke-width="1"/>
-<circle cx="780.0" cy="278.0" r="2.4" fill="#1F2328"/>
-<text x="815.0" y="294.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">exterior back</text>
-<line x1="784.0" y1="175.6" x2="810.0" y2="207.6" stroke="#1F2328" stroke-width="1"/>
-<circle cx="784.0" cy="175.6" r="2.4" fill="#1F2328"/>
-<text x="815.0" y="211.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">two rows</text>
-<line x1="774.0" y1="118.0" x2="798.0" y2="118.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="774.0" cy="118.0" r="2.4" fill="#1F2328"/>
-<text x="803.0" y="122.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">tab: ends</text>
-<text x="803.0" y="138.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">1/2 in the fold</text>
-<line x1="734.0" y1="169.2" x2="690.0" y2="156.4" stroke="#1F2328" stroke-width="1"/>
-<circle cx="734.0" cy="169.2" r="2.4" fill="#1F2328"/>
-<text x="685.0" y="160.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">interior, top</text>
-<text x="685.0" y="176.7" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">folded 3/8 (19)</text>
-<line x1="760.0" y1="342.0" x2="690.0" y2="303.6" stroke="#1F2328" stroke-width="1"/>
-<circle cx="760.0" cy="342.0" r="2.4" fill="#1F2328"/>
-<text x="685.0" y="307.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">sleeve's top flap</text>
-<line x1="757.0" y1="252.4" x2="690.0" y2="246.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="757.0" cy="252.4" r="2.4" fill="#1F2328"/>
-<text x="685.0" y="250.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">hook-and-loop</text>
-<line x1="753.0" y1="406.0" x2="690.0" y2="354.8" stroke="#1F2328" stroke-width="1"/>
-<circle cx="753.0" cy="406.0" r="2.4" fill="#1F2328"/>
-<text x="685.0" y="358.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">sleeve, top at</text>
-<text x="685.0" y="375.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">22 1/2</text>
+<line x1="739.0" y1="172.7" x2="774.0" y2="172.7" stroke="#1F2328" stroke-width="3.4"/>
+<line x1="739.0" y1="172.7" x2="774.0" y2="172.7" stroke="#C9CDD3" stroke-width="1.6"/>
+<line x1="739.0" y1="186.8" x2="774.0" y2="186.8" stroke="#1F2328" stroke-width="3.4"/>
+<line x1="739.0" y1="186.8" x2="774.0" y2="186.8" stroke="#C9CDD3" stroke-width="1.6"/>
+<text x="782.0" y="466.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start">harness side</text>
+<text x="711.0" y="466.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="end">inside</text>
+<line x1="748.0" y1="94.6" x2="703.0" y2="88.2" stroke="#1F2328" stroke-width="1"/>
+<circle cx="748.0" cy="94.6" r="2.4" fill="#1F2328"/>
+<text x="698.0" y="92.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">interior back,</text>
+<text x="698.0" y="108.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">on up to [32]</text>
+<line x1="743.0" y1="177.8" x2="703.0" y2="145.8" stroke="#1F2328" stroke-width="1"/>
+<circle cx="743.0" cy="177.8" r="2.4" fill="#1F2328"/>
+<text x="698.0" y="149.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">top flap: its end</text>
+<text x="698.0" y="166.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">in both rows</text>
+<line x1="733.0" y1="213.0" x2="703.0" y2="200.2" stroke="#1F2328" stroke-width="1"/>
+<circle cx="733.0" cy="213.0" r="2.4" fill="#1F2328"/>
+<text x="698.0" y="204.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">sleeve, 1 in web-</text>
+<text x="698.0" y="220.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">bing: top 22 1/2</text>
+<line x1="725.0" y1="273.8" x2="703.0" y2="257.8" stroke="#1F2328" stroke-width="1"/>
+<circle cx="725.0" cy="273.8" r="2.4" fill="#1F2328"/>
+<text x="698.0" y="261.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">hook-and-loop, 3 in</text>
+<line x1="717.0" y1="331.4" x2="703.0" y2="312.2" stroke="#1F2328" stroke-width="1"/>
+<circle cx="717.0" cy="331.4" r="2.4" fill="#1F2328"/>
+<text x="698.0" y="316.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">flap, folded down</text>
+<text x="698.0" y="332.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">over the sleeve's top</text>
+<line x1="740.0" y1="395.4" x2="703.0" y2="379.4" stroke="#1F2328" stroke-width="1"/>
+<circle cx="740.0" cy="395.4" r="2.4" fill="#1F2328"/>
+<text x="698.0" y="383.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">stay, its top</text>
+<text x="698.0" y="399.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">at ~22</text>
+<line x1="762.0" y1="133.0" x2="790.0" y2="129.8" stroke="#1F2328" stroke-width="1"/>
+<circle cx="762.0" cy="133.0" r="2.4" fill="#1F2328"/>
+<text x="795.0" y="133.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">tab: ends</text>
+<text x="795.0" y="150.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">1/2 in the fold</text>
+<line x1="772.0" y1="186.8" x2="790.0" y2="177.8" stroke="#1F2328" stroke-width="1"/>
+<circle cx="772.0" cy="186.8" r="2.4" fill="#1F2328"/>
+<text x="795.0" y="181.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">two rows</text>
+<text x="795.0" y="198.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">through all</text>
+<line x1="768.0" y1="267.4" x2="790.0" y2="254.6" stroke="#1F2328" stroke-width="1"/>
+<circle cx="768.0" cy="267.4" r="2.4" fill="#1F2328"/>
+<text x="795.0" y="258.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">exterior back</text>
+<line x1="758.0" y1="331.4" x2="790.0" y2="318.6" stroke="#1F2328" stroke-width="1"/>
+<circle cx="758.0" cy="331.4" r="2.4" fill="#1F2328"/>
+<text x="795.0" y="322.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">foam: stops</text>
+<text x="795.0" y="338.9" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">below the</text>
+<text x="795.0" y="355.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">seam</text>
 </svg>
