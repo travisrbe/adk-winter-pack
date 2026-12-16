@@ -18,7 +18,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
    - sew the lining to the shell all around, leaving an opening along the bottom edge of the middle section
    - slide the three pads in through it, the wing pads out to the wings
    - fold the opening's edges in like a hem and hold them with basting tape; the bottom edge stitching that sews the belt onto the lumbar panel (step 18) closes it
-3. Webbing parts:
+3. Webbing parts. Cut all webbing with a hot knife, or seal each cut end with a lighter so it can't fray. Make:
    - snowshoe tabs: short loops of webbing with no hardware sewn in. Each strap's adjustable gated G-hook takes the ladder lock's place and hooks onto its tab after the pack is sewn, so the strap comes off whole
    - lifter tab loops with their buckles
    - grab handle
