@@ -1806,14 +1806,14 @@ def step23():
     add(f'<rect x="{xv - 5:.1f}" y="{ty + 0.55 * k:.1f}" width="2" height="{3.0 * k:.1f}" fill="{HOOK}"/>')             # hook, on the sleeve
     web_line(f"M{xp:.1f},{ty + 2.0 * k:.1f} L{xp:.1f},{ty - 0.12 * k:.1f} Q{xp:.1f},{ty - 0.3 * k:.1f} {xo:.1f},{ty - 0.42 * k:.1f} "
              f"L{xo:.1f},{ytop:.1f}", 4)        # top flap: tail under the sleeve, up through the seam, a slight bend, open
-    add(f'<rect x="{xo + 3:.1f}" y="{ytop + 2:.1f}" width="2" height="{3.0 * k:.1f}" fill="{HOOK}"/>')                   # its mate, on the flap
+    add(f'<rect x="{xo - 5:.1f}" y="{ytop + 2:.1f}" width="2" height="{3.0 * k:.1f}" fill="{HOOK}"/>')                   # its mate: on the face that turns to the sleeve when the flap folds down
     end()
     for y in (ty + 0.12 * k, ty + 0.34 * k):
         hstitch(xi - 9, cx + 6, y)
     text(cx + 14, bot + 20, "harness side", size=12, fill=MUTED)
     text(xv - 14, bot + 20, "inside", size=12, fill=MUTED, anchor="end")
     L, Rx = xv - 40, cx + 22
-    leader(xo + 4, ytop + 1.2 * k, L, ytop + 0.9 * k, "", anchor="end", rows=["hook-and-loop, 3 in,", "on the flap's end..."])
+    leader(xo - 4, ytop + 1.2 * k, L, ytop + 0.9 * k, "", anchor="end", rows=["hook-and-loop, 3 in,", "on the flap's end..."])
     leader(xo, ytop + 2.6 * k, L, ytop + 2.0 * k, "", anchor="end", rows=["top flap, open: one", "strip; closed, it folds", "down at the bend, over", "the sleeve's top"])
     leader(xi, ty - 1.1 * k, L, ty - 1.15 * k, "", anchor="end", rows=["interior back,", "on up to [32]"])
     leader(xp, ty - 0.05 * k, L, ty - 0.35 * k, "", anchor="end", rows=["up through both rows"])

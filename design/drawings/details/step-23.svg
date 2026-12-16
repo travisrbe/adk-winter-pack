@@ -85,7 +85,7 @@
 <rect x="725.0" y="365.2" width="2" height="192.0" fill="#D4A62A"/>
 <path d="M743.0,458.0 L743.0,322.3 Q743.0,310.8 733.0,303.1 L733.0,54.8" fill="none" stroke="#5A5A5A" stroke-width="6.0" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M743.0,458.0 L743.0,322.3 Q743.0,310.8 733.0,303.1 L733.0,54.8" fill="none" stroke="#262626" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="736.0" y="56.8" width="2" height="192.0" fill="#D4A62A"/>
+<rect x="728.0" y="56.8" width="2" height="192.0" fill="#D4A62A"/>
 </g>
 <line x1="739.0" y1="337.7" x2="774.0" y2="337.7" stroke="#1F2328" stroke-width="3.4"/>
 <line x1="739.0" y1="337.7" x2="774.0" y2="337.7" stroke="#C9CDD3" stroke-width="1.6"/>
@@ -93,8 +93,8 @@
 <line x1="739.0" y1="351.8" x2="774.0" y2="351.8" stroke="#C9CDD3" stroke-width="1.6"/>
 <text x="782.0" y="631.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start">harness side</text>
 <text x="716.0" y="631.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="end">inside</text>
-<line x1="737.0" y1="131.6" x2="690.0" y2="112.4" stroke="#1F2328" stroke-width="1"/>
-<circle cx="737.0" cy="131.6" r="2.4" fill="#1F2328"/>
+<line x1="729.0" y1="131.6" x2="690.0" y2="112.4" stroke="#1F2328" stroke-width="1"/>
+<circle cx="729.0" cy="131.6" r="2.4" fill="#1F2328"/>
 <text x="685.0" y="116.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">hook-and-loop, 3 in,</text>
 <text x="685.0" y="132.7" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">on the flap's end...</text>
 <line x1="733.0" y1="221.2" x2="690.0" y2="182.8" stroke="#1F2328" stroke-width="1"/>
