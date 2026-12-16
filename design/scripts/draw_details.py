@@ -1894,35 +1894,41 @@ def step24():
 
     cut_line(T(-DEP + 0.6, 9.0), T(7.6, 9.0), (0, 1))
 
-    # b: from above at 9 in
-    k = 50.0
-    cx, cy = 690, 300
-    panel(560, 40, "b", "Cross section A–A, at 9 in, welted")
+    # b: section across the seam at 9 in, opened flat; outside up. The allowances are pressed toward the back, so the
+    # side panel and the webbing lie straight; only the two backs fold back over them at the seam.
+    k = 70.0
+    cx, cy = 712, 300                          # the seam line; the side panel runs left (forward), the backs right
+    panel(560, 40, "b", "Cross section A\u2013A, at 9 in, opened flat")
     t = 6
     a = SA * k
-    group(9)
-    layer(f"M{cx:.1f},{cy - 3.0 * k:.1f} L{cx:.1f},{cy:.1f}", ULTRA, ULTRA_E, t)
+    xL, xR = cx - 1.9 * k, cx + 1.6 * k
+    ys, yb, yt0, yt1, yea, yia, yim, yem = (cy, cy - 11, cy - 20, cy - 29, cy - 40, cy - 51, cy - 62, cy - 73)
+    t = 4.5
+    group(9)                                   # side panel: straight through, its allowance on under the backs
+    layer(f"M{xL:.1f},{ys:.1f} L{cx + a:.1f},{ys:.1f}", ULTRA, ULTRA_E, t)
     end()
-    group(15)
-    layer(f"M{cx:.1f},{cy:.1f} L{cx + 3.6 * k:.1f},{cy:.1f}", ULTRA, ULTRA_E, t)
-    layer(f"M{cx + 6:.1f},{cy - 9:.1f} L{cx + 3.6 * k:.1f},{cy - 9:.1f}", "#5A5D63", ULTRA_E, t)
-    # the allowances, pressed toward the back and welted down
-    layer(f"M{cx + 6:.1f},{cy - 17:.1f} L{cx + a + 8:.1f},{cy - 17:.1f}", ULTRA, ULTRA_E, t)
-    layer(f"M{cx + 6:.1f},{cy - 25:.1f} L{cx + a + 8:.1f},{cy - 25:.1f}", "#5A5D63", ULTRA_E, t)
-    layer(f"M{cx + 6:.1f},{cy - 33:.1f} L{cx + a + 8:.1f},{cy - 33:.1f}", ULTRA, ULTRA_E, t)
+    group(8)                                   # webbing on its outside face, ends at the raw edge
+    web_line(f"M{xL:.1f},{yb:.1f} L{cx + a - 2:.1f},{yb:.1f}", 4)                                   # lower base
+    tf = cx - 1.5 * k
+    web_line(f"M{cx + a - 2:.1f},{yt0:.1f} L{tf:.1f},{yt0:.1f} A4.5,4.5 0 0 1 {tf:.1f},{yt1:.1f} L{cx + a - 2:.1f},{yt1:.1f}", 4)  # tab
     end()
-    group(8)
-    # tab and base end: from the allowance, out at the corner, forward along the side's outer face
-    web_line(f"M{cx + a + 4:.1f},{cy - 29:.1f} L{cx + 2:.1f},{cy - 29:.1f} Q{cx - 9:.1f},{cy - 29:.1f} {cx - 9:.1f},{cy - 40:.1f} L{cx - 9:.1f},{cy - 2.6 * k:.1f}", 4)
+    group(15)                                  # the backs: allowances from the raw edge to the seam, folded back over them
+    layer(f"M{cx + a:.1f},{yea:.1f} L{cx:.1f},{yea:.1f} A{(yea - yem) / 2:.1f},{(yea - yem) / 2:.1f} 0 0 1 {cx:.1f},{yem:.1f} L{xR:.1f},{yem:.1f}", ULTRA, ULTRA_E, t)
+    layer(f"M{cx + a:.1f},{yia:.1f} L{cx:.1f},{yia:.1f} A{(yia - yim) / 2:.1f},{(yia - yim) / 2:.1f} 0 0 1 {cx:.1f},{yim:.1f} L{xR:.1f},{yim:.1f}", "#5A5D63", ULTRA_E, t)
     end()
-    vstitch(cx + a * 0.6, cy - 40, cy + 6)
-    text(cx - 30, cy + 30, "outside", size=12, fill=MUTED, anchor="end")
-    text(cx + 2.0 * k, cy - 2.4 * k, "inside", size=12, fill=MUTED, anchor="middle")
-    leader(cx, cy - 2.2 * k, cx + 40, cy - 2.0 * k - 10, "", rows=["side panel"])
-    leader(cx - 9, cy - 1.6 * k, cx - 40, cy - 1.8 * k, "", anchor="end", rows=["tab and base,", "pointing forward"])
-    leader(cx + 2.6 * k, cy, cx + 2.0 * k, cy + 34, "", rows=["exterior back"])
-    leader(cx + 2.9 * k, cy - 9, cx + 2.9 * k + 10, cy - 50, "", rows=["interior"])
-    leader(cx + a * 0.6, cy + 6, cx + 20, cy + 70, "", rows=["welt, through the allowances", "and the backs"])
+    vstitch(cx + 2, yia - 4, ys + 4)           # face seam, inside the fold
+    xw = cx + 0.3 * k
+    vstitch(xw, yem - 5, ys + 5)               # welt, through everything
+    text(xL, cy - 110, "outside", size=12, fill=MUTED)
+    text(xL, cy + 30, "inside", size=12, fill=MUTED)
+    leader(cx + 1.1 * k, yem, cx + 0.9 * k, cy - 140, "", rows=["exterior back,", "folded back over"])
+    leader(xR - 6, yim, xR + 10, cy - 90, "", rows=["interior"])
+    leader(xw, yem - 5, cx + 0.1 * k, cy - 200, "", rows=["welt, from outside:", "through everything"])
+    leader(tf + 20, yt1, xL + 0.2 * k, cy - 160, "", anchor="middle", rows=["snowshoe tab,", "pointing forward"])
+    leader(xL + 60, yb, xL + 4, cy + 70, "", rows=["lower base end, on", "forward across the side"])
+    leader(xL + 0.9 * k, ys, xL + 0.9 * k, cy + 120, "", rows=["side panel"])
+    leader(cx + 2, ys + 4, cx + 0.15 * k, cy + 160, "", rows=["face seam, 1/2 in, in the", "fold: side, webbing, backs"])
+    leader(cx + a - 4, (yea + yia) / 2, cx + 1.15 * k, cy + 60, "", rows=["allowances,", "pressed toward", "the back"])
     lines(560, H - 50, ["Lay the tabs and base ends on the side panel and", "the strap webbing on the exterior, so each comes out", "on its own side."], fill=INK)
     finish(24)
 
