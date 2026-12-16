@@ -68,7 +68,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 ## Finishing
 
 26. Back roll-top sleeve, the Rigilene's channel along the top edge, across the interior back and the top band's ends. It's the only part that has to wait for the tube, because it crosses both back corner seams.
-27. Rigilene into both roll-top sleeves, then the buckle tabs sewn across the sleeve ends at each corner.
+27. Rigilene into both roll-top sleeves. Then at each corner, pass a short piece of 1/2 in webbing through the buckle's bar and push one end 3/4 in into each sleeve's open end; sew across each sleeve's end through the webbing, closing the sleeve and hiding the webbing's cut ends.
 28. Thread the hardware:
     - snowshoe straps and their G-hooks
     - lower shoulder strap webbing through the adjust buckles

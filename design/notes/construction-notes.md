@@ -10,7 +10,7 @@ How each feature in the concept spec is built, numbered to match the spec's key.
 
 Roll-top, drawn closed but not rolled: \~10 in above the stay tops (\~32 in overall). Closing it, the side panels fold out gradually from \~24 in up to a flat \~19 in top edge, which rolls 2-3 times. The ends clip to each other over the top, dry-bag style; no side buckles.
 
-The top edge folds 3/8 in to the inside, and two sleeves cover it there, one along each 19 in side of the flat top. Each is a 2 1/2 x 20 in strip of Ultra with its long edges folded 1/4 in to the middle, then folded in half to 1 in, its ends turned under to 19 in, so no raw edges show. A channel 5/8 in below its top fold holds a 1/2 in (12 mm) Rigilene strip, \~17 in, its ends melted and rounded, curving the way the top rolls. Each sleeve stitches on along its top and bottom edges. At each corner, a short piece of 16 mm webbing through one half of the buckle sews across the ends of both sleeves, closing them; the Rigilene stops \~1 in short of that stitching.
+The top edge folds 3/8 in to the inside, and two sleeves cover it there, one along each 19 in side of the flat top. Each is a 2 1/2 x 20 in strip of Ultra with its long edges folded 1/4 in to the middle, then folded in half to 1 in, its ends turned under to 19 in, so no raw edges show. A channel 5/8 in below its top fold holds a 1/2 in (12 mm) Rigilene strip, \~17 in, its ends melted and rounded, curving the way the top rolls. Each sleeve stitches on along its top and bottom edges. At each corner, a short piece of 1/2 in webbing passes through one half of the buckle, and its ends go 3/4 in into the two sleeves' open ends, one into each; stitching across each sleeve's end catches it, closing the sleeve and hiding the webbing's cut ends. Closed, the sleeves lie together and the webbing folds over the buckle's bar. The Rigilene stops \~1 in short of that stitching.
 
 ### 2. Top-strap loops
 
@@ -122,7 +122,8 @@ Everything for the finished pack, with the spec item numbers each part serves. Q
 | Material | Amount | For |
 | --- | --- | --- |
 | Webbing, 38 mm (1 1/2 in) | about 2 yd | Hipbelt webbing and its G-hook loops (14) |
-| Webbing, 16 mm (5/8 in) | about 11 yd | Roll-top corner tabs (1); top-strap loops and the detachable top straps (2); snowshoe straps, their daisy chains and the daisy chains' bases, the lower pair continuing as the belly band (8, 20); lifter buckle tabs (11); shoulder strap webbing, one continuous piece per strap from its adjustment buckle up the daisy chain and on as the load lifter, through its buckle to the pull tail (11, 12); lower straps and sternum strap (12); grab handle (13); axe loop and axe shaft loops (19) |
+| Webbing, 16 mm (5/8 in) | about 11 yd | Top-strap loops and the detachable top straps (2); snowshoe straps, their daisy chains and the daisy chains' bases, the lower pair continuing as the belly band (8, 20); lifter buckle tabs (11); shoulder strap webbing, one continuous piece per strap from its adjustment buckle up the daisy chain and on as the load lifter, through its buckle to the pull tail (11, 12); lower straps and sternum strap (12); grab handle (13); axe loop and axe shaft loops (19) |
+| Webbing, 12 mm (1/2 in) | about 6 in | Roll-top buckle tabs, two \~2 1/2 in pieces (1) |
 | Webbing, 25 mm (1 in) | about 2 1/2 yd | Stay sleeves (10); strap seam binding (15) |
 | Hook-and-loop, 1 in | 2 pairs, 3 in each | Stay sleeve tops (10) |
 | Shock cord, 3 mm | about 4 ft | Axe shaft anchor loop (19); four pole holders (7) |
@@ -144,7 +145,7 @@ Everything for the finished pack, with the spec item numbers each part serves. Q
 | --- | --- | --- |
 | Side-release buckle, 38 mm, adjustable | 1 | Hipbelt (14) |
 | Flat metal G-hook, 38 mm | 2 | Hipbelt wings (14) |
-| Side-release buckle | 1 | Roll-top, one half at each corner (1) |
+| Side-release buckle, for 12 mm (1/2 in) webbing | 1 | Roll-top, one half at each corner (1) |
 | Flat metal G-hook | 4 | Snowshoe straps, into their daisy chains (8) |
 | Ladder lock | 4 | Load lifters, 2 (11); shoulder strap adjusters, 2 (12) |
 | Adjustable gated G-hook for 16 mm webbing, e.g. the G-Hook Gatekeeper ([Mozet Supplies](https://mozetsupplies.ca/products/g-hook-gatekeeper)) | 4: 2 left, 2 right | Snowshoe straps, hooking onto their tabs (8) |

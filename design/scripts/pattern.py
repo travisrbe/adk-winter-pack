@@ -1680,8 +1680,8 @@ notes = [
     "The top edge folds 3/8 in to the inside, and two sleeves cover it there, one along each side of the flat top; "
     "closed, each side folds out at its center, so the flat top is 19 in wide. Each sleeve's long edges fold "
     "1/4 in to the middle, then it folds in half to 1 in, its ends turn under to 19 in, and a channel 5/8 in below "
-    "its top fold holds a 1/2 in Rigilene strip. It stitches on along its top and bottom edges; at each corner the "
-    "buckle tab sews across the ends of both sleeves.",
+    "its top fold holds a 1/2 in Rigilene strip. It stitches on along its top and bottom edges. At each corner a short "
+    "piece of 1/2 in webbing through the buckle has one end sewn into each sleeve's end, closing it.",
     "Shoulder straps: shell and stretch woven backing sewn together around the stitch line with the foam pad inside. "
     "The 1 1/2 in tail folds under at the fold line and box-stitches to the inner back at A-B-D-C, pointing down, "
     "under the outer back's fold seam; from the "

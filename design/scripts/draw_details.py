@@ -1978,42 +1978,74 @@ def step26():
 
 # ============================== STEP 27: Rigilene and buckle tabs =================================================
 def step27():
-    W, H = 900, 360
-    start(W, H, "Step 27: slide the Rigilene into both roll-top sleeves, then sew a buckle tab across the two sleeve ends at "
-                "each side's center.")
-    K = 46.0
-    cx, oy = 300, 130                          # a side's center line, the top edge
-    panel(20, 40, "a", "At a side's center, from inside")
-    add(f'<rect x="{cx - 5 * K:.1f}" y="{oy:.1f}" width="{10 * K:.1f}" height="{3.2 * K:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
+    W, H = 900, 610
+    start(W, H, "Step 27: slide the Rigilene into both roll-top sleeves. Then at each side's center, a short piece of "
+                "1/2 in webbing through the buckle's bar, one end into each sleeve's open end, sewn across each end: it "
+                "closes the sleeves and hides the webbing's cut ends.")
+    K = 75.0
+    HW_ = 3.0                                  # inches shown each side of the center
+    cx, oy = 270, 150                          # a side's center line, the top edge
+    panel(20, 40, "a", "At a side's center, from inside, opened out")
+    add(f'<rect x="{cx - HW_ * K:.1f}" y="{oy:.1f}" width="{2 * HW_ * K:.1f}" height="{2.2 * K:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
+    g = 0.12 * K                               # each sleeve's end stops just short of the center, room for the bar
+    wy0, wy1 = oy + 0.08 * K, oy + 0.58 * K    # the channel: the Rigilene's place, and the webbing's ends
     group(1)
     for sg in (-1, 1):
-        x0 = cx + (2 if sg > 0 else -5 * K)
-        add(f'<rect x="{min(cx + sg * 2, cx + sg * 5 * K):.1f}" y="{oy:.1f}" width="{5 * K - 2:.1f}" height="{1.0 * K:.1f}" fill="#6A6D73" stroke="{ULTRA_E}"/>')
-        # the Rigilene in its channel, stopping 1 in short of the sleeve's end
-        rx0, rx1 = sorted((cx + sg * 1.0 * K, cx + sg * 5 * K))
-        add(f'<rect x="{rx0:.1f}" y="{oy + 0.08 * K:.1f}" width="{rx1 - rx0:.1f}" height="{0.5 * K:.1f}" fill="#9FB8CC" fill-opacity="0.75"/>')
+        x0, x1 = sorted((cx + sg * g, cx + sg * HW_ * K))
+        add(f'<rect x="{x0:.1f}" y="{oy:.1f}" width="{x1 - x0:.1f}" height="{1.0 * K:.1f}" fill="#6A6D73" stroke="{ULTRA_E}"/>')
+        rx0, rx1 = sorted((cx + sg * 1.0 * K, cx + sg * HW_ * K))       # the Rigilene, stopping 1 in short of the center
+        add(f'<rect x="{rx0:.1f}" y="{wy0:.1f}" width="{rx1 - rx0:.1f}" height="{wy1 - wy0:.1f}" fill="#9FB8CC" fill-opacity="0.75"/>')
         for yy in (oy + 0.625 * K, oy + 0.875 * K):
-            sx0, sx1 = sorted((cx + sg * 4, cx + sg * 5 * K))
+            sx0, sx1 = sorted((cx + sg * 0.2 * K, cx + sg * HW_ * K))
             stitch(f"M{sx0:.1f},{yy:.1f} L{sx1:.1f},{yy:.1f}", w=1.2)
     end()
-    add(f'<line x1="{cx:.1f}" y1="{oy - 8:.1f}" x2="{cx:.1f}" y2="{oy + 3.2 * K + 8:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
-    ww = 0.625 * K
-    # the buckle tab: a loop of webbing standing up out of the top edge, its ends sewn down across both sleeves' ends
-    add(f'<path d="M{cx - 0.75 * K:.1f},{oy + 1.0 * K:.1f} L{cx - 0.75 * K:.1f},{oy - 0.9 * K:.1f} L{cx + 0.75 * K:.1f},{oy - 0.9 * K:.1f} '
-        f'L{cx + 0.75 * K:.1f},{oy + 1.0 * K:.1f} Z" fill="{WEB}" stroke="{WEB_E}"/>')
-    add(f'<rect x="{cx - 0.95 * K:.1f}" y="{oy - 1.35 * K:.1f}" width="{1.9 * K:.1f}" height="{0.6 * K:.1f}" rx="5" fill="{HW}" stroke="#2A2C30" stroke-width="1.2"/>')
-    add(f'<path d="{path([(cx - 0.65 * K, oy + 0.1 * K), (cx + 0.65 * K, oy + 0.1 * K), (cx + 0.65 * K, oy + 0.9 * K), (cx - 0.65 * K, oy + 0.9 * K)])}" '
-        f'fill="none" stroke="{THREAD}" stroke-width="1.4"/>')
-    add(f'<path d="M{cx - 0.65 * K:.1f},{oy + 0.1 * K:.1f} L{cx + 0.65 * K:.1f},{oy + 0.9 * K:.1f} M{cx + 0.65 * K:.1f},{oy + 0.1 * K:.1f} '
-        f'L{cx - 0.65 * K:.1f},{oy + 0.9 * K:.1f}" fill="none" stroke="{THREAD}" stroke-width="1.4"/>')
-    R = cx + 5 * K + 20
-    leader(cx + 0.95 * K, oy - 1.05 * K, R, oy - 1.2 * K, "", rows=["buckle on the tab"])
-    leader(cx + 0.5 * K, oy + 0.5 * K, R, oy + 0.1 * K, "", rows=["tab sewn across both", "sleeve ends: box and X"])
-    leader(cx + 2.5 * K, oy + 0.33 * K, R, oy + 1.2 * K, "", rows=["Rigilene, ~17 in: about", "1 in short of each end"])
-    leader(cx - 3.5 * K, oy + 0.75 * K, cx - 3.5 * K, oy + 3.2 * K + 34, "", rows=["back roll-top sleeve"])
-    leader(cx + 3.5 * K, oy + 0.75 * K, cx + 3.5 * K, oy + 3.2 * K + 34, "", rows=["front roll-top sleeve"])
-    text(cx, oy + 3.2 * K + 24, "side's center", size=11.5, anchor="middle", fill=MUTED)
-    lines(R, oy + 2.4 * K, ["Closed, each side folds out", "here, so the two sleeves", "lie together as one flat", "top, 19 in wide, and roll."], fill=MUTED)
+    group(1)
+    add(f'<rect x="{cx - g - 1:.1f}" y="{wy0:.1f}" width="{2 * g + 2:.1f}" height="{wy1 - wy0:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')   # between the ends
+    add(f'<rect x="{cx - 0.75 * K:.1f}" y="{wy0:.1f}" width="{1.5 * K:.1f}" height="{wy1 - wy0:.1f}" fill="none" '
+        f'stroke="{THREAD}" stroke-width="1" stroke-dasharray="3 3"/>')                                      # its ends, inside
+    add(f'<rect x="{cx - 3:.1f}" y="{wy0 - 7:.1f}" width="6" height="{wy1 - wy0 + 14:.1f}" rx="2" fill="{HW}" stroke="#2A2C30" stroke-width="1.2"/>')
+    for sg in (-1, 1):                         # sewn across each sleeve's end, through the webbing
+        for d in (0.3, 0.5):
+            xx = cx + sg * d * K
+            add(f'<line x1="{xx:.1f}" y1="{oy + 3:.1f}" x2="{xx:.1f}" y2="{oy + 1.0 * K - 3:.1f}" stroke="{THREAD}" stroke-width="1.4"/>')
+    end()
+    add(f'<line x1="{cx:.1f}" y1="{oy + 1.0 * K + 4:.1f}" x2="{cx:.1f}" y2="{oy + 2.2 * K + 8:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
+    R = cx + HW_ * K + 24
+    leader(cx, wy0 - 7, R, oy - 0.9 * K, "", rows=["the buckle's bar: 1/2 in webbing", "passes through it"])
+    leader(cx + 0.68 * K, wy0 + 4, R, oy - 0.22 * K, "", rows=["each end 3/4 in into a sleeve (dashed)"])
+    leader(cx + 1.8 * K, oy + 0.33 * K, R, oy + 0.42 * K, "", rows=["Rigilene, ~17 in: about", "1 in short of each end"])
+    leader(cx + 0.4 * K, oy + 0.95 * K, R, oy + 1.25 * K, "", rows=["sewn across each sleeve's end,", "through the webbing: closes the", "sleeve, hides the cut end"])
+    leader(cx - 2.0 * K, oy + 0.75 * K, cx - 2.0 * K, oy + 2.2 * K + 34, "", rows=["back roll-top sleeve"])
+    leader(cx + 2.0 * K, oy + 0.75 * K, cx + 2.0 * K, oy + 2.2 * K + 34, "", rows=["front roll-top sleeve"])
+    text(cx, oy + 2.2 * K + 24, "side's center", size=11.5, anchor="middle", fill=MUTED)
+
+    # b: closed, from above: the sleeves together, the webbing folded over the buckle's bar
+    panel(20, 400, "b", "Closed, from above: the webbing folds over the bar")
+    K2 = 56.0
+    ex, yb = 420, 505                          # the sleeves' ends; the line between them
+    x0 = 70
+    for sg in (-1, 1):                         # -1: back, above; 1: front, below
+        yl = yb + sg * 15
+        add(f'<line x1="{x0}" y1="{yl:.1f}" x2="{ex - 2:.1f}" y2="{yl:.1f}" stroke="{ULTRA_E}" stroke-width="3"/>')      # the top edge
+        y0, y1 = sorted((yb + sg * 2, yb + sg * 12))
+        add(f'<rect x="{x0}" y="{y0:.1f}" width="{ex - x0:.1f}" height="{y1 - y0:.1f}" fill="#6A6D73" stroke="{ULTRA_E}"/>')  # sleeve
+        add(f'<rect x="{x0}" y="{(y0 + y1) / 2 - 1.5:.1f}" width="{ex - 1.0 * K2 - x0:.1f}" height="3" fill="#9FB8CC"/>')   # Rigilene
+        add(f'<rect x="{ex - 0.75 * K2:.1f}" y="{(y0 + y1) / 2 - 2:.1f}" width="{0.75 * K2:.1f}" height="4" fill="{WEB}"/>')  # webbing end
+        for d in (0.3, 0.5):
+            xx = ex - d * K2
+            add(f'<line x1="{xx:.1f}" y1="{y0 - 1:.1f}" x2="{xx:.1f}" y2="{y1 + 1:.1f}" stroke="{THREAD}" stroke-width="1.4"/>')
+    bx = ex + 0.45 * K2                        # the buckle's bar
+    add(f'<path d="M{bx - 5:.1f},{yb - 12:.1f} L{bx + 1.5 * K2:.1f},{yb - 12:.1f} Q{bx + 1.5 * K2 + 10:.1f},{yb:.1f} {bx + 1.5 * K2:.1f},{yb + 12:.1f} '
+        f'L{bx - 5:.1f},{yb + 12:.1f} Z" fill="{HW}" stroke="#2A2C30" stroke-width="1.2"/>')
+    add(f'<path d="M{ex:.1f},{yb - 7:.1f} L{bx:.1f},{yb - 7:.1f} A7,7 0 0 1 {bx:.1f},{yb + 7:.1f} L{ex:.1f},{yb + 7:.1f}" '
+        f'fill="none" stroke="{WEB}" stroke-width="4"/>')
+    add(f'<circle cx="{bx:.1f}" cy="{yb:.1f}" r="3" fill="#2A2C30"/>')
+    R2 = ex + 2.6 * K2
+    leader(x0 + 60, yb - 15, x0 + 40, yb - 52, "", anchor="start", rows=["back top edge and its sleeve"])
+    leader(x0 + 60, yb + 15, x0 + 40, yb + 54, "", anchor="start", rows=["front top edge and its sleeve"])
+    leader(bx + 1.0 * K2, yb, R2, yb - 26, "", rows=["buckle half: clips to the", "other corner's, over the roll"])
+    leader(bx + 4, yb + 7, R2, yb + 22, "", rows=["webbing folded over its bar"])
+    leader(ex - 0.4 * K2, yb + 10, ex - 0.4 * K2 + 10, yb + 56, "", anchor="start", rows=["ends sewn in"])
     finish(27)
 
 for fn in (step1, step2, step3, step4, step5, step6, step7, step8, step9, step10, step11, step12, step13, step14, step15, step16, step18, step20, step21, step23, step24, step25, step26, step27):
