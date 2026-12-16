@@ -1421,8 +1421,11 @@
      },
      {
       "n": 25,
-      "html": "Second back corner seam, which closes the tube: same catches, sewn in stages from the bottom corner up, alternating a run of face seam with a run of welt.",
-      "sub": [],
+      "html": "Second back corner seam, which closes the tube: same catches, two passes, each one continuous line with no thread cuts:",
+      "sub": [
+       "the face seam, right sides together with the pack inside out, in one go from the bottom corner up",
+       "turn it right side out and welt it from the outside, from the corner up, with the machine's arm inside the tube: stop with the needle down every few inches, fold the next short stretch of tube back on itself and roll it down the arm, and carry on. A machine that feeds along its arm would do it in one pass, from the top down into the bag to the corner."
+      ],
       "features": [
        8,
        12,

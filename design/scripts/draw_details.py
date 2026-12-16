@@ -1930,49 +1930,48 @@ def step24():
 # ============================== STEP 25: second back corner seam, in runs =========================================
 def step25():
     W, H = 900, 540
-    start(W, H, "Step 25: the second back corner seam closes the tube, so it is sewn in runs from the bottom corner "
-                "up: a run of face seam, then the welt over the same stretch, then the next run.")
+    start(W, H, "Step 25: the second back corner seam closes the tube. Two passes, each one continuous line with no "
+                "thread cuts: the face seam with the pack inside out, then the welt from the right side, paused with the "
+                "needle down while the next stretch of tube is folded back over the arm.")
     K = 12.0
     ox, oy = 170, 490
     T = lambda u, h: (ox + u * K, oy - h * K)
-    panel(20, 40, "a", "Runs, from the bottom corner up")
+    panel(20, 40, "a", "Two passes, from the bottom corner up")
     group(9)
     add(f'<rect x="{T(-4, 0)[0]:.1f}" y="{T(0, 32)[1]:.1f}" width="{4 * K:.1f}" height="{32 * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
     end()
     group(15)
     add(f'<rect x="{T(0, 0)[0]:.1f}" y="{T(0, 32)[1]:.1f}" width="{4 * K:.1f}" height="{32 * K:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
     end()
-    runs = [0, 6, 12, 18, 24, 32]
-    n = 1
-    for i in range(len(runs) - 1):
-        h0, h1 = runs[i], runs[i + 1]
-        for x, lab in ((T(0, 0)[0], "face"), (T(0.8, 0)[0], "welt")):
-            dash = "7 4" if lab == "face" else "3 3"
-            stitch(f"M{x:.1f},{T(0, h0)[1] - 3:.1f} L{x:.1f},{T(0, h1)[1] + 3:.1f}", w=2.0, dash=dash)
-            ym = (T(0, h0)[1] + T(0, h1)[1]) / 2
-            xx = x - 34 if lab == "face" else x + 34 + 10
-            add(f'<circle cx="{xx:.1f}" cy="{ym:.1f}" r="10" fill="{PAPER}" stroke="{INK}" stroke-width="1.2"/>')
-            text(xx, ym + 4, str(n), size=11, weight=700, anchor="middle")
-            n += 1
-        add(f'<line x1="{T(-4, 0)[0]:.1f}" y1="{T(0, h1)[1]:.1f}" x2="{T(4, 0)[0]:.1f}" y2="{T(0, h1)[1]:.1f}" stroke="{THREAD}" stroke-width="0.8" stroke-dasharray="2 3"/>')
-    text(T(-4, 0)[0] - 4, T(0, 32)[1] - 12, "odd: face seam", size=12)
-    text(T(4, 0)[0] + 4, T(0, 32)[1] - 12, "even: welt", size=12)
+    xf, xw = T(0, 0)[0], T(0.8, 0)[0]
+    stitch(f"M{xf:.1f},{T(0, 0)[1] - 3:.1f} L{xf:.1f},{T(0, 32)[1] + 3:.1f}", w=2.0, dash="7 4")    # 1: face seam
+    stitch(f"M{xw:.1f},{T(0, 0)[1] - 3:.1f} L{xw:.1f},{T(0, 32)[1] + 3:.1f}", w=2.0, dash="3 3")    # 2: welt
+    for h in (6, 12, 18, 24):                  # where the welt pauses, needle down: no cut
+        add(f'<circle cx="{xw:.1f}" cy="{T(0, h)[1]:.1f}" r="3.2" fill="{THREAD}" stroke="{INK}" stroke-width="1"/>')
+    for xx, n, ym, x_ in ((xf - 34, 1, T(0, 9)[1], xf), (xw + 44, 2, T(0, 9)[1], xw)):
+        add(f'<line x1="{xx:.1f}" y1="{ym:.1f}" x2="{x_:.1f}" y2="{ym:.1f}" stroke="{INK}" stroke-width="1"/>')
+        add(f'<circle cx="{xx:.1f}" cy="{ym:.1f}" r="10" fill="{PAPER}" stroke="{INK}" stroke-width="1.2"/>')
+        text(xx, ym + 4, str(n), size=11, weight=700, anchor="middle")
     text(T(-2, 0)[0], T(0, 0)[1] + 18, "side", size=11.5, fill=MUTED, anchor="middle")
     text(T(2, 0)[0], T(0, 0)[1] + 18, "back", size=11.5, fill=MUTED, anchor="middle")
-    lines(T(4, 0)[0] + 80, T(0, 20)[1], ["Each run as long as the", "machine allows before", "the tube bunches around", "the arm (a call at the", "machine). The runs here", "are only an example."], fill=INK)
+    leader(xw, T(0, 18)[1], T(4, 0)[0] + 80, T(0, 24)[1], "", rows=["pause, needle down: fold", "the next stretch of tube", "back over the arm (an", "example spacing)"])
+    lines(T(4, 0)[0] + 80, T(0, 15)[1], ["1. Face seam, right sides together with", "the pack inside out: one go, corner to top.", "",
+                                         "2. Turn it right side out; welt from the", "outside, one continuous line from the", "corner up."], fill=INK)
 
     # b: why: the tube, from above, around the machine's free arm
     k = 22.0
     bx, by = 560, 150
-    panel(520, 40, "b", "Why: the pack is a tube now")
+    panel(520, 40, "b", "The welt: the pack is a tube now")
     add(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{WID * k:.1f}" height="{DEP * k:.1f}" fill="none" stroke="{ULTRA}" stroke-width="7"/>')
     add(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{WID * k:.1f}" height="{DEP * k:.1f}" fill="none" stroke="{ULTRA_E}" stroke-width="1"/>')
     # the machine's arm, reaching in from the open top toward the last corner
     add(f'<rect x="{bx + WID * k - 70:.1f}" y="{by + DEP * k - 44:.1f}" width="60" height="34" rx="8" fill="{HW}" fill-opacity="0.6" stroke="#2A2C30"/>')
     add(f'<circle cx="{bx + WID * k:.1f}" cy="{by + DEP * k:.1f}" r="5" fill="{INK}"/>')
-    leader(bx + WID * k, by + DEP * k, bx + WID * k - 10, by + DEP * k + 50, "", anchor="end", rows=["the last corner: needle here"])
+    leader(bx + WID * k, by + DEP * k, bx + WID * k - 10, by + DEP * k + 50, "", anchor="end", rows=["the last corner's welt: needle here"])
     leader(bx + WID * k - 40, by + DEP * k - 27, bx + 40, by - 30, "", rows=["machine's arm, inside the tube"])
-    lines(bx, by + DEP * k + 90, ["Seen from above. Every other seam was sewn", "with the body open flat; this one can only be", "reached from inside the tube, a stretch at a time."], fill=MUTED)
+    lines(bx, by + DEP * k + 90, ["Seen from above. The welt is sewn from outside, with", "the arm inside the tube: fold a short stretch of the",
+                                  "tube back on itself, inside out, and roll that fold down", "the tube as you go. Awkward, but doable.",
+                                  "A machine that feeds along its arm would sew it in one", "pass, from the top down into the bag to the corner."], fill=MUTED)
     finish(25)
 
 

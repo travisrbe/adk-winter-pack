@@ -63,7 +63,9 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 24. First back corner seam, from the dot up:
     - catch the lower strap webbing and wedge at the bottom, their 45° ends along the seam so the strap leaves it angled up, with a strap backer (UltraGrid, folded) behind them on the side panel's wrong side, and the snowshoe tabs and base ends at 9 and 21 in
     - welt it
-25. Second back corner seam, which closes the tube: same catches, sewn in stages from the bottom corner up, alternating a run of face seam with a run of welt.
+25. Second back corner seam, which closes the tube: same catches, two passes, each one continuous line with no thread cuts:
+    - the face seam, right sides together with the pack inside out, in one go from the bottom corner up
+    - turn it right side out and welt it from the outside, from the corner up, with the machine's arm inside the tube: stop with the needle down every few inches, fold the next short stretch of tube back on itself and roll it down the arm, and carry on. A machine that feeds along its arm would do it in one pass, from the top down into the bag to the corner.
 
 ## Finishing
 
