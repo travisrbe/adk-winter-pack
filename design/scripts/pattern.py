@@ -797,28 +797,42 @@ for k_, t_ in enumerate(["one piece, 25 end to end: 4 tall across the back, tape
     text(X, Y + 18 + 14 * k_, t_, size=10, anchor="middle", fill=MUTED)
 gclose()
 
-# ---- lower strap anchor wedge: folds over the strap's bottom webbing, which runs a few inches inside it -------
-WG_L, WG_W0, WG_W1 = 5.0, 1.75, 1.25            # finished, folded: length, width at the inner end, width at the tip
+# ---- lower strap anchor wedge: folds over the strap's bottom webbing; both go into the back corner seam at 45 deg ---
+# Cut with a chevron end, so folded along its center both halves of the end lie on one 45 deg line: the corner seam
+# catches the wedge and the webbing's end (cut on the same 45) together, and the strap leaves the seam angled up,
+# the way it pulls when worn. Folded, it's the same shape flipped over, so one piece serves both corners.
+WG_L, WG_W0, WG_W1 = 5.5, 1.75, 1.25            # finished, folded: length along the fold, width at the seam end and at the tip
+WG_WEB = 0.625                                   # the lower strap webbing, 16 mm
+from shapely.geometry import Polygon as _WPoly
+_wf = [(0, 0), (WG_W0, -WG_W0), (WG_L, -WG_W1), (WG_L, WG_W1), (WG_W0, WG_W0)]     # stitch lines, fold along y = 0
+_wc = list(_WPoly(_wf).buffer(SA, join_style="mitre").exterior.coords)[:-1]         # cut line, 1/2 out all round
+_wx0, _wy0 = min(x_ for x_, _ in _wc), min(y_ for _, y_ in _wc)
+WG_CW, WG_CH = max(x_ for x_, _ in _wc) - _wx0, max(y_ for _, y_ in _wc) - _wy0     # the cut piece's size
 gopen(p="wedge")
-pg = Piece(1596, 498, WG_L + 2 * SA, 2 * WG_W0 + 2 * SA, S)
-cyg = pg.h / 2                                   # the fold
-wedge = lambda o: [(SA - o, cyg - WG_W0 - o), (SA + WG_L + o, cyg - WG_W1 - o),
-                   (SA + WG_L + o, cyg + WG_W1 + o), (SA - o, cyg + WG_W0 + o)]
-twg = lambda poly: "M" + " L".join(pg.P(x_, y_) for x_, y_ in poly) + " Z"
-cut_outline(pg, twg(wedge(SA)), ULTRA_F, ULTRA_E)
-add(f'<path d="{twg(wedge(0.0))}" fill="none" stroke="{STITCH}" stroke-width="1.4" stroke-dasharray="6 4"/>')
-add(f'<path d="{pg.rect_path(SA + 0.6, cyg, pg.w + 0.9, cyg + 1.0)}" fill="#262626" fill-opacity="0.08" '
-    f'stroke="#262626" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4 3"/>')   # the webbing, inside the fold
-pg.line(0, cyg, pg.w, cyg, color=MARK, w=1.2, dash="10 3 2 3")
-X, Y = pg.m(SA + 0.35, cyg)
+pg = Piece(1590, 498, WG_CW, WG_CH, S)
+cyg = -_wy0                                      # the fold
+xa = -_wx0                                       # the chevron's point, on the stitch line
+twg = lambda poly: "M" + " L".join(pg.P(xa + x_, cyg + y_) for x_, y_ in poly) + " Z"
+cut_outline(pg, twg(_wc), ULTRA_F, ULTRA_E)
+add(f'<path d="{twg(_wf)}" fill="none" stroke="{STITCH}" stroke-width="1.4" stroke-dasharray="6 4"/>')
+_r2 = SA * math.sqrt(2)                          # the raw edge, along the chevron's arm
+_wb = [(xa + y_ - _r2, cyg + y_) for y_ in (WG_W1 / 2 - WG_WEB / 2, WG_W1 / 2 + WG_WEB / 2)]
+_wb = _wb + [(pg.w + 0.9, _wb[1][1]), (pg.w + 0.9, _wb[0][1])]
+add(f'<path d="M{" L".join(pg.P(x_, y_) for x_, y_ in _wb)} Z" fill="#262626" fill-opacity="0.08" '
+    f'stroke="#262626" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4 3"/>')   # the webbing, end cut at 45
+pg.line(xa - _r2, cyg, pg.w, cyg, color=MARK, w=1.2, dash="10 3 2 3")
+X, Y = pg.m(xa + WG_W0 + 0.3, cyg)
 text(X, Y + 11, "fold", size=9, fill=MARK)
+X, Y = pg.m(xa + WG_W0 / 2 - 0.25, cyg + WG_W0 / 2 + 0.35)
+text(X, Y, "45\u00b0", size=9, anchor="end", fill=MARK)
 pg.dims()
-X, Y = pg.m(pg.w / 2, 0)
+X, Y = pg.m(0, 0)
+X -= 18                                          # left-aligned: centered, it would run into the door pocket
 for k_, (t_, kw_) in enumerate([("STRAP WEDGE", {"weight": 700, "size": 11, "fill": INK}),
                                 ("cut 2, Ultra 200X; folds over the lower", {"size": 10, "fill": MUTED}),
-                                ("strap webbing; wide end in the back", {"size": 10, "fill": MUTED}),
-                                ("corner seam, webbing out the tip", {"size": 10, "fill": MUTED})]):
-    text(X, Y + 18 + 14 * k_, t_, anchor="middle", **kw_)
+                                ("strap webbing; its 45\u00b0 end and the", {"size": 10, "fill": MUTED}),
+                                ("webbing's go into the back corner seam", {"size": 10, "fill": MUTED})]):
+    text(X, Y + 18 + 14 * k_, t_, anchor="start", **kw_)
 gclose()
 
 ROW1_BOTTOM = TOP + PH * S
@@ -1409,8 +1423,8 @@ rows = [
     ("Belt center pad", "1/2 foam", "1", "inner line", f"{frac(2 * FOAM_C)} x {frac(4 - 2 * FOAM_IN)}", "covers both stays"),
     ("Belt wing pad", "1/2 foam", "2", "inner line", f"{frac(FOAM_WL)} x {frac(4 - 2 * FOAM_IN)}-{frac(WING_HF - 2 * FOAM_IN)}",
      f"{frac(BELT_GAP)} in gaps at the pivots"),
-    ("Strap wedge", "Ultra 200X", "2", f"{frac(WG_L + 2 * SA)} x {frac(2 * WG_W0 + 2 * SA)}", f"~{frac(WG_L)} x {frac(WG_W0)}, folded",
-     "over the lower strap webbing; in the corner seam"),
+    ("Strap wedge", "Ultra 200X", "2", f"{frac(WG_CW)} x {frac(WG_CH)}", f"{frac(WG_L)} x {frac(WG_W0)}, folded",
+     "over the lower strap webbing; 45\u00b0 into the corner seam"),
 ]
 for i, r in enumerate(rows):
     yy = ty + 30 + i * 24
@@ -1655,9 +1669,9 @@ notes = [
     "sleeve's end, folds over the stay and closes with 3 in of hook and loop. Nothing else may stitch across a sleeve, so the "
     "stay can still come out for shaping. That takes about 1 2/3 yd of webbing and two "
     "3 in hook-and-loop pairs.",
-    "Lower shoulder strap webbing: at each bottom corner of the back, a fabric wedge folds over it, and the "
-    "wedge's wide end and the webbing inside it are caught in the back corner seam; the webbing runs a few inches "
-    "inside the wedge so the pull spreads along the stitching, not a single point.",
+    "Lower shoulder strap webbing: at each bottom corner of the back, a fabric wedge folds over it. The wedge's end "
+    "and the webbing's are cut at 45\u00b0 and caught together in the back corner seam, so the strap leaves the seam "
+    "angled up, the way it pulls when worn; stitching along the wedge's open edges spreads the pull along its length.",
     "Hipbelt: one piece, 25 in end to end, sized to the wearer: an UltraGrid shell and a stretch woven lining sewn "
     "together around the stitch line, with three 1/2 in foam pads inside. The center pad covers both stays; one "
     "pad fills each wing, and the 1/2 in gaps between them, just outside the stays, are where it sews onto the "

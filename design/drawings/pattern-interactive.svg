@@ -387,23 +387,24 @@
 <text x="1521.0" y="417.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="middle">lines, with 1/2 in gaps for the pivots, just outside the sleeves</text>
 </g>
 <g data-p="wedge">
-<path d="M1596.0,556.5 L1674.0,550.0 L1674.0,504.5 L1596.0,498.0 Z" fill="#DCDEE1" stroke="#3A3D42" stroke-width="1.8" fill-rule="evenodd"/>
-<path d="M1602.5,550.0 L1667.5,543.5 L1667.5,511.0 L1602.5,504.5 Z" fill="none" stroke="#8B3A2B" stroke-width="1.4" stroke-dasharray="6 4"/>
-<path d="M1610.3,527.2 L1685.7,527.2 L1685.7,514.2 L1610.3,514.2 Z" fill="#262626" fill-opacity="0.08" stroke="#262626" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4 3"/>
-<line x1="1596.0" y1="527.2" x2="1674.0" y2="527.2" stroke="#4A4E55" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>
-<text x="1607.0" y="538.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#4A4E55" text-anchor="start">fold</text>
-<line x1="1596.0" y1="486.0" x2="1674.0" y2="486.0" stroke="#1F2328" stroke-width="1"/>
-<line x1="1596.0" y1="481.0" x2="1596.0" y2="491.0" stroke="#1F2328" stroke-width="1"/>
-<line x1="1674.0" y1="481.0" x2="1674.0" y2="491.0" stroke="#1F2328" stroke-width="1"/>
-<text x="1635.0" y="480.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">6</text>
-<line x1="1584.0" y1="498.0" x2="1584.0" y2="556.5" stroke="#1F2328" stroke-width="1"/>
-<line x1="1579.0" y1="498.0" x2="1589.0" y2="498.0" stroke="#1F2328" stroke-width="1"/>
-<line x1="1579.0" y1="556.5" x2="1589.0" y2="556.5" stroke="#1F2328" stroke-width="1"/>
-<text x="1578.0" y="527.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle" transform="rotate(-90 1578.0 527.2)">4 1/2</text>
-<text x="1635.0" y="574.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1F2328" text-anchor="middle">STRAP WEDGE</text>
-<text x="1635.0" y="588.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="middle">cut 2, Ultra 200X; folds over the lower</text>
-<text x="1635.0" y="602.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="middle">strap webbing; wide end in the back</text>
-<text x="1635.0" y="616.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="middle">corner seam, webbing out the tip</text>
+<path d="M1590.0,527.6 L1619.6,498.0 L1677.2,505.7 L1677.2,549.6 L1619.6,557.2 Z" fill="#DCDEE1" stroke="#3A3D42" stroke-width="1.8" fill-rule="evenodd"/>
+<path d="M1599.2,527.6 L1621.9,550.4 L1670.7,543.9 L1670.7,511.4 L1621.9,504.9 Z" fill="none" stroke="#8B3A2B" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M1594.1,523.6 L1602.2,515.4 L1688.9,515.4 L1688.9,523.6 Z" fill="#262626" fill-opacity="0.08" stroke="#262626" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="1590.0" y1="527.6" x2="1677.2" y2="527.6" stroke="#4A4E55" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>
+<text x="1625.8" y="538.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#4A4E55" text-anchor="start">fold</text>
+<text x="1607.3" y="511.7" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#4A4E55" text-anchor="end">45°</text>
+<line x1="1590.0" y1="486.0" x2="1677.2" y2="486.0" stroke="#1F2328" stroke-width="1"/>
+<line x1="1590.0" y1="481.0" x2="1590.0" y2="491.0" stroke="#1F2328" stroke-width="1"/>
+<line x1="1677.2" y1="481.0" x2="1677.2" y2="491.0" stroke="#1F2328" stroke-width="1"/>
+<text x="1633.6" y="480.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">6 3/4</text>
+<line x1="1578.0" y1="498.0" x2="1578.0" y2="557.2" stroke="#1F2328" stroke-width="1"/>
+<line x1="1573.0" y1="498.0" x2="1583.0" y2="498.0" stroke="#1F2328" stroke-width="1"/>
+<line x1="1573.0" y1="557.2" x2="1583.0" y2="557.2" stroke="#1F2328" stroke-width="1"/>
+<text x="1572.0" y="527.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle" transform="rotate(-90 1572.0 527.6)">4 1/2</text>
+<text x="1572.0" y="575.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1F2328" text-anchor="start">STRAP WEDGE</text>
+<text x="1572.0" y="589.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="start">cut 2, Ultra 200X; folds over the lower</text>
+<text x="1572.0" y="603.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="start">strap webbing; its 45° end and the</text>
+<text x="1572.0" y="617.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="start">webbing's go into the back corner seam</text>
 </g>
 <line x1="60" y1="749.375" x2="1740" y2="749.375" stroke="#ECE7DF" stroke-width="1"/>
 <text x="60.0" y="783.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="start">EXTERIOR BACK</text>
@@ -831,10 +832,10 @@
 <path d="M250.9,4201.9 L250.9,4222.1 L247.7,4222.1 L244.5,4222.0 L241.4,4221.9 L238.2,4221.8 L235.0,4221.7 L231.7,4221.6 L228.5,4221.4 L225.4,4221.4 L222.2,4221.2 L219.0,4221.1 L215.9,4221.0 L212.7,4220.9 L209.5,4220.8 L206.2,4220.7 L203.0,4220.6 L199.9,4220.5 L196.7,4220.3 L193.5,4220.3 L190.4,4220.1 L187.2,4220.0 L184.0,4219.9 L180.8,4219.8 L177.5,4219.7 L174.4,4219.5 L171.2,4219.5 L168.0,4219.3 L164.9,4219.2 L161.7,4219.2 L158.5,4219.0 L155.2,4218.9 L153.4,4219.0 L151.6,4219.1 L149.8,4219.3 L148.0,4219.7 L146.2,4220.1 L144.5,4220.6 L142.7,4221.2 L141.0,4222.0 L139.4,4222.7 L137.7,4223.6 L136.2,4224.6 L134.7,4225.6 L133.2,4226.7 L131.8,4227.9 L130.5,4229.2 L129.2,4230.5 L128.0,4231.9 L126.9,4233.3 L125.9,4234.8 L124.9,4236.4 L124.0,4238.0 L123.2,4239.7 L122.6,4241.4 L121.9,4243.1 L121.4,4244.9 L121.0,4246.7 L120.7,4248.5 L120.4,4250.3 L120.3,4252.1 L120.2,4254.0 L120.3,4255.8 L120.4,4257.7 L120.7,4259.4 L121.0,4261.3 L121.4,4263.0 L121.9,4264.8 L122.6,4266.6 L123.2,4268.3 L124.0,4269.9 L124.9,4271.5 L125.9,4273.1 L126.9,4274.6 L128.0,4276.0 L129.2,4277.4 L130.5,4278.8 L131.8,4280.0 L133.2,4281.2 L134.7,4282.3 L136.2,4283.4 L137.7,4284.3 L139.4,4285.2 L141.0,4286.0 L142.7,4286.7 L144.5,4287.3 L146.2,4287.8 L148.0,4288.3 L149.8,4288.6 L151.6,4288.9 L153.4,4289.0 L155.2,4289.0 L158.5,4288.9 L161.7,4288.8 L164.9,4288.7 L168.0,4288.6 L171.2,4288.5 L174.4,4288.4 L177.5,4288.3 L180.8,4288.1 L184.0,4288.0 L187.2,4287.9 L190.4,4287.8 L193.5,4287.7 L196.7,4287.6 L199.9,4287.5 L203.0,4287.3 L206.2,4287.3 L209.5,4287.2 L212.7,4287.0 L215.9,4286.9 L219.0,4286.8 L222.2,4286.7 L225.4,4286.6 L228.5,4286.5 L231.7,4286.4 L235.0,4286.2 L238.2,4286.2 L241.4,4286.0 L244.5,4285.9 L247.7,4285.8 L250.9,4285.8 L250.9,4306.0 L247.7,4306.0 L244.5,4306.1 L241.4,4306.2 L238.2,4306.3 L235.0,4306.4 L231.7,4306.6 L228.5,4306.6 L225.4,4306.8 L222.2,4306.9 L219.0,4307.0 L215.9,4307.1 L212.7,4307.2 L209.5,4307.4 L206.2,4307.4 L203.0,4307.6 L199.9,4307.7 L196.7,4307.7 L193.5,4307.9 L190.4,4308.0 L187.2,4308.1 L184.0,4308.2 L180.8,4308.3 L177.5,4308.5 L174.4,4308.5 L171.2,4308.7 L168.0,4308.8 L164.9,4308.9 L161.7,4309.0 L158.5,4309.1 L155.2,4309.3 L152.4,4309.1 L149.5,4308.9 L146.6,4308.5 L143.8,4308.0 L141.0,4307.4 L138.2,4306.5 L135.4,4305.5 L132.8,4304.4 L130.2,4303.2 L127.7,4301.8 L125.2,4300.3 L122.8,4298.7 L120.5,4296.9 L118.3,4295.0 L116.2,4293.0 L114.2,4290.9 L112.4,4288.7 L110.6,4286.4 L109.0,4284.1 L107.4,4281.6 L106.0,4279.0 L104.8,4276.4 L103.7,4273.7 L102.7,4271.1 L101.9,4268.3 L101.2,4265.4 L100.7,4262.6 L100.3,4259.8 L100.1,4256.9 L100.0,4254.0 L100.1,4251.1 L100.3,4248.2 L100.7,4245.3 L101.2,4242.5 L101.9,4239.7 L102.7,4236.9 L103.7,4234.2 L104.8,4231.5 L106.0,4228.9 L107.4,4226.3 L109.0,4223.9 L110.6,4221.5 L112.4,4219.2 L114.2,4217.0 L116.2,4214.9 L118.3,4212.9 L120.5,4211.0 L122.8,4209.3 L125.2,4207.6 L127.7,4206.1 L130.2,4204.8 L132.8,4203.5 L135.4,4202.4 L138.2,4201.4 L141.0,4200.6 L143.8,4199.9 L146.6,4199.4 L149.5,4199.0 L152.4,4198.8 L155.2,4198.8 L158.5,4198.8 L161.7,4198.9 L164.9,4199.1 L168.0,4199.1 L171.2,4199.3 L174.4,4199.4 L177.5,4199.5 L180.8,4199.6 L184.0,4199.7 L187.2,4199.9 L190.4,4199.9 L193.5,4200.1 L196.7,4200.2 L199.9,4200.3 L203.0,4200.4 L206.2,4200.5 L209.5,4200.6 L212.7,4200.7 L215.9,4200.8 L219.0,4201.0 L222.2,4201.0 L225.4,4201.2 L228.5,4201.3 L231.7,4201.4 L235.0,4201.5 L238.2,4201.6 L241.4,4201.7 L244.5,4201.8 L247.7,4201.9 L250.9,4201.9 Z " fill="#DCDEE1" stroke="#3A3D42" stroke-width="1.2" fill-rule="evenodd"/>
 </g>
 <g data-p="wedge">
-<path d="M144.2,4224.3 L182.4,4224.3 L178.2,4275.3 L148.4,4275.3 L144.2,4224.3 Z " fill="#DCDEE1" stroke="#3A3D42" stroke-width="1.2" fill-rule="evenodd"/>
+<path d="M163.6,4224.3 L182.9,4243.6 L177.9,4281.3 L149.2,4281.3 L144.2,4243.6 L163.6,4224.3 Z " fill="#DCDEE1" stroke="#3A3D42" stroke-width="1.2" fill-rule="evenodd"/>
 </g>
 <g data-p="wedge">
-<path d="M185.0,4224.3 L223.2,4224.3 L219.0,4275.3 L189.2,4275.3 L185.0,4224.3 Z " fill="#DCDEE1" stroke="#3A3D42" stroke-width="1.2" fill-rule="evenodd"/>
+<path d="M204.4,4224.3 L223.7,4243.6 L218.7,4281.3 L190.0,4281.3 L185.0,4243.6 L204.4,4224.3 Z " fill="#DCDEE1" stroke="#3A3D42" stroke-width="1.2" fill-rule="evenodd"/>
 </g>
 <g data-p="top_band">
 <path d="M296.6,3940.6 L389.0,3940.6 L389.0,4178.6 L296.6,4178.6 L296.6,3940.6 Z " fill="#DCDEE1" stroke="#3A3D42" stroke-width="1.2" fill-rule="evenodd"/>
@@ -877,10 +878,10 @@
 <text x="193.6" y="4212.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#1F2328" text-anchor="middle">storm flap</text>
 </g>
 <g data-p="wedge">
-<text x="163.3" y="4251.7" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#1F2328" text-anchor="middle">wedge</text>
+<text x="163.5" y="4259.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#1F2328" text-anchor="middle">wedge</text>
 </g>
 <g data-p="wedge">
-<text x="204.1" y="4251.7" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#1F2328" text-anchor="middle">wedge</text>
+<text x="204.3" y="4259.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#1F2328" text-anchor="middle">wedge</text>
 </g>
 <g data-p="top_band">
 <text x="342.8" y="4062.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#1F2328" text-anchor="middle">top band</text>
@@ -1014,10 +1015,10 @@
 <path d="M1338.4,4201.9 L1338.4,4222.1 L1335.2,4222.1 L1332.0,4222.0 L1328.9,4221.9 L1325.7,4221.8 L1322.5,4221.7 L1319.2,4221.6 L1316.0,4221.4 L1312.9,4221.4 L1309.7,4221.2 L1306.5,4221.1 L1303.4,4221.0 L1300.2,4220.9 L1297.0,4220.8 L1293.8,4220.7 L1290.5,4220.6 L1287.4,4220.5 L1284.2,4220.3 L1281.0,4220.3 L1277.9,4220.1 L1274.7,4220.0 L1271.5,4219.9 L1268.2,4219.8 L1265.0,4219.7 L1261.9,4219.5 L1258.7,4219.5 L1255.5,4219.3 L1252.4,4219.2 L1249.2,4219.2 L1246.0,4219.0 L1242.8,4218.9 L1240.9,4219.0 L1239.1,4219.1 L1237.3,4219.3 L1235.5,4219.7 L1233.7,4220.1 L1232.0,4220.6 L1230.2,4221.2 L1228.5,4222.0 L1226.9,4222.7 L1225.2,4223.6 L1223.7,4224.6 L1222.2,4225.6 L1220.7,4226.7 L1219.3,4227.9 L1218.0,4229.2 L1216.7,4230.5 L1215.5,4231.9 L1214.4,4233.3 L1213.4,4234.8 L1212.4,4236.4 L1211.5,4238.0 L1210.7,4239.7 L1210.1,4241.4 L1209.4,4243.1 L1208.9,4244.9 L1208.5,4246.7 L1208.2,4248.5 L1207.9,4250.3 L1207.8,4252.1 L1207.7,4254.0 L1207.8,4255.8 L1207.9,4257.7 L1208.2,4259.4 L1208.5,4261.3 L1208.9,4263.0 L1209.4,4264.8 L1210.1,4266.6 L1210.7,4268.3 L1211.5,4269.9 L1212.4,4271.5 L1213.4,4273.1 L1214.4,4274.6 L1215.5,4276.0 L1216.7,4277.4 L1218.0,4278.8 L1219.3,4280.0 L1220.7,4281.2 L1222.2,4282.3 L1223.7,4283.4 L1225.2,4284.3 L1226.9,4285.2 L1228.5,4286.0 L1230.2,4286.7 L1232.0,4287.3 L1233.7,4287.8 L1235.5,4288.3 L1237.3,4288.6 L1239.1,4288.9 L1240.9,4289.0 L1242.8,4289.0 L1246.0,4288.9 L1249.2,4288.8 L1252.4,4288.7 L1255.5,4288.6 L1258.7,4288.5 L1261.9,4288.4 L1265.0,4288.3 L1268.2,4288.1 L1271.5,4288.0 L1274.7,4287.9 L1277.9,4287.8 L1281.0,4287.7 L1284.2,4287.6 L1287.4,4287.5 L1290.5,4287.3 L1293.8,4287.3 L1297.0,4287.2 L1300.2,4287.0 L1303.4,4286.9 L1306.5,4286.8 L1309.7,4286.7 L1312.9,4286.6 L1316.0,4286.5 L1319.2,4286.4 L1322.5,4286.2 L1325.7,4286.2 L1328.9,4286.0 L1332.0,4285.9 L1335.2,4285.8 L1338.4,4285.8 L1338.4,4306.0 L1335.2,4306.0 L1332.0,4306.1 L1328.9,4306.2 L1325.7,4306.3 L1322.5,4306.4 L1319.2,4306.6 L1316.0,4306.6 L1312.9,4306.8 L1309.7,4306.9 L1306.5,4307.0 L1303.4,4307.1 L1300.2,4307.2 L1297.0,4307.4 L1293.8,4307.4 L1290.5,4307.6 L1287.4,4307.7 L1284.2,4307.7 L1281.0,4307.9 L1277.9,4308.0 L1274.7,4308.1 L1271.5,4308.2 L1268.2,4308.3 L1265.0,4308.5 L1261.9,4308.5 L1258.7,4308.7 L1255.5,4308.8 L1252.4,4308.9 L1249.2,4309.0 L1246.0,4309.1 L1242.8,4309.3 L1239.9,4309.1 L1237.0,4308.9 L1234.1,4308.5 L1231.3,4308.0 L1228.5,4307.4 L1225.7,4306.5 L1222.9,4305.5 L1220.3,4304.4 L1217.7,4303.2 L1215.2,4301.8 L1212.7,4300.3 L1210.3,4298.7 L1208.0,4296.9 L1205.8,4295.0 L1203.7,4293.0 L1201.7,4290.9 L1199.9,4288.7 L1198.1,4286.4 L1196.5,4284.1 L1194.9,4281.6 L1193.5,4279.0 L1192.3,4276.4 L1191.2,4273.7 L1190.2,4271.1 L1189.4,4268.3 L1188.7,4265.4 L1188.2,4262.6 L1187.8,4259.8 L1187.6,4256.9 L1187.5,4254.0 L1187.6,4251.1 L1187.8,4248.2 L1188.2,4245.3 L1188.7,4242.5 L1189.4,4239.7 L1190.2,4236.9 L1191.2,4234.2 L1192.3,4231.5 L1193.5,4228.9 L1194.9,4226.3 L1196.5,4223.9 L1198.1,4221.5 L1199.9,4219.2 L1201.7,4217.0 L1203.7,4214.9 L1205.8,4212.9 L1208.0,4211.0 L1210.3,4209.3 L1212.7,4207.6 L1215.2,4206.1 L1217.7,4204.8 L1220.3,4203.5 L1222.9,4202.4 L1225.7,4201.4 L1228.5,4200.6 L1231.3,4199.9 L1234.1,4199.4 L1237.0,4199.0 L1239.9,4198.8 L1242.8,4198.8 L1246.0,4198.8 L1249.2,4198.9 L1252.4,4199.1 L1255.5,4199.1 L1258.7,4199.3 L1261.9,4199.4 L1265.0,4199.5 L1268.2,4199.6 L1271.5,4199.7 L1274.7,4199.9 L1277.9,4199.9 L1281.0,4200.1 L1284.2,4200.2 L1287.4,4200.3 L1290.5,4200.4 L1293.8,4200.5 L1297.0,4200.6 L1300.2,4200.7 L1303.4,4200.8 L1306.5,4201.0 L1309.7,4201.0 L1312.9,4201.2 L1316.0,4201.3 L1319.2,4201.4 L1322.5,4201.5 L1325.7,4201.6 L1328.9,4201.7 L1332.0,4201.8 L1335.2,4201.9 L1338.4,4201.9 Z " fill="#ECE4D4" stroke="#7A6A4F" stroke-width="1.2" fill-rule="evenodd"/>
 </g>
 <g data-p="wedge">
-<path d="M1231.7,4224.3 L1270.0,4224.3 L1265.7,4275.3 L1236.0,4275.3 L1231.7,4224.3 Z " fill="#ECE4D4" stroke="#7A6A4F" stroke-width="1.2" fill-rule="evenodd"/>
+<path d="M1251.1,4224.3 L1270.4,4243.6 L1265.4,4281.3 L1236.7,4281.3 L1231.7,4243.6 L1251.1,4224.3 Z " fill="#ECE4D4" stroke="#7A6A4F" stroke-width="1.2" fill-rule="evenodd"/>
 </g>
 <g data-p="wedge">
-<path d="M1272.5,4224.3 L1310.8,4224.3 L1306.5,4275.3 L1276.8,4275.3 L1272.5,4224.3 Z " fill="#ECE4D4" stroke="#7A6A4F" stroke-width="1.2" fill-rule="evenodd"/>
+<path d="M1291.9,4224.3 L1311.2,4243.6 L1306.2,4281.3 L1277.5,4281.3 L1272.5,4243.6 L1291.9,4224.3 Z " fill="#ECE4D4" stroke="#7A6A4F" stroke-width="1.2" fill-rule="evenodd"/>
 </g>
 <g data-p="top_band">
 <path d="M1384.1,3940.6 L1476.5,3940.6 L1476.5,4178.6 L1384.1,4178.6 L1384.1,3940.6 Z " fill="#ECE4D4" stroke="#7A6A4F" stroke-width="1.2" fill-rule="evenodd"/>
@@ -1084,10 +1085,10 @@
 <text x="1281.1" y="4212.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#1F2328" text-anchor="middle">storm flap</text>
 </g>
 <g data-p="wedge">
-<text x="1250.8" y="4251.7" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#1F2328" text-anchor="middle">wedge</text>
+<text x="1251.0" y="4259.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#1F2328" text-anchor="middle">wedge</text>
 </g>
 <g data-p="wedge">
-<text x="1291.6" y="4251.7" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#1F2328" text-anchor="middle">wedge</text>
+<text x="1291.8" y="4259.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#1F2328" text-anchor="middle">wedge</text>
 </g>
 <g data-p="top_band">
 <text x="1430.3" y="4062.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#1F2328" text-anchor="middle">top band</text>

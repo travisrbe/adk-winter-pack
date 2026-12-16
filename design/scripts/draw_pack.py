@@ -442,16 +442,13 @@ straps = []
 for s in (-1, 1):
     a0, a1, a2, a3, b1, b2, b3 = [(cx + s * (px_ + STRAP_SHIFT), fs(py_)) for px_, py_ in _SPX]
     straps.append((a0, a1, a2, a3, b1, b2, b3))
-    _cx_, _cy_ = cx + s * (HALF_W - 7), GROUND - 16                     # into the strap wedge at the bottom corner
+    _cx_, _cy_ = cx + s * (HALF_W - 3), GROUND - 41                     # into the strap wedge at the corner seam, behind the belt
     with tag(12, "webbing"):
         add(f'<line x1="{b3[0]:.1f}" y1="{b3[1]:.1f}" x2="{_cx_}" y2="{_cy_}" stroke="#6A6E74" stroke-width="15" '
             f'clip-path="url(#abovebelt)"/>')
         add(f'<line x1="{b3[0]:.1f}" y1="{b3[1]:.1f}" x2="{_cx_}" y2="{_cy_}" stroke="#1A1A1A" stroke-width="12" '
             f'clip-path="url(#abovebelt)"/>')
-    _wx0, _wx1 = cx + s * (HALF_W - 34), cx + s * (HALF_W - 3)               # the wedge, under the belt
-    with tag(12):
-        add(f'<path d="M{_wx0},{GROUND - 7} L{_wx0},{GROUND - 15} L{_wx1},{GROUND - 21} L{_wx1},{GROUND - 3} Z" '
-            f'fill="#3A3D42" stroke="{BODY_EDGE}" stroke-width="1.5" stroke-linejoin="round"/>')
+    with tag(12):                                                       # (its wedge rises toward the wearer, behind the belt)
         d = "M" + " L".join(f"{cx + s * (x_ + STRAP_SHIFT):.1f},{fs(y_):.1f}" for x_, y_ in _SO) + " Z"
         add(f'<path d="{d}" fill="url(#chili)" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>')   # outer face
     # webbing loops (daisy) down the strap; the same webbing carries on up off the strap as the load lifter
@@ -665,13 +662,16 @@ for yy in (418, 682):
 
 # shoulder strap in profile (S)
 SE_X, SE_Y = bx_edge + 148, 686                                         # the strap's padded end
-_lw = f'M{SE_X},{SE_Y + 4} L{bx_edge + 2},{GROUND - 12}'                 # lower webbing, to the bottom corner
+_wat = lambda t, o: (bx_edge + (t - o) / math.sqrt(2) * PX, GROUND - (1.0 + (t + o) / math.sqrt(2)) * PX)   # the strap wedge:
+WG_L, WG_W0, WG_W1 = 5.5, 1.75, 1.25                                    # t along its fold, o across; as the pattern's
+_wa = _wat(WG_W1 / 2, WG_W1 / 2)                                         # the webbing's end, in the back corner seam
+_lw = f'M{SE_X},{SE_Y + 4} L{_wa[0]:.1f},{_wa[1]:.1f}'                    # lower webbing, 45 deg up from the seam
 sp = (f"M{bx_edge},444 C{bx_edge + 40},402 {bx_edge + 118},392 {bx_edge + 146},462 "
       f"C{bx_edge + 168},522 {bx_edge + 164},616 {SE_X},{SE_Y}")
 with tag(12):
     add(f'<path d="{sp}" fill="none" stroke="#141414" stroke-width="18" stroke-linecap="round"/>')
     add(f'<path d="{sp}" fill="none" stroke="url(#chili)" stroke-width="14" stroke-linecap="round"/>')
-_ang = math.degrees(math.atan2(GROUND - 12 - SE_Y, bx_edge + 2 - SE_X))
+_ang = math.degrees(math.atan2(_wa[1] - SE_Y, _wa[0] - SE_X))
 
 # load lifter (side view)
 lx0, ly0 = bx_edge + 77, 411                                           # leaves the strap at the top of the shoulder
@@ -689,6 +689,14 @@ with tag(13, "webbing"):
     add(f'<path d="M{bx_edge},{_ghy - 12} C{bx_edge + 12},{_ghy - 14} {bx_edge + 12},{_ghy + 14} {bx_edge},{_ghy + 12}" fill="none" '
         f'stroke="{WEB}" stroke-width="9"/>')
 
+# lower shoulder-strap webbing and its wedge: inside the belt's wing, which wraps the hip outboard of the corner
+with tag(12, "webbing"):
+    add(f'<path d="{_lw}" stroke="#6A6E74" stroke-width="10" fill="none"/>')
+    add(f'<path d="{_lw}" stroke="#1A1A1A" stroke-width="7" fill="none"/>')
+with tag(12):
+    _wp = [_wat(0, 0), _wat(WG_W0, WG_W0), _wat(WG_L, WG_W1), _wat(WG_L, 0)]
+    add(f'<path d="M{" L".join(f"{x_:.1f},{y_:.1f}" for x_, y_ in _wp)} Z" fill="#3A3D42" stroke="{BODY_EDGE}" '
+        f'stroke-width="1.5" stroke-linejoin="round"/>')   # strap wedge, its 45 end in the back corner seam
 # hipbelt (side) + ghost pouch
 with tag(14):
     add(f'<path d="M{bx_edge - 4},{812 - 44} C{bx_edge + 40},{812 - 43} {bx_edge + 76},{812 - 37} {bx_edge + 94},{812 - 33} '
@@ -710,15 +718,8 @@ with tag(14, "hardware"):
 with tag(14, "items", note="Bottle sleeve, carried on the wing."):
     add(f'<rect x="{bx_edge + 30}" y="806" width="40" height="66" rx="9" fill="none" stroke="{GHOST}" '
         f'stroke-width="2" stroke-dasharray="6 4"/>')
-# lower shoulder-strap webbing: outside the wing, so it shows from the side (from the harness side it's behind it)
-with tag(12, "webbing"):
-    add(f'<path d="{_lw}" stroke="#6A6E74" stroke-width="10" fill="none"/>')
-    add(f'<path d="{_lw}" stroke="#1A1A1A" stroke-width="7" fill="none"/>')
-with tag(12):
-    add(f'<path d="M{bx_edge - 2},{GROUND - 24} L{bx_edge + 18},{GROUND - 17} L{bx_edge + 18},{GROUND - 8} '
-        f'L{bx_edge - 2},{GROUND - 6} Z" fill="#3A3D42" stroke="{BODY_EDGE}" stroke-width="1.5"/>')   # strap wedge
-_sl = math.hypot(bx_edge + 2 - SE_X, GROUND - 12 - SE_Y)
-_svx, _svy = (bx_edge + 2 - SE_X) / _sl, (GROUND - 12 - SE_Y) / _sl
+_sl = math.hypot(_wa[0] - SE_X, _wa[1] - SE_Y)
+_svx, _svy = (_wa[0] - SE_X) / _sl, (_wa[1] - SE_Y) / _sl
 with tag(12, "webbing"):
     add(f'<line x1="{SE_X + 5:.1f}" y1="{SE_Y + 16:.1f}" x2="{SE_X + 5 + _svx * 30:.1f}" y2="{SE_Y + 16 + _svy * 30:.1f}" '
         f'stroke="#1A1A1A" stroke-width="7" stroke-linecap="round"/>')  # pull tail

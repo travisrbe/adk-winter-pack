@@ -78,19 +78,24 @@
 <text x="511.0" y="299.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">5</text>
 <text x="530.0" y="300.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Lower strap webbing in its wedge (2)</text>
 <g data-f="12">
-<rect x="584.0" y="387.5" width="226.0" height="25.0" fill="#262626" stroke="#5A5A5A"/>
-<path d="M520.0,365.0 L720.0,375.0 L720.0,425.0 L520.0,435.0 Z" fill="#4A4D53" fill-opacity="0.9" stroke="#1C1D20" stroke-width="1.4"/>
-<path d="M528.0,370.0 L715.0,379.0 L715.0,421.0" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
-<rect x="584.0" y="387.5" width="136.0" height="25.0" fill="none" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M577.5,390.5 L850.0,390.5 L850.0,415.5 L552.5,415.5 Z" fill="#262626" stroke="#5A5A5A"/>
+<path d="M540.0,428.0 L610.0,358.0 L760.0,378.0 L760.0,428.0 Z" fill="#4A4D53" fill-opacity="0.9" stroke="#1C1D20" stroke-width="1.4"/>
+<path d="M617.0,363.0 L755.0,382.0 L755.0,424.0" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
+<path d="M577.5,390.5 L760.0,390.5 L760.0,415.5 L552.5,415.5 Z" fill="none" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="3 3"/>
 </g>
-<line x1="540.0" y1="350.0" x2="540.0" y2="450.0" stroke="#1F2328" stroke-width="1" stroke-dasharray="10 3 2 3"/>
-<line x1="524.0" y1="430.0" x2="516.0" y2="474.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="524.0" cy="430.0" r="2.4" fill="#1F2328"/>
-<text x="521.0" y="478.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">wide end: 1/2 into the back corner seam</text>
-<text x="710.0" y="366.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">webbing out of the tip</text>
-<text x="520.0" y="512.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Folded along its long edge over the webbing, which</text>
-<text x="520.0" y="528.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">runs a few inches inside; stitched along the open</text>
-<text x="520.0" y="544.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">edges (dashed), catching it.</text>
+<line x1="546.3" y1="450.0" x2="660.3" y2="336.0" stroke="#FAF8F5" stroke-width="3.4" stroke-opacity="0.55"/>
+<line x1="546.3" y1="450.0" x2="660.3" y2="336.0" stroke="#1F2328" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>
+<path d="M586.0,425.0 A46,46 0 0 0 574.5,396.5" fill="none" stroke="#C9CDD3" stroke-width="1"/>
+<text x="592.0" y="426.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#C9CDD3" text-anchor="start">45°</text>
+<line x1="554.0" y1="412.0" x2="522.0" y2="468.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="554.0" cy="412.0" r="2.4" fill="#1F2328"/>
+<text x="527.0" y="472.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">45° end: 1/2 into the back corner</text>
+<text x="527.0" y="488.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">seam, the webbing's end with it</text>
+<text x="750.0" y="360.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">webbing out of the tip</text>
+<text x="520.0" y="524.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Folded along its long edge over the webbing; both ends cut</text>
+<text x="520.0" y="540.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">at 45°, so the strap leaves the seam angled up, the way it</text>
+<text x="520.0" y="556.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">pulls when worn. Stitched along the open edges (dashed),</text>
+<text x="520.0" y="572.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">catching the webbing. Flip it over for the other corner.</text>
 <circle cx="31.0" cy="575.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="31.0" y="579.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">6</text>
 <text x="50.0" y="580.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Stay sleeves (2): hook-and-loop</text>

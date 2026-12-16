@@ -23,7 +23,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
    - lifter tab loops with their buckles
    - grab handle
    - back top-strap loops, front top-strap loops and axe shaft loops
-   - lower shoulder strap webbing and its wedges
+   - lower shoulder strap webbing and its wedges, the webbing's end and the wedge's cut at 45°
    - hook-and-loop on the stay sleeves and their top flaps
 4. Daisy chains onto their bases: the two upper bases, and the long lower piece with a daisy chain just behind each front corner. Mark where the long piece crosses each corner.
 5. Storm flap: hem it with its magnet inside.
@@ -61,7 +61,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 22. Foam in between the two backs.
 23. Exterior top edge: fold it 1/2 in under with the lifter tabs, grab handle and back top-strap loops tucked in. Sew two rows through the interior and the sleeves' top flaps.
 24. First back corner seam, from the dot up:
-    - catch the lower strap webbing and wedge at the bottom, and the snowshoe tabs and base ends at 9 and 21 in
+    - catch the lower strap webbing and wedge at the bottom, their 45° ends along the seam so the strap leaves it angled up, and the snowshoe tabs and base ends at 9 and 21 in
     - welt it
 25. Second back corner seam, which closes the tube: same catches, sewn in stages from the bottom corner up, alternating a run of face seam with a run of welt.
 

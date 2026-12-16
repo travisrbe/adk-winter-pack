@@ -1063,24 +1063,33 @@ def step3():
                        "under the exterior's top fold (step 23); the front pair",
                        "and the axe loops sit in the band seam's allowance (15)."])
 
-    # 5: lower strap webbing in its wedge
+    # 5: lower strap webbing in its wedge; both ends cut at 45 deg, into the back corner seam together
     panel(500, 300, "5", "Lower strap webbing in its wedge (2)")
-    WG_L, WG_W0, WG_W1 = 5.0, 1.75, 1.25
+    WG_L, WG_W0, WG_W1 = 5.5, 1.75, 1.25          # the pattern's: along the fold, width at the 45 end and at the tip
     k5 = 40.0
-    x0, y = 520, 400
+    x0, yf = 540, 428                              # the fold's corner at the 45 end; the fold runs along the bottom
+    r2 = math.sqrt(2)
+    A, B = (x0, yf), (x0 + WG_W0 * k5, yf - WG_W0 * k5)
+    C, D = (x0 + WG_L * k5, yf - WG_W1 * k5), (x0 + WG_L * k5, yf)
+    wc, ww = yf - WG_W1 * k5 / 2, 0.625 * k5       # the webbing's centerline and width
+    web = lambda x1: [(x0 + (yf - (wc - ww / 2)), wc - ww / 2), (x1, wc - ww / 2), (x1, wc + ww / 2), (x0 + (yf - (wc + ww / 2)), wc + ww / 2)]
     group(12)
-    add(f'<rect x="{x0 + 1.6 * k5:.1f}" y="{y - 0.3125 * k5:.1f}" width="{(WG_L - 1.6) * k5 + 90:.1f}" height="{0.625 * k5:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
-    wedge = [(x0, y - WG_W0 / 2 * k5), (x0 + WG_L * k5, y - WG_W1 / 2 * k5), (x0 + WG_L * k5, y + WG_W1 / 2 * k5), (x0, y + WG_W0 / 2 * k5)]
-    add(f'<path d="{path(wedge)}" fill="{ULTRA}" fill-opacity="0.9" stroke="{ULTRA_E}" stroke-width="1.4"/>')
-    stitch(path([(x0 + 0.1 * k5 + 4, y - WG_W0 / 2 * k5 + 5), (x0 + WG_L * k5 - 5, y - WG_W1 / 2 * k5 + 4),
-                 (x0 + WG_L * k5 - 5, y + WG_W1 / 2 * k5 - 4)], close=False))
-    add(f'<rect x="{x0 + 1.6 * k5:.1f}" y="{y - 0.3125 * k5:.1f}" width="{(WG_L - 1.6) * k5:.1f}" height="{0.625 * k5:.1f}" '
-        f'fill="none" stroke="{THREAD}" stroke-width="1" stroke-dasharray="3 3"/>')
+    add(f'<path d="{path(web(D[0] + 90))}" fill="{WEB}" stroke="{WEB_E}"/>')
+    add(f'<path d="{path([A, B, C, D])}" fill="{ULTRA}" fill-opacity="0.9" stroke="{ULTRA_E}" stroke-width="1.4"/>')
+    stitch(path([(B[0] + 7, B[1] + 5), (C[0] - 5, C[1] + 4), (D[0] - 5, D[1] - 4)], close=False))
+    add(f'<path d="{path(web(D[0]))}" fill="none" stroke="{THREAD}" stroke-width="1" stroke-dasharray="3 3"/>')
     end()
-    add(f'<line x1="{x0 + SA * k5:.1f}" y1="{y - 50:.1f}" x2="{x0 + SA * k5:.1f}" y2="{y + 50:.1f}" stroke="{INK}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
-    leader(x0 + 4, y + 30, x0 - 4, y + 74, "", anchor="start", rows=["wide end: 1/2 into the back corner seam"])
-    lines(x0 + WG_L * k5 - 10, y - 34, ["webbing out of the tip"], fill=INK)
-    lines(x0, y + 112, ["Folded along its long edge over the webbing, which", "runs a few inches inside; stitched along the open", "edges (dashed), catching it."])
+    sx = x0 + 0.5 * k5 * r2                        # the seam line: 1/2 in from the 45 end, square to it
+    sl = f'x1="{sx - 22:.1f}" y1="{yf + 22:.1f}" x2="{sx + WG_W0 * k5 + 22:.1f}" y2="{yf - WG_W0 * k5 - 22:.1f}"'
+    add(f'<line {sl} stroke="{PAPER}" stroke-width="3.4" stroke-opacity="0.55"/>')
+    add(f'<line {sl} stroke="{INK}" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>')
+    add(f'<path d="M{x0 + 46:.1f},{yf - 3:.1f} A46,46 0 0 0 {x0 + 46 / r2 + 2:.1f},{yf - 46 / r2 + 1:.1f}" fill="none" stroke="{THREAD}" stroke-width="1"/>')
+    text(x0 + 52, yf - 2, "45\u00b0", size=11, fill=THREAD)
+    leader(x0 + 14, yf - 16, x0 - 18, yf + 40, "", anchor="start",
+           rows=["45\u00b0 end: 1/2 into the back corner", "seam, the webbing's end with it"])
+    lines(D[0] - 10, C[1] - 18, ["webbing out of the tip"], fill=INK)
+    lines(x0 - 20, yf + 96, ["Folded along its long edge over the webbing; both ends cut", "at 45\u00b0, so the strap leaves the seam angled up, the way it",
+                             "pulls when worn. Stitched along the open edges (dashed),", "catching the webbing. Flip it over for the other corner."])
 
     # 6: stay sleeves
     panel(20, 580, "6", "Stay sleeves (2): hook-and-loop")
@@ -1815,16 +1824,19 @@ def step24():
             f'A{ww / 2 - 1:.1f},{ww / 2 - 1:.1f} 0 0 0 {T(-2.4, 0)[0]:.1f},{T(0, h)[1] + ww / 2 - 1:.1f} L{T(0, 0)[0]:.1f},{T(0, h)[1] + ww / 2 - 1:.1f}" '
             f'fill="#3A3A3A" stroke="{THREAD}" stroke-width="0.8"/>')
     end()
-    group(12)
-    wy = T(0, 2.2)[1]
-    add(f'<rect x="{T(2.0, 0)[0]:.1f}" y="{wy - 0.3125 * K:.1f}" width="{6.5 * K:.1f}" height="{0.625 * K:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
-    wedge = [T(0, 2.2 + 0.875), T(5.0, 2.2 + 0.625), T(5.0, 2.2 - 0.625), T(0, 2.2 - 0.875)]
-    add(f'<path d="{path(wedge)}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.2"/>')
+    group(12)                                  # the wedge's 45 end along the seam, pointing up and in, the fold below
+    r2 = math.sqrt(2)
+    WG_L, WG_W0, WG_W1, h0 = 5.5, 1.75, 1.25, 1.0
+    at = lambda t, o: T((t - o) / r2, h0 + (t + o) / r2)     # t along the fold, o across it, from the fold's corner
+    web = [at(o, o) for o in (WG_W1 / 2 - 0.3125, WG_W1 / 2 + 0.3125)]
+    web = [web[0], at(8.5, WG_W1 / 2 - 0.3125), at(8.5, WG_W1 / 2 + 0.3125), web[1]]
+    add(f'<path d="{path(web)}" fill="{WEB}" stroke="{WEB_E}"/>')
+    add(f'<path d="{path([at(0, 0), at(WG_W0, WG_W0), at(WG_L, WG_W1), at(WG_L, 0)])}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.2"/>')
     end()
     R = T(7, 0)[0] + 20
     leader(*T(-1.5, 21), T(-DEP, 0)[0] - 10, T(0, 21)[1], "", anchor="end", rows=["21: upper base end", "and snowshoe tab"])
     leader(*T(-1.5, 9), T(-DEP, 0)[0] - 10, T(0, 9)[1], "", anchor="end", rows=["9: lower base end", "and snowshoe tab"])
-    leader(*T(3.0, 2.4), R, T(0, 3.6)[1], "", rows=["strap webbing in its wedge,", "laid on the exterior: comes", "out on the harness side"])
+    leader(*at(3.0, 0.5), R, T(0, 4.6)[1], "", rows=["strap webbing in its wedge, 45\u00b0", "up from the seam, laid on the", "exterior: comes out on the", "harness side"])
     leader(*T(0, 14), R, T(0, 14)[1], "", rows=["back corner seam, from", "the dot to the top"])
     leader(*T(0, 0), R, T(0, 0)[1] + 6, "", rows=["dot: where the bottom", "seam stopped"])
     leader(*T(-3, 26), T(-DEP, 0)[0] - 10, T(0, 27)[1], "", anchor="end", rows=["top band"])
