@@ -829,10 +829,25 @@ pg.dims()
 X, Y = pg.m(0, 0)
 X -= 18                                          # left-aligned: centered, it would run into the door pocket
 for k_, (t_, kw_) in enumerate([("STRAP WEDGE", {"weight": 700, "size": 11, "fill": INK}),
-                                ("cut 2, Ultra 200X; folds over the lower", {"size": 10, "fill": MUTED}),
-                                ("strap webbing; its 45\u00b0 end and the", {"size": 10, "fill": MUTED}),
-                                ("webbing's go into the back corner seam", {"size": 10, "fill": MUTED})]):
+                                ("cut 2, Ultra 200X; folds over", {"size": 10, "fill": MUTED}),
+                                ("the lower strap webbing; its", {"size": 10, "fill": MUTED}),
+                                ("45\u00b0 end and the webbing's go", {"size": 10, "fill": MUTED}),
+                                ("into the back corner seam", {"size": 10, "fill": MUTED})]):
     text(X, Y + 18 + 14 * k_, t_, anchor="start", **kw_)
+gclose()
+
+# ---- strap backer: UltraGrid, folded in half, behind each wedge's end in the back corner seam -----------------
+BK_L, BK_W = 3.0, 2.0                            # cut; folds to 3 x 1, against the side panel's wrong side
+gopen(p="strap_backer")
+pb = Piece(1566, 676, BK_L, BK_W, S)
+cut_outline(pb, pb.rect_path(0, 0, BK_L, BK_W), GRID_F, GRID_E)
+pb.line(0, BK_W / 2, BK_L, BK_W / 2, color=MARK, w=1.2, dash="10 3 2 3")
+X, Y = pb.m(BK_L, BK_W)
+for k_, (t_, kw_) in enumerate([("STRAP BACKER", {"weight": 700, "size": 10, "fill": INK}),
+                                ("cut 2, UltraGrid; folds", {"size": 10, "fill": MUTED}),
+                                ("in half, behind the", {"size": 10, "fill": MUTED}),
+                                ("wedge in the seam", {"size": 10, "fill": MUTED})]):
+    text(X + 10, Y + 9 + 13 * k_, t_, **kw_)
 gclose()
 
 ROW1_BOTTOM = TOP + PH * S
@@ -1425,6 +1440,8 @@ rows = [
      f"{frac(BELT_GAP)} in gaps at the pivots"),
     ("Strap wedge", "Ultra 200X", "2", f"{frac(WG_CW)} x {frac(WG_CH)}", f"{frac(WG_L)} x {frac(WG_W0)}, folded",
      "over the lower strap webbing; 45\u00b0 into the corner seam"),
+    ("Strap backer", "UltraGrid", "2", f"{frac(BK_L)} x {frac(BK_W)}", f"{frac(BK_L)} x {frac(BK_W / 2)}, folded",
+     "behind the wedge's end, on the side panel"),
 ]
 for i, r in enumerate(rows):
     yy = ty + 30 + i * 24
@@ -1438,7 +1455,7 @@ text(TX, yy + 52, "Finished body: 11 x 8 (38 in around) x 32 in to the top edge,
 prose(False)
 ROW_IDS = ["inner_back", "upper_back", "main_back", "lumbar", "back_foam", "top_band", "front", "side", "door", "storm_flap",
            "magnet_patch", "roll_sleeve", "bottom", "strap", "strap_backing", "strap_pad", "door_pocket", "hipbelt",
-           "belt_lining", "belt_center_pad", "belt_wing_pad", "wedge"]
+           "belt_lining", "belt_center_pad", "belt_wing_pad", "wedge", "strap_backer"]
 assert len(ROW_IDS) == len(rows)
 
 # ============================== CUT LAYOUT ================================================
@@ -1449,7 +1466,7 @@ from shapely.geometry import Polygon as _Poly, Point as _Pt
 from shapely import affinity as _aff
 from shapely.ops import polylabel as _polylabel
 
-_CUT_NAMES = ["inner_back", "side", "front", "side_r", "top_band", "door", "storm_flap", "strap", "bottom", "door_pocket", "hipbelt", "wedge",
+_CUT_NAMES = ["inner_back", "side", "front", "side_r", "top_band", "door", "storm_flap", "strap", "bottom", "door_pocket", "hipbelt", "wedge", "backer",
               "upper_back", "main_back", "lumbar", "sleeve"]
 
 
@@ -1508,7 +1525,9 @@ LAYOUTS = [
     ("ULTRAGRID", "55-59 in wide: 2 ft, by the foot", 55, 24, GRID_F, GRID_E, [
         ("shoulder strap", "strap", 0, 0, 0, False),
         ("shoulder strap, reversed", "strap", 0, 6.5, 0, True),
-        ("hipbelt", "hipbelt", 0, 13.0, 0, False)]),
+        ("hipbelt", "hipbelt", 0, 13.0, 0, False),
+        ("strap backer", "backer", 6.0, 14.0, 90, False),
+        ("strap backer", "backer", 6.0, 16.5, 90, False)]),
     ("STRETCH WOVEN", "any width over 18 in: 3/4 yd", 56, 27, "#DCE8DE", "#4E6B55", [
         ("strap backing", "strap", 0, 0, 0, False),
         ("strap backing, reversed", "strap", 0, 6.5, 0, True),
@@ -1528,7 +1547,9 @@ LAYOUTS = [
         ("hipbelt", "hipbelt", 54.5, 0, 0, False),
         ("belt lining", "hipbelt", 54.5, 26.25, 0, False),
         ("roll-top sleeve", "sleeve", 59.625, 0, 0, False),
-        ("roll-top sleeve", "sleeve", 59.625, 20 + _g, 0, False)]),
+        ("roll-top sleeve", "sleeve", 59.625, 20 + _g, 0, False),
+        ("strap backer", "backer", 59.625, 42.5, 90, False),
+        ("strap backer", "backer", 59.625, 45.0, 90, False)]),
 ]
 
 LS = 8.5                                                       # px per inch in the layout
@@ -1545,7 +1566,7 @@ _ly = LAY_Y + 130
 _lay_id = lambda lb: {"inner back": "inner_back", "upper back": "upper_back", "main back": "main_back", "top band": "top_band",
                       "storm flap": "storm_flap", "magnet": "magnet_patch", "roll-top sleeve": "roll_sleeve",
                       "shoulder strap": "strap", "strap backing": "strap_backing", "belt lining": "belt_lining",
-                      "door pocket": "door_pocket"}.get(lb.split(", ")[0], lb.split(", ")[0])
+                      "door pocket": "door_pocket", "strap backer": "strap_backer"}.get(lb.split(", ")[0], lb.split(", ")[0])
 _lay_box = {}                                                  # interactive: each set's extent
 gopen(section="layout-final")
 for title_, sub_, wid_, buy_, fill_, edge_, items_ in LAYOUTS:
@@ -1600,6 +1621,11 @@ for title_, sub_, wid_, buy_, fill_, edge_, items_ in LAYOUTS:
             c_ = q_.centroid
             text(fx0 + c_.x * LS, fy0 + (c_.y - 1.1) * LS, "magnet", size=8, anchor="middle", fill=edge_)
             text(fx0 + c_.x * LS, fy0 + (c_.y + 1.9) * LS, "patch", size=8, anchor="middle", fill=edge_)
+            gclose()
+            continue
+        if lb_ == "strap backer":                              # too small too: one label under the pair
+            if lb_ == [l_ for l_, _ in placed_ if l_ == lb_][-1] and q_ is [q2_ for l_, q2_ in placed_ if l_ == lb_][-1]:
+                text(fx0 + q_.centroid.x * LS, fy0 + (q_.bounds[3] + 1.2) * LS, "backers", size=8, anchor="middle", fill=edge_)
             gclose()
             continue
         bx0_, by0_, bx1_, by1_ = q_.bounds
@@ -1672,7 +1698,8 @@ notes = [
     "Lower shoulder strap webbing: at each bottom corner of the back, a fabric wedge folds over it. The wedge's end "
     "and the webbing's are cut at 45\u00b0 and caught together in the back corner seam, so the strap leaves the seam "
     "angled up, the way it pulls when worn. A box-X just outside the seam ties the wedge to the webbing, so the pull "
-    "spreads along the wedge's whole length of seam.",
+    "spreads along the wedge's whole length of seam. Behind it, a strip of UltraGrid folded in half backs the side panel, "
+    "so the seam and the welt bite through it as well.",
     "Hipbelt: one piece, 25 in end to end, sized to the wearer: an UltraGrid shell and a stretch woven lining sewn "
     "together around the stitch line, with three 1/2 in foam pads inside. The center pad covers both stays; one "
     "pad fills each wing, and the 1/2 in gaps between them, just outside the stays, are where it sews onto the "

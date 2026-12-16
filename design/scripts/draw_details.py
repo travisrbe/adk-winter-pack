@@ -1840,9 +1840,14 @@ def step24():
     add(f'<path d="{path(bq)} M{bq[0][0]:.1f},{bq[0][1]:.1f} L{bq[2][0]:.1f},{bq[2][1]:.1f} M{bq[1][0]:.1f},{bq[1][1]:.1f} '
         f'L{bq[3][0]:.1f},{bq[3][1]:.1f}" fill="none" stroke="{THREAD}" stroke-width="1.1"/>')
     end()
+    group(12)                                  # the strap backer: hidden, on the side panel's wrong side, behind the wedge's end
+    add(f'<rect x="{T(-1, 0)[0]:.1f}" y="{T(0, h0 + 2.75)[1]:.1f}" width="{1 * K:.1f}" height="{3 * K:.1f}" fill="none" '
+        f'stroke="{THREAD}" stroke-width="1.2" stroke-dasharray="4 3"/>')
+    end()
     R = T(7, 0)[0] + 20
     leader(*T(-1.5, 21), T(-DEP, 0)[0] - 10, T(0, 21)[1], "", anchor="end", rows=["21: upper base end", "and snowshoe tab"])
     leader(*T(-1.5, 9), T(-DEP, 0)[0] - 10, T(0, 9)[1], "", anchor="end", rows=["9: lower base end", "and snowshoe tab"])
+    leader(*T(-0.5, 2.6), T(-DEP, 0)[0] - 10, T(0, 3.2)[1], "", anchor="end", rows=["strap backer, inside", "(hidden): UltraGrid,", "folded, 3 in"])
     leader(*at(3.0, 0.5), R, T(0, 4.6)[1], "", rows=["strap webbing in its wedge, 45\u00b0", "up from the seam, laid on the", "exterior: comes out on the", "harness side"])
     leader(*T(0, 14), R, T(0, 14)[1], "", rows=["back corner seam, from", "the dot to the top"])
     leader(*T(0, 0), R, T(0, 0)[1] + 6, "", rows=["dot: where the bottom", "seam stopped"])

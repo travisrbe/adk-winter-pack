@@ -402,9 +402,18 @@
 <line x1="1573.0" y1="557.2" x2="1583.0" y2="557.2" stroke="#1F2328" stroke-width="1"/>
 <text x="1572.0" y="527.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle" transform="rotate(-90 1572.0 527.6)">4 1/2</text>
 <text x="1572.0" y="575.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1F2328" text-anchor="start">STRAP WEDGE</text>
-<text x="1572.0" y="589.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="start">cut 2, Ultra 200X; folds over the lower</text>
-<text x="1572.0" y="603.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="start">strap webbing; its 45° end and the</text>
-<text x="1572.0" y="617.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="start">webbing's go into the back corner seam</text>
+<text x="1572.0" y="589.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="start">cut 2, Ultra 200X; folds over</text>
+<text x="1572.0" y="603.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="start">the lower strap webbing; its</text>
+<text x="1572.0" y="617.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="start">45° end and the webbing's go</text>
+<text x="1572.0" y="631.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="start">into the back corner seam</text>
+</g>
+<g data-p="strap_backer">
+<path d="M1566.0,702.0 L1605.0,702.0 L1605.0,676.0 L1566.0,676.0 Z" fill="#D6DEE6" stroke="#2F4558" stroke-width="1.8" fill-rule="evenodd"/>
+<line x1="1566.0" y1="689.0" x2="1605.0" y2="689.0" stroke="#4A4E55" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>
+<text x="1615.0" y="685.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1F2328" text-anchor="start">STRAP BACKER</text>
+<text x="1615.0" y="698.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="start">cut 2, UltraGrid; folds</text>
+<text x="1615.0" y="711.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="start">in half, behind the</text>
+<text x="1615.0" y="724.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="start">wedge in the seam</text>
 </g>
 <line x1="60" y1="749.375" x2="1740" y2="749.375" stroke="#ECE7DF" stroke-width="1"/>
 <text x="60.0" y="783.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="start">EXTERIOR BACK</text>
@@ -920,6 +929,12 @@
 <g data-p="hipbelt">
 <path d="M628.2,3965.0 L628.4,3962.8 L628.8,3960.6 L629.6,3958.5 L630.5,3956.5 L631.8,3954.7 L633.2,3953.0 L634.9,3951.5 L636.8,3950.3 L638.8,3949.3 L640.9,3948.6 L643.0,3948.1 L645.2,3948.0 L647.5,3948.1 L649.6,3948.6 L651.7,3949.3 L653.8,3950.3 L655.6,3951.5 L657.3,3953.0 L658.7,3954.7 L660.0,3956.5 L660.9,3958.5 L661.7,3960.6 L662.1,3962.8 L662.2,3965.0 L666.5,4011.8 L666.5,4105.3 L662.2,4152.0 L662.1,4154.2 L661.7,4156.4 L660.9,4158.5 L660.0,4160.5 L658.7,4162.3 L657.3,4164.0 L655.6,4165.5 L653.8,4166.7 L651.7,4167.7 L649.6,4168.4 L647.5,4168.9 L645.2,4169.0 L643.0,4168.9 L640.9,4168.4 L638.8,4167.7 L636.8,4166.7 L634.9,4165.5 L633.2,4164.0 L631.8,4162.3 L630.5,4160.5 L629.6,4158.5 L628.8,4156.4 L628.4,4154.2 L628.2,4152.0 L624.0,4105.3 L624.0,4011.8 L628.2,3965.0 Z " fill="#D6DEE6" stroke="#2F4558" stroke-width="1.2" fill-rule="evenodd"/>
 </g>
+<g data-p="strap_backer">
+<path d="M700.5,3956.5 L700.5,3973.5 L675.0,3973.5 L675.0,3956.5 L700.5,3956.5 Z " fill="#D6DEE6" stroke="#2F4558" stroke-width="1.2" fill-rule="evenodd"/>
+</g>
+<g data-p="strap_backer">
+<path d="M700.5,3977.8 L700.5,3994.8 L675.0,3994.8 L675.0,3977.8 L700.5,3977.8 Z " fill="#D6DEE6" stroke="#2F4558" stroke-width="1.2" fill-rule="evenodd"/>
+</g>
 <g data-p="strap">
 <text x="711.3" y="3870.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#1F2328" text-anchor="middle">shoulder strap</text>
 </g>
@@ -928,6 +943,11 @@
 </g>
 <g data-p="hipbelt">
 <text x="645.2" y="4061.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#1F2328" text-anchor="middle">hipbelt</text>
+</g>
+<g data-p="strap_backer">
+</g>
+<g data-p="strap_backer">
+<text x="687.8" y="4005.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="8" font-weight="400" fill="#2F4558" text-anchor="middle">backers</text>
 </g>
 <text x="893.0" y="3785.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2328" text-anchor="start">STRETCH WOVEN</text>
 <text x="893.0" y="3803.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start">any width over 18 in: 3/4 yd</text>
@@ -981,7 +1001,7 @@
 <g data-section="layout-proto">
 <text x="1187.5" y="3785.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2328" text-anchor="start">210D PACK CLOTH, PROTOTYPE</text>
 <text x="1187.5" y="3803.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start">56-60 in wide: 1 3/4 yd, every piece</text>
-<text x="1187.5" y="3819.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start">pieces use 62 1/8 in of the length</text>
+<text x="1187.5" y="3819.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start">pieces use 62 5/8 in of the length</text>
 <rect x="1187.5" y="3837.500501962226" width="535.5" height="476.0" fill="#FFFFFF" stroke="#B9B3AA" stroke-width="1.2"/>
 <line x1="1340.5" y1="4313.5" x2="1340.5" y2="4321.5" stroke="#6B6F76" stroke-width="1"/>
 <text x="1340.5" y="4335.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#6B6F76" text-anchor="middle">1/2 yd</text>
@@ -1062,6 +1082,12 @@
 <g data-p="roll_sleeve">
 <path d="M1694.3,4008.6 L1715.6,4008.6 L1715.6,4178.6 L1694.3,4178.6 L1694.3,4008.6 Z " fill="#ECE4D4" stroke="#7A6A4F" stroke-width="1.2" fill-rule="evenodd"/>
 </g>
+<g data-p="strap_backer">
+<path d="M1719.8,4198.8 L1719.8,4215.8 L1694.3,4215.8 L1694.3,4198.8 L1719.8,4198.8 Z " fill="#ECE4D4" stroke="#7A6A4F" stroke-width="1.2" fill-rule="evenodd"/>
+</g>
+<g data-p="strap_backer">
+<path d="M1719.8,4220.0 L1719.8,4237.0 L1694.3,4237.0 L1694.3,4220.0 L1719.8,4220.0 Z " fill="#ECE4D4" stroke="#7A6A4F" stroke-width="1.2" fill-rule="evenodd"/>
+</g>
 <g data-p="inner_back">
 <text x="1327.2" y="3891.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#1F2328" text-anchor="middle">inner back</text>
 </g>
@@ -1132,6 +1158,11 @@
 </g>
 <g data-p="roll_sleeve">
 <text x="1707.9" y="4093.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#1F2328" text-anchor="middle" transform="rotate(-90 1707.9 4093.6)">roll-top sleeve</text>
+</g>
+<g data-p="strap_backer">
+</g>
+<g data-p="strap_backer">
+<text x="1707.1" y="4247.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="8" font-weight="400" fill="#7A6A4F" text-anchor="middle">backers</text>
 </g>
 </g>
 </svg>

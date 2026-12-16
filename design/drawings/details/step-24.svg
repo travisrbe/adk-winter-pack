@@ -27,6 +27,9 @@
 <path d="M250.0,486.0 L250.0,451.4 L292.1,419.2 L304.4,431.6 Z" fill="#4A4D53" stroke="#1C1D20" stroke-width="1.2"/>
 <path d="M266.2,462.6 L278.6,450.3 L273.4,445.0 L261.0,457.4 Z M266.2,462.6 L273.4,445.0 M278.6,450.3 L261.0,457.4" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
 </g>
+<g data-f="12">
+<rect x="236.0" y="447.5" width="14.0" height="42.0" fill="none" stroke="#C9CDD3" stroke-width="1.2" stroke-dasharray="4 3"/>
+</g>
 <line x1="229.0" y1="206.0" x2="128.0" y2="206.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="229.0" cy="206.0" r="2.4" fill="#1F2328"/>
 <text x="123.0" y="210.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">21: upper base end</text>
@@ -35,6 +38,11 @@
 <circle cx="229.0" cy="374.0" r="2.4" fill="#1F2328"/>
 <text x="123.0" y="378.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">9: lower base end</text>
 <text x="123.0" y="394.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">and snowshoe tab</text>
+<line x1="243.0" y1="463.6" x2="128.0" y2="455.2" stroke="#1F2328" stroke-width="1"/>
+<circle cx="243.0" cy="463.6" r="2.4" fill="#1F2328"/>
+<text x="123.0" y="459.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">strap backer, inside</text>
+<text x="123.0" y="475.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">(hidden): UltraGrid,</text>
+<text x="123.0" y="491.7" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">folded, 3 in</text>
 <line x1="274.7" y1="451.4" x2="368.0" y2="435.6" stroke="#1F2328" stroke-width="1"/>
 <circle cx="274.7" cy="451.4" r="2.4" fill="#1F2328"/>
 <text x="373.0" y="439.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">strap webbing in its wedge, 45°</text>
