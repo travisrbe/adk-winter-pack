@@ -612,5 +612,423 @@
    "accessory": true
   }
  ],
- "partsIntroHtml": "<p>Everything for the finished pack, with the spec item numbers each part serves. Quantities are rough, with a little spare. Buckles, ladder locks and hooks are plastic and 16 mm (5/8 in) unless noted, usable in heavy leather gloves; the G-hooks on the hipbelt and the snowshoe straps are flat metal.</p>"
+ "partsIntroHtml": "<p>Everything for the finished pack, with the spec item numbers each part serves. Quantities are rough, with a little spare. Buckles, ladder locks and hooks are plastic and 16 mm (5/8 in) unless noted, usable in heavy leather gloves; the G-hooks on the hipbelt and the snowshoe straps are flat metal.</p>",
+ "pattern": {
+  "sections": {
+   "pieces": [
+    60,
+    180,
+    1680,
+    1109
+   ],
+   "placement": [
+    130,
+    1437,
+    650,
+    594
+   ],
+   "zip": [
+    100,
+    3046,
+    880,
+    493
+   ],
+   "layout-final": [
+    60,
+    3768,
+    1074,
+    794
+   ],
+   "layout-proto": [
+    1148,
+    3768,
+    588,
+    580
+   ]
+  },
+  "cuts": [
+   {
+    "id": "inner_back",
+    "piece": "Inner back",
+    "fabric": "Ultra 200X",
+    "qty": "1",
+    "cut": "12 x 32 7/8",
+    "finished": "11 x 32",
+    "note": "stay sleeves inside; nothing box-stitched"
+   },
+   {
+    "id": "upper_back",
+    "piece": "Upper back",
+    "fabric": "Ultra 200X",
+    "qty": "1",
+    "cut": "12 x 4 3/8",
+    "finished": "11 x 2 1/2-3 1/4",
+    "note": "exterior; top edge folds 1/2 under"
+   },
+   {
+    "id": "main_back",
+    "piece": "Main back",
+    "fabric": "Ultra 200X",
+    "qty": "1",
+    "cut": "12 x 16",
+    "finished": "11 x 14 1/4-15",
+    "note": "exterior; strap seam bound with webbing"
+   },
+   {
+    "id": "lumbar",
+    "piece": "Lumbar",
+    "fabric": "1000D Cordura",
+    "qty": "1",
+    "cut": "12 x 6 1/2",
+    "finished": "11 x 5 1/2",
+    "note": "exterior; the hipbelt sews onto it"
+   },
+   {
+    "id": "back_foam",
+    "piece": "Back foam",
+    "fabric": "3-6 mm foam",
+    "qty": "1",
+    "cut": "10 1/4 x 21 7/8",
+    "finished": "same",
+    "note": "permanent; loose between the layers"
+   },
+   {
+    "id": "top_band",
+    "piece": "Top band",
+    "fabric": "Ultra 200X",
+    "qty": "1",
+    "cut": "28 x 10 7/8",
+    "finished": "8 + 11 + 8 x 10",
+    "note": "front corners fold; band seam [22]"
+   },
+   {
+    "id": "front",
+    "piece": "Front",
+    "fabric": "Ultra 200X",
+    "qty": "1",
+    "cut": "12 x 21",
+    "finished": "11 x 20",
+    "note": "U opening; on the Cordura"
+   },
+   {
+    "id": "side",
+    "piece": "Side",
+    "fabric": "Ultra 200X",
+    "qty": "2",
+    "cut": "9 x 23",
+    "finished": "8 x 22",
+    "note": "front corner seams; mirror the marks"
+   },
+   {
+    "id": "door",
+    "piece": "Door",
+    "fabric": "Ultra 200X",
+    "qty": "1",
+    "cut": "165 x 16 1/8",
+    "finished": "zip lines 9-9 3/4",
+    "note": "cut on the zip line; hinge at [19 1/4]"
+   },
+   {
+    "id": "storm_flap",
+    "piece": "Storm flap",
+    "fabric": "Ultra 200X",
+    "qty": "1",
+    "cut": "13 x 17 3/4",
+    "finished": "laps 7/8",
+    "note": "1/2 hem holds the magnet; tack ends"
+   },
+   {
+    "id": "magnet_patch",
+    "piece": "Magnet patch",
+    "fabric": "Ultra 200X",
+    "qty": "1",
+    "cut": "1 1/4 circle",
+    "finished": "same",
+    "note": "inside the front at [3], over its magnet"
+   },
+   {
+    "id": "roll_sleeve",
+    "piece": "Roll-top sleeve",
+    "fabric": "Ultra 200X",
+    "qty": "2",
+    "cut": "2 1/2 x 20",
+    "finished": "1 x 19",
+    "note": "inside the top edge; 1/2 in Rigilene"
+   },
+   {
+    "id": "bottom",
+    "piece": "Bottom",
+    "fabric": "1000D Cordura",
+    "qty": "1",
+    "cut": "12 x 11",
+    "finished": "11 x 8 + 2 up",
+    "note": "fold at the front bottom edge"
+   },
+   {
+    "id": "strap",
+    "piece": "Shoulder strap",
+    "fabric": "UltraGrid",
+    "qty": "2",
+    "cut": "S, see piece",
+    "finished": "3-2 x ~18 1/2",
+    "note": "end 1/2 into the strap seam; 18 straight"
+   },
+   {
+    "id": "strap_backing",
+    "piece": "Strap backing",
+    "fabric": "stretch woven",
+    "qty": "2",
+    "cut": "S, see piece",
+    "finished": "same",
+    "note": "next to you; reverse one"
+   },
+   {
+    "id": "strap_pad",
+    "piece": "Strap pad",
+    "fabric": "1/2 foam",
+    "qty": "2",
+    "cut": "inner line",
+    "finished": "tapered, ~17 1/2",
+    "note": "closed-cell; reverse one"
+   },
+   {
+    "id": "door_pocket",
+    "piece": "Door pocket",
+    "fabric": "Ultra 200X",
+    "qty": "1",
+    "cut": "7 1/2 x 9 3/8",
+    "finished": "6 1/2 x 4, 2 layers",
+    "note": "top fold in the hinge seam; 6 in zip"
+   },
+   {
+    "id": "hipbelt",
+    "piece": "Hipbelt",
+    "fabric": "UltraGrid",
+    "qty": "1",
+    "cut": "26 x 5",
+    "finished": "25 x 4 to 3",
+    "note": "one piece; 7 past each edge"
+   },
+   {
+    "id": "belt_lining",
+    "piece": "Belt lining",
+    "fabric": "stretch woven",
+    "qty": "1",
+    "cut": "as hipbelt",
+    "finished": "same",
+    "note": "next to you"
+   },
+   {
+    "id": "belt_center_pad",
+    "piece": "Belt center pad",
+    "fabric": "1/2 foam",
+    "qty": "1",
+    "cut": "inner line",
+    "finished": "6 3/4 x 3 1/2",
+    "note": "covers both stays"
+   },
+   {
+    "id": "belt_wing_pad",
+    "piece": "Belt wing pad",
+    "fabric": "1/2 foam",
+    "qty": "2",
+    "cut": "inner line",
+    "finished": "8 3/8 x 3 1/2-2 1/2",
+    "note": "1/2 in gaps at the pivots"
+   },
+   {
+    "id": "wedge",
+    "piece": "Strap wedge",
+    "fabric": "Ultra 200X",
+    "qty": "2",
+    "cut": "6 x 4 1/2",
+    "finished": "~5 x 1 3/4, folded",
+    "note": "over the lower strap webbing; in the corner seam"
+   }
+  ],
+  "fabrics": [
+   {
+    "name": "Ultra 200X",
+    "color": "black",
+    "amount": "56 in wide: 1 1/2 yd"
+   },
+   {
+    "name": "UltraGrid",
+    "color": "Dark Chili",
+    "amount": "55-59 in wide: 2 ft, by the foot"
+   },
+   {
+    "name": "stretch woven",
+    "color": "nylon with elastane",
+    "amount": "any width over 18 in: 3/4 yd"
+   },
+   {
+    "name": "1000D Cordura",
+    "color": "brick red",
+    "amount": "a 12 x 17 1/2 piece"
+   }
+  ],
+  "marks": [
+   {
+    "id": "A",
+    "letter": "A",
+    "what": "strap in the strap seam, inner edge",
+    "across": "2",
+    "up": "20 3/4",
+    "height": "[20 1/4]"
+   },
+   {
+    "id": "B",
+    "letter": "B",
+    "what": "strap in the strap seam, outer edge",
+    "across": "5",
+    "up": "20 1/4",
+    "height": "[19 3/4]"
+   },
+   {
+    "id": "G",
+    "letter": "G",
+    "what": "lifter buckle tab, in the top edge",
+    "across": "2 3/4 to 3 1/4",
+    "up": "23 to 23 1/2",
+    "height": "[22 1/2] to [23]"
+   },
+   {
+    "id": "J",
+    "letter": "J",
+    "what": "grab handle end, in the top edge",
+    "across": "1 1/2 to 2 1/4",
+    "up": "23 to 23 1/2",
+    "height": "[22 1/2] to [23]"
+   },
+   {
+    "id": "K",
+    "letter": "K",
+    "what": "back top-strap loop, in the top edge",
+    "across": "3 3/4 to 4 1/4",
+    "up": "23 to 23 1/2",
+    "height": "[22 1/2] to [23]"
+   },
+   {
+    "id": "H",
+    "letter": "H",
+    "what": "hipbelt pivot lines, on the lumbar",
+    "across": "3 5/8",
+    "up": "1 1/2 to 5 1/2",
+    "height": "[1] to [5]"
+   },
+   {
+    "id": "L",
+    "letter": "L",
+    "what": "hipbelt edge lines, on the lumbar",
+    "across": "center to 2 3/8",
+    "up": "1 1/2 and 5 1/2",
+    "height": "[1] and [5]"
+   },
+   {
+    "id": "E",
+    "letter": "E",
+    "what": "door pocket, in the hinge seam",
+    "across": "3 1/4 each side",
+    "up": "hangs from the seam",
+    "height": "[15 1/4] to [19 1/4]"
+   },
+   {
+    "id": "M",
+    "letter": "M",
+    "what": "front top-strap loops, band seam",
+    "across": "4 1/2, centered",
+    "up": "0 to 1/2",
+    "height": "[21 1/2] to [22]"
+   },
+   {
+    "id": "N",
+    "letter": "N",
+    "what": "axe shaft loops, band seam",
+    "across": "1/2 each side, centered",
+    "up": "0 to 1/2",
+    "height": "[21 1/2] to [22]"
+   },
+   {
+    "id": "P",
+    "letter": "P",
+    "what": "axe loop ends, Cordura seam",
+    "across": "ends 1 in apart",
+    "up": "1/2",
+    "height": "[2]"
+   },
+   {
+    "id": "S",
+    "letter": "S",
+    "what": "snowshoe strap tabs, back seam",
+    "across": "in the seam",
+    "up": "9 1/2 and 21 1/2",
+    "height": "[9] and [21]"
+   },
+   {
+    "id": "T",
+    "letter": "T",
+    "what": "snowshoe daisy chains, on bases",
+    "across": "front corner back ~2 3/4",
+    "up": "9 1/2 and 21 1/2",
+    "height": "[9] and [21]"
+   },
+   {
+    "id": "bases",
+    "letter": "",
+    "what": "daisy chain bases, sides",
+    "across": "corner seam to corner seam",
+    "up": "9 1/2 and 21 1/2",
+    "height": "[9] and [21]"
+   },
+   {
+    "id": "belly",
+    "letter": "",
+    "what": "belly band, inside the front",
+    "across": "corner seam to corner seam",
+    "up": "7 1/2",
+    "height": "[9]"
+   },
+   {
+    "id": "sleeves",
+    "letter": "",
+    "what": "stay sleeve edges",
+    "across": "2 1/2 and 3 1/2",
+    "up": "cut edge to 23",
+    "height": "bottom seam to [22 1/2]"
+   },
+   {
+    "id": "topedge",
+    "letter": "",
+    "what": "exterior top edge, folded",
+    "across": "full width",
+    "up": "23 1/2",
+    "height": "[23]"
+   },
+   {
+    "id": "strapseam",
+    "letter": "",
+    "what": "exterior strap seam",
+    "across": "along A-B to a center peak",
+    "up": "20 1/4 to 21",
+    "height": "[19 3/4] at edges, [20 1/2] at center"
+   },
+   {
+    "id": "lumbarseam",
+    "letter": "",
+    "what": "exterior lumbar seam",
+    "across": "full width",
+    "up": "6",
+    "height": "[5 1/2]"
+   },
+   {
+    "id": "bandseam",
+    "letter": "",
+    "what": "band seam, front and sides",
+    "across": "all the way around",
+    "up": "1/2 on each",
+    "height": "[22]"
+   }
+  ]
+ }
 }

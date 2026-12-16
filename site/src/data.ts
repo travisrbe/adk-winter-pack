@@ -32,12 +32,42 @@ export interface Section {
   accessory: boolean;
 }
 
+/** A cut-list row. Its id matches data-p on the pattern's pieces and cut-layout pieces. */
+export interface Cut {
+  id: string;
+  piece: string;
+  fabric: string;
+  qty: string;
+  cut: string;
+  finished: string;
+  note: string;
+}
+
+/** A placement mark (letter A-T) or an unlettered placement line. Its id matches data-m in the pattern. */
+export interface Mark {
+  id: string;
+  letter: string;
+  what: string;
+  across: string;
+  up: string;
+  height: string;
+}
+
+export interface Pattern {
+  /** Parts of pattern-interactive.svg the site shows on their own: [x, y, w, h] in the sheet's coordinates. */
+  sections: Record<"pieces" | "placement" | "zip" | "layout-final" | "layout-proto", [number, number, number, number]>;
+  cuts: Cut[];
+  fabrics: { name: string; color: string; amount: string }[];
+  marks: Mark[];
+}
+
 export interface Pack {
   features: Feature[];
   belt: BeltPart[];
   parts: Part[];
   sections: Section[];
   partsIntroHtml: string;
+  pattern: Pattern;
 }
 
 export const pack = raw as Pack;

@@ -3,8 +3,10 @@ Fabric pieces only (no straps or hardware). Inches. Writes an SVG sheet."""
 import sys
 import textwrap
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "pattern.svg"
-W, H = 1800, 5080
+INTERACTIVE = "--interactive" in sys.argv     # the site's version: no prose, pieces and marks tagged, page sections
+_args = [a for a in sys.argv[1:] if a != "--interactive"]
+OUT = _args[0] if _args else "pattern.svg"
+W, H = 1800, 5220
 FONT = "Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif"
 PAPER, INK, MUTED = "#FAF8F5", "#1F2328", "#6B6F76"
 ULTRA_F, ULTRA_E = "#DCDEE1", "#3A3D42"
@@ -59,7 +61,35 @@ FLARE = 0.375                   # the door's zip line flares out this much towar
                                 # curve the door stands proud and the zip stands on edge, bending the easy way
 
 out = []
-add = out.append
+_quiet = False
+
+
+def add(s):
+    if not _quiet:
+        out.append(s)
+
+
+def prose(on):
+    """Between prose(True) and prose(False), the interactive version draws nothing: it is a pattern, not prose.
+    The printed sheet keeps everything."""
+    global _quiet
+    _quiet = INTERACTIVE and on
+
+
+def gopen(p=None, m=None, section=None):
+    """Interactive only: open a group. p: the cut-list rows a piece stands for; m: the placement marks an element
+    shows (both space-separated); section: a part of the page, cut out by the site with SECTIONS' box."""
+    if INTERACTIVE:
+        a = "".join(f' data-{k}="{v}"' for k, v in (("p", p), ("m", m), ("section", section)) if v)
+        add(f"<g{a}>")
+
+
+def gclose():
+    if INTERACTIVE:
+        add("</g>")
+
+
+SECTIONS = {}                     # interactive: section name -> [x, y, w, h] in sheet coordinates
 
 
 def text(x, y, s, size=14, fill=INK, anchor="start", weight=400, italic=False, rot=None):
@@ -291,18 +321,23 @@ def tail_patch(mirror=False, dx=0.0):
 
 # ============================== HEADER ======================================
 add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">')
+prose(True)
 add('<title>Winter peak pack: reference pattern</title>')
+prose(False)
 add(f'<rect width="{W}" height="{H}" fill="{PAPER}"/>')
+prose(True)
 text(60, 64, "Winter Peak Pack: reference pattern", size=30, weight=700)
 text(60, 96, "Fabric pieces only; webbing, cord and hardware left off. Inches. Solid lines are cut lines; dashed lines are "
      "seam, zip and hem stitch lines; dash-dot lines are folds and placement marks.", size=15, fill=MUTED)
 text(60, 118, "1/2 in seam allowance is included on every edge except the zip edges, which are cut on the zip line and "
      "fold 3/8 under, and the top edge, which folds 3/8 inside under the roll-top sleeves. [Pack heights] are from the ground.",
      size=15, fill=MUTED)
-text(W - 60, 64, "Rev BB", size=16, weight=600, fill=MUTED, anchor="end")
+text(W - 60, 64, "Rev BC", size=16, weight=600, fill=MUTED, anchor="end")
 add(f'<line x1="60" y1="140" x2="{W - 60}" y2="140" stroke="#D9D4CC" stroke-width="1.5"/>')
 text(60, 176, "PIECES", size=16, weight=700)
 text(150, 176, "drawn to the same scale. Shapes and proportions for reference; how it's built is the builder's call.", size=13, fill=MUTED)
+prose(False)
+gopen(section="pieces")
 
 S = 13            # px per inch for the pieces row
 PGAP = 42         # between pieces in the row
@@ -312,6 +347,7 @@ ROW1_Y = TOP + PH * S
 x = 110
 
 # ---- back panel -------------------------------------------------------------
+gopen(p="inner_back")
 p = Piece(x, TOP, WID + 2 * SA, PH, S)
 cut_outline(p, p.rect_path(0, 0, p.w, p.h), ULTRA_F, ULTRA_E)
 p.line(SA, SA, SA, SA + FIN_H)
@@ -319,9 +355,11 @@ p.line(p.w - SA, SA, p.w - SA, SA + FIN_H)
 p.line(SA, SA, p.w - SA, SA)
 hem(p, SA + FIN_H)
 cx = p.w / 2
+gopen(m="sleeves")
 for s_ in (-1, 1):                                              # webbing stay sleeves, inside; the bottom turn runs
     for xe in (SLV_X0, SLV_X1):                                 # into the bottom seam allowance, which catches it
         p.line(cx + s_ * xe, 0, cx + s_ * xe, SA + SLV_TOP, color=MARK, w=1.0, dash="10 3 2 3")
+gclose()
 p.notch(0, SA + FIN_H / 2, "L")
 p.notch(p.w, SA + FIN_H / 2, "R")
 p.grain(cx, 3, 9)
@@ -331,14 +369,19 @@ _FS = (_FB[1] - _FA[1]) / (_FB[0] - _FA[0])
 FOLD_EDGE_H = _FA[1] + _FS * (WID / 2 - _FA[0])
 PEAK_H = _FA[1] - _FS * _FA[0]                                 # the strap seam: A-B carried on to a peak at center
 FOLD_PTS = [(-WID / 2, FOLD_EDGE_H), (0.0, PEAK_H), (WID / 2, FOLD_EDGE_H)]
+gopen(m="topedge")
 p.line(SA, SA + TOP_SEAM, p.w - SA, SA + TOP_SEAM, color=MARK, w=1.0, dash="10 3 2 3")   # exterior's top seam
 X, Y = p.m(p.w / 2, SA + TOP_SEAM + 0.45)
 text(X, Y, "exterior's top seam", size=9, anchor="middle", fill=MARK)
+gclose()
+gopen(m="sleeves")
 X, Y = p.m(cx + 3, 6.2)
 text(X + 4, Y, "stay sleeve", size=10, fill=MARK, rot=-90)
+gclose()
 X, Y = p.m(cx - 3, 3.0)
 text(X - 4, Y + 0, "", size=10)
 p.dims()
+gclose()
 back_x = x
 x += p.w * S + PGAP
 
@@ -392,13 +435,16 @@ def _dim_below(p, label_):
 
 def _side(px, front_right, title):
     """A side panel: back corner seam on one edge, front corner seam on the other."""
+    gopen(p="side")
     p = Piece(px, _lo_oy, DEP + 2 * SA, SDH, S)
     h2y = lambda h: h + SA
     cut_outline(p, p.rect_path(0, 0, p.w, p.h), ULTRA_F, ULTRA_E)
     for xe in (SA, p.w - SA):                                   # back and front corner seams
         p.line(xe, SA, xe, h2y(BAND_H))
     p.line(SA, SA, p.w - SA, SA)                                # bottom seam, to the Cordura
+    gopen(m="bandseam")
     p.line(SA, h2y(BAND_H), p.w - SA, h2y(BAND_H))              # band seam
+    gclose()
     xf, xb = (p.w, 0.0) if front_right else (0.0, p.w)          # front and back cut edges
     p.notch(xf, h2y(CORD_UP), "R" if front_right else "L")      # the Cordura seam meets the front corner here
     p.notch(xb, h2y(FIN_H / 2), "L" if front_right else "R")    # matches the back panel's notch
@@ -406,20 +452,27 @@ def _side(px, front_right, title):
     label(p, [(title[0], {"weight": 700}), (title[1], {"fill": MUTED})], h2y(16.6), size=12)
     sb = SA if front_right else p.w - SA                        # S: snowshoe straps' fixed ends, in the back corner seam
     for h_ in SS_H:
+        gopen(m="S")
         _mark(p, h2y, sb - 0.05, h_ - 0.3125, sb + 0.35, h_ + 0.3125) if front_right else \
             _mark(p, h2y, sb - 0.35, h_ - 0.3125, sb + 0.05, h_ + 0.3125)
         _lab(p, h2y, sb + (0.75 if front_right else -0.75), h_ - 0.2, "S")
+        gclose()
     cf = p.w - SA if front_right else SA                        # T: the straps' daisy chains, just behind the front corner,
     for h_ in SS_H:                                             # sewn onto a webbing base that runs edge to edge
+        gopen(m="bases")
         _base(p, h2y, 0, h_ - DSY_W / 2, p.w, h_ + DSY_W / 2)
+        gclose()
+        gopen(m="T")
         if front_right:
             _mark(p, h2y, cf - 0.2 - SSD_L, h_ - SSD_DROP - 0.3125, cf - 0.2, h_ - SSD_DROP + 0.3125)
             _lab(p, h2y, cf - 0.2 - SSD_L - 0.4, h_ - SSD_DROP - 0.2, "T")
         else:
             _mark(p, h2y, cf + 0.2, h_ - SSD_DROP - 0.3125, cf + 0.2 + SSD_L, h_ - SSD_DROP + 0.3125)
+        gclose()
     X, Y = p.m(cf, h2y(2.8))
     text(X + (-4 if front_right else 12), Y, "corner seam", size=10, fill=MARK, rot=-90)
     _dim_below(p, frac(p.w))
+    gclose()
     return p
 
 
@@ -429,6 +482,7 @@ pL = _side(x, True, ("SIDE", "cut 2, Ultra 200X"))
 pL.dims(which="h")
 # front panel: stands on the Cordura's 2 in, the U opening cut out of it
 fx_ = x + (pL.w + GX) * S
+gopen(p="front")
 p = Piece(fx_, _lo_oy, WID + 2 * SA, FRH, S)
 h2y = lambda h: h - (CORD_UP - SA)
 fc = p.w / 2
@@ -437,7 +491,9 @@ cut_outline(p, p.rect_path(0, 0, p.w, p.h) + " " + hole, ULTRA_F, ULTRA_E)
 for xe in (SA, p.w - SA):                                       # front corner seams
     p.line(xe, SA, xe, h2y(BAND_H))
 p.line(SA, SA, p.w - SA, SA)                                    # Cordura seam
+gopen(m="bandseam")
 p.line(SA, h2y(BAND_H), p.w - SA, h2y(BAND_H))                  # band seam
+gclose()
 add(f'<path d="{p.u_open(fc, ZX + ZFOLD, h2y(ZB - ZFOLD), ZR + ZFOLD, h2y(ZT))}" fill="none" stroke="{MARK}" '
     f'stroke-width="1.2" stroke-dasharray="10 3 2 3"/>')                          # fold, 3/8 back from the cut edge
 p.line(fc - ZX, h2y(ZT), fc + ZX, h2y(ZT))
@@ -456,17 +512,23 @@ X, Y = p.m(fc, h2y(ZT) - 1.5)
 text(X, Y, f"hinge seam [{frac(ZT)}]", size=10, anchor="middle", fill=STITCH)
 X, Y = p.m(fc, h2y(12.2))
 text(X, Y, "cut out", size=12, anchor="middle", fill=MUTED, italic=True)
+gopen(m="belly")
 _base(p, h2y, 0, BELLY_H - DSY_W / 2, p.w, BELLY_H + DSY_W / 2)   # belly band: inside, corner seam to corner seam
 X, Y = p.m(fc, h2y(BELLY_H + DSY_W / 2 + 0.35))
 text(X, Y, f"belly band [{frac(BELLY_H)}], inside", size=10, anchor="middle", fill=MARK)
+gclose()
+gopen(m="P")
 for sg in (-1, 1):                                              # P: axe loop ends, into the Cordura seam
     _mark(p, h2y, fc + sg * AXL_X - 0.3125, CORD_UP - 0.05, fc + sg * AXL_X + 0.3125, CORD_UP + 0.35)
 _lab(p, h2y, fc - AXL_X - 0.75, CORD_UP + 0.05, "P")
+gclose()
 _dim_below(p, frac(p.w))
+gclose()
 pF = p
 # the other side panel, mirrored: front corner on the left, back corner on the right
 pR = _side(fx_ + (pF.w + GX) * S, False, ("SIDE", "mirrored"))
 # top band: one piece around the sides and front, folding at the front corners; the band seam along its bottom
+gopen(p="top_band")
 p = Piece(x + (LOW_W - (WW + 2 * SA)) / 2 * S, _lo_oy - (GY + TBH) * S, WW + 2 * SA, TBH, S)
 h2y = lambda h: h - (BAND_H - SA)
 c1, c2 = SA + DEP, SA + DEP + WID                               # front corners (fold lines)
@@ -474,7 +536,9 @@ fc = (c1 + c2) / 2
 cut_outline(p, p.rect_path(0, 0, p.w, p.h), ULTRA_F, ULTRA_E)
 p.line(SA, SA, SA, h2y(FIN_H))                                  # back corner seams
 p.line(p.w - SA, SA, p.w - SA, h2y(FIN_H))
+gopen(m="bandseam")
 p.line(SA, SA, p.w - SA, SA)                                    # band seam
+gclose()
 hem(p, h2y(FIN_H))
 for cc in (c1, c2):                                             # front corners fold; notched to meet the corner seams
     p.line(cc, SA, cc, h2y(FIN_H), color=MARK, w=1.2, dash="10 3 2 3")
@@ -493,18 +557,28 @@ text(X + 4, Y, "center", size=10, fill=MARK, rot=-90)
 X, Y = p.m(c1, h2y(25.0))
 text(X - 4, Y, "front corner, fold", size=10, fill=MARK, rot=-90)
 for xc_ in (-FLOOP_X, FLOOP_X, -AXS_X, AXS_X):                 # M: front top-strap loops; N: axe shaft loops. Each
+    gopen(m="M" if abs(xc_) == FLOOP_X else "N")
     _mark(p, h2y, fc + xc_ - 0.3125, BAND_H, fc + xc_ + 0.3125, BAND_H + SEAM_LOOP_UP)   # stands up out of the band
     _back(p, h2y, fc + xc_ - 0.3125, BAND_H - SA, fc + xc_ + 0.3125, BAND_H)              # seam, its ends in the allowance
+    gclose()
+gopen(m="M")
 _lab(p, h2y, fc - FLOOP_X + 0.75, BAND_H + 0.3, "M")
+gclose()
+gopen(m="N")
 _lab(p, h2y, fc + AXS_X + 0.75, BAND_H + 0.3, "N")
+gclose()
+gopen(m="bandseam")
 X, Y = p.m(p.w - SA, h2y(BAND_H) + 0.25)
 text(X, Y - 4, f"band seam [{frac(BAND_H)}]", size=10, anchor="end", fill=STITCH)
+gclose()
 p.dims(label_w=f"{frac(p.w)}  (8 + 11 + 8 finished)")
+gclose()
 x += LOW_W * S + PGAP
 
 # ---- front door ---------------------------------------------------------------
 DH = (ZT + SA) - (ZB - FLARE)
 DW = 2 * (ZX + FLARE)
+gopen(p="door")
 p = Piece(x, TOP + (PH - DH) * S, DW, DH, S)
 cx = p.w / 2
 h2y = lambda h: h - (ZB - FLARE)
@@ -520,20 +594,24 @@ text(X, Y + 12, "toward the bottom", size=10, anchor="middle", fill=MARK)
 p.notch(cx, p.h, "L")
 p.grain(cx, h2y(5.6), h2y(8.2))
 label(p, [("DOOR", {"weight": 700}), ("cut 1, Ultra 200X", {"fill": MUTED})], h2y(12.2))
+gopen(m="E")
 add(f'<path d="{p.rect_path(cx - PKT_HW, h2y(ZT - PKT_H), cx + PKT_HW, h2y(ZT))}" fill="none" stroke="{MARK}" '
     f'stroke-width="1.2" stroke-dasharray="10 3 2 3"/>')                           # E: the pocket hangs here
 X, Y = p.m(cx, h2y(ZT - PKT_H - 0.7))
 text(X, Y, "pocket (E) hangs", size=10, anchor="middle", fill=MARK)
 text(X, Y + 12, "from the hinge seam", size=10, anchor="middle", fill=STITCH)
+gclose()
 X, Y = p.m(cx, h2y(ZB) + 1.15)
 text(X, Y, "cut on zip line", size=10, anchor="middle", fill=MARK)
 p.dims()
+gclose()
 x += p.w * S + PGAP
 
 # ---- storm flap -----------------------------------------------------------------
 FO = FLAP + FLAP_HEM                                           # outer cut edge, past the door's zip line
 FLH = (ZT + SA) - (ZB - FLARE - FO)
 FW = 2 * (ZX + FLARE + FO)
+gopen(p="storm_flap")
 p = Piece(x, TOP + (PH - FLH) * S, FW, FLH, S)
 cx = p.w / 2
 h2y = lambda h: h - (ZB - FLARE - FO)
@@ -566,12 +644,14 @@ label(p, [("STORM FLAP", {"weight": 700}), ("cut 1, Ultra 200X", {"fill": MUTED}
 X, Y = p.m(cx, 0)
 text(X, Y + 18, "inner edge under the door's fold", size=10, anchor="middle", fill=STITCH)
 p.dims()
+gclose()
 x += p.w * S + PGAP
 
 # ---- shoulder strap: shell, stretch woven backing and foam pad on one piece --------------------
 cut_poly = strap_shape(SA, ext0=TAIL)
 xs_, ys_ = [q[0] for q in cut_poly], [q[1] for q in cut_poly]
 sx0, sy0 = min(xs_), min(ys_)
+gopen(p="strap strap_backing strap_pad")
 p = Piece(x, TOP + (PH - (max(ys_) - sy0)) * S, max(xs_) - sx0, max(ys_) - sy0, S)
 tp = lambda poly: "M" + " L".join(p.P(x_ - sx0, y_ - sy0) for x_, y_ in poly) + " Z"
 cut_outline(p, tp(cut_poly), GRID_F, GRID_E)
@@ -580,9 +660,11 @@ add(f'<path d="{tp(strap_shape(-0.25, 0.5, STRAP_LEN - 0.5 - (STRAP_HW1 - 0.25))
     f'stroke-width="1.2" stroke-dasharray="10 3 2 3"/>')
 cl_ = "M" + " L".join(p.P(x_ - sx0, y_ - sy0) for x_, y_ in STRAP_CL)
 att_ = strap_ends(0.0)                                           # the fold: the strap seam's line, A-B
+gopen(m="A B strapseam")
 add(f'<line x1="{p.m(att_[0][0] - sx0, att_[0][1] - sy0)[0]:.1f}" y1="{p.m(att_[0][0] - sx0, att_[0][1] - sy0)[1]:.1f}" '
     f'x2="{p.m(att_[-1][0] - sx0, att_[-1][1] - sy0)[0]:.1f}" y2="{p.m(att_[-1][0] - sx0, att_[-1][1] - sy0)[1]:.1f}" '
     f'stroke="{MARK}" stroke-width="1.4" stroke-dasharray="10 3 2 3"/>')
+gclose()
 _c0 = strap_pt(0.0)[0]
 _c1 = STRAP_TIP
 (ax_, ay_), (bx_, by_) = p.m(_c0[0] - sx0, _c0[1] - sy0), p.m(_c1[0] - sx0, _c1[1] - sy0)
@@ -605,10 +687,12 @@ sX = p.m(p.w / 2, 0)[0]
 text(sX, ROW1_Y + 34, "3 wide at the fold to 2 at the round; 18 straight", size=10, anchor="middle", fill=MUTED)
 text(sX, ROW1_Y + 48, "cut 2 UltraGrid shells, 2 stretch woven backings, 2 foam", size=10, anchor="middle", fill=MUTED)
 text(sX, ROW1_Y + 62, "pads to the inner line; reverse one of each", size=10, anchor="middle", fill=MUTED)
+gclose()
 x += p.w * S + PGAP
 
 # ---- bottom (Cordura) --------------------------------------------------------------
 BH = DEP + CORD_UP + 2 * SA
+gopen(p="bottom")
 p = Piece(x, TOP + (PH - BH) * S, WID + 2 * SA, BH, S)
 cut_outline(p, p.rect_path(0, 0, p.w, p.h), CORD_F, CORD_E)
 add(f'<path d="{p.rect_path(SA, SA, p.w - SA, p.h - SA)}" fill="none" stroke="{CORD_E}" stroke-width="1.4" stroke-dasharray="6 4"/>')
@@ -622,6 +706,7 @@ text(X, Y, "fold: front bottom edge", size=10, anchor="middle", fill=MARK)
 X, Y = p.m(p.w / 2, SA)
 text(X, Y + 14, "back edge", size=10, anchor="middle", fill=MARK)
 p.dims()
+gclose()
 bottom_x, bottom_w = x, p.w * S
 # door pocket beside the bottom piece: one piece wrapped into a flat tube, folded at the bottom and again at the top,
 # where the hinge seam catches the fold. Its two cut ends meet on the front face 3/4 in below the hinge seam, each
@@ -631,12 +716,15 @@ _pk_up = PK_TOPA + PK_ZIP - PK_GAP                                        # the 
 _pk_front = PKT_H - PK_ZIP - PK_GAP                                       # front face, bottom fold to its folded edge
 PKW, PKH = 2 * PKT_HW + 2 * SA, 2 * PK_HEM + _pk_up + (PK_TOPA + PKT_H) + _pk_front
 PK_Y = [PK_HEM, PK_HEM + _pk_front, PK_HEM + _pk_front + PK_TOPA + PKT_H, PKH - PK_HEM]   # hem, bottom fold, top fold, hem
+gopen(p="door_pocket")
 p3 = Piece(x + bottom_w + PGAP, TOP + (PH - PKH) * S, PKW, PKH, S)
 cut_outline(p3, p3.rect_path(0, 0, p3.w, p3.h), ULTRA_F, ULTRA_E)
 p3.line(SA, 0, SA, p3.h)                                         # side seams, both sides
 p3.line(p3.w - SA, 0, p3.w - SA, p3.h)
 for yf_ in (PK_Y[1], PK_Y[2]):                                   # the bottom and top folds
+    gopen(m="E" if yf_ == PK_Y[2] else None)
     p3.line(0, yf_, p3.w, yf_, color=MARK, w=1.2, dash="10 3 2 3")
+    gclose()
 for yh_ in (PK_Y[0], PK_Y[3]):                                   # each end folds under here, onto one tape of the zip
     p3.line(p3.w / 2 - PKZ / 2, yh_, p3.w / 2 + PKZ / 2, yh_, color="#3A6EA5", w=2.2, dash="2 2")
 for yy_, lb_, dy_ in ((PK_Y[2], "top fold", 11), (PK_Y[1], "bottom fold", -4)):
@@ -651,7 +739,9 @@ text(X, Y - 78, "DOOR POCKET", size=11, weight=700, anchor="middle")
 text(X, Y - 64, "cut 1, Ultra 200X; folds at top", size=10, anchor="middle", fill=MUTED)
 text(X, Y - 50, "and bottom; ends hem onto the", size=10, anchor="middle", fill=MUTED)
 text(X, Y - 36, "6 in zip; top fold in the seam", size=10, anchor="middle", fill=MUTED)
+gclose()
 MPD = 1.25                                                      # magnet patch: a small circle over the front's magnet
+gopen(p="magnet_patch")
 pmx, pmy = p3.ox + p3.w * S + 26 + MPD * S / 2, ROW1_Y - MPD * S / 2
 add(f'<circle cx="{pmx:.1f}" cy="{pmy:.1f}" r="{MPD * S / 2:.1f}" fill="{ULTRA_F}" stroke="{ULTRA_E}" stroke-width="1.8"/>')
 add(f'<circle cx="{pmx:.1f}" cy="{pmy:.1f}" r="{(MPD / 2 - 0.125) * S:.1f}" fill="none" stroke="{STITCH}" stroke-width="1.2" '
@@ -659,6 +749,7 @@ add(f'<circle cx="{pmx:.1f}" cy="{pmy:.1f}" r="{(MPD / 2 - 0.125) * S:.1f}" fill
 add(f'<circle cx="{pmx:.1f}" cy="{pmy:.1f}" r="{MAG_D / 2 * S:.1f}" fill="none" stroke="{MARK}" stroke-width="1.2"/>')
 text(pmx + MPD * S / 2 + 8, pmy - 6, "MAGNET PATCH", size=10, weight=700)
 text(pmx + MPD * S / 2 + 8, pmy + 7, "cut 1, 1 1/4 circle", size=10, fill=MUTED)
+gclose()
 
 # ---- hipbelt: one piece, shell and lining the same shape, three foam pads inside ----------------
 def belt_outline(off, n=24):
@@ -682,6 +773,7 @@ def wing_foam(n=24):
 
 FOAM_C = BELT_PIV - BELT_GAP / 2                                  # center pad's half-width
 FOAM_WL = BELT_TIP - FOAM_IN - (BELT_PIV + BELT_GAP / 2)         # wing pad's length
+gopen(p="hipbelt belt_lining belt_center_pad belt_wing_pad")
 pw = Piece(1352, 292, 2 * BELT_TIP + 2 * SA, 4.0 + 2 * SA, S)
 tw = lambda poly: "M" + " L".join(pw.P(u + BELT_TIP + SA, v + 2.0 + SA) for u, v in poly) + " Z"
 cut_outline(pw, tw(belt_outline(SA)), GRID_F, GRID_E)
@@ -703,9 +795,11 @@ for k_, t_ in enumerate(["one piece, 25 end to end: 4 tall across the back, tape
                          "shell, 1 stretch woven lining; 3 pads of 1/2 in foam to the inner",
                          "lines, with 1/2 in gaps for the pivots, just outside the sleeves"]):
     text(X, Y + 18 + 14 * k_, t_, size=10, anchor="middle", fill=MUTED)
+gclose()
 
 # ---- lower strap anchor wedge: folds over the strap's bottom webbing, which runs a few inches inside it -------
 WG_L, WG_W0, WG_W1 = 5.0, 1.75, 1.25            # finished, folded: length, width at the inner end, width at the tip
+gopen(p="wedge")
 pg = Piece(1596, 498, WG_L + 2 * SA, 2 * WG_W0 + 2 * SA, S)
 cyg = pg.h / 2                                   # the fold
 wedge = lambda o: [(SA - o, cyg - WG_W0 - o), (SA + WG_L + o, cyg - WG_W1 - o),
@@ -725,6 +819,7 @@ for k_, (t_, kw_) in enumerate([("STRAP WEDGE", {"weight": 700, "size": 11, "fil
                                 ("strap webbing; wide end in the back", {"size": 10, "fill": MUTED}),
                                 ("corner seam, webbing out the tip", {"size": 10, "fill": MUTED})]):
     text(X, Y + 18 + 14 * k_, t_, anchor="middle", **kw_)
+gclose()
 
 ROW1_BOTTOM = TOP + PH * S
 
@@ -740,6 +835,7 @@ _LROW = WID + 2 * SA
 _EX0 = 110
 # upper back: from the strap seam up to the top edge, which folds 1/2 under
 _up_h0, _up_h1 = _ext(_FA[1] - SA), TOP_SEAM + SA
+gopen(p="upper_back")
 pup = Piece(_EX0, R1B_TOP, WID + 2 * SA, _up_h1 - _up_h0, S)
 tup = lambda poly: "M" + " L".join(pup.P(x_ + WID / 2 + SA, h_ - _up_h0) for x_, h_ in poly) + " Z"
 _up_cut = [(-WID / 2 - SA, _ext(_FA[1] - SA)), (0.0, PEAK_H - SA),
@@ -747,17 +843,25 @@ _up_cut = [(-WID / 2 - SA, _ext(_FA[1] - SA)), (0.0, PEAK_H - SA),
 cut_outline(pup, tup(_up_cut), ULTRA_F, ULTRA_E)
 add(f'<path d="{tup([(-WID / 2, TOP_SEAM)] + FOLD_PTS + [(WID / 2, TOP_SEAM)])}" fill="none" stroke="{STITCH}" '
     f'stroke-width="1.4" stroke-dasharray="6 4"/>')
+gopen(m="topedge")
 pup.line(0, TOP_SEAM - _up_h0, pup.w, TOP_SEAM - _up_h0, color=MARK, w=1.2, dash="10 3 2 3")   # top edge folds here
+gclose()
 for sx_ in (-1, 1):
     for xx_ in (HANDLE_X, LIFT_X, LOOP_X):                                   # what comes out of the top edge
+        gopen(m={HANDLE_X: "J", LIFT_X: "G", LOOP_X: "K"}[xx_])
         X, Y = pup.m(WID / 2 + SA + sx_ * xx_, pup.h)
         add(f'<path d="M{X - 4:.1f},{Y:.1f} L{X:.1f},{Y + 7:.1f} L{X + 4:.1f},{Y:.1f} Z" fill="{MARK}"/>')
-    for (fx_, fh_) in (_FA, _FB):                                            # where the straps sandwich in: A and B
+        gclose()
+    for (fx_, fh_), nm_ in ((_FA, "A"), (_FB, "B")):                         # where the straps sandwich in: A and B
+        gopen(m=nm_)
         pup.notch(WID / 2 + SA + sx_ * fx_, fh_ - SA - _up_h0, "L" if sx_ < 0 else "R")
+        gclose()
 pup.dims()
 label(pup, [("UPPER BACK", {"weight": 700}), ("cut 1, Ultra 200X", {"fill": MUTED})], pup.h / 2 + 0.55, size=11)
+gclose()
 # main back: from the lumbar seam up to the strap seam
 _mn_h0, _mn_h1 = LUMB_H - SA, PEAK_H + SA
+gopen(p="main_back")
 pmn = Piece(_EX0, pup.oy + pup.h * S + _GAPV * S, WID + 2 * SA, _mn_h1 - _mn_h0, S)
 tmn = lambda poly: "M" + " L".join(pmn.P(x_ + WID / 2 + SA, h_ - _mn_h0) for x_, h_ in poly) + " Z"
 _mn_cut = [(-WID / 2 - SA, _mn_h0), (WID / 2 + SA, _mn_h0), (WID / 2 + SA, _ext(_FA[1] + SA)),
@@ -766,27 +870,37 @@ cut_outline(pmn, tmn(_mn_cut), ULTRA_F, ULTRA_E)
 add(f'<path d="{tmn([(-WID / 2, LUMB_H)] + FOLD_PTS + [(WID / 2, LUMB_H)])}" fill="none" stroke="{STITCH}" '
     f'stroke-width="1.4" stroke-dasharray="6 4"/>')
 for sx_ in (-1, 1):
-    for (fx_, fh_) in (_FA, _FB):
+    for (fx_, fh_), nm_ in ((_FA, "A"), (_FB, "B")):
+        gopen(m=nm_)
         pmn.notch(WID / 2 + SA + sx_ * fx_, fh_ + SA - _mn_h0, "L" if sx_ < 0 else "R")
+        gclose()
 pmn.dims()
 label(pmn, [("MAIN BACK", {"weight": 700}), ("cut 1, Ultra 200X", {"fill": MUTED})], pmn.h / 2 + 0.6)
+gclose()
 # lumbar: one piece of Cordura, matching the bottom; the hipbelt sews onto it (H, L), never through the interior
 _lum_oy = pmn.oy + pmn.h * S + _GAPV * S
+gopen(p="lumbar")
 plc = Piece(110, _lum_oy, WID + 2 * SA, LUMB_H + 2 * SA, S)
 cut_outline(plc, plc.rect_path(0, 0, plc.w, plc.h), CORD_F, CORD_E)
 add(f'<path d="{plc.rect_path(SA, SA, plc.w - SA, plc.h - SA)}" fill="none" stroke="{CORD_E}" stroke-width="1.4" stroke-dasharray="6 4"/>')
 _hb = f'fill="none" stroke="{MARK}" stroke-width="1.1" stroke-dasharray="10 3 2 3"'
+gopen(m="H")
 for sg in (-1, 1):                                              # where the hipbelt sews on: H and L
     plc.line(plc.w / 2 + sg * BELT_PIV, SA + BELT_H0, plc.w / 2 + sg * BELT_PIV, SA + BELT_H1, color=MARK, w=1.1, dash="10 3 2 3")
+gclose()
+gopen(m="L")
 for h_ in (BELT_H0 + 0.125, BELT_H1 - 0.125):
     plc.line(plc.w / 2 - BELT_LH, SA + h_, plc.w / 2 + BELT_LH, SA + h_, color=MARK, w=1.1, dash="10 3 2 3")
+gclose()
 plc.dims()
 label(plc, [("LUMBAR", {"weight": 700}), ("Cordura, cut 1", {"fill": MUTED})], plc.h / 2 + 0.45, size=9)
 X, Y = plc.m(plc.w / 2, 0)
 text(X, Y + 18, "dash-dot: where the hipbelt sews on (H, L)", size=10, anchor="middle", fill=MUTED)
+gclose()
 # the permanent foam, loose between the layers
 FOAM_BW = WID - 2 * FOAM_CLR
 FOAM_BH = (TOP_SEAM - 0.375 - FOAM_CLR) - FOAM_CLR
+gopen(p="back_foam")
 ppd = Piece(110 + _LROW * S + 70, R1B_TOP, FOAM_BW, FOAM_BH, S)
 add(f'<path d="{ppd.rect_path(0, 0, ppd.w, ppd.h)}" fill="#EEF0F2" stroke="{MARK}" stroke-width="1.4" stroke-dasharray="6 4"/>')
 ppd.dims()
@@ -794,7 +908,9 @@ label(ppd, [("BACK FOAM", {"weight": 700}), ("3-6 mm, cut 1", {"fill": MUTED})],
 X, Y = ppd.m(ppd.w / 2, 0)
 text(X, Y + 18, "permanent; loose between", size=10, anchor="middle", fill=MUTED)
 text(X, Y + 32, "the layers, caught by no seam", size=10, anchor="middle", fill=MUTED)
+gclose()
 _bx = ppd.ox + ppd.w * S + 70
+prose(True)
 for k_, t_ in enumerate([
         "The back is double. The interior back runs the full height and",
         "carries the stay sleeves on its inside. Over it, against you, the",
@@ -816,11 +932,13 @@ for k_, t_ in enumerate([
         "Foam: thin closed-cell, permanent, loose between the layers; cut",
         f"{frac(FOAM_CLR)} in inside the edge seams so none of them catches it."]):
     text(_bx, R1B_TOP + 10 + 20 * k_, t_, size=14)
+prose(False)
 
 # ---- roll-top sleeves: a plain strip, folded like bias tape around the Rigilene --------------------
-SLX = 1300
+SLX = 780 if INTERACTIVE else 1300
 text(SLX, R1B + 34, "ROLL-TOP SLEEVES", size=14, weight=700)
 text(SLX + 150, R1B + 34, "same scale", size=13, fill=MUTED)
+gopen(p="roll_sleeve")
 psl = Piece(SLX + 80, R1B_TOP + 6, SLV_CUT[1], SLV_CUT[0], S)
 cut_outline(psl, psl.rect_path(0, 0, psl.w, psl.h), ULTRA_F, ULTRA_E)
 _mid = psl.h / 2                                                    # center fold: the sleeve's top edge
@@ -835,21 +953,30 @@ for y_ in (_mid - 0.625, _mid + 0.625):                             # channel, 5
     psl.line(_te, y_, psl.w - _te, y_)
 psl.dims()
 X, Y = psl.m(psl.w / 2, 0)
+_slv_cap = ([("long edges fold 1/4 in, then in half on the center line;", {"size": 10, "fill": MUTED}),
+             ("ends turn under 1/2; channel 5/8 below the center fold", {"size": 10, "fill": MUTED}),
+             ("holds 1/2 in Rigilene, ~17 in (shaded)", {"size": 10, "fill": MUTED})] if INTERACTIVE else
+            [("long edges fold 1/4 to the middle, then it folds in half", {"size": 10, "fill": MUTED}),
+             ("on the center line, which becomes its top edge; ends turn", {"size": 10, "fill": MUTED}),
+             ("under 1/2. The channel, 5/8 below that fold, holds the", {"size": 10, "fill": MUTED}),
+             ("1/2 in Rigilene, ~17 in (shaded). Inside the top edge.", {"size": 10, "fill": MUTED})])
 for k_, (t_, kw_) in enumerate([("ROLL-TOP SLEEVE", {"weight": 700, "size": 11, "fill": INK}),
-                                ("cut 2, Ultra 200X; 1 x 19 finished", {"size": 10, "fill": MUTED}),
-                                ("long edges fold 1/4 to the middle, then it folds in half", {"size": 10, "fill": MUTED}),
-                                ("on the center line, which becomes its top edge; ends turn", {"size": 10, "fill": MUTED}),
-                                ("under 1/2. The channel, 5/8 below that fold, holds the", {"size": 10, "fill": MUTED}),
-                                ("1/2 in Rigilene, ~17 in (shaded). Inside the top edge.", {"size": 10, "fill": MUTED})]):
+                                ("cut 2, Ultra 200X; 1 x 19 finished", {"size": 10, "fill": MUTED})] + _slv_cap):
     text(X, Y + 18 + 14 * k_, t_, anchor="middle", **kw_)
+gclose()
 ROW1B_BOTTOM = _lum_oy + plc.h * S + 44
+gclose()
+SECTIONS["pieces"] = [60, 180, W - 120, round(ROW1B_BOTTOM - 180)]
 
 # ============================== BACK PANEL PLACEMENT ==================================
 YB = ROW1B_BOTTOM + 104
+prose(True)
 add(f'<line x1="60" y1="{YB - 34}" x2="{W - 60}" y2="{YB - 34}" stroke="#D9D4CC" stroke-width="1.5"/>')
 text(60, YB, "PLACEMENT", size=16, weight=700)
 text(60, YB + 22, "The back's harness side, drawn larger, showing where things attach; E is on the door, M and N on the top band, P on the front, S and T on the sides. Both sides mirror about the center line.",
      size=13, fill=MUTED)
+prose(False)
+gopen(section="placement")
 DS = 30                       # px per inch
 WB, WT = 16.0, 26.0           # window, pack heights
 DX0, DY0 = 190, YB + 64
@@ -869,10 +996,12 @@ for xc in (-5.5, 5.5):                                          # corner seams
 add(f'<line x1="{bx(0):.1f}" y1="{by(WT) - 8:.1f}" x2="{bx(0):.1f}" y2="{by(WB) + 8:.1f}" stroke="{MARK}" '
     f'stroke-width="1.2" stroke-dasharray="10 3 2 3"/>')
 
+gopen(m="sleeves")
 for sg in (-1, 1):                                              # webbing stay sleeves, inside
     x0_, x1_ = sorted((bx(sg * SLV_X0), bx(sg * SLV_X1)))
     add(f'<rect x="{x0_:.1f}" y="{by(SLV_TOP):.1f}" width="{x1_ - x0_:.1f}" height="{by(WB) - by(SLV_TOP):.1f}" fill="none" '
         f'stroke="{MUTED}" stroke-width="1" stroke-dasharray="3 3" clip-path="url(#bpwin)"/>')
+gclose()
 
 tpb = lambda poly: "M" + " L".join(f"{bx(x_):.1f},{by(y_):.1f}" for x_, y_ in poly) + " Z"
 for mir in (False, True):
@@ -880,32 +1009,46 @@ for mir in (False, True):
     add(f'<path d="{tpb(ghost)}" fill="#262626" fill-opacity="0.07" stroke="#262626" stroke-opacity="0.45" '
         f'stroke-width="1" stroke-dasharray="4 3" clip-path="url(#bpwin)"/>')
     top_ = tail_patch(mirror=mir, dx=STRAP_DX)                   # the strap's end, in the seam's bound allowance
+    gopen(m="A B")
     add(f'<path d="{tpb(top_)}" fill="#262626" fill-opacity="0.22" stroke="#262626" stroke-width="1.2" stroke-dasharray="3 2"/>')
+    gclose()
 (Ax, Ay), (Bx, By), (Dx, Dy), (Cx, Cy) = tail_patch(dx=STRAP_DX)
 # exterior back seams: the strap seam along A-B (flat between the straps) and the top edge
 _sm = f'stroke="{STITCH}" stroke-width="1.6" stroke-dasharray="7 4" fill="none" clip-path="url(#bpwin)"'
+gopen(m="strapseam")
 add(f'<polyline points="{" ".join(f"{bx(x_):.1f},{by(h_):.1f}" for x_, h_ in [(-6.2, PEAK_H + _FS * 6.2), (0.0, PEAK_H), (6.2, PEAK_H + _FS * 6.2)])}" {_sm}/>')
+gclose()
+gopen(m="topedge")
 add(f'<line x1="{bx(-6):.1f}" y1="{by(TOP_SEAM):.1f}" x2="{bx(6):.1f}" y2="{by(TOP_SEAM):.1f}" {_sm}/>')
 text(bx(6) + 10, by(TOP_SEAM) + 4, "exterior's top edge", size=11, fill=STITCH)
+gclose()
+gopen(m="strapseam")
 text(bx(6) + 10, by(FOLD_EDGE_H) + 4, "strap seam", size=11, fill=STITCH)
+gclose()
 # lifter buckle tabs (G): a short webbing loop standing up out of the top edge, both ends tucked under its fold
 for sg in (-1, 1):
+    gopen(m="G")
     xa_, xb_ = sorted((sg * (LIFT_X - LIFT_W / 2), sg * (LIFT_X + LIFT_W / 2)))
     add(f'<rect x="{bx(xa_):.1f}" y="{by(TOP_SEAM + LIFT_UP):.1f}" width="{(xb_ - xa_) * DS:.1f}" height="{LIFT_UP * DS:.1f}" '
         f'fill="#262626" fill-opacity="0.22" stroke="#262626" stroke-width="1.4"/>')
     add(f'<rect x="{bx(xa_):.1f}" y="{by(TOP_SEAM):.1f}" width="{(xb_ - xa_) * DS:.1f}" height="{LIFT_TUCK * DS:.1f}" '
         f'fill="none" stroke="#262626" stroke-width="1.1" stroke-dasharray="3 2"/>')          # ends, under the fold
+    gclose()
 # grab handle ends (J) and back top-strap loops (K): out of the top edge the same way, ends tucked under its fold
 for sg in (-1, 1):
     for xc_, w_, up_ in ((HANDLE_X, HANDLE_W, 0.45), (LOOP_X, HANDLE_W, LOOP_UP)):
+        gopen(m="J" if xc_ == HANDLE_X else "K")
         xa_, xb_ = sorted((sg * (xc_ - w_ / 2), sg * (xc_ + w_ / 2)))
         add(f'<rect x="{bx(xa_):.1f}" y="{by(TOP_SEAM + up_):.1f}" width="{(xb_ - xa_) * DS:.1f}" height="{up_ * DS:.1f}" '
             f'fill="#262626" fill-opacity="0.22" stroke="#262626" stroke-width="1.4"/>')
         add(f'<rect x="{bx(xa_):.1f}" y="{by(TOP_SEAM):.1f}" width="{(xb_ - xa_) * DS:.1f}" height="{LIFT_TUCK * DS:.1f}" '
             f'fill="none" stroke="#262626" stroke-width="1.1" stroke-dasharray="3 2"/>')
+        gclose()
 _hy = TOP_SEAM + 0.45                                           # the handle's loop, arcing over between its ends
+gopen(m="J")
 add(f'<path d="M{bx(-HANDLE_X):.1f},{by(_hy):.1f} C{bx(-HANDLE_X):.1f},{by(_hy + 1.9):.1f} {bx(HANDLE_X):.1f},{by(_hy + 1.9):.1f} '
     f'{bx(HANDLE_X):.1f},{by(_hy):.1f}" fill="none" stroke="#262626" stroke-opacity="0.45" stroke-width="{HANDLE_W * DS:.1f}"/>')
+gclose()
 _gq, _gt = strap_pt(2.6)
 text(bx(_gq[0] + STRAP_DX) + 4, by(_gq[1]), "strap", size=10, anchor="middle", fill=MUTED,
      rot=-math.degrees(math.atan2(_gt[1], _gt[0])))
@@ -914,9 +1057,11 @@ marks = [("A", Ax, Ay, -0.45, -0.2), ("B", Bx, By, 0.42, 0.3),
          ("G", LIFT_X, TOP_SEAM + LIFT_UP / 2, 0.0, 1.0), ("J", HANDLE_X, TOP_SEAM + 0.2, -0.75, -0.75),
          ("K", LOOP_X, TOP_SEAM + LOOP_UP / 2, 0.85, 0.0)]
 for nm, mx_, my_, ox_, oy_ in marks:
+    gopen(m=nm)
     add(f'<circle cx="{bx(mx_):.1f}" cy="{by(my_):.1f}" r="3.2" fill="{INK}"/>')
     add(f'<circle cx="{bx(mx_ + ox_):.1f}" cy="{by(my_ + oy_):.1f}" r="8.5" fill="{PAPER}" stroke="{INK}" stroke-width="1"/>')
     text(bx(mx_ + ox_), by(my_ + oy_) + 4, nm, size=11, weight=700, anchor="middle")
+    gclose()
 X0, X1 = bx(-INNER_GAP / 2), bx(INNER_GAP / 2)                  # 4 in between inner corners
 yd = by(Ay - 0.85)                                              # below the folds, clear of the tail boxes
 for Xq in (X0, X1):
@@ -945,10 +1090,12 @@ add(f'<path d="M{bx(-5.5):.1f},{by2(WT2):.1f} L{bx(-5.5):.1f},{by2(0):.1f} L{bx(
     f'fill="none" stroke="{STITCH}" stroke-width="1.4" stroke-dasharray="6 4"/>')
 add(f'<line x1="{bx(0):.1f}" y1="{by2(WT2) - 8:.1f}" x2="{bx(0):.1f}" y2="{by2(WB2) + 8:.1f}" stroke="{MARK}" '
     f'stroke-width="1.2" stroke-dasharray="10 3 2 3"/>')
+gopen(m="sleeves")
 for sg in (-1, 1):
     x0_, x1_ = sorted((bx(sg * SLV_X0), bx(sg * SLV_X1)))
     add(f'<rect x="{x0_:.1f}" y="{by2(WT2) - 4:.1f}" width="{x1_ - x0_:.1f}" height="{by2(0) - by2(WT2) + 4:.1f}" fill="none" '
         f'stroke="{MUTED}" stroke-width="1" stroke-dasharray="3 3" clip-path="url(#bpwin2)"/>')
+gclose()
 _bh = (BELT_H1 - BELT_H0) * DS                                  # hipbelt, one piece, across the back and on past the edges
 add(f'<rect x="{bx(-5.5):.1f}" y="{by2(BELT_H1):.1f}" width="{11 * DS:.1f}" height="{_bh:.1f}" '
     f'fill="#262626" fill-opacity="0.12" stroke="#262626" stroke-width="1.6"/>')
@@ -964,10 +1111,14 @@ for sg in (-1, 1):
     x0_, x1_ = sorted((bx(sg * (BELT_PIV + BELT_GAP / 2)), bx(sg * 7.0)))
     add(f'<rect x="{x0_:.1f}" y="{_f0:.1f}" width="{x1_ - x0_:.1f}" height="{_f1 - _f0:.1f}" {_fm2}/>')
 _sw = f'stroke="{STITCH}" stroke-width="2.2" stroke-dasharray="7 4"'
+gopen(m="H")
 for sg in (-1, 1):                                              # attachment: pivot lines (H) and edge lines (L)
     add(f'<line x1="{bx(sg * BELT_PIV):.1f}" y1="{by2(BELT_H1):.1f}" x2="{bx(sg * BELT_PIV):.1f}" y2="{by2(BELT_H0):.1f}" {_sw}/>')
+gclose()
+gopen(m="L")
 for h_ in (BELT_H0 + 0.125, BELT_H1 - 0.125):                 # along the edges, just inside them
     add(f'<line x1="{bx(-BELT_LH):.1f}" y1="{by2(h_):.1f}" x2="{bx(BELT_LH):.1f}" y2="{by2(h_):.1f}" {_sw}/>')
+gclose()
 add(f'<rect x="{bx(0) - 62:.1f}" y="{by2(3.0) - 16:.1f}" width="124" height="34" fill="#C6C8CB"/>')
 text(bx(0), by2(3.0) - 3, "hipbelt, one piece", size=11, anchor="middle")
 text(bx(0), by2(3.0) + 12, "center pad", size=10, anchor="middle", fill=MUTED)
@@ -975,15 +1126,21 @@ for sg in (-1, 1):
     text(bx(sg * 4.75), by2(3.0) + 4, "wing", size=10, anchor="middle")
 text(bx(6) + 10, by2(3.0) - 3, "the belt runs on 7 in past each", size=11, fill=MUTED)
 text(bx(6) + 10, by2(3.0) + 12, "edge: 25 in end to end", size=11, fill=MUTED)
-for (hx, hy) in ((BELT_PIV, BELT_H0), (BELT_PIV, BELT_H1), (BELT_LH, BELT_H0 + 0.125), (BELT_LH, BELT_H1 - 0.125)):
+for k_, (hx, hy) in enumerate(((BELT_PIV, BELT_H0), (BELT_PIV, BELT_H1), (BELT_LH, BELT_H0 + 0.125), (BELT_LH, BELT_H1 - 0.125))):
+    gopen(m="H" if k_ < 2 else "L")
     add(f'<circle cx="{bx(hx):.1f}" cy="{by2(hy):.1f}" r="3.2" fill="{INK}"/>')
+    gclose()
 for nm, mx_ in (("H", BELT_PIV + 0.55), ("L", BELT_LH - 0.5)):
+    gopen(m=nm)
     add(f'<circle cx="{bx(mx_):.1f}" cy="{by2(0.5):.1f}" r="8.5" fill="{PAPER}" stroke="{INK}" stroke-width="1"/>')
     text(bx(mx_), by2(0.5) + 4, nm, size=11, weight=700, anchor="middle")
+    gclose()
+gopen(m="lumbarseam")
 add(f'<line x1="{bx(-5.5):.1f}" y1="{by2(LUMB_H):.1f}" x2="{bx(5.5):.1f}" y2="{by2(LUMB_H):.1f}" stroke="{STITCH}" '
     f'stroke-width="1.6" stroke-dasharray="7 4"/>')                       # exterior's lumbar seam: Cordura below
 text(bx(6) + 10, by2(LUMB_H) - 3, f"lumbar seam [{frac(LUMB_H)}];", size=11, fill=STITCH)
 text(bx(6) + 10, by2(LUMB_H) + 12, "Cordura lumbar below", size=11, fill=STITCH)
+gclose()
 yd = by2(6.15)                                                  # between the pivot lines, and on to the edge
 for Xq in (bx(-BELT_PIV), bx(BELT_PIV)):
     add(f'<line x1="{Xq:.1f}" y1="{by2(BELT_H1) - 4:.1f}" x2="{Xq:.1f}" y2="{yd - 6:.1f}" stroke="{INK}" stroke-width="0.8"/>')
@@ -999,10 +1156,15 @@ for k in range(0, int(WT2) + 1):                                # height ruler, 
     add(f'<line x1="{bx(-6) - 7:.1f}" y1="{Yk:.1f}" x2="{bx(-6):.1f}" y2="{Yk:.1f}" stroke="{MUTED}" stroke-width="1"/>')
     text(bx(-6) - 11, Yk + 4, f"[{k}]", size=10, anchor="end", fill=MUTED)
 text(bx(0), by2(WB2) + 22, "center", size=11, anchor="middle", fill=MARK)
+gopen(m="sleeves")
 text(bx(SLV_X0) - 4, by2(WB2) + 22, "stay sleeve: 1 in webbing, inside", size=11, fill=MUTED)
+gclose()
 PLACE_BOTTOM = by2(WB2) + 22
+gclose()
+SECTIONS["placement"] = [round(bx(-6) - 60), round(DY0 - 20), round(bx(6) + 230 - (bx(-6) - 60)), round(PLACE_BOTTOM + 14 - (DY0 - 20))]
 
 # coordinates table
+prose(True)
 TB = 760
 q8 = lambda v: round(v * 8) / 8
 _pt = lambda h: (frac(h + SA), f"[{frac(h)}]")
@@ -1107,12 +1269,16 @@ for n_ in notes_b:
         text(TB + 16, yy + i * 19, ln, size=14)
     yy += 19 * len(lines_) + 10
 ROWB_H = round(max(PLACE_BOTTOM, yy) - YB + 60)
+prose(False)
 
 # ============================== U-ZIP GEOMETRY ========================================
 Y2 = YB + ROWB_H
+prose(True)
 add(f'<line x1="60" y1="{Y2 - 34}" x2="{W - 60}" y2="{Y2 - 34}" stroke="#D9D4CC" stroke-width="1.5"/>')
 text(60, Y2, "FRONT ZIP GEOMETRY", size=16, weight=700)
 text(60, Y2 + 22, "Everything is measured off the zip line, the centerline of the teeth.", size=13, fill=MUTED)
+prose(False)
+gopen(section="zip")
 GS = 22
 gp = Piece(150, Y2 + 70, 2 * (ZX + FLARE + FLAP + FLAP_HEM) + 2, (ZT + 1) - (ZB - FLARE - FLAP - FLAP_HEM - 0.5), GS)
 gcx = gp.w / 2
@@ -1185,6 +1351,9 @@ text(Xl - 10, (Ytop + Ybot) / 2, f"{frac(ZT - ZB)} in: zip from [{frac(ZB)}] to 
 Xr, Yr = gp.m(gcx + ZR * 0.7071, gh(ZC - ZR * 0.7071))
 text((X0 + X1) / 2, Yb + 64, "bottom: one half-circle, 4 1/2 radius", size=12, fill=STITCH, anchor="middle")
 text((X0 + X1) / 2, Yb + 80, "on the zip line, no straight run", size=12, fill=STITCH, anchor="middle")
+gclose()
+SECTIONS["zip"] = [100, round(Y2 + 50), 880, round(Yb + 96 - (Y2 + 50))]
+prose(True)
 _yn = DY0 + DHt + 46
 for k_, t_ in enumerate([
         "Bottom of the U sits 2 in above the Cordura seam.",
@@ -1202,6 +1371,7 @@ for k_, t_ in enumerate([
     text(LX, _yn + 10 + k_ * 20, t_, size=13, fill=MUTED)
 
 # ============================== CUT LIST ================================================
+prose(True)
 TX = 960
 text(TX, Y2, "CUT LIST", size=16, weight=700)
 cols = [("Piece", 0), ("Fabric", 110), ("Qty", 228), ("Cut, W x H", 266), ("Finished", 386), ("Notes", 520)]
@@ -1251,6 +1421,11 @@ add(f'<line x1="{TX}" y1="{yy - 14}" x2="{W - 60}" y2="{yy - 14}" stroke="#D9D4C
 text(TX, yy + 8, "Ultra 200X (black), 56 in wide: 1 1/2 yd. UltraGrid (Dark Chili), 55-59 in: 2 ft, strap and belt shells.", size=13)
 text(TX, yy + 30, f"Cordura (brick red): 12 x {frac(11 + LUMB_H + 2 * SA)}.  Stretch woven (nylon with elastane): 3/4 yd for backings and lining.", size=13)
 text(TX, yy + 52, "Finished body: 11 x 8 (38 in around) x 32 in to the top edge, unrolled.", size=13, fill=MUTED)
+prose(False)
+ROW_IDS = ["inner_back", "upper_back", "main_back", "lumbar", "back_foam", "top_band", "front", "side", "door", "storm_flap",
+           "magnet_patch", "roll_sleeve", "bottom", "strap", "strap_backing", "strap_pad", "door_pocket", "hipbelt",
+           "belt_lining", "belt_center_pad", "belt_wing_pad", "wedge"]
+assert len(ROW_IDS) == len(rows)
 
 # ============================== CUT LAYOUT ================================================
 # Every cut outline drawn above, placed on each cloth to check the yardage. Fabric coordinates: u along the length
@@ -1324,6 +1499,9 @@ LAYOUTS = [
         ("strap backing", "strap", 0, 0, 0, False),
         ("strap backing, reversed", "strap", 0, 6.5, 0, True),
         ("belt lining, turned", "hipbelt", 0, 13.0, 90, False)]),
+    ("1000D CORDURA", f"a 12 x {frac(11 + LUMB_H + 2 * SA)} piece", 12, 11 + LUMB_H + 2 * SA, CORD_F, CORD_E, [
+        ("bottom", "bottom", 0, 0, 0, False),
+        ("lumbar", "lumbar", 11, 0, 0, False)]),
     ("210D PACK CLOTH, PROTOTYPE", "56-60 in wide: 1 3/4 yd, every piece", 56, 63, "#ECE4D4", "#7A6A4F", _BASE + [
         ("shoulder strap", "strap", 34 + _g, 0, 0, False),
         ("shoulder strap, reversed", "strap", 34 + _g, 6.5, 0, True),
@@ -1341,15 +1519,26 @@ LAYOUTS = [
 
 LS = 8.5                                                       # px per inch in the layout
 LAY_Y = Y2 + 712
+prose(True)
 add(f'<line x1="60" y1="{LAY_Y - 34}" x2="{W - 60}" y2="{LAY_Y - 34}" stroke="#D9D4CC" stroke-width="1.5"/>')
 text(60, LAY_Y, "CUT LAYOUT", size=16, weight=700)
 text(60, LAY_Y + 24, "Every piece above, placed on its cloth to check the yardage; drawn smaller than the pieces. The length runs "
      "left to right, selvages top and bottom, and each piece's grain runs with the length unless marked turned.", size=13, fill=MUTED)
-text(60, LAY_Y + 44, "Reversed pieces are mirror images, for the face side. Pieces sit about 1/8 in apart. Cordura: the bottom "
-     f"and the lumbar, 12 x {frac(11 + LUMB_H + 2 * SA)} together.", size=13, fill=MUTED)
+text(60, LAY_Y + 44, "Reversed pieces are mirror images, for the face side. Pieces sit about 1/8 in apart.", size=13, fill=MUTED)
+prose(False)
 _lx = 100
 _ly = LAY_Y + 130
+_lay_id = lambda lb: {"inner back": "inner_back", "upper back": "upper_back", "main back": "main_back", "top band": "top_band",
+                      "storm flap": "storm_flap", "magnet": "magnet_patch", "roll-top sleeve": "roll_sleeve",
+                      "shoulder strap": "strap", "strap backing": "strap_backing", "belt lining": "belt_lining",
+                      "door pocket": "door_pocket"}.get(lb.split(", ")[0], lb.split(", ")[0])
+_lay_box = {}                                                  # interactive: each set's extent
+gopen(section="layout-final")
 for title_, sub_, wid_, buy_, fill_, edge_, items_ in LAYOUTS:
+    _set = "layout-proto" if title_.startswith("210D") else "layout-final"
+    if _set == "layout-proto":
+        gclose()
+        gopen(section="layout-proto")
     placed_ = [(lb_, _place(nm_, u_, v_, r_, m_)) for lb_, nm_, u_, v_, r_, m_ in items_]
     used_ = max(q_.bounds[2] for _, q_ in placed_)
     for i_, (la_, qa_) in enumerate(placed_):                   # keep the layout honest as the pieces change
@@ -1358,7 +1547,14 @@ for title_, sub_, wid_, buy_, fill_, edge_, items_ in LAYOUTS:
         for lb2_, qb_ in placed_[i_ + 1:]:
             if qa_.intersection(qb_).area > 1e-3:
                 print(f"cut layout {title_}: {la_} overlaps {lb2_}")
-    fx0, fy0 = _lx, _ly
+    if title_ == "1000D CORDURA":                              # under the UltraGrid
+        fx0, fy0 = _grid_x, _ly + 55 * LS + 120
+    else:
+        fx0, fy0 = _lx, _ly
+    if title_ == "ULTRAGRID":
+        _grid_x = _lx
+    _b = _lay_box.setdefault(_set, [1e9, 1e9, -1e9, -1e9])
+    _b[:] = [min(_b[0], fx0 - 40), min(_b[1], fy0 - 70), max(_b[2], fx0 + buy_ * LS + 12), max(_b[3], fy0 + wid_ * LS + 34)]
     text(fx0, fy0 - 52, title_, size=13, weight=700)
     text(fx0, fy0 - 34, sub_, size=12, fill=MUTED)
     text(fx0, fy0 - 18, f"pieces use {frac(used_)} in of the length", size=12, fill=MUTED)
@@ -1381,12 +1577,16 @@ for title_, sub_, wid_, buy_, fill_, edge_, items_ in LAYOUTS:
         d_ = ""
         for ring_ in [q_.exterior] + list(q_.interiors):
             d_ += "M" + " L".join(f"{fx0 + a_ * LS:.1f},{fy0 + b_ * LS:.1f}" for a_, b_ in ring_.coords) + " Z "
+        gopen(p=_lay_id(lb_))
         add(f'<path d="{d_}" fill="{fill_}" stroke="{edge_}" stroke-width="1.2" fill-rule="evenodd"/>')
+        gclose()
     for lb_, q_ in placed_:
+        gopen(p=_lay_id(lb_))
         if lb_ == "magnet":                                    # too small to hold its name: label it in the opening
             c_ = q_.centroid
             text(fx0 + c_.x * LS, fy0 + (c_.y - 1.1) * LS, "magnet", size=8, anchor="middle", fill=edge_)
             text(fx0 + c_.x * LS, fy0 + (c_.y + 1.9) * LS, "patch", size=8, anchor="middle", fill=edge_)
+            gclose()
             continue
         bx0_, by0_, bx1_, by1_ = q_.bounds
         c_ = q_.centroid
@@ -1404,11 +1604,17 @@ for title_, sub_, wid_, buy_, fill_, edge_, items_ in LAYOUTS:
             else:
                 text(fx0 + c_.x * LS, fy0 + c_.y * LS + off_ + 3, t_, size=sz_, anchor="middle",
                      fill=INK if j_ == 0 else MUTED)
-    _lx += buy_ * LS + 65
-LAY_H = 760
+        gclose()
+    if title_ != "1000D CORDURA":
+        _lx += buy_ * LS + 65
+gclose()
+for k_, b_ in _lay_box.items():
+    SECTIONS[k_] = [round(b_[0]), round(b_[1]), round(b_[2] - b_[0]), round(b_[3] - b_[1])]
+LAY_H = 900
 
 # ============================== NOTES =====================================================
 Y3 = Y2 + 712 + LAY_H
+prose(True)
 add(f'<line x1="60" y1="{Y3 - 34}" x2="{W - 60}" y2="{Y3 - 34}" stroke="#D9D4CC" stroke-width="1.5"/>')
 text(60, Y3, "HOW THE PIECES GO TOGETHER", size=16, weight=700)
 notes = [
@@ -1473,6 +1679,27 @@ for NX, chunk in ((60, _wr[:_k]), (920, _wr[_k:])):
     yy_end.append(yy)
 yy = max(yy_end)
 
+prose(False)
+
 add("</svg>")
 open(OUT, "w", encoding="utf-8", newline="\n").write("\n".join(out))
 print("wrote", OUT, "row1 bottom", ROW1_BOTTOM, "notes bottom", yy)
+
+if INTERACTIVE:                   # what the site shows as HTML: the cut list, the marks table, the fabrics
+    import json
+    _fab = {"Ultra 200X": ("black", LAYOUTS[0][1]), "UltraGrid": ("Dark Chili", LAYOUTS[1][1]),
+            "stretch woven": ("nylon with elastane", LAYOUTS[2][1]), "1000D Cordura": ("brick red", LAYOUTS[3][1])}
+    _mark_ids = {"daisy chain bases, sides": "bases", "belly band, inside the front": "belly",
+                 "stay sleeve edges": "sleeves", "exterior top edge, folded": "topedge",
+                 "exterior strap seam": "strapseam", "exterior lumbar seam": "lumbarseam",
+                 "band seam, front and sides": "bandseam"}
+    data_ = {
+        "sections": SECTIONS,
+        "cuts": [{"id": i_, "piece": r_[0], "fabric": r_[1], "qty": r_[2], "cut": r_[3], "finished": r_[4], "note": r_[5]}
+                 for i_, r_ in zip(ROW_IDS, rows)],
+        "fabrics": [{"name": k_, "color": c_, "amount": a_} for k_, (c_, a_) in _fab.items()],
+        "marks": [{"id": nm or _mark_ids[what], "letter": nm, "what": what, "across": across, "up": up_, "height": ph_}
+                  for nm, what, across, up_, ph_ in rows_b],
+    }
+    jp = OUT.rsplit(".", 1)[0] + ".json"
+    open(jp, "w", encoding="utf-8", newline="\n").write(json.dumps(data_, indent=1, ensure_ascii=False) + "\n")

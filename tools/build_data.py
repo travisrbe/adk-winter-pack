@@ -7,7 +7,11 @@ the drawing scripts in --interactive mode, and writes:
 
     design/drawings/spec-interactive.svg
     design/drawings/hipbelt-interactive.svg
+    design/drawings/pattern-interactive.svg
     site/src/data/pack.json
+
+pattern.py's interactive run also writes the cut list, placement marks and page sections as JSON; that goes into
+pack.json as "pattern".
 
 Buy links and store names are left out of the site; a brand name stays only where it names a specific part
 (see VENDORS and BRANDS below). The build fails if a link or a store name gets through.
@@ -110,6 +114,10 @@ def render(script: str, out: str):
 def main():
     render("draw_pack.py", "spec-interactive.svg")
     render("draw_belt.py", "hipbelt-interactive.svg")
+    render("pattern.py", "pattern-interactive.svg")
+    pj = DESIGN / "drawings" / "pattern-interactive.json"
+    pattern = json.loads(pj.read_text(encoding="utf-8"))
+    pj.unlink()
 
     features, parts, sections, parts_intro = parse_notes()
     spec = dict(py_list(DESIGN / "scripts" / "draw_pack.py"))
@@ -129,11 +137,13 @@ def main():
         "parts": parts,
         "sections": sections,
         "partsIntroHtml": parts_intro,
+        "pattern": pattern,
     }
     check_clean(data)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    print(f"wrote {OUT_JSON.relative_to(ROOT)}: {len(features)} features, {len(parts)} parts, {len(belt)} belt parts")
+    print(f"wrote {OUT_JSON.relative_to(ROOT)}: {len(features)} features, {len(parts)} parts, {len(belt)} belt parts, "
+          f"{len(pattern['cuts'])} pattern pieces, {len(pattern['marks'])} marks")
 
 
 if __name__ == "__main__":

@@ -182,3 +182,64 @@ body { transition: padding-right 0.2s ease; }
 @media (prefers-reduced-motion: reduce) {
   body, .drawer, .tip { transition: none; }
 }
+
+/* ---- pattern tab ----------------------------------------------------------------------- */
+/* Desktop first: a wider page, the cut list beside the drawings it lights up. */
+main:has(> #tab-pattern:not([hidden])) { max-width: 1760px; }
+.pat-legend { margin-top: 20px; max-width: 1100px; }
+.pat-h { margin: 34px 0 4px; font-size: 20px; }
+.pat-sub { margin: 0 0 12px; color: var(--muted); font-size: 14px; max-width: 1100px; }
+.pat-h-row { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+.pat-grid { display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 28px; align-items: start; }
+.pat-side {
+  position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; margin-top: 34px;
+  padding: 4px 16px 14px; background: var(--paper); border-radius: 10px; box-shadow: 0 1px 2px #0000000f;
+}
+.pat-side .pat-h { margin-top: 12px; }
+.pat-proto { max-width: 620px; }
+.pat-zip { max-width: 960px; }
+
+svg.pattern [data-p], svg.pattern [data-m] { cursor: default; }
+
+.cuts, .marks { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.cuts th, .cuts td, .marks th, .marks td { text-align: left; padding: 5px 6px; vertical-align: top; }
+.cuts thead th, .marks thead th { font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--rule); }
+.cuts .grp th { padding: 14px 6px 4px; font-size: 13.5px; border-bottom: 1px solid var(--rule); }
+.cuts .grp th span { font-weight: 400; color: var(--muted); }
+.cuts td.qty { text-align: right; width: 2ch; }
+.cuts td:nth-child(3) { white-space: nowrap; }
+.cuts small { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
+.cuts .fab { color: var(--muted); font-size: 12px; }
+.cuts tbody tr[data-p], .marks tbody tr { border-bottom: 1px solid #ece7df; }
+.cuts tr.hl, .marks tr.hl { background: var(--hl-soft); }
+.mk {
+  display: inline-grid; place-items: center; width: 19px; height: 19px; border: 1px solid var(--ink);
+  border-radius: 50%; font-size: 11px; font-weight: 700; background: var(--paper);
+}
+.marks tr.hl .mk { background: var(--hl); }
+
+.place-grid { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); gap: 28px; align-items: start; }
+
+.seg { display: inline-flex; border: 1px solid #cfc8be; border-radius: 8px; overflow: hidden; margin-bottom: 4px; }
+.seg button {
+  font: inherit; font-size: 13.5px; padding: 5px 12px; border: 0; background: #e3ddd4; color: var(--ink); cursor: pointer;
+}
+.seg button + button { border-left: 1px solid #cfc8be; }
+.seg button[aria-pressed="true"] { background: var(--paper); font-weight: 600; }
+
+/* zoom and pan */
+.pz { position: relative; }
+.pz svg { touch-action: pan-y; user-select: none; }
+.pz.zoomed svg { touch-action: none; cursor: grab; }
+.pz.dragging svg { cursor: grabbing; }
+.pz-ctl { position: absolute; bottom: 8px; right: 8px; display: flex; gap: 4px; }
+.pz-ctl button {
+  font: inherit; font-size: 14px; min-width: 30px; height: 30px; padding: 0 8px; border: 1px solid #cfc8be;
+  border-radius: 6px; background: #ffffffd9; color: var(--ink); cursor: pointer;
+}
+.pz-ctl button:hover { background: #fff; }
+
+@media (max-width: 1100px) {
+  .pat-grid, .place-grid { grid-template-columns: minmax(0, 1fr); }
+  .pat-side { position: static; max-height: none; }
+}

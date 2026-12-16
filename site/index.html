@@ -15,10 +15,12 @@
     <nav class="tabs" aria-label="Sections">
       <a href="#design" data-tab="design">Design</a>
       <a href="#build" data-tab="build">Build</a>
+      <a href="#pattern" data-tab="pattern">Pattern</a>
     </nav>
   </header>
   <main>
     <section id="tab-design" class="tab" hidden></section>
+    <section id="tab-pattern" class="tab" hidden></section>
     <section id="tab-build" class="tab" hidden></section>
   </main>
   <aside id="drawer" class="drawer" aria-hidden="true" tabindex="-1">
@@ -29,7 +31,7 @@
   <!-- highlight filter for the drawings: a yellow tint over the shapes, with a soft halo so thin parts show -->
   <svg width="0" height="0" class="defs" aria-hidden="true">
     <defs>
-      <filter id="hl" filterUnits="userSpaceOnUse" x="0" y="0" width="1800" height="2500" color-interpolation-filters="sRGB">
+      <filter id="hl" filterUnits="userSpaceOnUse" x="0" y="0" width="1800" height="5400" color-interpolation-filters="sRGB">
         <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="fat"/>
         <feFlood flood-color="#FFD400" flood-opacity="0.45"/>
         <feComposite in2="fat" operator="in" result="halo"/>

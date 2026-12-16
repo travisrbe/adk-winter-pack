@@ -1,14 +1,16 @@
-// Hash routes: #design, #build, #shopping, #build-12 (an item's construction notes), #item-12 / #item-14c (drawer).
+// Hash routes: #design, #pattern, #build, #shopping, #build-12 (an item's construction notes), #item-12 / #item-14c (drawer).
 import "@fontsource-variable/inter";
 import "./style.css";
 import { renderBuild, showBuildView } from "./build";
 import { renderDesign } from "./design";
 import { closeDrawer, onDrawerClose, openDrawer } from "./drawer";
+import { renderPattern } from "./pattern";
 
-type Tab = "design" | "build";
+type Tab = "design" | "pattern" | "build";
 
 const tabs: Record<Tab, HTMLElement> = {
   design: document.getElementById("tab-design")!,
+  pattern: document.getElementById("tab-pattern")!,
   build: document.getElementById("tab-build")!,
 };
 let tab: Tab = "design";
@@ -21,11 +23,13 @@ function open(id: string, note: string | null): void {
 }
 
 renderDesign(tabs.design, open);
+renderPattern(tabs.pattern);
 renderBuild(tabs.build, open);
 
 function show(t: Tab): void {
   tab = t;
   for (const [name, el] of Object.entries(tabs)) el.hidden = name !== t;
+  document.body.dataset.tab = t;
   document.querySelectorAll<HTMLElement>(".tabs a").forEach((a) => {
     a.classList.toggle("active", a.dataset.tab === t);
     if (a.dataset.tab === t) a.setAttribute("aria-current", "page");
@@ -50,13 +54,15 @@ function route(): void {
     showBuildView(tabs.build, h === "shopping" ? "shopping" : "notes");
     if (h.startsWith("build-")) document.getElementById(h)?.scrollIntoView({ block: "start" });
     else window.scrollTo({ top: 0 });
+  } else if (h === "pattern") {
+    show("pattern");
   } else {
     show("design");
   }
 }
 
 onDrawerClose(() => {
-  const back = tab === "build" ? (tabs.build.dataset.view === "shopping" ? "shopping" : "build") : "design";
+  const back = tab === "build" ? (tabs.build.dataset.view === "shopping" ? "shopping" : "build") : tab;
   history.replaceState(null, "", `#${back}`);
   route();
 });
