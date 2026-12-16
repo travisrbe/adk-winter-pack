@@ -1779,10 +1779,11 @@ def step23():
     cx, ty = 768, 330                          # the exterior's folded top edge [23]; x: inside to the left, harness side right
     panel(570, 40, "b", "Cross section A–A, at a lifter tab")
     t = 6
-    xi = cx - 20                               # the interior back
+    xi = cx - 27                               # the interior back
+    xt = cx - 19.5                             # the lifter tab, between the exterior's fold and the interior
     bot = ty + 4.4 * k                         # [18 5/8], where the section stops
     group(15)                                  # foam between the backs, stopping below the seam
-    add(f'<rect x="{cx - 15:.1f}" y="{ty + 0.62 * k:.1f}" width="10" height="{bot - ty - 0.62 * k:.1f}" fill="{FOAM}" stroke="{FOAM_E}"/>')
+    add(f'<rect x="{cx - 20:.1f}" y="{ty + 0.62 * k:.1f}" width="15" height="{bot - ty - 0.62 * k:.1f}" fill="{FOAM}" stroke="{FOAM_E}"/>')
     end()
     group(15)                                  # interior back: on up past the seam, to the top edge [32]
     layer(f"M{xi:.1f},{bot:.1f} L{xi:.1f},{ty - 1.3 * k:.1f}", "#5A5D63", ULTRA_E, t)
@@ -1793,9 +1794,9 @@ def step23():
     group(15)                                  # exterior: up the harness side, its top folded 1/2 under, toward the interior
     layer(f"M{cx:.1f},{bot:.1f} L{cx:.1f},{ty + 5:.1f} A6,6 0 0 0 {cx - 12:.1f},{ty + 5:.1f} L{cx - 12:.1f},{ty + 0.5 * k:.1f}", ULTRA, ULTRA_E, t)
     end()
-    group(11)                                  # the lifter tab: its ends 1/2 in, between the exterior and its fold
-    web_line(f"M{cx - 6:.1f},{ty + 0.5 * k:.1f} L{cx - 6:.1f},{ty - 0.75 * k:.1f}", 4)
-    add(f'<rect x="{cx - 16:.1f}" y="{ty - 1.0 * k:.1f}" width="20" height="14" rx="3" fill="{HW}" stroke="#2A2C30"/>')
+    group(11)                                  # the lifter tab: its ends 1/2 down under the fold, up out beside the folded edge
+    web_line(f"M{xt:.1f},{ty + 0.5 * k:.1f} L{xt:.1f},{ty - 0.75 * k:.1f}", 4)
+    add(f'<rect x="{xt - 3:.1f}" y="{ty - 1.0 * k:.1f}" width="20" height="14" rx="3" fill="{HW}" stroke="#2A2C30"/>')
     end()
     xs, xv, xp = xi - 11, xi - 18, xi - 5      # stay, sleeve webbing, the flap's tail and its run up through the seam
     xo = xi - 15                               # the flap, open: up past a slight bend, where it folds over when closed
@@ -1821,7 +1822,7 @@ def step23():
     leader(xp, ty + 1.4 * k, L, ty + 0.95 * k, "", anchor="end", rows=["flap's tail, under the", "sleeve, caught by", "its edge stitching"])
     leader(xv - 4, ty + 2.4 * k, L, ty + 2.0 * k, "", anchor="end", rows=["...and on the sleeve"])
     leader(xs, ty + 3.4 * k, L, ty + 2.75 * k, "", anchor="end", rows=["stay, its top", "at ~22"])
-    leader(cx - 6, ty - 0.5 * k, Rx, ty - 0.55 * k, "", rows=["tab: ends", "1/2 in the fold"])
+    leader(xt, ty - 0.5 * k, Rx, ty - 0.7 * k, "", rows=["tab: its ends", "under the fold,", "by the interior"])
     leader(cx + 4, ty + 0.34 * k, Rx, ty + 0.2 * k, "", rows=["two rows", "through all"])
     leader(cx, ty + 1.6 * k, Rx, ty + 1.4 * k, "", rows=["exterior back"])
     leader(cx - 10, ty + 2.6 * k, Rx, ty + 2.4 * k, "", rows=["foam: stops", "below the", "seam"])
