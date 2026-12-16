@@ -174,10 +174,10 @@ def start(w, h, label):
     out.clear()
     add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
         f'aria-label="{esc(label)}">')
-    # UltraGrid, Dark Chili: the same grid as the hipbelt sheet's close-up
-    add('<defs><pattern id="chiliD" width="9.84" height="9.84" patternUnits="userSpaceOnUse"><rect width="9.84" '
-        'height="9.84" fill="#93402A"/><path d="M0,0.79 H9.84 M0,2.16 H9.84 M0.79,0 V9.84 M2.16,0 V9.84" '
-        f'stroke="{GRID_E}" stroke-width="0.64" fill="none"/></pattern></defs>')
+    # UltraGrid, Dark Chili: the spec sheet's grid (5 mm double grid, to scale at 22 px/in)
+    add('<defs><pattern id="chiliD" width="4.33" height="4.33" patternUnits="userSpaceOnUse"><rect width="4.33" '
+        'height="4.33" fill="#93402A"/><path d="M0,0.35 H4.33 M0,0.95 H4.33 M0.35,0 V4.33 M0.95,0 V4.33" '
+        f'stroke="{GRID_E}" stroke-width="0.28" fill="none"/></pattern></defs>')
     add(f'<rect width="{w}" height="{h}" fill="{PAPER}"/>')
 
 
