@@ -18,6 +18,8 @@ FONT = "Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif"
 PAPER, INK, MUTED = "#FAF8F5", "#1F2328", "#6B6F76"
 ULTRA, ULTRA_E = "#4A4D53", "#1C1D20"          # Challenge Ultra 200X, black
 STRETCH, STRETCH_E = "#34363A", "#151515"      # stretch woven backing / lining, black
+STAY, STAY_E = "#4F86B8", "#24476A"               # aluminum stay, in section
+HOOK = "#D4A62A"                                    # hook-and-loop, in section
 FOAM, FOAM_E = "#BFC3C9", "#80848A"            # closed-cell foam
 WEB, WEB_E = "#262626", "#5A5A5A"              # 16 mm webbing, black
 GRID_E = "#24120D"                             # UltraGrid's grid lines
@@ -1727,7 +1729,7 @@ def step21():
 
 # ============================== STEP 23: exterior top edge ========================================================
 def step23():
-    W, H = 900, 520
+    W, H = 900, 680
     start(W, H, "Step 23: the exterior back's top edge folds 1/2 in under, with the lifter tabs, grab handle and back "
                 "top-strap loops tucked in; two rows through the interior and the sleeves' top flaps.")
     # a: from the harness side
@@ -1774,7 +1776,7 @@ def step23():
 
     # b: section through a lifter tab, which is also the middle of a stay sleeve (2 1/2 to 3 1/2 from center)
     k = 64.0
-    cx, ty = 768, 165                          # the exterior's folded top edge [23]; x: inside to the left, harness side right
+    cx, ty = 768, 330                          # the exterior's folded top edge [23]; x: inside to the left, harness side right
     panel(570, 40, "b", "Cross section A–A, at a lifter tab")
     t = 6
     xi = cx - 20                               # the interior back
@@ -1795,27 +1797,30 @@ def step23():
     web_line(f"M{cx - 6:.1f},{ty + 0.5 * k:.1f} L{cx - 6:.1f},{ty - 0.75 * k:.1f}", 4)
     add(f'<rect x="{cx - 16:.1f}" y="{ty - 1.0 * k:.1f}" width="20" height="14" rx="3" fill="{HW}" stroke="#2A2C30"/>')
     end()
-    xs, xv, xf = xi - 11, xi - 17, xi - 31     # stay, sleeve webbing, the flap where it hangs over the sleeve
+    xs, xv, xp = xi - 11, xi - 18, xi - 5      # stay, sleeve webbing, the flap's tail and its run up through the seam
+    xo = xi - 15                               # the flap, open: up past a slight bend, where it folds over when closed
+    ytop = ty - 4.3 * k                        # its free end
     group(10)                                  # inside the pack, on the interior's inside face
-    add(f'<rect x="{xs - 2:.1f}" y="{ty + 1.0 * k:.1f}" width="4" height="{bot - ty - 1.0 * k:.1f}" fill="{HW}" stroke="#2A2C30" stroke-width="0.8"/>')  # stay
+    add(f'<rect x="{xs - 3:.1f}" y="{ty + 1.0 * k:.1f}" width="6" height="{bot - ty - 1.0 * k:.1f}" fill="{STAY}" stroke="{STAY_E}" stroke-width="1"/>')  # stay
     web_line(f"M{xv:.1f},{bot:.1f} L{xv:.1f},{ty + 0.5 * k:.1f}", 4)                                                     # sleeve
-    add(f'<rect x="{xf + 2.5:.1f}" y="{ty + 0.6 * k:.1f}" width="{xv - xf - 5:.1f}" height="{3.0 * k:.1f}" fill="{HW}" '
-        f'stroke="#2A2C30" stroke-width="0.8"/>')                                                              # hook-and-loop, mated
-    web_line(f"M{xi - 5:.1f},{ty + 2.0 * k:.1f} L{xi - 5:.1f},{ty - 0.2 * k:.1f} A13,13 0 0 0 {xf:.1f},{ty - 0.2 * k:.1f} "
-             f"L{xf:.1f},{ty + 3.6 * k:.1f}", 4)   # top flap: tail under the sleeve, up through the seam, folded down over it
+    add(f'<rect x="{xv - 5:.1f}" y="{ty + 0.55 * k:.1f}" width="2" height="{3.0 * k:.1f}" fill="{HOOK}"/>')             # hook, on the sleeve
+    web_line(f"M{xp:.1f},{ty + 2.0 * k:.1f} L{xp:.1f},{ty - 0.12 * k:.1f} Q{xp:.1f},{ty - 0.3 * k:.1f} {xo:.1f},{ty - 0.42 * k:.1f} "
+             f"L{xo:.1f},{ytop:.1f}", 4)        # top flap: tail under the sleeve, up through the seam, a slight bend, open
+    add(f'<rect x="{xo + 3:.1f}" y="{ytop + 2:.1f}" width="2" height="{3.0 * k:.1f}" fill="{HOOK}"/>')                   # its mate, on the flap
     end()
     for y in (ty + 0.12 * k, ty + 0.34 * k):
         hstitch(xi - 9, cx + 6, y)
     text(cx + 14, bot + 20, "harness side", size=12, fill=MUTED)
-    text(xf - 6, bot + 20, "inside", size=12, fill=MUTED, anchor="end")
-    L, Rx = xf - 14, cx + 22
-    leader(xi, ty - 1.1 * k, L, ty - 1.35 * k, "", anchor="end", rows=["interior back,", "on up to [32]"])
-    leader((xi - 5 + xf) / 2, ty - 0.2 * k - 13, L, ty - 0.7 * k, "", anchor="end", rows=["top flap: one strip,", "up through both rows"])
-    leader(xv, ty + 0.75 * k, L, ty + 0.1 * k, "", anchor="end", rows=["sleeve, 1 in web-", "bing: top 22 1/2"])
-    leader(xi - 5, ty + 1.3 * k, L, ty + 0.8 * k, "", anchor="end", rows=["its tail, under the", "sleeve, caught by", "its edge stitching"])
-    leader((xv + xf) / 2, ty + 2.2 * k, L, ty + 1.85 * k, "", anchor="end", rows=["hook-and-loop, 3 in"])
-    leader(xs, ty + 2.8 * k, L, ty + 2.45 * k, "", anchor="end", rows=["stay, its top", "at ~22"])
-    leader(xf, ty + 3.4 * k, L, ty + 3.2 * k, "", anchor="end", rows=["flap, folded down", "over the sleeve's top"])
+    text(xv - 14, bot + 20, "inside", size=12, fill=MUTED, anchor="end")
+    L, Rx = xv - 40, cx + 22
+    leader(xo + 4, ytop + 1.2 * k, L, ytop + 0.9 * k, "", anchor="end", rows=["hook-and-loop, 3 in,", "on the flap's end..."])
+    leader(xo, ytop + 2.6 * k, L, ytop + 2.0 * k, "", anchor="end", rows=["top flap, open: one", "strip; closed, it folds", "down at the bend, over", "the sleeve's top"])
+    leader(xi, ty - 1.1 * k, L, ty - 1.15 * k, "", anchor="end", rows=["interior back,", "on up to [32]"])
+    leader(xp, ty - 0.05 * k, L, ty - 0.35 * k, "", anchor="end", rows=["up through both rows"])
+    leader(xv, ty + 0.75 * k, L, ty + 0.25 * k, "", anchor="end", rows=["sleeve, 1 in web-", "bing: top 22 1/2"])
+    leader(xp, ty + 1.4 * k, L, ty + 0.95 * k, "", anchor="end", rows=["flap's tail, under the", "sleeve, caught by", "its edge stitching"])
+    leader(xv - 4, ty + 2.4 * k, L, ty + 2.0 * k, "", anchor="end", rows=["...and on the sleeve"])
+    leader(xs, ty + 3.4 * k, L, ty + 2.75 * k, "", anchor="end", rows=["stay, its top", "at ~22"])
     leader(cx - 6, ty - 0.5 * k, Rx, ty - 0.55 * k, "", rows=["tab: ends", "1/2 in the fold"])
     leader(cx + 4, ty + 0.34 * k, Rx, ty + 0.2 * k, "", rows=["two rows", "through all"])
     leader(cx, ty + 1.6 * k, Rx, ty + 1.4 * k, "", rows=["exterior back"])
