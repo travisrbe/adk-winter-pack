@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-label="Step 24: the first back corner seam, from the dot up. It catches the lower strap webbing and its wedge at the bottom, laid on the exterior, and the base ends at 9 and 21 in with the snowshoe tabs' ends just above and below them, laid on the side panel; then it is welted.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-label="Step 24: the first back corner seam, from the dot up. It catches the lower strap webbing and its wedge at the bottom, laid on the exterior, and the base ends at 9 and 21 in with the snowshoe tabs' ends just above and below them, laid on the side panel; then it is double-welted.">
 <defs><pattern id="chiliD" width="4.33" height="4.33" patternUnits="userSpaceOnUse"><rect width="4.33" height="4.33" fill="#93402A"/><path d="M0,0.35 H4.33 M0,0.95 H4.33 M0.35,0 V4.33 M0.95,0 V4.33" stroke="#24120D" stroke-width="0.28" fill="none"/></pattern></defs>
 <rect width="900" height="560" fill="#FAF8F5"/>
 <circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
@@ -103,6 +103,8 @@
 </g>
 <line x1="714.0" y1="263.0" x2="714.0" y2="304.0" stroke="#1F2328" stroke-width="3.4"/>
 <line x1="714.0" y1="263.0" x2="714.0" y2="304.0" stroke="#C9CDD3" stroke-width="1.6"/>
+<line x1="719.7" y1="240.0" x2="719.7" y2="305.0" stroke="#1F2328" stroke-width="3.4"/>
+<line x1="719.7" y1="240.0" x2="719.7" y2="305.0" stroke="#C9CDD3" stroke-width="1.6"/>
 <line x1="733.0" y1="240.0" x2="733.0" y2="305.0" stroke="#1F2328" stroke-width="3.4"/>
 <line x1="733.0" y1="240.0" x2="733.0" y2="305.0" stroke="#C9CDD3" stroke-width="1.6"/>
 <text x="579.0" y="270.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start">outside</text>
@@ -116,8 +118,8 @@
 <text x="839.0" y="214.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">interior</text>
 <line x1="733.0" y1="240.0" x2="719.0" y2="100.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="733.0" cy="240.0" r="2.4" fill="#1F2328"/>
-<text x="724.0" y="104.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">welt, from outside:</text>
-<text x="724.0" y="120.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">through everything</text>
+<text x="724.0" y="104.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">double welt, from outside:</text>
+<text x="724.0" y="120.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">two rows through everything</text>
 <text x="569.0" y="150.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">lower base: its end in</text>
 <text x="569.0" y="166.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the seam; on forward on</text>
 <text x="569.0" y="182.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the side's outside face</text>

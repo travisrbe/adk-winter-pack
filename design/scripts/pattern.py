@@ -679,12 +679,15 @@ gclose()
 bottom_x, bottom_w = x, p.w * S
 # door pocket beside the bottom piece: one piece wrapped into a flat tube, folded at the bottom and again at the top,
 # where the hinge seam catches the fold. Its two cut ends meet on the front face 3/4 in below the hinge seam, each
-# folded 3/8 under and topstitched onto one tape of a 6 in zip (stop to stop); the side seams close both ends.
+# folded 3/8 under with its raw edge tucked back 1/4 inside that fold (nothing raw in the pocket), and double-welted
+# onto one tape of a 6 in zip (stop to stop); the side seams close both ends.
 PK_HEM, PK_ZIP, PK_GAP, PK_TOPA, PKZ = 0.375, 0.75, 0.1875, SA, 6.0    # hem; zip below the seam; fold to coil; fold above
+PK_TUCK = 0.25                                                            # each end's raw edge, tucked back this far
 _pk_up = PK_TOPA + PK_ZIP - PK_GAP                                        # the seam; zip length. Upper strip, fold to edge
 _pk_front = PKT_H - PK_ZIP - PK_GAP                                       # front face, bottom fold to its folded edge
-PKW, PKH = 2 * PKT_HW + 2 * SA, 2 * PK_HEM + _pk_up + (PK_TOPA + PKT_H) + _pk_front
-PK_Y = [PK_HEM, PK_HEM + _pk_front, PK_HEM + _pk_front + PK_TOPA + PKT_H, PKH - PK_HEM]   # hem, bottom fold, top fold, hem
+_pk_end = PK_HEM + PK_TUCK                                                # cut end to its fold onto the zip
+PKW, PKH = 2 * PKT_HW + 2 * SA, 2 * _pk_end + _pk_up + (PK_TOPA + PKT_H) + _pk_front
+PK_Y = [_pk_end, _pk_end + _pk_front, _pk_end + _pk_front + PK_TOPA + PKT_H, PKH - _pk_end]   # fold, bottom fold, top fold, fold
 gopen(p="door_pocket")
 p3 = Piece(x + bottom_w + PGAP, TOP + (PH - PKH) * S, PKW, PKH, S)
 cut_outline(p3, p3.rect_path(0, 0, p3.w, p3.h), ULTRA_F, ULTRA_E)
@@ -696,18 +699,20 @@ for yf_ in (PK_Y[1], PK_Y[2]):                                   # the bottom an
     gclose()
 for yh_ in (PK_Y[0], PK_Y[3]):                                   # each end folds under here, onto one tape of the zip
     p3.line(p3.w / 2 - PKZ / 2, yh_, p3.w / 2 + PKZ / 2, yh_, color="#3A6EA5", w=2.2, dash="2 2")
+for yt_ in (PK_TUCK, PKH - PK_TUCK):                             # and its raw edge tucks back here first
+    p3.line(SA, yt_, p3.w - SA, yt_, color=MARK, w=1.0, dash="10 3 2 3")
 for yy_, lb_, dy_ in ((PK_Y[2], "top fold", 11), (PK_Y[1], "bottom fold", -4)):
     X, Y = p3.m(p3.w / 2, yy_)
     text(X, Y + dy_, lb_, size=9, fill=MARK, anchor="middle")
 for yy_, dy_ in ((PK_Y[3], 10), (PK_Y[0], -4)):
     X, Y = p3.m(p3.w / 2, yy_)
-    text(X, Y + dy_, "hem onto zip", size=9, fill="#3A6EA5", anchor="middle")
+    text(X, Y + dy_, "fold onto zip", size=9, fill="#3A6EA5", anchor="middle")
 X, Y = p3.m(p3.w / 2, p3.h)
 p3.dims()
 text(X, Y - 78, "DOOR POCKET", size=11, weight=700, anchor="middle")
 text(X, Y - 64, "cut 1, Ultra 200X; folds at top", size=10, anchor="middle", fill=MUTED)
-text(X, Y - 50, "and bottom; ends hem onto the", size=10, anchor="middle", fill=MUTED)
-text(X, Y - 36, "6 in zip; top fold in the seam", size=10, anchor="middle", fill=MUTED)
+text(X, Y - 50, "and bottom; ends tuck 1/4, fold", size=10, anchor="middle", fill=MUTED)
+text(X, Y - 36, "onto the 6 in zip; top fold in seam", size=10, anchor="middle", fill=MUTED)
 gclose()
 # ---- hipbelt: one piece, shell and lining the same shape, three foam pads inside ----------------
 def belt_outline(off, n=24):
@@ -1408,7 +1413,7 @@ _BASE = [                                                      # label, piece, u
     ("inner back", "inner_back", 0, 0, 0, False),
     ("side", "side", 0, 12 + _g, 0, False),
     ("front", "front", 0, 21.25, 0, False),
-    ("door pocket", "door_pocket", 7.5, 23.5, 0, False),        # in the front's U opening
+    ("door pocket", "door_pocket", 7.125, 23.5, 0, False),        # in the front's U opening
     ("side", "side_r", 0, 33.375, 0, False),
     ("wedge", "wedge", 5.2, 45.5, 0, False),
     ("wedge", "wedge", 10.0, 45.5, 0, False),
@@ -1594,7 +1599,7 @@ notes = [
     "and the webbing's are cut at 45\u00b0 and caught together in the back corner seam, so the strap leaves the seam "
     "angled up, the way it pulls when worn. A box-X just outside the seam ties the wedge to the webbing, so the pull "
     "spreads along the wedge's whole length of seam. Behind it, a strip of UltraGrid folded in half backs the side panel, "
-    "so the seam and the welt bite through it as well.",
+    "so the seam and its double welt bite through it as well.",
     "Hipbelt: one piece, 25 in end to end, sized to the wearer: an UltraGrid shell and a stretch woven lining sewn "
     "together around the stitch line, with three 1/2 in foam pads inside. The center pad covers both stays; one "
     "pad fills each wing, and the 1/2 in gaps between them, just outside the stays, are where it sews onto the "

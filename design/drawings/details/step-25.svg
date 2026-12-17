@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" role="img" aria-label="Step 25: the second back corner seam closes the body into a bucket. Two passes, each one continuous line with no thread cuts: the face seam with the pack inside out, then the welt from the right side, paused with the needle down while the next stretch of the wall is folded back over the arm.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" role="img" aria-label="Step 25: the second back corner seam closes the body into a bucket. Two passes, each one continuous line with no thread cuts: the face seam with the pack inside out, then the double welt's two rows from the right side, each paused with the needle down while the next stretch of the wall is folded back over the arm.">
 <defs><pattern id="chiliD" width="4.33" height="4.33" patternUnits="userSpaceOnUse"><rect width="4.33" height="4.33" fill="#93402A"/><path d="M0,0.35 H4.33 M0,0.95 H4.33 M0.35,0 V4.33 M0.95,0 V4.33" stroke="#24120D" stroke-width="0.28" fill="none"/></pattern></defs>
 <rect width="900" height="540" fill="#FAF8F5"/>
 <circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">a</text>
-<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Two passes, from the bottom corner up</text>
+<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Three passes, from the bottom corner up</text>
 <g data-f="9">
 <rect x="122.0" y="106.0" width="48.0" height="384.0" fill="#4A4D53" stroke="#1C1D20"/>
 </g>
@@ -11,21 +11,29 @@
 <rect x="170.0" y="106.0" width="48.0" height="384.0" fill="#5A5D63" stroke="#1C1D20"/>
 </g>
 <path d="M170.0,487.0 L170.0,109.0" fill="none" stroke="#C9CDD3" stroke-width="2.0" stroke-dasharray="7 4"/>
-<path d="M179.6,487.0 L179.6,109.0" fill="none" stroke="#C9CDD3" stroke-width="2.0" stroke-dasharray="3 3"/>
-<circle cx="179.6" cy="418.0" r="3.2" fill="#C9CDD3" stroke="#1F2328" stroke-width="1"/>
-<circle cx="179.6" cy="346.0" r="3.2" fill="#C9CDD3" stroke="#1F2328" stroke-width="1"/>
-<circle cx="179.6" cy="274.0" r="3.2" fill="#C9CDD3" stroke="#1F2328" stroke-width="1"/>
-<circle cx="179.6" cy="202.0" r="3.2" fill="#C9CDD3" stroke="#1F2328" stroke-width="1"/>
+<path d="M175.4,487.0 L175.4,109.0" fill="none" stroke="#C9CDD3" stroke-width="2.0" stroke-dasharray="3 3"/>
+<circle cx="175.4" cy="418.0" r="3.2" fill="#C9CDD3" stroke="#1F2328" stroke-width="1"/>
+<circle cx="175.4" cy="346.0" r="3.2" fill="#C9CDD3" stroke="#1F2328" stroke-width="1"/>
+<circle cx="175.4" cy="274.0" r="3.2" fill="#C9CDD3" stroke="#1F2328" stroke-width="1"/>
+<circle cx="175.4" cy="202.0" r="3.2" fill="#C9CDD3" stroke="#1F2328" stroke-width="1"/>
+<path d="M184.4,487.0 L184.4,109.0" fill="none" stroke="#C9CDD3" stroke-width="2.0" stroke-dasharray="3 3"/>
+<circle cx="184.4" cy="418.0" r="3.2" fill="#C9CDD3" stroke="#1F2328" stroke-width="1"/>
+<circle cx="184.4" cy="346.0" r="3.2" fill="#C9CDD3" stroke="#1F2328" stroke-width="1"/>
+<circle cx="184.4" cy="274.0" r="3.2" fill="#C9CDD3" stroke="#1F2328" stroke-width="1"/>
+<circle cx="184.4" cy="202.0" r="3.2" fill="#C9CDD3" stroke="#1F2328" stroke-width="1"/>
 <line x1="136.0" y1="382.0" x2="170.0" y2="382.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="136.0" cy="382.0" r="10" fill="#FAF8F5" stroke="#1F2328" stroke-width="1.2"/>
 <text x="136.0" y="386.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1F2328" text-anchor="middle">1</text>
-<line x1="223.6" y1="382.0" x2="179.6" y2="382.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="223.6" cy="382.0" r="10" fill="#FAF8F5" stroke="#1F2328" stroke-width="1.2"/>
-<text x="223.6" y="386.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1F2328" text-anchor="middle">2</text>
+<line x1="228.4" y1="442.0" x2="175.4" y2="442.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="228.4" cy="442.0" r="10" fill="#FAF8F5" stroke="#1F2328" stroke-width="1.2"/>
+<text x="228.4" y="446.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1F2328" text-anchor="middle">2</text>
+<line x1="228.4" y1="382.0" x2="184.4" y2="382.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="228.4" cy="382.0" r="10" fill="#FAF8F5" stroke="#1F2328" stroke-width="1.2"/>
+<text x="228.4" y="386.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1F2328" text-anchor="middle">3</text>
 <text x="146.0" y="508.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6B6F76" text-anchor="middle">side</text>
 <text x="194.0" y="508.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6B6F76" text-anchor="middle">back</text>
-<line x1="179.6" y1="274.0" x2="298.0" y2="202.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="179.6" cy="274.0" r="2.4" fill="#1F2328"/>
+<line x1="184.4" y1="274.0" x2="298.0" y2="202.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="184.4" cy="274.0" r="2.4" fill="#1F2328"/>
 <text x="303.0" y="206.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">pause, needle down: fold</text>
 <text x="303.0" y="222.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the next stretch of the</text>
 <text x="303.0" y="238.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">wall back over the arm</text>
@@ -33,27 +41,30 @@
 <text x="298.0" y="310.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">1. Face seam, right sides together with</text>
 <text x="298.0" y="326.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the pack inside out: one go, corner to top.</text>
 <text x="298.0" y="342.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start"></text>
-<text x="298.0" y="358.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">2. Turn it right side out; welt from the</text>
-<text x="298.0" y="375.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">outside, one continuous line from the</text>
-<text x="298.0" y="391.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">corner up.</text>
+<text x="298.0" y="358.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">2, 3. Turn it right side out; double-welt</text>
+<text x="298.0" y="375.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">from the outside: the edgestitch beside</text>
+<text x="298.0" y="391.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the seam, then the row through the</text>
+<text x="298.0" y="407.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">allowance, each one continuous line from</text>
+<text x="298.0" y="423.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the corner up.</text>
 <circle cx="531.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="531.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
-<text x="550.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">The welt: the pack is a bucket now</text>
+<text x="550.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">The double welt: the pack is a bucket now</text>
 <rect x="560.0" y="150.0" width="242.0" height="176.0" fill="none" stroke="#4A4D53" stroke-width="7"/>
 <rect x="560.0" y="150.0" width="242.0" height="176.0" fill="none" stroke="#1C1D20" stroke-width="1"/>
 <rect x="732.0" y="282.0" width="60" height="34" rx="8" fill="#9A9EA4" fill-opacity="0.6" stroke="#2A2C30"/>
 <circle cx="802.0" cy="326.0" r="5" fill="#1F2328"/>
 <line x1="802.0" y1="326.0" x2="792.0" y2="376.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="802.0" cy="326.0" r="2.4" fill="#1F2328"/>
-<text x="787.0" y="380.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">the last corner's welt: needle here</text>
+<text x="787.0" y="380.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">the last corner's welt rows: needle here</text>
 <line x1="762.0" y1="299.0" x2="600.0" y2="120.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="762.0" cy="299.0" r="2.4" fill="#1F2328"/>
 <text x="605.0" y="124.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">machine's arm, inside the bucket</text>
 <text x="560.0" y="416.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Seen from above. The bottom is already in, so the arm</text>
-<text x="560.0" y="432.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">reaches in from the top. The welt is sewn from outside:</text>
+<text x="560.0" y="432.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">reaches in from the top. Each row is sewn from outside:</text>
 <text x="560.0" y="448.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">fold a short stretch of the wall back on itself, inside</text>
 <text x="560.0" y="464.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">out, and roll that fold down as you go. Awkward, but</text>
 <text x="560.0" y="481.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">doable.</text>
-<text x="560.0" y="497.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">A machine that feeds along its arm would sew it in one</text>
-<text x="560.0" y="513.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">pass, from the top down into the bag to the corner.</text>
+<text x="560.0" y="497.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">A machine that feeds along its arm would sew each row</text>
+<text x="560.0" y="513.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">in one pass, from the top down into the bag to the</text>
+<text x="560.0" y="529.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">corner.</text>
 </svg>

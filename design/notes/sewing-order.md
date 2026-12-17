@@ -27,7 +27,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
    - hook-and-loop on the stay sleeves and their top flaps
 4. Daisy chains onto their bases: the two upper bases, and the long lower piece with a daisy chain just behind each front corner. Mark where the long piece crosses each corner.
 5. Storm flap: fold the UltraGrid strip in half along its length and sew the Rigilene channel 5/8 in from the fold, through both layers. Press the raw edges 1/4 in under together.
-6. Door pocket: wrap it, add the zip, sew the side seams.
+6. Door pocket: at each end, tuck the raw edge back 1/4 in and fold it 3/8 in under, so nothing raw is left inside the pocket. Wrap it, double-welt each folded end onto one tape of the zip, and sew the side seams.
 
 ## Front
 
@@ -43,9 +43,9 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 13. Front corner seams, one side at a time:
     - the side's front edge to the front and the Cordura's wrap-up, catching the upper base's front end at 21 in and passing the belly band through at 9 in
     - pivot at the Cordura's fold and carry on along the side's bottom edge to the back-bottom dot
-    - decide the press direction at the band, then welt
+    - decide the press direction at the band, then double-welt
 14. Top band: fold the top edge 3/8 in to the inside, then sew on the front roll-top sleeve, the channel for the Rigilene. Leave its ends open.
-15. Band seam: top band to the side, front and side, catching the front top-strap loops and the axe loops. Welt it with the allowance pressed down.
+15. Band seam: top band to the side, front and side, catching the front top-strap loops and the axe loops. Double-welt it with the allowance pressed down.
 
 ## Back
 
@@ -62,10 +62,10 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 23. Exterior top edge: fold it 1/2 in under with the lifter tabs, grab handle and back top-strap loops tucked in. Sew two rows through the interior and the sleeves' top flaps.
 24. First back corner seam, from the dot up:
     - catch the lower strap webbing and wedge at the bottom, their 45° ends along the seam so the strap leaves it angled up, with a strap backer (UltraGrid, folded) behind them on the side panel's wrong side, and at 9 and 21 in each base's end, with its snowshoe tab's two ends just above and just below it
-    - welt it
+    - double-welt it
 25. Second back corner seam, which closes the body into a bucket (the bottom is already in): same catches, two passes, each one continuous line with no thread cuts:
     - the face seam, right sides together with the pack inside out, in one go from the bottom corner up
-    - turn it right side out and welt it from the outside, from the corner up, with the machine's arm inside the bucket: stop with the needle down every few inches, fold the next short stretch of the wall back on itself and roll it down the arm, and carry on. A machine that feeds along its arm would do it in one pass, from the top down into the bag to the corner.
+    - turn it right side out and double-welt it from the outside, each of its two rows its own pass from the corner up, with the machine's arm inside the bucket: stop with the needle down every few inches, fold the next short stretch of the wall back on itself and roll it down the arm, and carry on. A machine that feeds along its arm would do it in one pass, from the top down into the bag to the corner.
 
 ## Finishing
 
@@ -81,4 +81,4 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 ## Calls made at the machine
 
 - **Front corner seams at the belly band (step 13):** press toward the front center for a single bend in the webbing, or clip the allowance above and below the band and press only that stretch toward the front.
-- **Closing seam welt (step 25):** how far to sew between pauses, as far as the machine allows before the wall bunches around the arm.
+- **Closing seam double welt (step 25):** how far to sew between pauses, as far as the machine allows before the wall bunches around the arm.

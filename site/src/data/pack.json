@@ -120,7 +120,7 @@
    "id": 12,
    "name": "Shoulder straps",
    "group": "Sides and harness",
-   "noteHtml": "<p>S-shaped shoulder straps, like the Long Haul: 3 in wide at the top, tapering to 2 in at the rounded bottom, inner top corners 4 in apart. Each strap's end sandwiches 1/2 in into the exterior back's strap seam, whose allowance is bound with 1 in webbing and topstitched down, so the strap pulls on two rows of stitching in shear; its foam stops 1/2 in short of the seam. Padded with 1/2 in closed-cell foam, 18 in (straight line) to the webbing; a daisy chain sewn taut down each through the shell, foam and backing, so its bar tacks spread the load and hold the layers together. Its webbing runs from the load lifter buckle down the strap and ends in the strap's adjustment buckle, through which the lower webbing from the bottom corner of the back runs; that webbing and the folded fabric wedge over it are caught at the bottom of the back corner seam, the one that holds the snowshoe straps (item 8). Both ends are cut at 45°, so the webbing leaves the seam angled up toward the strap, the way it pulls when worn, and a box-X just outside the seam ties the wedge to the webbing, so the pull spreads along the wedge's whole length of seam. Behind it, inside, a 3 x 2 in strip of UltraGrid folded in half backs the side panel, so the corner seam and its welt bite through it as well. Plus a sternum strap, copied from SWD's except the buckle: a Dutchware Magic Twist buckle and two curved ladder locks, one on each side.</p>",
+   "noteHtml": "<p>S-shaped shoulder straps, like the Long Haul: 3 in wide at the top, tapering to 2 in at the rounded bottom, inner top corners 4 in apart. Each strap's end sandwiches 1/2 in into the exterior back's strap seam, whose allowance is bound with 1 in webbing and topstitched down, so the strap pulls on two rows of stitching in shear; its foam stops 1/2 in short of the seam. Padded with 1/2 in closed-cell foam, 18 in (straight line) to the webbing; a daisy chain sewn taut down each through the shell, foam and backing, so its bar tacks spread the load and hold the layers together. Its webbing runs from the load lifter buckle down the strap and ends in the strap's adjustment buckle, through which the lower webbing from the bottom corner of the back runs; that webbing and the folded fabric wedge over it are caught at the bottom of the back corner seam, the one that holds the snowshoe straps (item 8). Both ends are cut at 45°, so the webbing leaves the seam angled up toward the strap, the way it pulls when worn, and a box-X just outside the seam ties the wedge to the webbing, so the pull spreads along the wedge's whole length of seam. Behind it, inside, a 3 x 2 in strip of UltraGrid folded in half backs the side panel, so the corner seam and its double welt bite through it as well. Plus a sternum strap, copied from SWD's except the buckle: a Dutchware Magic Twist buckle and two curved ladder locks, one on each side.</p>",
    "spec": "S-shaped shoulder straps with daisy chains; sternum strap.",
    "parts": [
     "cloth-ultragrid-rockywoods-dark-chili",
@@ -172,7 +172,7 @@
    "id": 16,
    "name": "Door pocket",
    "group": "Back, body and axe carry",
-   "noteHtml": "<p>Zip pocket hanging inside the door, about 6 1/2 x 4 in, centered. It's one piece wrapped into a flat tube, folded at the bottom and again at the top, where the door's hinge seam (~19 1/4 in) catches the fold, so nothing stitches through the door. The two cut ends meet on the front face 3/4 in below the hinge seam, each folded 3/8 in under and topstitched onto one tape of a 6 in molded zip (stop to stop), its stops about 1/4 in inside the side seams and its tape tails caught in them. The side seams close both ends. Must hold a car key fob (a requirement), plus a credit card, ID and a few folded bills.</p>",
+   "noteHtml": "<p>Zip pocket hanging inside the door, about 6 1/2 x 4 in, centered. It's one piece wrapped into a flat tube, folded at the bottom and again at the top, where the door's hinge seam (~19 1/4 in) catches the fold, so nothing stitches through the door. The two cut ends meet on the front face 3/4 in below the hinge seam, each with its raw edge tucked back 1/4 in inside a 3/8 in fold, so nothing raw is left inside the pocket, and double-welted onto one tape of a 6 in molded zip (stop to stop), its stops about 1/4 in inside the side seams and its tape tails caught in them. The side seams close both ends. Must hold a car key fob (a requirement), plus a credit card, ID and a few folded bills.</p>",
    "spec": "Zip pocket hanging inside the door, big enough for a car key fob.",
    "parts": [
     "zips-molded-plastic-zip-6-in-stop-to-stop-closed-end-yahoga-",
@@ -183,7 +183,7 @@
    "id": 17,
    "name": "Body fabric",
    "group": "Back, body and axe carry",
-   "noteHtml": "<p>Body: Challenge Ultra 200X, black, in four pieces. A top band wraps the sides and front from the band seam (~22 in) up to the top edge, folding at the front corners. Below it, a front panel runs from the Cordura up and two side panels from the bottom seam up, joined by seams at the front corners. The band seam runs all the way around the sides and front. Shoulder strap and hipbelt shells, the outer faces: UltraGrid in Dark Chili, recycled 210D nylon with a 5 mm Ultra grid and a PU backing, chosen for tear resistance. The sides against you stay black stretch woven nylon.</p>",
+   "noteHtml": "<p>Body: Challenge Ultra 200X, black, in four pieces. A top band wraps the sides and front from the band seam (~22 in) up to the top edge, folding at the front corners. Below it, a front panel runs from the Cordura up and two side panels from the bottom seam up, joined by seams at the front corners. The band seam runs all the way around the sides and front. The body's seams, the front corner seams, the band seam and both back corner seams, are double-welted: the face seam, its allowances pressed to one side, then two rows from outside through them, an edgestitch right beside the seam line and a row about 1/4 in out. Shoulder strap and hipbelt shells, the outer faces: UltraGrid in Dark Chili, recycled 210D nylon with a 5 mm Ultra grid and a PU backing, chosen for tear resistance. The sides against you stay black stretch woven nylon.</p>",
    "spec": "Ultra 200X body, black; Dark Chili UltraGrid strap and hipbelt shells and storm flap.",
    "parts": [
     "cloth-challenge-ultra-200x-black",
@@ -783,7 +783,7 @@
     "piece": "Door pocket",
     "fabric": "Ultra 200X",
     "qty": "1",
-    "cut": "7 1/2 x 9 3/8",
+    "cut": "7 1/2 x 9 7/8",
     "finished": "6 1/2 x 4, 2 layers",
     "note": "top fold in the hinge seam; 6 in zip"
    },
@@ -1117,7 +1117,7 @@
      },
      {
       "n": 6,
-      "html": "Door pocket: wrap it, add the zip, sew the side seams.",
+      "html": "Door pocket: at each end, tuck the raw edge back 1/4 in and fold it 3/8 in under, so nothing raw is left inside the pocket. Wrap it, double-welt each folded end onto one tape of the zip, and sew the side seams.",
       "sub": [],
       "features": [
        16
@@ -1218,7 +1218,7 @@
       "sub": [
        "the side's front edge to the front and the Cordura's wrap-up, catching the upper base's front end at 21 in and passing the belly band through at 9 in",
        "pivot at the Cordura's fold and carry on along the side's bottom edge to the back-bottom dot",
-       "decide the press direction at the band, then welt"
+       "decide the press direction at the band, then double-welt"
       ],
       "features": [
        9,
@@ -1246,7 +1246,7 @@
      },
      {
       "n": 15,
-      "html": "Band seam: top band to the side, front and side, catching the front top-strap loops and the axe loops. Welt it with the allowance pressed down.",
+      "html": "Band seam: top band to the side, front and side, catching the front top-strap loops and the axe loops. Double-welt it with the allowance pressed down.",
       "sub": [],
       "features": [
        2,
@@ -1379,7 +1379,7 @@
       "html": "First back corner seam, from the dot up:",
       "sub": [
        "catch the lower strap webbing and wedge at the bottom, their 45° ends along the seam so the strap leaves it angled up, with a strap backer (UltraGrid, folded) behind them on the side panel's wrong side, and at 9 and 21 in each base's end, with its snowshoe tab's two ends just above and just below it",
-       "welt it"
+       "double-welt it"
       ],
       "features": [
        8,
@@ -1401,7 +1401,7 @@
       "html": "Second back corner seam, which closes the body into a bucket (the bottom is already in): same catches, two passes, each one continuous line with no thread cuts:",
       "sub": [
        "the face seam, right sides together with the pack inside out, in one go from the bottom corner up",
-       "turn it right side out and welt it from the outside, from the corner up, with the machine's arm inside the bucket: stop with the needle down every few inches, fold the next short stretch of the wall back on itself and roll it down the arm, and carry on. A machine that feeds along its arm would do it in one pass, from the top down into the bag to the corner."
+       "turn it right side out and double-welt it from the outside, each of its two rows its own pass from the corner up, with the machine's arm inside the bucket: stop with the needle down every few inches, fold the next short stretch of the wall back on itself and roll it down the arm, and carry on. A machine that feeds along its arm would do it in one pass, from the top down into the bag to the corner."
       ],
       "features": [
        8,
@@ -1479,7 +1479,7 @@
    },
    {
     "step": 25,
-    "title": "Closing seam welt",
+    "title": "Closing seam double welt",
     "html": "how far to sew between pauses, as far as the machine allows before the wall bunches around the arm."
    }
   ]

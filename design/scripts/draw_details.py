@@ -50,6 +50,7 @@ ZFOLD = 0.375                   # zip edges are cut on the zip line and fold thi
 FLARE = 0.375                   # round the curve the door's cut line flares out this much, the front's narrows in
 PKT_HW, PKT_H = 3.25, 4.0       # door pocket, finished: this far each side of center, this tall
 PK_HEM, PK_ZIP, PK_GAP, PK_TOPA, PKZ = 0.375, 0.75, 0.1875, SA, 6.0
+PK_TUCK = 0.25                  # door pocket: each end's raw edge tucks back this far inside its fold
 ZIP_TAPE = 0.625                # #10 zip: tape this far each side of the teeth's center
 TEETH = 0.14                    # and the teeth this far
 
@@ -674,19 +675,21 @@ def step5():
 # ============================== STEP 6: door pocket ===============================================================
 def step6():
     W, H = 900, 440
-    start(W, H, "Step 6: door pocket. a, the piece flat with its folds and hems; b, cross section A\u2013A of it "
-                "wrapped into a flat tube, the ends folded under onto the zip's tapes, two rows on each; c, side seams "
+    start(W, H, "Step 6: door pocket. a, the piece flat with its folds; b, cross section A\u2013A of it "
+                "wrapped into a flat tube, each end's raw edge tucked back and folded under onto a zip tape, two rows "
+                "on each; c, side seams "
                 "close both ends.")
     _up = PK_TOPA + PK_ZIP - PK_GAP
     _front = PKT_H - PK_ZIP - PK_GAP
-    PKW, PKH = 2 * PKT_HW + 2 * SA, 2 * PK_HEM + _up + (PK_TOPA + PKT_H) + _front
-    ys = [PK_HEM, PK_HEM + _front, PK_HEM + _front + PK_TOPA + PKT_H, PKH - PK_HEM]   # hem, bottom fold, top fold, hem
+    _end = PK_HEM + PK_TUCK
+    PKW, PKH = 2 * PKT_HW + 2 * SA, 2 * _end + _up + (PK_TOPA + PKT_H) + _front
+    ys = [_end, _end + _front, _end + _front + PK_TOPA + PKT_H, PKH - _end]   # fold onto zip, bottom fold, top fold, fold
 
     # a: flat
     K = 24.0
     x0, y0 = 50, 86
     Y = lambda v: y0 + (PKH - v) * K          # v up from the bottom cut end
-    panel(20, 40, "a", "Flat: folds and hems")
+    panel(20, 40, "a", "Flat: folds")
     group(16)
     add(f'<rect x="{x0}" y="{Y(PKH):.1f}" width="{PKW * K:.1f}" height="{PKH * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
     end()
@@ -699,8 +702,11 @@ def step6():
     for v in (ys[0], ys[3]):
         add(f'<line x1="{x0 + (PKW - PKZ) / 2 * K:.1f}" y1="{Y(v):.1f}" x2="{x0 + (PKW + PKZ) / 2 * K:.1f}" y2="{Y(v):.1f}" '
             f'stroke="{THREAD}" stroke-width="1.6" stroke-dasharray="3 2"/>')
-    leader(x0 + PKW * K - 26, Y(ys[3]), x0 + PKW * K + 12, Y(ys[3]) - 22, "", rows=["ends: 3/8 under,", "onto the zip"])
-    leader(x0 + PKW * K - 26, Y(ys[0]), x0 + PKW * K + 12, Y(ys[0]) + 16, "", rows=["ends: 3/8 under,", "onto the zip"])
+    for v in (PK_TUCK, PKH - PK_TUCK):         # each raw edge tucks back first
+        add(f'<line x1="{x0 + SA * K:.1f}" y1="{Y(v):.1f}" x2="{x0 + (PKW - SA) * K:.1f}" y2="{Y(v):.1f}" stroke="{INK}" '
+            f'stroke-width="0.9" stroke-dasharray="6 3 2 3"/>')
+    leader(x0 + PKW * K - 26, Y(ys[3]), x0 + PKW * K + 12, Y(ys[3]) - 40, "", rows=["ends: tuck 1/4, then", "fold 3/8 onto the zip"])
+    leader(x0 + PKW * K - 26, Y(ys[0]), x0 + PKW * K + 12, Y(ys[0]) + 16, "", rows=["ends: tuck 1/4, then", "fold 3/8 onto the zip"])
     lines(x0 + 2, Y(0) + 22, ["side seams: dotted, 1/2 in"], fill=MUTED)
 
     # b: cross section A-A, through the wrapped pocket: the cut ends meet on the front face at the zip, each folded
@@ -708,7 +714,7 @@ def step6():
     k = 52.0
     panel(330, 40, "b", "Cross section A\u2013A, wrapped")
     gap = 44                                   # between the back and front faces, for clarity
-    xb = 420
+    xb = 400
     xf = xb + gap
     top_y = 92
     hinge_y = top_y + PK_TOPA * k
@@ -717,9 +723,10 @@ def step6():
     eu, el = zy - PK_GAP * k, zy + PK_GAP * k # the folded edges either side of the teeth
     t = 6
     r = gap / 2
-    d = t + 5                                  # fold: the allowance lies this far inside the face
-    fr = d / 2
-    xa = xf - d                                # the turned-under allowances
+    lp = t + 3                                 # layer pitch: face, tucked raw edge, turned-under allowance
+    xm = xf - lp                               # the tucked raw edges, between the face and the allowance
+    xa = xf - 2 * lp                           # the turned-under allowances
+    fr, fr2 = lp, lp / 2
     group(16)                                  # the zip first: its tapes inside the allowances, its teeth in the gap
     xt = xa - t / 2 - 2.5
     add(f'<line x1="{xt:.1f}" y1="{zy - ZIP_TAPE * k:.1f}" x2="{xt:.1f}" y2="{zy + ZIP_TAPE * k:.1f}" stroke="#2A2C30" stroke-width="3"/>')
@@ -727,13 +734,16 @@ def step6():
         f'fill="{HW}" stroke="#2A2C30"/>')
     end()
     group(16)
-    d1 = (f"M{xa:.1f},{el + ZFOLD * k:.1f} L{xa:.1f},{el:.1f} A{fr:.1f},{fr:.1f} 0 0 1 {xf:.1f},{el:.1f} "
+    d1 = (f"M{xm:.1f},{el + (ZFOLD - PK_TUCK) * k:.1f} L{xm:.1f},{el + ZFOLD * k:.1f} "
+          f"A{fr2:.1f},{fr2:.1f} 0 0 1 {xa:.1f},{el + ZFOLD * k:.1f} "
+          f"L{xa:.1f},{el:.1f} A{fr:.1f},{fr:.1f} 0 0 1 {xf:.1f},{el:.1f} "
           f"L{xf:.1f},{bot_y - r:.1f} A{r:.1f},{r:.1f} 0 0 1 {xb:.1f},{bot_y - r:.1f} "
           f"L{xb:.1f},{top_y + r:.1f} A{r:.1f},{r:.1f} 0 0 1 {xf:.1f},{top_y + r:.1f} "
-          f"L{xf:.1f},{eu:.1f} A{fr:.1f},{fr:.1f} 0 0 1 {xa:.1f},{eu:.1f} L{xa:.1f},{eu - ZFOLD * k:.1f}")
+          f"L{xf:.1f},{eu:.1f} A{fr:.1f},{fr:.1f} 0 0 1 {xa:.1f},{eu:.1f} L{xa:.1f},{eu - ZFOLD * k:.1f} "
+          f"A{fr2:.1f},{fr2:.1f} 0 0 1 {xm:.1f},{eu - ZFOLD * k:.1f} L{xm:.1f},{eu - (ZFOLD - PK_TUCK) * k:.1f}")
     layer(d1, ULTRA, ULTRA_E, t)
     end()
-    rows_y = [eu - 0.125 * k, eu - 0.25 * k, el + 0.125 * k, el + 0.25 * k]   # two rows on each tape: a welted seam
+    rows_y = [eu - 0.1875 * k, eu - 0.3125 * k, el + 0.1875 * k, el + 0.3125 * k]   # two rows on each tape, on the tuck
     for ys_ in rows_y:
         add(f'<line x1="{xt - 5:.1f}" y1="{ys_:.1f}" x2="{xf + t / 2 + 4:.1f}" y2="{ys_:.1f}" stroke="{INK}" stroke-width="3.4"/>')
         add(f'<line x1="{xt - 5:.1f}" y1="{ys_:.1f}" x2="{xf + t / 2 + 4:.1f}" y2="{ys_:.1f}" stroke="{THREAD}" stroke-width="1.6"/>')
@@ -745,8 +755,8 @@ def step6():
         add(f'<line x1="{dvx - 5:.1f}" y1="{yq:.1f}" x2="{dvx + 5:.1f}" y2="{yq:.1f}" stroke="{INK}" stroke-width="1"/>')
     text(dvx - 8, (hinge_y + zy) / 2 + 8, "3/4", size=12, anchor="end")
     leader(xf + t / 2 + 2, zy, xf + 50, zy - 40, "", rows=["zip, 6 in"])
-    leader(xf + t / 2 + 4, rows_y[3], xf + 50, rows_y[3] + 34, "", rows=["each end folded 3/8", "under onto its tape;", "two rows on each tape,", "a welted seam"])
-    leader(xb, (hinge_y + bot_y) / 2 + 40, xb - 24, bot_y + 30, "", anchor="end", rows=["back face,", "on the door"])
+    leader(xf + t / 2 + 4, rows_y[3], xf + 50, rows_y[3] + 34, "", rows=["raw edges tucked 1/4,", "folded 3/8 onto the", "tapes; two rows each:", "double-welted"])
+    leader(xb, (hinge_y + bot_y) / 2 + 40, xb - 6, bot_y + 54, "", anchor="end", rows=["back face,", "on the door"])
     leader(xf, bot_y - 30, xf + 24, bot_y + 30, "", rows=["front face"])
 
     # c: finished, front face: side seams close both ends, the zip's stops just inside them
@@ -1403,7 +1413,7 @@ def step13():
     leader(ox - a_, by0, ox - 2.2 * k - 10, by0 - 26, "", anchor="end", rows=["clips"])
     add(f'<line x1="{ox - a_:.1f}" y1="{by1:.1f}" x2="{ox - 2.2 * k - 10:.1f}" y2="{by0 - 26:.1f}" stroke="{INK}" stroke-width="1"/>')
     leader(ox + a_ * 0.5, by1 - 4, ox + 0.4 * k, oy + sh + 22, "", rows=["this stretch toward the front"])
-    lines(560, oy + sh + 56, ["From inside. Elsewhere the allowance presses toward", "the side, clear of the zip. Either way, welt after."], fill=INK)
+    lines(560, oy + sh + 56, ["From inside. Elsewhere the allowance presses toward", "the side, clear of the zip. Either way, double-welt after."], fill=INK)
     finish(13)
 
 
@@ -1475,7 +1485,7 @@ def step14():
 def step15():
     W, H = 900, 450
     start(W, H, "Step 15: band seam. The top band to the side, front and side panels, catching the front top-strap "
-                "loops and the axe shaft loops; welted, the allowance pressed down.")
+                "loops and the axe shaft loops; double-welted, the allowance pressed down.")
     K = 26.0
     ox, oy = 250, 190                          # front center at the band seam
     T = lambda u, h: (ox + u * K, oy - (h - 22.0) * K)
@@ -1487,7 +1497,8 @@ def step15():
     for u in (-5.5, 5.5):
         add(f'<line x1="{T(u, 0)[0]:.1f}" y1="{T(0, 24.5)[1]:.1f}" x2="{T(u, 0)[0]:.1f}" y2="{T(0, 18.5)[1]:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
     stitch(f"M{T(-7, 0)[0]:.1f},{T(0, 22)[1]:.1f} L{T(7, 0)[0]:.1f},{T(0, 22)[1]:.1f}", w=1.6)
-    stitch(f"M{T(-7, 0)[0]:.1f},{T(0, 21.75)[1]:.1f} L{T(7, 0)[0]:.1f},{T(0, 21.75)[1]:.1f}", w=1.2, dash="3 3")
+    for h_ in (21.87, 21.7):                   # double welt: edgestitch beside the seam, then a row through the allowance
+        stitch(f"M{T(-7, 0)[0]:.1f},{T(0, h_)[1]:.1f} L{T(7, 0)[0]:.1f},{T(0, h_)[1]:.1f}", w=1.2, dash="3 3")
     ww = 0.625 * K
     for u, f in ((-4.5, 2), (4.5, 2), (-0.5, 19), (0.5, 19)):
         group(f)
@@ -1499,7 +1510,7 @@ def step15():
     leader(*T(-4.5, 22.6), T(-7, 0)[0], T(0, 24.5)[1] - 36, "", anchor="start", rows=["M: front top-strap loops, over the zip ends"])
     leader(*T(0.5, 22.6), T(1.5, 0)[0], T(0, 24.5)[1] - 12, "", rows=["N: axe shaft loops"])
     leader(*T(6.5, 22), T(7, 0)[0] + 16, T(0, 22)[1] - 6, "", rows=["band seam [22]"])
-    leader(*T(6.2, 21.75), T(7, 0)[0] + 16, T(0, 21.75)[1] + 24, "", rows=["welt, through the", "allowance below"])
+    leader(*T(6.2, 21.75), T(7, 0)[0] + 16, T(0, 21.75)[1] + 24, "", rows=["double welt: edgestitch,", "then a row 1/4 below,", "through the allowance"])
     text(T(2.5, 0)[0], T(0, 23.9)[1], "TOP BAND", size=12, weight=700, anchor="middle", fill=THREAD)
     text(T(-2.5, 0)[0], T(0, 19.6)[1], "FRONT", size=12, weight=700, anchor="middle", fill=THREAD)
     text(T(-5.5, 0)[0], T(0, 18.5)[1] + 34, "front corner", size=12, anchor="middle", fill=MUTED)
@@ -1520,14 +1531,15 @@ def step15():
     web_line(d, 4)
     end()
     hstitch(sx - 26, sx + 26, sy + 10)
-    hstitch(sx - 6, sx + 26, sy + 0.35 * k + 10)
+    hstitch(sx - 6, sx + 26, sy + 22)          # double welt: the edgestitch beside the seam
+    hstitch(sx - 6, sx + 26, sy + 0.35 * k + 10)   # and the row through the allowances
     text(sx - 60, sy - 1.5 * k, "outside", size=12, fill=MUTED, anchor="end")
     text(sx + 60, sy - 1.5 * k, "inside", size=12, fill=MUTED)
     leader(sx, sy - 1.2 * k, sx - 40, sy - 1.3 * k, "", anchor="end", rows=["top band"])
     leader(sx, sy + 1.6 * k, sx - 40, sy + 1.7 * k, "", anchor="end", rows=["front"])
     leader(sx - 14, sy - 0.75 * k, sx - 50, sy - 0.9 * k, "", anchor="end", rows=["loop, 3/4 up"])
     leader(sx + 26, sy + 10, sx + 60, sy - 20, "", rows=["band seam"])
-    leader(sx + 26, sy + 0.35 * k + 10, sx + 60, sy + 0.35 * k + 30, "", rows=["welt: allowances", "pressed down"])
+    leader(sx + 26, sy + 0.35 * k + 10, sx + 60, sy + 0.35 * k + 30, "", rows=["double welt, two", "rows: allowances", "pressed down"])
     finish(15)
 
 
@@ -1866,7 +1878,7 @@ def step24():
     W, H = 900, 560
     start(W, H, "Step 24: the first back corner seam, from the dot up. It catches the lower strap webbing and its "
                 "wedge at the bottom, laid on the exterior, and the base ends at 9 and 21 in with the snowshoe tabs' ends just above and below them, "
-                "laid on the side panel; then it is welted.")
+                "laid on the side panel; then it is double-welted.")
     K = 14.0
     ox, oy = 250, 500                          # the corner at the ground
     T = lambda u, h: (ox + u * K, oy - h * K)
@@ -1943,12 +1955,13 @@ def step24():
     end()
     vstitch(cx + 2, yia - 4, ys + 4)           # face seam, inside the fold
     xw = cx + 0.3 * k
-    vstitch(xw, yem - 5, ys + 5)               # welt, through everything
+    vstitch(cx + 0.11 * k, yem - 5, ys + 5)    # double welt: the edgestitch beside the seam,
+    vstitch(xw, yem - 5, ys + 5)               # and the row through everything
     text(xL, cy - 30, "outside", size=12, fill=MUTED)
     text(xL, cy + 30, "inside", size=12, fill=MUTED)
     leader(cx + 1.1 * k, yem, cx + 0.9 * k, cy - 140, "", rows=["exterior back,", "folded back over"])
     leader(xR - 6, yim, xR + 10, cy - 90, "", rows=["interior"])
-    leader(xw, yem - 5, cx + 0.1 * k, cy - 200, "", rows=["welt, from outside:", "through everything"])
+    leader(xw, yem - 5, cx + 0.1 * k, cy - 200, "", rows=["double welt, from outside:", "two rows through everything"])
     lines(xL - 10, cy - 150, ["lower base: its end in", "the seam; on forward on", "the side's outside face"], fill=INK)
     add(f'<line x1="{xL + 60:.1f}" y1="{yb:.1f}" x2="{xL + 60:.1f}" y2="{cy - 112:.1f}" stroke="{INK}" stroke-width="1"/>')
     add(f'<circle cx="{xL + 60:.1f}" cy="{yb:.1f}" r="2.6" fill="{INK}"/>')
@@ -1964,24 +1977,25 @@ def step24():
 def step25():
     W, H = 900, 540
     start(W, H, "Step 25: the second back corner seam closes the body into a bucket. Two passes, each one continuous line with no "
-                "thread cuts: the face seam with the pack inside out, then the welt from the right side, paused with the "
-                "needle down while the next stretch of the wall is folded back over the arm.")
+                "thread cuts: the face seam with the pack inside out, then the double welt's two rows from the right side, each "
+                "paused with the needle down while the next stretch of the wall is folded back over the arm.")
     K = 12.0
     ox, oy = 170, 490
     T = lambda u, h: (ox + u * K, oy - h * K)
-    panel(20, 40, "a", "Two passes, from the bottom corner up")
+    panel(20, 40, "a", "Three passes, from the bottom corner up")
     group(9)
     add(f'<rect x="{T(-4, 0)[0]:.1f}" y="{T(0, 32)[1]:.1f}" width="{4 * K:.1f}" height="{32 * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
     end()
     group(15)
     add(f'<rect x="{T(0, 0)[0]:.1f}" y="{T(0, 32)[1]:.1f}" width="{4 * K:.1f}" height="{32 * K:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
     end()
-    xf, xw = T(0, 0)[0], T(0.8, 0)[0]
+    xf, xe, xw = T(0, 0)[0], T(0.45, 0)[0], T(1.2, 0)[0]
     stitch(f"M{xf:.1f},{T(0, 0)[1] - 3:.1f} L{xf:.1f},{T(0, 32)[1] + 3:.1f}", w=2.0, dash="7 4")    # 1: face seam
-    stitch(f"M{xw:.1f},{T(0, 0)[1] - 3:.1f} L{xw:.1f},{T(0, 32)[1] + 3:.1f}", w=2.0, dash="3 3")    # 2: welt
-    for h in (6, 12, 18, 24):                  # where the welt pauses, needle down: no cut
-        add(f'<circle cx="{xw:.1f}" cy="{T(0, h)[1]:.1f}" r="3.2" fill="{THREAD}" stroke="{INK}" stroke-width="1"/>')
-    for xx, n, ym, x_ in ((xf - 34, 1, T(0, 9)[1], xf), (xw + 44, 2, T(0, 9)[1], xw)):
+    for x_ in (xe, xw):                                                                            # 2, 3: double welt
+        stitch(f"M{x_:.1f},{T(0, 0)[1] - 3:.1f} L{x_:.1f},{T(0, 32)[1] + 3:.1f}", w=2.0, dash="3 3")
+        for h in (6, 12, 18, 24):              # where each row pauses, needle down: no cut
+            add(f'<circle cx="{x_:.1f}" cy="{T(0, h)[1]:.1f}" r="3.2" fill="{THREAD}" stroke="{INK}" stroke-width="1"/>')
+    for xx, n, ym, x_ in ((xf - 34, 1, T(0, 9)[1], xf), (xw + 44, 2, T(0, 4)[1], xe), (xw + 44, 3, T(0, 9)[1], xw)):
         add(f'<line x1="{xx:.1f}" y1="{ym:.1f}" x2="{x_:.1f}" y2="{ym:.1f}" stroke="{INK}" stroke-width="1"/>')
         add(f'<circle cx="{xx:.1f}" cy="{ym:.1f}" r="10" fill="{PAPER}" stroke="{INK}" stroke-width="1.2"/>')
         text(xx, ym + 4, str(n), size=11, weight=700, anchor="middle")
@@ -1989,22 +2003,22 @@ def step25():
     text(T(2, 0)[0], T(0, 0)[1] + 18, "back", size=11.5, fill=MUTED, anchor="middle")
     leader(xw, T(0, 18)[1], T(4, 0)[0] + 80, T(0, 24)[1], "", rows=["pause, needle down: fold", "the next stretch of the", "wall back over the arm", "(an example spacing)"])
     lines(T(4, 0)[0] + 80, T(0, 15)[1], ["1. Face seam, right sides together with", "the pack inside out: one go, corner to top.", "",
-                                         "2. Turn it right side out; welt from the", "outside, one continuous line from the", "corner up."], fill=INK)
+                                         "2, 3. Turn it right side out; double-welt", "from the outside: the edgestitch beside", "the seam, then the row through the", "allowance, each one continuous line from", "the corner up."], fill=INK)
 
     # b: why: the bucket, from above, around the machine's free arm
     k = 22.0
     bx, by = 560, 150
-    panel(520, 40, "b", "The welt: the pack is a bucket now")
+    panel(520, 40, "b", "The double welt: the pack is a bucket now")
     add(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{WID * k:.1f}" height="{DEP * k:.1f}" fill="none" stroke="{ULTRA}" stroke-width="7"/>')
     add(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{WID * k:.1f}" height="{DEP * k:.1f}" fill="none" stroke="{ULTRA_E}" stroke-width="1"/>')
     # the machine's arm, reaching in from the open top toward the last corner
     add(f'<rect x="{bx + WID * k - 70:.1f}" y="{by + DEP * k - 44:.1f}" width="60" height="34" rx="8" fill="{HW}" fill-opacity="0.6" stroke="#2A2C30"/>')
     add(f'<circle cx="{bx + WID * k:.1f}" cy="{by + DEP * k:.1f}" r="5" fill="{INK}"/>')
-    leader(bx + WID * k, by + DEP * k, bx + WID * k - 10, by + DEP * k + 50, "", anchor="end", rows=["the last corner's welt: needle here"])
+    leader(bx + WID * k, by + DEP * k, bx + WID * k - 10, by + DEP * k + 50, "", anchor="end", rows=["the last corner's welt rows: needle here"])
     leader(bx + WID * k - 40, by + DEP * k - 27, bx + 40, by - 30, "", rows=["machine's arm, inside the bucket"])
-    lines(bx, by + DEP * k + 90, ["Seen from above. The bottom is already in, so the arm", "reaches in from the top. The welt is sewn from outside:",
+    lines(bx, by + DEP * k + 90, ["Seen from above. The bottom is already in, so the arm", "reaches in from the top. Each row is sewn from outside:",
                                   "fold a short stretch of the wall back on itself, inside", "out, and roll that fold down as you go. Awkward, but", "doable.",
-                                  "A machine that feeds along its arm would sew it in one", "pass, from the top down into the bag to the corner."], fill=MUTED)
+                                  "A machine that feeds along its arm would sew each row", "in one pass, from the top down into the bag to the", "corner."], fill=MUTED)
     finish(25)
 
 
