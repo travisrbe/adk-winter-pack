@@ -221,6 +221,18 @@
 <g data-layer="seams">
 <line x1="812" y1="396" x2="988" y2="396" stroke="#A4A8AE" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
 </g>
+<g data-f="3">
+<path d="M812,456.5 L805.4,693.0 Q801.0,733.0 801.0,786 L803.0,792 L812,795 Z" fill="#4A4D53" stroke="#1C1D20" stroke-width="1.5" stroke-linejoin="round"/>
+</g>
+<g data-f="3" data-layer="hardware">
+<line x1="803.0" y1="792" x2="812" y2="795" stroke="#151515" stroke-width="3.5"/>
+</g>
+<g data-f="5" data-note="Storm flap, from the side: flat over the zip down the sides; round the bottom, where the door stands proud and the zip is on edge, it turns down and in over the zip.">
+<path d="M811.0,462.5 L803.9,693.0 Q799.5,733.0 799.5,784 C798.0,800 802.0,811 810.5,814" fill="none" stroke="#24120D" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M811.0,462.5 L803.9,693.0 Q799.5,733.0 799.5,784 C798.0,800 802.0,811 810.5,814" fill="none" stroke="#93402A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="784.0" y="758.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="end" font-style="italic">storm flap turns</text>
+<text x="784.0" y="774.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="end" font-style="italic">down over the zip</text>
+</g>
 <g data-f="10" data-layer="hardware">
 <line x1="974" y1="404" x2="974" y2="874" stroke="#E4E7EB" stroke-width="3" stroke-dasharray="10 6"/>
 </g>
@@ -494,8 +506,8 @@
 <text x="1486.0" y="640.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#E6E2DC" text-anchor="start" font-style="italic">axe (carried)</text>
 </g>
 <g data-f="19" data-layer="items" data-note="Ice axe, carried head down, edge-on.">
-<line x1="803" y1="846" x2="803" y2="213" stroke="#8A8F98" stroke-width="5" stroke-dasharray="10 6"/>
-<rect x="796" y="842" width="13" height="20" rx="2" fill="none" stroke="#8A8F98" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="793" y1="846" x2="793" y2="213" stroke="#8A8F98" stroke-width="5" stroke-dasharray="10 6"/>
+<rect x="786" y="842" width="13" height="20" rx="2" fill="none" stroke="#8A8F98" stroke-width="2" stroke-dasharray="4 3"/>
 </g>
 <g data-layer="dims">
 <line x1="1349.0" y1="876.0" x2="1349.0" y2="906.0" stroke="#1F2328" stroke-width="0.8"/>
