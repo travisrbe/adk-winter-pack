@@ -455,7 +455,7 @@ dim3((OX, 0, 0), (OX, TB, 0))
 ext3((-HX - 0.5, 0, 0), (OX - 0.4, 0, 0))
 ext3((-HX - 0.2, TB, 0), (OX - 0.4, TB, 0))
 marks = [(2.0, "2", "Cordura up the front"),
-         (ZBOT, "3 13/16", "bottom of the zip U"),
+         (ZBOT, "3 7/8", "bottom of the zip U"),
          (ZTOP, "~19 1/4", "zip top, panel hinge"),
          (22.0, "22", "band seam: front loops, axe loops")]
 for yy, num, lab in marks:

@@ -39,10 +39,12 @@ FOAM_IN = 0.25
 FLAP = 0.875                    # storm flap: its fold, this far past the door's zip line
 FLAP_IN = 0.625                 # its rolled edge, this far inside it, over the door's fold
 FLAP_CH = 0.625                 # its Rigilene channel, this far in from the fold
-ZIP_STOPS = 36.0                # the zip, measured stop to stop: as pattern.py, which sets the U from it
+ZIP_STOPS = 36.0                # the zip, stop to stop: as pattern.py, which sets the U from it
+STOP_UP = 0.125                 # its end stops, this far above the hinge line (under the front)
+FLAP_TACK = 0.375               # the storm flap's end tacks, this far above the hinge line, over bare tape
 ZX, ZT = 4.5, 19.25             # zip centerline: half-width, and top (the hinge seam)
 ZR = ZX
-ZC = ZT - (ZIP_STOPS - math.pi * ZR) / 2    # where the U's straight sides meet its half-circle
+ZC = ZT - (ZIP_STOPS - 2 * STOP_UP - math.pi * ZR) / 2    # where the U's straight sides meet its half-circle
 ZB = ZC - ZR
 ZFOLD = 0.375                   # zip edges are cut on the zip line and fold this far under onto the tape
 FLARE = 0.375                   # round the curve the door's cut line flares out this much, the front's narrows in
@@ -1141,30 +1143,31 @@ def _ulen(pts):
 
 def step10():
     W, H = 900, 520
-    rl = round((_ulen(u_pts(ZX - ZFOLD, ZT, flare=FLARE)) - 0.5) * 4) / 4
+    rl = round((_ulen(u_pts(ZX - ZFOLD, ZT, flare=FLARE)) + 2 * FLAP_TACK) * 4) / 4
     start(W, H, f"Step 10: the Rigilene into the storm flap's channel: cut it to run tack to tack, about {frac(rl)} in, "
                 "seal its cut ends, and slide it in from one end of the flap.")
     K = 19.0
-    ox, oy = 240, 64
+    ox, oy = 240, 84
     T = lambda p: (ox + p[0] * K, oy + (ZT + 0.8 - p[1]) * K)
     panel(20, 40, "a", "From outside: the flap round the door, the Rigilene in its channel")
     group(3)
     add(f'<path d="{path([T(p) for p in u_pts(ZX - ZFOLD, ZT + SA, flare=FLARE)])}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
     end()
     group(5)
-    band = [T(p) for p in u_pts(ZX + FLAP, ZT, flare=FLARE)] + [T(p) for p in u_pts(ZX - FLAP_IN, ZT, flare=FLARE)][::-1]
+    FT = ZT + FLAP_TACK + 0.125           # the flap's ends, past the tacks above the hinge line
+    band = [T(p) for p in u_pts(ZX + FLAP, FT, flare=FLARE)] + [T(p) for p in u_pts(ZX - FLAP_IN, FT, flare=FLARE)][::-1]
     add(f'<path d="{path(band)}" fill="url(#chiliD)" fill-opacity="0.85" stroke="{GRID_E}" stroke-width="1.2"/>')
     end()
-    rig = [T(p) for p in u_pts(ZX + FLAP - 0.3, ZT - 0.25, flare=FLARE)]
+    rig = [T(p) for p in u_pts(ZX + FLAP - 0.3, ZT + FLAP_TACK, flare=FLARE)]
     add(f'<path d="{path(rig, close=False)}" fill="none" stroke="{RIGIL}" stroke-opacity="0.7" stroke-width="{0.5 * K:.1f}"/>')
     add(f'<path d="{path(rig, close=False)}" fill="none" stroke="#56738A" stroke-width="1" stroke-dasharray="4 3"/>')
     for sg in (-1, 1):
-        ty_ = T((0, ZT - 0.25))[1]
+        ty_ = T((0, ZT + FLAP_TACK))[1]
         xa, xb = T((sg * (ZX - FLAP_IN + 0.1), 0))[0], T((sg * (ZX + FLAP - 0.1), 0))[0]
         add(f'<line x1="{xa:.1f}" y1="{ty_:.1f}" x2="{xb:.1f}" y2="{ty_:.1f}" stroke="{INK}" stroke-width="1.2" stroke-dasharray="4 3"/>')
     hx, hy = T((ZX + FLAP - 0.3, 12.0))
     leader(hx + 4, hy, hx + 110, hy - 30, "", rows=[f"Rigilene, 1/2 in, ~{frac(rl)} in:", "in the channel by the fold"])
-    tx, ty = T((ZX + FLAP, ZT - 0.25))
+    tx, ty = T((ZX + FLAP, ZT + FLAP_TACK))
     leader(tx, ty, tx + 110, ty - 20, "", rows=["tack lines (step 11): it", "runs from one to the other"])
     bx, by = T((0, ZB - FLARE - FLAP + 0.3))
     leader(bx, by, bx + 150, by + 40, "", rows=["it bends round the U on its", "flat face, the way the zip does"])
@@ -1175,44 +1178,54 @@ def step10():
 
 # ============================== STEP 11: tack the storm flap over the zip ends ====================================
 def step11():
-    W, H = 900, 450
-    start(W, H, "Step 11: tack the storm flap's top ends down over the zip ends, 1/4 in below the hinge line, through "
-                "the flap's turned-under end and the Rigilene.")
+    W, H = 900, 470
+    start(W, H, "Step 11: tack the storm flap's top ends down 3/8 in above the hinge line, past the zip's end stops, "
+                "through the flap's turned-under end, the Rigilene's end and the zip's bare tape tail under the front.")
     K = 60.0
-    ox, oy = 300, 150                         # the hinge line, at the right-hand zip end
+    ox, oy = 380, 190                         # the hinge line, at the right-hand zip end
     T = lambda p: (ox + (p[0] - ZX) * K, oy + (ZT - p[1]) * K)
     panel(20, 40, "a", "One top corner, from outside (both sides alike)")
     group(17)
-    add(f'<rect x="{T((ZX - 1.6, 0))[0]:.1f}" y="{T((0, ZT + 0.9))[1]:.1f}" width="{4.2 * K:.1f}" height="{4.1 * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
+    add(f'<rect x="{T((ZX - 1.6, 0))[0]:.1f}" y="{T((0, ZT + 1.5))[1]:.1f}" width="{4.2 * K:.1f}" height="{4.7 * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
     end()
-    zip_path(f"M{T((ZX, ZT))[0]:.1f},{T((0, ZT))[1]:.1f} L{T((ZX, ZT - 3.3))[0]:.1f},{T((0, ZT - 3.3))[1]:.1f}", w=2 * ZIP_TAPE * K * 0.6)
-    add(f'<rect x="{T((ZX, 0))[0] - 8:.1f}" y="{T((0, ZT))[1] - 4:.1f}" width="16" height="8" fill="{HW}" stroke="#2A2C30"/>')
+    zip_path(f"M{T((ZX, ZT))[0]:.1f},{T((0, ZT))[1]:.1f} L{T((ZX, ZT - 3.2))[0]:.1f},{T((0, ZT - 3.2))[1]:.1f}", w=2 * ZIP_TAPE * K * 0.6)
     group(3)
     add(f'<rect x="{T((ZX - 1.6, 0))[0]:.1f}" y="{T((0, ZT))[1]:.1f}" width="{(1.6 - ZFOLD) * K:.1f}" height="{3.2 * K:.1f}" fill="#3A3D42" stroke="{ULTRA_E}"/>')
     end()
+    tw = 2 * ZIP_TAPE * K * 0.6
+    xz = T((ZX, 0))[0]
+    y_h, y_s, y_t = T((0, ZT))[1], T((0, ZT + STOP_UP))[1], T((0, ZT + STOP_UP + 0.8))[1]
     group(5)
+    FT = ZT + FLAP_TACK + 0.125               # the flap's end, past its tack
     fx0, fx1 = T((ZX - FLAP_IN, 0))[0], T((ZX + FLAP, 0))[0]
-    add(f'<rect x="{fx0:.1f}" y="{T((0, ZT))[1]:.1f}" width="{fx1 - fx0:.1f}" height="{3.2 * K:.1f}" fill="url(#chiliD)" '
+    yf = T((0, FT))[1]
+    add(f'<rect x="{fx0:.1f}" y="{yf:.1f}" width="{fx1 - fx0:.1f}" height="{T((0, ZT - 3.2))[1] - yf:.1f}" fill="url(#chiliD)" '
         f'fill-opacity="0.9" stroke="{GRID_E}" stroke-width="1.4"/>')
-    ye = T((0, ZT - 0.5))[1]                  # its end, turned under 1/2 (hidden)
+    ye = T((0, FT - 0.5))[1]                  # its end, turned under 1/2 (hidden)
     add(f'<line x1="{fx0:.1f}" y1="{ye:.1f}" x2="{fx1:.1f}" y2="{ye:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="4 3"/>')
+    ty = T((0, ZT + FLAP_TACK))[1]
     rx0, rx1 = T((ZX + FLAP - 0.5 - 0.05, 0))[0], T((ZX + FLAP - 0.05, 0))[0]
-    add(f'<rect x="{rx0:.1f}" y="{T((0, ZT - 0.25))[1]:.1f}" width="{rx1 - rx0:.1f}" height="{2.95 * K:.1f}" fill="{RIGIL}" '
+    add(f'<rect x="{rx0:.1f}" y="{ty:.1f}" width="{rx1 - rx0:.1f}" height="{T((0, ZT - 3.2))[1] - ty:.1f}" fill="{RIGIL}" '
         f'fill-opacity="0.45" stroke="#56738A" stroke-dasharray="4 3"/>')
-    ty = T((0, ZT - 0.25))[1]
     tx0, tx1 = T((ZX - FLAP_IN + 0.1, 0))[0], T((ZX + FLAP - 0.1, 0))[0]
     bar_tack((tx0 + tx1) / 2, ty, tx1 - tx0, 7)
     end()
-    hy = T((0, ZT))[1]
-    add(f'<line x1="{T((ZX - 1.8, 0))[0]:.1f}" y1="{hy:.1f}" x2="{T((ZX + 2.8, 0))[0]:.1f}" y2="{hy:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
-    leader(tx1, ty, tx1 + 120, ty - 30, "", rows=["tack across the flap, 1/4", "below the hinge line: through", "its end and the Rigilene's"])
-    leader(T((ZX + 2.4, 0))[0], hy, T((ZX + 2.8, 0))[0] + 10, hy - 50, "", rows=["hinge line [19 1/4]"])
-    leader((rx0 + rx1) / 2, ty + 110, fx1 + 120, ty + 90, "", rows=["Rigilene (hidden), its", "end under the tack"])
-    leader(fx0 + 8, ye, fx0 - 40, ye + 60, "", anchor="end", rows=["flap's end, turned", "under 1/2 (hidden)"])
-    leader(T((ZX - 1.2, 0))[0], ty + 120, T((ZX - 1.2, 0))[0] - 40, ty + 170, "", anchor="end", rows=["door"])
-    leader(T((ZX + 2.2, 0))[0], ty + 150, T((ZX + 2.8, 0))[0] + 10, ty + 170, "", rows=["front"])
-    lines(560, 380, ["The tacks hold the flap's ends down where the zip", "stops, and catch the Rigilene at both ends, so it",
-                     "holds its arch round the U."], fill=MUTED)
+    # above the hinge line the zip runs on under the front: its end stop and its bare tape tail (hidden, dashed)
+    add(f'<rect x="{xz - tw / 2:.1f}" y="{y_t:.1f}" width="{tw:.1f}" height="{y_h - y_t:.1f}" fill="none" stroke="#F0EDE8" '
+        f'stroke-width="1.2" stroke-dasharray="4 3"/>')
+    add(f'<rect x="{xz - 9:.1f}" y="{y_s:.1f}" width="18" height="{0.2 * K:.1f}" fill="none" stroke="#F0EDE8" stroke-width="1.4" '
+        f'stroke-dasharray="3 2"/>')
+    add(f'<line x1="{T((ZX - 1.8, 0))[0]:.1f}" y1="{y_h:.1f}" x2="{T((ZX + 2.8, 0))[0]:.1f}" y2="{y_h:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
+    leader(tx1, ty, tx1 + 120, ty - 70, "", rows=["tack across the flap, 3/8 above", "the hinge line: its end, the", "Rigilene's, and the zip's tape tail"])
+    leader(T((ZX + 2.4, 0))[0], y_h, T((ZX + 2.8, 0))[0] + 10, y_h + 8, "", rows=["hinge line [19 1/4]"])
+    leader(xz + 9, y_s + 6, T((ZX + 2.8, 0))[0] + 10, y_s - 30, "", rows=["zip's end stop, 1/8 above (hidden,", "under the front): teeth to the hinge"])
+    leader(xz - tw / 2, y_t + 8, T((ZX - 1.6, 0))[0] - 20, y_t - 20, "", anchor="end", rows=["bare tape tail", "(hidden)"])
+    leader((rx0 + rx1) / 2, ty + 120, fx1 + 120, ty + 110, "", rows=["Rigilene (hidden), its", "end under the tack"])
+    leader(fx0 + 8, ye, T((ZX - 1.6, 0))[0] - 20, ye + 40, "", anchor="end", rows=["flap's end, turned", "under 1/2 (hidden)"])
+    leader(T((ZX - 1.2, 0))[0], y_h + 120, T((ZX - 1.6, 0))[0] - 20, y_h + 150, "", anchor="end", rows=["door"])
+    leader(T((ZX + 2.2, 0))[0], y_h + 150, T((ZX + 2.8, 0))[0] + 10, y_h + 160, "", rows=["front"])
+    lines(560, 400, ["No needle meets a tooth or a stop: the tack sits on", "bare tape, past the stop, and the hinge seam stops",
+                     "at the door's folds, clear of the teeth."], fill=MUTED)
     finish(11)
 
 

@@ -1,49 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="900" height="450" role="img" aria-label="Step 11: tack the storm flap's top ends down over the zip ends, 1/4 in below the hinge line, through the flap's turned-under end and the Rigilene.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-label="Step 11: tack the storm flap's top ends down 3/8 in above the hinge line, past the zip's end stops, through the flap's turned-under end, the Rigilene's end and the zip's bare tape tail under the front.">
 <defs><pattern id="chiliD" width="4.33" height="4.33" patternUnits="userSpaceOnUse"><rect width="4.33" height="4.33" fill="#93402A"/><path d="M0,0.35 H4.33 M0,0.95 H4.33 M0.35,0 V4.33 M0.95,0 V4.33" stroke="#24120D" stroke-width="0.28" fill="none"/></pattern></defs>
-<rect width="900" height="450" fill="#FAF8F5"/>
+<rect width="900" height="470" fill="#FAF8F5"/>
 <circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">a</text>
 <text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">One top corner, from outside (both sides alike)</text>
 <g data-f="17">
-<rect x="204.0" y="96.0" width="252.0" height="246.0" fill="#4A4D53" stroke="#1C1D20"/>
+<rect x="284.0" y="100.0" width="252.0" height="282.0" fill="#4A4D53" stroke="#1C1D20"/>
 </g>
-<path d="M300.0,150.0 L300.0,348.0" fill="none" stroke="#2A2C30" stroke-width="45.0" stroke-linejoin="round"/>
-<path d="M300.0,150.0 L300.0,348.0" fill="none" stroke="#9A9EA4" stroke-width="12.6" stroke-dasharray="2 1.6" stroke-linejoin="round"/>
-<rect x="292.0" y="146.0" width="16" height="8" fill="#9A9EA4" stroke="#2A2C30"/>
+<path d="M380.0,190.0 L380.0,382.0" fill="none" stroke="#2A2C30" stroke-width="45.0" stroke-linejoin="round"/>
+<path d="M380.0,190.0 L380.0,382.0" fill="none" stroke="#9A9EA4" stroke-width="12.6" stroke-dasharray="2 1.6" stroke-linejoin="round"/>
 <g data-f="3">
-<rect x="204.0" y="150.0" width="73.5" height="192.0" fill="#3A3D42" stroke="#1C1D20"/>
+<rect x="284.0" y="190.0" width="73.5" height="192.0" fill="#3A3D42" stroke="#1C1D20"/>
 </g>
 <g data-f="5">
-<rect x="262.5" y="150.0" width="90.0" height="192.0" fill="url(#chiliD)" fill-opacity="0.9" stroke="#24120D" stroke-width="1.4"/>
-<line x1="262.5" y1="180.0" x2="352.5" y2="180.0" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="4 3"/>
-<rect x="319.5" y="165.0" width="30.0" height="177.0" fill="#9FB8CC" fill-opacity="0.45" stroke="#56738A" stroke-dasharray="4 3"/>
-<path d="M268.5,161.5 L346.5,161.5 L346.5,168.5 L268.5,168.5 Z" fill="#1F2328" fill-opacity="0.55"/>
-<path d="M268.5,161.5 L274.1,168.5 L279.6,161.5 L285.2,168.5 L290.8,161.5 L296.4,168.5 L301.9,161.5 L307.5,168.5 L313.1,161.5 L318.6,168.5 L324.2,161.5 L329.8,168.5 L335.4,161.5 L340.9,168.5 L346.5,161.5" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
+<rect x="342.5" y="160.0" width="90.0" height="222.0" fill="url(#chiliD)" fill-opacity="0.9" stroke="#24120D" stroke-width="1.4"/>
+<line x1="342.5" y1="190.0" x2="432.5" y2="190.0" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="399.5" y="167.5" width="30.0" height="214.5" fill="#9FB8CC" fill-opacity="0.45" stroke="#56738A" stroke-dasharray="4 3"/>
+<path d="M348.5,164.0 L426.5,164.0 L426.5,171.0 L348.5,171.0 Z" fill="#1F2328" fill-opacity="0.55"/>
+<path d="M348.5,164.0 L354.1,171.0 L359.6,164.0 L365.2,171.0 L370.8,164.0 L376.4,171.0 L381.9,164.0 L387.5,171.0 L393.1,164.0 L398.6,171.0 L404.2,164.0 L409.8,171.0 L415.4,164.0 L420.9,171.0 L426.5,164.0" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
 </g>
-<line x1="192.0" y1="150.0" x2="468.0" y2="150.0" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
-<line x1="346.5" y1="165.0" x2="466.5" y2="135.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="346.5" cy="165.0" r="2.4" fill="#1F2328"/>
-<text x="471.5" y="139.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">tack across the flap, 1/4</text>
-<text x="471.5" y="155.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">below the hinge line: through</text>
-<text x="471.5" y="171.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">its end and the Rigilene's</text>
-<line x1="444.0" y1="150.0" x2="478.0" y2="100.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="444.0" cy="150.0" r="2.4" fill="#1F2328"/>
-<text x="483.0" y="104.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">hinge line [19 1/4]</text>
-<line x1="334.5" y1="275.0" x2="472.5" y2="255.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="334.5" cy="275.0" r="2.4" fill="#1F2328"/>
-<text x="477.5" y="259.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">Rigilene (hidden), its</text>
-<text x="477.5" y="275.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">end under the tack</text>
-<line x1="270.5" y1="180.0" x2="222.5" y2="240.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="270.5" cy="180.0" r="2.4" fill="#1F2328"/>
-<text x="217.5" y="244.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">flap's end, turned</text>
-<text x="217.5" y="260.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">under 1/2 (hidden)</text>
-<line x1="228.0" y1="285.0" x2="188.0" y2="335.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="228.0" cy="285.0" r="2.4" fill="#1F2328"/>
-<text x="183.0" y="339.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">door</text>
-<line x1="432.0" y1="315.0" x2="478.0" y2="335.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="432.0" cy="315.0" r="2.4" fill="#1F2328"/>
-<text x="483.0" y="339.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">front</text>
-<text x="560.0" y="380.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">The tacks hold the flap's ends down where the zip</text>
-<text x="560.0" y="396.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">stops, and catch the Rigilene at both ends, so it</text>
-<text x="560.0" y="412.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">holds its arch round the U.</text>
+<rect x="357.5" y="134.5" width="45.0" height="55.5" fill="none" stroke="#F0EDE8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="371.0" y="182.5" width="18" height="12.0" fill="none" stroke="#F0EDE8" stroke-width="1.4" stroke-dasharray="3 2"/>
+<line x1="272.0" y1="190.0" x2="548.0" y2="190.0" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+<line x1="426.5" y1="167.5" x2="546.5" y2="97.5" stroke="#1F2328" stroke-width="1"/>
+<circle cx="426.5" cy="167.5" r="2.4" fill="#1F2328"/>
+<text x="551.5" y="101.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">tack across the flap, 3/8 above</text>
+<text x="551.5" y="117.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the hinge line: its end, the</text>
+<text x="551.5" y="134.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">Rigilene's, and the zip's tape tail</text>
+<line x1="524.0" y1="190.0" x2="558.0" y2="198.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="524.0" cy="190.0" r="2.4" fill="#1F2328"/>
+<text x="563.0" y="202.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">hinge line [19 1/4]</text>
+<line x1="389.0" y1="188.5" x2="558.0" y2="152.5" stroke="#1F2328" stroke-width="1"/>
+<circle cx="389.0" cy="188.5" r="2.4" fill="#1F2328"/>
+<text x="563.0" y="156.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">zip's end stop, 1/8 above (hidden,</text>
+<text x="563.0" y="172.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">under the front): teeth to the hinge</text>
+<line x1="357.5" y1="142.5" x2="264.0" y2="114.5" stroke="#1F2328" stroke-width="1"/>
+<circle cx="357.5" cy="142.5" r="2.4" fill="#1F2328"/>
+<text x="259.0" y="118.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">bare tape tail</text>
+<text x="259.0" y="134.7" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">(hidden)</text>
+<line x1="414.5" y1="287.5" x2="552.5" y2="277.5" stroke="#1F2328" stroke-width="1"/>
+<circle cx="414.5" cy="287.5" r="2.4" fill="#1F2328"/>
+<text x="557.5" y="281.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">Rigilene (hidden), its</text>
+<text x="557.5" y="297.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">end under the tack</text>
+<line x1="350.5" y1="190.0" x2="264.0" y2="230.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="350.5" cy="190.0" r="2.4" fill="#1F2328"/>
+<text x="259.0" y="234.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">flap's end, turned</text>
+<text x="259.0" y="250.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">under 1/2 (hidden)</text>
+<line x1="308.0" y1="310.0" x2="264.0" y2="340.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="308.0" cy="310.0" r="2.4" fill="#1F2328"/>
+<text x="259.0" y="344.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">door</text>
+<line x1="512.0" y1="340.0" x2="558.0" y2="350.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="512.0" cy="340.0" r="2.4" fill="#1F2328"/>
+<text x="563.0" y="354.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">front</text>
+<text x="560.0" y="400.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">No needle meets a tooth or a stop: the tack sits on</text>
+<text x="560.0" y="416.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">bare tape, past the stop, and the hinge seam stops</text>
+<text x="560.0" y="432.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">at the door's folds, clear of the teeth.</text>
 </svg>

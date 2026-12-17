@@ -21,13 +21,17 @@ SLV_CUT, SLV_FIN = (2.5, 20.0), (1.0, 19.0)   # roll-top sleeves: cut W x L, fin
 FIN_H = 32.0      # finished body height, ground to top edge, unrolled
 WID, DEP = 11.0, 8.0
 CORD_UP = 2.0     # Cordura runs this far up the front
-ZIP_STOPS = 36.0                # THE ZIP, MEASURED: stop to stop along the teeth, on the real zip, before cutting.
-                                # The U is drawn to it: the hinge and width stay put and the bottom of the U moves,
-                                # half the difference (a zip 1/4 in longer drops it 1/8 in).
-ZX, ZT = 4.5, 19.25             # zip centerline: half-width, and top (the hinge line, where the zip's end stops sit)
+ZIP_STOPS = 36.0                # THE ZIP: stop to stop along the teeth, the outer ends of its end stops. The U is drawn
+                                # to it: the hinge and width stay put and the bottom of the U moves, half the difference.
+                                # A zip within 1/4 in of this needs no new pattern: fold the edges a little more or less.
+STOP_UP = 0.125                 # its end stops sit this far above the hinge line, under the front, so the teeth run the
+                                # whole opening and there's no stretch that won't zip
+FLAP_TACK = 0.375               # the storm flap's end tacks, this far above the hinge line: over the zip's bare tape
+                                # tail, past the stops, so no needle meets a tooth or a stop
+ZX, ZT = 4.5, 19.25             # zip centerline: half-width, and top (the hinge line)
 ZR = ZX                         # the bottom of the U is one smooth half-circle
-ZC = ZT - (ZIP_STOPS - 3.141592653589793 * ZR) / 2    # where the straight sides meet it
-ZB = ZC - ZR                    # the bottom of the U (3 13/16 for a 36 in zip)
+ZC = ZT - (ZIP_STOPS - 2 * STOP_UP - 3.141592653589793 * ZR) / 2    # where the straight sides meet it
+ZB = ZC - ZR                    # the bottom of the U (3 7/8 for a 36 in zip)
 SLV_X0, SLV_X1 = 2.5, 3.5       # stay sleeves: 1 in webbing, edges this far each side of center
 SLV_TOP = 22.5                  # top of the webbing, just above the ~22 in stay; the top strip folds over here
 TOP_SEAM = 23.0                 # exterior back's top edge: folds 1/2 under, two rows through the interior, just over the
@@ -953,10 +957,11 @@ def _ulen(pts):
     return sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
 
 
-FL_LEN = round(_ulen(u_pts(ZX - ZFOLD, ZR - ZFOLD, ZT, flare=FLARE)) * 8) / 8    # along the door's fold, hinge to hinge
+_FL_H = _ulen(u_pts(ZX - ZFOLD, ZR - ZFOLD, ZT, flare=FLARE))  # along the door's fold, hinge to hinge
+FL_LEN = round((_FL_H + 2 * (FLAP_TACK + 0.125)) * 8) / 8       # finished: on past each tack 1/8, above the hinge line
 FL_FIN = FLAP + FLAP_IN                                         # fold to rolled edge
 FL_CUT = (FL_LEN + 1.0, 2 * (FL_FIN + FLAP_ROLL))               # ends turn under 1/2
-FL_RIG = round((FL_LEN - 0.5) * 4) / 4                          # the Rigilene: tack to tack, each tack 1/4 below the hinge line
+FL_RIG = round((_FL_H + 2 * FLAP_TACK) * 4) / 4                 # the Rigilene: tack to tack, caught in both tacks
 gopen(p="storm_flap")
 pfl = Piece(SLX + 80, psl.oy + psl.h * S + 150, FL_CUT[0], FL_CUT[1], S)
 text(SLX, pfl.oy - 40, "STORM FLAP", size=14, weight=700)
@@ -1422,7 +1427,7 @@ LAYOUTS = [
         ("hipbelt", "hipbelt", 0, 13.0, 0, False),
         ("strap backer", "backer", 6.0, 14.0, 90, False),
         ("strap backer", "backer", 6.0, 16.5, 90, False),
-        ("storm flap", "storm_flap", 20.0, 18.0, 0, False)]),
+        ("storm flap", "storm_flap", 20.0, 16.75, 0, False)]),
     ("STRETCH WOVEN", "any width over 18 in: 3/4 yd", 56, 27, "#DCE8DE", "#4E6B55", [
         ("strap backing", "strap", 0, 0, 0, False),
         ("strap backing, reversed", "strap", 0, 6.5, 0, True),

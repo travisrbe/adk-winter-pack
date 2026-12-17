@@ -18,7 +18,7 @@ Four top-strap loops of 16 mm (5/8 in) webbing: two on the front, directly above
 
 ### 3. Front U-zip
 
-Front U-zip, upright: a finished #10 molded-tooth zip, 36 in and closed-end, its bottom one smooth half-circle. Buy the zip first and measure it stop to stop along the teeth before cutting: the pattern is drawn for exactly 36 in, its end stops on the hinge line. If the zip measures differently, keep the hinge and the U's width and move the bottom of the U by half the difference (1/4 in longer drops it 1/8 in), on the front and the door alike. Both zip edges fold 3/8 in under onto the tape. Round the curve the door's cut line flares 3/8 in out and the front's opening narrows 3/8 in, so both folds meet over the teeth: the zip stands on edge, bending the easy way, and the door stands proud by the zip's width. Each edge is then the zip's length, so nothing is eased. Around the curve, clip the front's folded allowance so it can spread, and cut small wedges from the door's so it lies flat without bunching. Two locking sliders, set head to head, so either side opens alone; big glove-friendly pulls.
+Front U-zip, upright: a finished #10 molded-tooth zip, 36 in and closed-end, its bottom one smooth half-circle. The zip's end stops sit 1/8 in above the hinge line, under the front, so its teeth run the whole opening, with nothing that won't zip; its bare tape tails run on above, where the storm flap's tacks catch them. No needle meets a tooth or a stop. The pattern is drawn for 36 in stop to stop. A zip within 1/4 in of that needs no new pattern: hold it at the ends and at the bottom center and fold the edges a little more or less near the bottom (a longer zip: the front deeper, the door shallower). Further off, keep the hinge and the U's width and move the bottom of the U by half the difference. Both zip edges fold 3/8 in under onto the tape. Round the curve the door's cut line flares 3/8 in out and the front's opening narrows 3/8 in, so both folds meet over the teeth: the zip stands on edge, bending the easy way, and the door stands proud by the zip's width. Each edge is then the zip's length, so nothing is eased. Around the curve, clip the front's folded allowance so it can spread, and cut small wedges from the door's so it lies flat without bunching. Two locking sliders, set head to head, so either side opens alone; big glove-friendly pulls.
 
 ### 4. Zip top below the roll-top
 
@@ -26,7 +26,7 @@ Zip ends just below shoulder-strap-top height. Panel hinges here, so the roll-to
 
 ### 5. Storm flap
 
-Storm flap of UltraGrid, for looks: one straight strip folded in half along its length, the fold its outer edge, 7/8 in past the door's zip line all the way around. Its raw edges roll 1/4 in under together and lie over the door's fold, so the same seam that sews the door to the zip tape catches the flap; nothing raw shows outside. Along the sides it lies over the zip. Around the curve, where the door stands proud and the zip stands on edge, it hangs down over the zip, or pops up to stand like a collar for access. A 1/2 in Rigilene strip in a channel along the fold holds it in either place, bending the easy way like the zip. The Rigilene runs tack to tack: the flap's top ends turn under and tack down over the zip ends, catching it, so it holds its arch around the U. No magnets: the geometry keeps it down.
+Storm flap of UltraGrid, for looks: one straight strip folded in half along its length, the fold its outer edge, 7/8 in past the door's zip line all the way around. Its raw edges roll 1/4 in under together and lie over the door's fold, so the same seam that sews the door to the zip tape catches the flap; nothing raw shows outside. Along the sides it lies over the zip. Around the curve, where the door stands proud and the zip stands on edge, it hangs down over the zip, or pops up to stand like a collar for access. A 1/2 in Rigilene strip in a channel along the fold holds it in either place, bending the easy way like the zip. The Rigilene runs tack to tack: the flap's top ends turn under and tack down 3/8 in above the hinge line, catching it and the zip's bare tape tails, so it holds its arch around the U. No magnets: the geometry keeps it down.
 
 ### 6. Lip below the zip
 
@@ -115,7 +115,7 @@ Everything for the finished pack, with the spec item numbers each part serves. Q
 | Closed-cell foam, 1/2 in | about 12 x 24 in | Shoulder strap pads; the hipbelt's three pads (12, 14) |
 | Closed-cell foam, 3-6 mm | about 11 x 23 in | Back foam, permanent (15) |
 | Aluminum flat bar, 6061-T6, 1/2 x 1/8 in ([Zoro, 6 ft bar](https://www.zoro.com/zoro-select-flat-bar-stock-aluminum-12-in-over-w-61f125x5-72/i/G601840545/)) | 2, about 22 in each, cut from one 6 ft bar | Stays (10) |
-| Rigilene, 1/2 in (12 mm) | about 2 yd | Roll-top sleeves, two \~17 in strips (1); storm flap, one \~35 1/2 in strip (5) |
+| Rigilene, 1/2 in (12 mm) | about 2 yd | Roll-top sleeves, two \~17 in strips (1); storm flap, one \~36 1/2 in strip (5) |
 
 ### Webbing, cord and thread
 

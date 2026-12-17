@@ -563,7 +563,7 @@ with tag(layer="seams"):
 # the U's bottom the zip stands on edge between the door's fold and the front's. The storm flap lies on the door down
 # the sides; round the bottom it can't lie flat (a straight strip has no longer outer edge to go round the bend), so
 # it turns down and in over the on-edge zip, its fold reaching back to the front below it.
-_zc = 19.25 - (36.0 - math.pi * 4.5) / 2                                    # as pattern.py: the U for a 36 in zip
+_zc = 19.25 - (36.0 - 2 * 0.125 - math.pi * 4.5) / 2                        # as pattern.py: the U for a 36 in zip
 _hy, _cy, _by = GROUND - 19.25 * 22, GROUND - _zc * 22, GROUND - (_zc - 4.5) * 22   # hinge, start of the curve, zip bottom
 _P = 0.75 * 22                                                                # how far the door stands proud at the bottom:
                                                                               # the on-edge zip's width, fold to fold
@@ -787,15 +787,16 @@ with tag(3, "hardware"):
 # zip line all the way around, Rigilene along the fold. The panel flares 3/8 in toward the bottom and stands proud
 # there, so its edge (and the flap) sits that much lower at the bottom.
 _PR = 0.375 * 22
-_fo = u_scr(99 + 0.875 * 22, 99 + _PR + 0.875 * 22, ZT)
-_fi = u_scr(99 - 0.625 * 22, 99 - 0.625 * 22 + _PR, ZT)
+_FT = ZT - 0.5 * 22                # the flap's ends: past its tacks, 3/8 above the hinge line
+_fo = u_scr(99 + 0.875 * 22, 99 + _PR + 0.875 * 22, _FT)
+_fi = u_scr(99 - 0.625 * 22, 99 - 0.625 * 22 + _PR, _FT)
 with tag(5, note="Storm flap: a folded strip of UltraGrid with Rigilene along its edge. It lies over the zip down the "
                  "sides and hangs over it where the door stands proud round the bottom; pop it up to reach the zip."):
     add(f'<path d="M{_ps(_fo)} L{_ps(_fi[::-1])} Z" fill="url(#chili)" fill-opacity="0.62"/>')
     add(f'<path d="M{_ps(_fo)}" fill="none" stroke="#24120D" stroke-width="1.6"/>')
 with tag(5, "seams"):
-    for s in (-1, 1):                 # top ends tacked down over the zip ends
-        add(f'<line x1="{fx + s * 101}" y1="{ZT + 6}" x2="{fx + s * 116}" y2="{ZT + 6}" stroke="#9A9A9A" stroke-width="3"/>')
+    for s in (-1, 1):                 # top ends tacked down above the hinge line, over the zip's tape tails
+        add(f'<line x1="{fx + s * 87}" y1="{ZT - 0.375 * 22:.1f}" x2="{fx + s * 116}" y2="{ZT - 0.375 * 22:.1f}" stroke="#9A9A9A" stroke-width="3"/>')
 # zip ends / stops at the top of each leg
 with tag(4, "hardware", note="The zip's top ends, just below shoulder-strap height."):
     for xx in (ZL, ZR):
@@ -920,7 +921,7 @@ if INTERACTIVE:
         # front: feature heights, an ordinate scale off the left edge
         OX = fx - HALF_W - 22
         add(f'<line x1="{OX}" y1="{GROUND}" x2="{OX}" y2="{TAPER_BOT}" stroke="{DIM}" stroke-width="1.2"/>')
-        for h_in, lab in ((0, "0"), (2, "2"), (_zc - 4.5, "3 13/16"), (19.25, "19 1/4"), (22, "22"), (24, "24")):
+        for h_in, lab in ((0, "0"), (2, "2"), (_zc - 4.5, "3 7/8"), (19.25, "19 1/4"), (22, "22"), (24, "24")):
             yy_ = GROUND - h_in * IN
             add(f'<line x1="{OX - 4}" y1="{yy_:.1f}" x2="{fx - HALF_W}" y2="{yy_:.1f}" stroke="{DIM}" stroke-width="0.8"/>')
             text(OX - 7, yy_ + 4, lab, size=12, weight=600, anchor="end")

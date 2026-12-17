@@ -27,7 +27,7 @@
    "id": 3,
    "name": "Front U-zip",
    "group": "Top and front",
-   "noteHtml": "<p>Front U-zip, upright: a finished #10 molded-tooth zip, 36 in and closed-end, its bottom one smooth half-circle. Buy the zip first and measure it stop to stop along the teeth before cutting: the pattern is drawn for exactly 36 in, its end stops on the hinge line. If the zip measures differently, keep the hinge and the U's width and move the bottom of the U by half the difference (1/4 in longer drops it 1/8 in), on the front and the door alike. Both zip edges fold 3/8 in under onto the tape. Round the curve the door's cut line flares 3/8 in out and the front's opening narrows 3/8 in, so both folds meet over the teeth: the zip stands on edge, bending the easy way, and the door stands proud by the zip's width. Each edge is then the zip's length, so nothing is eased. Around the curve, clip the front's folded allowance so it can spread, and cut small wedges from the door's so it lies flat without bunching. Two locking sliders, set head to head, so either side opens alone; big glove-friendly pulls.</p>",
+   "noteHtml": "<p>Front U-zip, upright: a finished #10 molded-tooth zip, 36 in and closed-end, its bottom one smooth half-circle. The zip's end stops sit 1/8 in above the hinge line, under the front, so its teeth run the whole opening, with nothing that won't zip; its bare tape tails run on above, where the storm flap's tacks catch them. No needle meets a tooth or a stop. The pattern is drawn for 36 in stop to stop. A zip within 1/4 in of that needs no new pattern: hold it at the ends and at the bottom center and fold the edges a little more or less near the bottom (a longer zip: the front deeper, the door shallower). Further off, keep the hinge and the U's width and move the bottom of the U by half the difference. Both zip edges fold 3/8 in under onto the tape. Round the curve the door's cut line flares 3/8 in out and the front's opening narrows 3/8 in, so both folds meet over the teeth: the zip stands on edge, bending the easy way, and the door stands proud by the zip's width. Each edge is then the zip's length, so nothing is eased. Around the curve, clip the front's folded allowance so it can spread, and cut small wedges from the door's so it lies flat without bunching. Two locking sliders, set head to head, so either side opens alone; big glove-friendly pulls.</p>",
    "spec": "Front U-zip with two sliders.",
    "parts": [
     "webbing-cord-and-thread-cord-2-3-mm",
@@ -47,7 +47,7 @@
    "id": 5,
    "name": "Storm flap",
    "group": "Top and front",
-   "noteHtml": "<p>Storm flap of UltraGrid, for looks: one straight strip folded in half along its length, the fold its outer edge, 7/8 in past the door's zip line all the way around. Its raw edges roll 1/4 in under together and lie over the door's fold, so the same seam that sews the door to the zip tape catches the flap; nothing raw shows outside. Along the sides it lies over the zip. Around the curve, where the door stands proud and the zip stands on edge, it hangs down over the zip, or pops up to stand like a collar for access. A 1/2 in Rigilene strip in a channel along the fold holds it in either place, bending the easy way like the zip. The Rigilene runs tack to tack: the flap's top ends turn under and tack down over the zip ends, catching it, so it holds its arch around the U. No magnets: the geometry keeps it down.</p>",
+   "noteHtml": "<p>Storm flap of UltraGrid, for looks: one straight strip folded in half along its length, the fold its outer edge, 7/8 in past the door's zip line all the way around. Its raw edges roll 1/4 in under together and lie over the door's fold, so the same seam that sews the door to the zip tape catches the flap; nothing raw shows outside. Along the sides it lies over the zip. Around the curve, where the door stands proud and the zip stands on edge, it hangs down over the zip, or pops up to stand like a collar for access. A 1/2 in Rigilene strip in a channel along the fold holds it in either place, bending the easy way like the zip. The Rigilene runs tack to tack: the flap's top ends turn under and tack down 3/8 in above the hinge line, catching it and the zip's bare tape tails, so it holds its arch around the U. No magnets: the geometry keeps it down.</p>",
    "spec": "Storm flap over the zip: folded UltraGrid, Rigilene in its edge.",
    "parts": [
     "cloth-ultragrid-rockywoods-dark-chili",
@@ -342,7 +342,7 @@
    "section": "padding-frame-and-stiffener",
    "name": "Rigilene, 1/2 in (12 mm)",
    "qty": "about 2 yd",
-   "use": "Roll-top sleeves, two ~17 in strips; storm flap, one ~35 1/2 in strip",
+   "use": "Roll-top sleeves, two ~17 in strips; storm flap, one ~36 1/2 in strip",
    "features": [
     1,
     5
@@ -720,7 +720,7 @@
     "piece": "Door",
     "fabric": "Ultra 200X",
     "qty": "1",
-    "cut": "9 3/4 x 16 1/4",
+    "cut": "9 3/4 x 16 1/8",
     "finished": "zip lines 9-9 3/4",
     "note": "cut on the zip line; hinge at [19 1/4]"
    },
@@ -729,8 +729,8 @@
     "piece": "Storm flap",
     "fabric": "UltraGrid",
     "qty": "1",
-    "cut": "3 1/2 x 37",
-    "finished": "1 1/2 x 36",
+    "cut": "3 1/2 x 37 3/4",
+    "finished": "1 1/2 x 36 3/4",
     "note": "folded; in the zip seam; 1/2 in Rigilene; tack ends"
    },
    {
@@ -1134,7 +1134,7 @@
     "steps": [
      {
       "n": 7,
-      "html": "Zip onto the front's opening: fold 3/8 under onto the tape. Round the curve the fold comes in to the teeth and the zip turns up on edge.",
+      "html": "Zip onto the front's opening: fold 3/8 under onto the tape, the zip's end stops 1/8 in above the hinge line, so its teeth run the whole opening; its tape tails run on under the front. Round the curve the fold comes in to the teeth and the zip turns up on edge.",
       "sub": [],
       "features": [
        3
@@ -1158,7 +1158,7 @@
      },
      {
       "n": 9,
-      "html": "Hinge seam: door top to the opening's top, catching the pocket's top fold.",
+      "html": "Hinge seam: door top to the opening's top, catching the pocket's top fold. Stop at the door's folds, clear of the teeth: the zip runs on past the hinge line under the front.",
       "sub": [],
       "features": [
        4,
@@ -1172,7 +1172,7 @@
      },
      {
       "n": 10,
-      "html": "Rigilene into the storm flap's channel: cut it to run tack to tack (about 35 1/2 in), seal the cut ends, and slide it in from one end.",
+      "html": "Rigilene into the storm flap's channel: cut it to run tack to tack (about 36 1/2 in), seal the cut ends, and slide it in from one end.",
       "sub": [],
       "features": [
        5
@@ -1183,7 +1183,7 @@
      },
      {
       "n": 11,
-      "html": "Tack the storm flap's top ends over the zip ends, 1/4 in below the hinge line, each end turned under 1/2 in, catching the Rigilene.",
+      "html": "Tack the storm flap's top ends down 3/8 in above the hinge line, each end turned under 1/2 in, catching the Rigilene and the zip's bare tape tail, past its end stop.",
       "sub": [],
       "features": [
        5
