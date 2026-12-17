@@ -43,7 +43,7 @@ ZX, ZB, ZT = 4.5, 4.0, 19.25    # zip centerline: half-width, bottom, top (the h
 ZR = ZX
 ZC = ZB + ZR                    # where the U's straight sides meet its half-circle
 ZFOLD = 0.375                   # zip edges are cut on the zip line and fold this far under onto the tape
-FLARE = 0.375                   # the door's zip line flares out this much toward the bottom
+FLARE = 0.375                   # round the curve the door's cut line flares out this much, the front's narrows in
 PKT_HW, PKT_H = 3.25, 4.0       # door pocket, finished: this far each side of center, this tall
 PK_HEM, PK_ZIP, PK_GAP, PK_TOPA, PKZ = 0.375, 0.75, 0.1875, SA, 6.0
 ZIP_TAPE = 0.625                # #10 zip: tape this far each side of the teeth's center
@@ -769,17 +769,18 @@ def match_mark(x, y):
 
 
 def front_opening(T, fill=ULTRA):
-    """The front panel, cut, with its U opening: cut on the zip line, closed SA below the hinge line."""
+    """The front panel, cut, with its U opening: cut on the zip line, narrowing 3/8 round the curve, closed SA below
+    the hinge line."""
     xw = WID / 2 + SA
     outer = [T((-xw, FRONT_HI)), T((xw, FRONT_HI)), T((xw, FRONT_LO)), T((-xw, FRONT_LO))]
-    hole = [T(p) for p in u_pts(ZX, ZT - SA)]
+    hole = [T(p) for p in u_pts(ZX, ZT - SA, flare=-FLARE)]
     add(f'<path d="{path(outer)} {path(hole)}" fill="{fill}" fill-rule="evenodd" stroke="{ULTRA_E}" stroke-width="1.4"/>')
 
 
 def step7():
     W, H = 900, 520
     start(W, H, "Step 7: zip onto the front's opening. a, the zip along the U opening, the front's edge folded 3/8 "
-                "under onto the tape; b, cross section across the edge.")
+                "under onto the tape, its fold meeting the teeth round the curve; b, cross section across the edge.")
     K = 19.0
     ox, oy = 190, 66
     T = lambda p: (ox + p[0] * K, oy + (FRONT_HI - p[1]) * K)
@@ -789,18 +790,22 @@ def step7():
     end()
     group(17)
     front_opening(T)
-    stitch(path([T(p) for p in u_pts(ZX + ZFOLD + 0.08, ZT)], close=False))
+    stitch(path([T(p) for p in u_pts(ZX + ZFOLD + 0.08, ZT, flare=-FLARE)], close=False))
     end()
-    add(f'<path d="{path([T(p) for p in u_pts(ZX + ZFOLD, ZT)], close=False)}" fill="none" stroke="{THREAD}" '
+    add(f'<path d="{path([T(p) for p in u_pts(ZX + ZFOLD, ZT, flare=-FLARE)], close=False)}" fill="none" stroke="{THREAD}" '
         f'stroke-width="1" stroke-dasharray="10 3 2 3"/>')
     for sg in (-1, 1):
-        match_mark(*T((sg * (ZX + 0.2), ZC)))
-    nx, ny = T((-ZX - 0.2, ZC))
+        match_mark(*T((sg * (ZX - FLARE + 0.2), ZC)))
+    nx, ny = T((-(ZX - FLARE + 0.2), ZC))
     leader(nx + 2, ny, nx + 40, ny - 50, "", rows=["match mark:", "the curve starts"])
     ax, ay = T((ZX, 14.0))
     leader(ax - 6, ay, ox, ay - 40, "", anchor="middle", rows=["zip, 36 in, closed", "end, #10 molded"], dy=-24)
-    fx, fy = T((ZX + ZFOLD + 0.08, 11.0))
+    fx, fy = T((ZX + ZFOLD + 0.08 - FLARE * flare_at(11.0), 11.0))
     leader(fx, fy, fx + 70, fy + 10, "", rows=["fold 3/8 under", "and topstitch"])
+    bx_, by_ = T((0.7 * ZR, ZC - 0.71 * ZR))
+    lx_, ly_ = T((0, 7.4))
+    leader(bx_ - 4, by_ - 4, lx_ + 52, ly_ + 34, "")
+    lines(lx_, ly_, ["cut narrows 3/8 here:", "fold meets the teeth,", "zip on edge"], size=12.5, fill=INK, anchor="middle")
     h0, h1 = T((-ZX - 0.4, ZT)), T((ZX + 0.4, ZT))
     add(f'<line x1="{h0[0]:.1f}" y1="{h0[1]:.1f}" x2="{h1[0]:.1f}" y2="{h1[1]:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
     leader(h1[0] - 4, h1[1], T((WID / 2 + SA, 0))[0] + 18, h1[1] - 22, "", rows=["hinge line [19 1/4]:", "the zip ends here"])
@@ -825,20 +830,22 @@ def step7():
     leader(xf + 0.12 * k, sy + 22, xf + 60, sy + 80, "", rows=["topstitch through the fold", "and the tape"])
     leader(sx, sy + 18, sx - 30, sy + 80, "", anchor="end", rows=["teeth: the zip line;", "the edge was cut here"])
     leader(sx - ZIP_TAPE * k + 10, sy + 12, sx - ZIP_TAPE * k - 10, sy - 40, "", anchor="end", rows=["other tape: the door", "and storm flap (step 8)"])
-    lines(470, sy + 170, ["Inside the U the door goes on the other tape. The zip's", "top ends stop at the hinge seam."], fill=MUTED)
+    lines(470, sy + 170, ["Inside the U the door goes on the other tape. The zip's", "top ends stop at the hinge seam.", "",
+                          "Down the sides, as here, the zip lies flat. Round the", "curve the front's fold comes in to the teeth, and the",
+                          "zip turns up on edge: the fold is the zip's length,", "so nothing is eased."], fill=MUTED)
     finish(7)
 
 
 # ============================== STEP 8: door and storm flap onto the zip ==========================================
 def step8():
     W, H = 900, 560
-    start(W, H, "Step 8: door and storm flap onto the zip's other tape, in one seam. a, the door's flare eased between "
-                "the match marks, the flap laid over its edge; b, cross section: the door folded 3/8 under onto the "
+    start(W, H, "Step 8: door and storm flap onto the zip's other tape, in one seam. a, the door's flare: its fold "
+                "the zip's length, the match marks lined up, the flap laid over its edge; b, cross section: the door folded 3/8 under onto the "
                 "tape, the flap's rolled edge over the door's fold, two rows through all three.")
     K = 19.0
     ox, oy = 210, 70
     T = lambda p: (ox + p[0] * K, oy + (ZT + 0.8 - p[1]) * K)
-    panel(20, 40, "a", "Ease the door's flare between the match marks")
+    panel(20, 40, "a", "The door's flare: line up the match marks, no easing")
     group(3)
     door = [T(p) for p in u_pts(ZX - ZFOLD, ZT + SA, flare=FLARE)]
     add(f'<path d="{path(door)}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
@@ -857,7 +864,7 @@ def step8():
     arc = [T((R_ * math.cos(t), ZC + R_ * math.sin(t))) for t in (math.pi + math.pi * k / 40 for k in range(0, 41))]
     add(f'<path d="{path(arc, close=False)}" fill="none" stroke="{INK}" stroke-width="1.4"/>')
     bx_, by_ = arc[28]
-    leader(bx_, by_, bx_ + 60, by_ + 26, "", rows=["ease the door in here,", "mark to mark: it stands", "proud round the curve"])
+    leader(bx_, by_, bx_ + 60, by_ + 26, "", rows=["mark to mark the zip turns", "on edge; the door stands", "proud round the curve"])
     nx, ny = T((ZX + FLAP + FLARE * flare_at(ZC) + 0.3, ZC))
     leader(nx + 4, ny, nx + 40, ny + 30, "", rows=["match mark"])
     sx_, sy_ = T((ZX + 0.25, 15.0))
@@ -865,7 +872,7 @@ def step8():
     dx_, dy_ = T((-1.5, 13.0))
     text(dx_ + 28, dy_, "DOOR", size=12.5, weight=700, anchor="middle", fill=THREAD)
     zx_, zy_ = T((ZX, 17.5))
-    leader(zx_, zy_, zx_ + 90, zy_ - 56, "", rows=["the front's zip line", "(no flare)"])
+    leader(zx_, zy_, zx_ + 90, zy_ - 56, "", rows=["the zip line, on the", "teeth (no flare)"])
 
     cut_line(T((-(ZX + FLAP + 1.0), 12.5)), T((ZX + FLAP + 1.0, 12.5)), (0, 1))
 

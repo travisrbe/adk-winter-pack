@@ -22,7 +22,7 @@ Quantities are rough, with some spare.
 
 ## Front zipper
 
-Use the real zipper: a finished #10 molded-tooth zip, 36 in, closed-end and two-way, the same as the final pack. The U's curve is the riskiest part of the design, so the prototype should test whether the flared door lets this zip stand on edge around the 4 1/2 in radius.
+Use the real zipper: a finished #10 molded-tooth zip, 36 in, closed-end and two-way, the same as the final pack. The U's curve is the riskiest part of the design, so the prototype should test whether the matched flares (the door's out, the front's in) let this zip stand on edge around the 4 1/2 in radius.
 
 - **Sliders:** two locking metal sliders, set head to head, so the zip closes where they meet. Add a cord loop with a big tab to each for gloves.
 - **Buying:** a finished 36 in zip, closed-end and two-way, with its sliders head to head.
@@ -67,7 +67,7 @@ A jeans needle, size 100/16, with Tex 70 bonded polyester thread, the same as th
 
 Things the design can't settle on paper; try each on the finished prototype.
 
-- [ ] **Zip around the curve:** with the flared door, the #10 molded zip stands on edge and both sliders run smoothly around the 4 1/2 in radius at the bottom of the U.
+- [ ] **Zip around the curve:** with the matched flares, the #10 molded zip stands on edge with no puckering on either side and both sliders run smoothly around the 4 1/2 in radius at the bottom of the U.
 - [ ] **Storm flap snap:** before cutting the flap, sew short test flaps, with real Rigilene, around a scrap curve that copies the door's proud bottom edge, folds at 3/4, 7/8 and 1 in past the zip line. Keep the width that snaps down over the zip and stays there, and pops up cleanly; too wide flops, too narrow won't stay down. Then check the real one round the whole U.
 - [ ] **Snowshoe straps pulling on the zip:** pack it full as for a real day, strap both snowshoes on, cinch the lower straps hard, then run both sliders around the U. Note whether the zip sticks or the storm flap gaps.
 - [ ] **Roll-top lip:** with one Rigilene strip per sleeve, the top rolls tight and the corners clip over it without the lip going wavy. If it's too soft, try two strips stacked in each channel.

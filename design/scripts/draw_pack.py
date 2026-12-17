@@ -564,7 +564,8 @@ with tag(layer="seams"):
 # the sides; round the bottom it can't lie flat (a straight strip has no longer outer edge to go round the bend), so
 # it turns down and in over the on-edge zip, its fold reaching back to the front below it.
 _hy, _cy, _by = GROUND - 19.25 * 22, GROUND - 8.5 * 22, GROUND - 4 * 22     # hinge, start of the curve, zip bottom
-_P = 0.5 * 22                                                                 # how far the door stands proud at the bottom
+_P = 0.75 * 22                                                                # how far the door stands proud at the bottom:
+                                                                              # the on-edge zip's width, fold to fold
 _door = (f"M{fx_edge},{_hy} L{fx_edge - _P * 0.6:.1f},{_cy} Q{fx_edge - _P:.1f},{_cy + 40} {fx_edge - _P:.1f},{_by - 6} "
          f"L{fx_edge - _P + 2:.1f},{_by} L{fx_edge},{_by + 3} Z")
 with tag(3):
@@ -572,14 +573,14 @@ with tag(3):
 with tag(3, "hardware"):
     add(f'<line x1="{fx_edge - _P + 2:.1f}" y1="{_by}" x2="{fx_edge}" y2="{_by + 3}" stroke="{ZIP}" stroke-width="3.5"/>')
 _flap = (f"M{fx_edge - 1:.1f},{_hy + 6} L{fx_edge - _P * 0.6 - 1.5:.1f},{_cy} Q{fx_edge - _P - 1.5:.1f},{_cy + 40} "
-         f"{fx_edge - _P - 1.5:.1f},{_by - 8} C{fx_edge - _P - 3:.1f},{_by + 8} {fx_edge - _P + 1:.1f},{_by + 19} "
-         f"{fx_edge - 1.5:.1f},{_by + 22}")
+         f"{fx_edge - _P - 1.5:.1f},{_by - 8} C{fx_edge - _P - 3:.1f},{_by + 6} {fx_edge - _P + 2:.1f},{_by + 15} "
+         f"{fx_edge - 2:.1f},{_by + 17}")
 with tag(5, note="Storm flap, from the side: flat over the zip down the sides; round the bottom, where the door stands "
                  "proud and the zip is on edge, it turns down and in over the zip."):
     add(f'<path d="{_flap}" fill="none" stroke="#24120D" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>')
     add(f'<path d="{_flap}" fill="none" stroke="#93402A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>')
-    text(fx_edge - 28, _by - 34, "storm flap turns", size=12, fill=MUTED, italic=True, anchor="end")
-    text(fx_edge - 28, _by - 18, "down over the zip", size=12, fill=MUTED, italic=True, anchor="end")
+    text(fx_edge - 38, _by - 34, "storm flap turns", size=12, fill=MUTED, italic=True, anchor="end")
+    text(fx_edge - 38, _by - 18, "down over the zip", size=12, fill=MUTED, italic=True, anchor="end")
 
 # stays (dashed, near back panel)
 with tag(10, "hardware"):
@@ -902,9 +903,9 @@ with tag(19, "items"):
 
 # side view: ghost ax along the front face, head edge-on at the bottom
 with tag(19, "items", note="Ice axe, carried head down, edge-on."):
-    add(f'<line x1="{fx_edge - 19}" y1="846" x2="{fx_edge - 19}" y2="213" stroke="{GHOST}" stroke-width="5" '
+    add(f'<line x1="{fx_edge - 27}" y1="846" x2="{fx_edge - 27}" y2="213" stroke="{GHOST}" stroke-width="5" '
         f'stroke-dasharray="10 6"/>')
-    add(f'<rect x="{fx_edge - 26}" y="842" width="13" height="20" rx="2" fill="none" stroke="{GHOST}" stroke-width="2" '
+    add(f'<rect x="{fx_edge - 34}" y="842" width="13" height="20" rx="2" fill="none" stroke="{GHOST}" stroke-width="2" '
         f'stroke-dasharray="4 3"/>')
 
 # =========================== DIMENSIONS (interactive only) ==================

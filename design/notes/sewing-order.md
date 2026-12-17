@@ -31,8 +31,8 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 
 ## Front
 
-7. Zip onto the front's opening: fold 3/8 under onto the tape.
-8. Door and storm flap onto the zip's other tape, in one seam: the door's edge folds 3/8 under onto the tape, and the flap lies on top with its rolled edge over the door's fold, pointing out over the zip. Ease the door's flare between the match marks; two rows through all three.
+7. Zip onto the front's opening: fold 3/8 under onto the tape. Round the curve the fold comes in to the teeth and the zip turns up on edge.
+8. Door and storm flap onto the zip's other tape, in one seam: the door's edge folds 3/8 under onto the tape, and the flap lies on top with its rolled edge over the door's fold, pointing out over the zip. Line up the door's match marks with the front's; the door's flare needs no easing, as round the curve the zip turns on edge. Two rows through all three.
 9. Hinge seam: door top to the opening's top, catching the pocket's top fold.
 10. Rigilene into the storm flap's channel: cut it to run tack to tack (about 35 in), seal the cut ends, and slide it in from one end.
 11. Tack the storm flap's top ends over the zip ends, 1/4 in below the hinge line, each end turned under 1/2 in, catching the Rigilene.

@@ -59,8 +59,8 @@ SS_SPLIT = 0.75                 # each tab's two ends: this far above and below 
 SSD_L, SSD_DROP = 2.75, 0.0     # their daisy chains: this long, just behind the front corner, level with the strap
 DSY_W = 0.625                   # daisy chain base: 16 mm webbing across the side panel, corner seam to corner seam
 BELLY_H = SS_H[0]               # belly band: the lower base carried on across the inside of the front, at this height
-FLARE = 0.375                   # the door's zip line flares out this much toward the bottom, so around the
-                                # curve the door stands proud and the zip stands on edge, bending the easy way
+FLARE = 0.375                   # round the curve the door's cut line flares out this much and the front's narrows in
+                                # this much, so both folds meet over the teeth: the zip stands on edge, nothing eased.
 
 out = []
 _quiet = False
@@ -490,7 +490,7 @@ gopen(p="front")
 p = Piece(fx_, _lo_oy, WID + 2 * SA, FRH, S)
 h2y = lambda h: h - (CORD_UP - SA)
 fc = p.w / 2
-hole = p.u_open(fc, ZX, h2y(ZB), ZR, h2y(ZT - SA)) + " Z"
+hole = pts_path(p, fc, h2y, u_pts(ZX, ZR, ZT - SA, flare=-FLARE), close=True)    # narrows 3/8 round the curve
 cut_outline(p, p.rect_path(0, 0, p.w, p.h) + " " + hole, ULTRA_F, ULTRA_E)
 for xe in (SA, p.w - SA):                                       # front corner seams
     p.line(xe, SA, xe, h2y(BAND_H))
@@ -498,17 +498,17 @@ p.line(SA, SA, p.w - SA, SA)                                    # Cordura seam
 gopen(m="bandseam")
 p.line(SA, h2y(BAND_H), p.w - SA, h2y(BAND_H))                  # band seam
 gclose()
-add(f'<path d="{p.u_open(fc, ZX + ZFOLD, h2y(ZB - ZFOLD), ZR + ZFOLD, h2y(ZT))}" fill="none" stroke="{MARK}" '
+add(f'<path d="{pts_path(p, fc, h2y, u_pts(ZX + ZFOLD, ZR + ZFOLD, ZT, flare=-FLARE))}" fill="none" stroke="{MARK}" '
     f'stroke-width="1.2" stroke-dasharray="10 3 2 3"/>')                          # fold, 3/8 back from the cut edge
 p.line(fc - ZX, h2y(ZT), fc + ZX, h2y(ZT))
 _vnotch(p, fc, p.h, up=False)
 _vnotch(p, fc, 0)
-p.notch(fc - ZX, h2y(ZC), "R")                          # match mark: where the curve starts; match to the door
-p.notch(fc + ZX, h2y(ZC), "L")
+p.notch(fc - (ZX - FLARE), h2y(ZC), "R")                # match mark: where the curve starts; match to the door
+p.notch(fc + (ZX - FLARE), h2y(ZC), "L")
 p.grain(fc + ZX + 0.8, h2y(4.6), h2y(9.6))
 label(p, [("FRONT", {"weight": 700}), ("cut 1, Ultra 200X", {"fill": MUTED})], h2y(21.15), size=12)
-X, Y = p.m(fc + ZX + 0.2, h2y(10.2))
-text(X + 4, Y, "cut on zip line; fold 3/8", size=10, fill=MARK, rot=-90)
+X, Y = p.m(fc + ZX + 0.45, h2y(10.2))
+text(X + 4, Y, "narrows 3/8; fold 3/8", size=10, fill=MARK, rot=-90)
 X, Y = p.m(fc, h2y(ZT) - 1.5)
 text(X, Y, f"hinge seam [{frac(ZT)}]", size=10, anchor="middle", fill=STITCH)
 X, Y = p.m(fc, h2y(12.2))
@@ -1299,10 +1299,11 @@ _GO = FLAP + 0.75                                               # room outside t
 gp = Piece(150, Y2 + 70, 2 * (ZX + FLARE + _GO) + 2, (ZT + 1) - (ZB - FLARE - _GO - 0.5), GS)
 gcx = gp.w / 2
 gh = lambda h: h - (ZB - FLARE - _GO - 0.5)
-layers = [  # (offset, door flare, color, width, dash, label)
+layers = [  # (offset, flare: + the door's, - the front's, color, width, dash, label)
     (FLAP, FLARE, GRID_E, 1.6, None, "storm flap's fold, 7/8 past the door's zip line"),
-    (ZFOLD, 0.0, "#2E7D4F", 1.6, "4 3", "front's folded edge, 3/8 back from its cut edge"),
-    (0.0, 0.0, STITCH, 2.6, "7 4", "zip line: the front's cut edge, centered on the teeth"),
+    (ZFOLD, -FLARE, "#2E7D4F", 1.6, "4 3", "front's folded edge, 3/8 back from its cut edge"),
+    (0.0, 0.0, STITCH, 2.6, "7 4", "zip line, centered on the teeth"),
+    (0.0, -FLARE, "#2E7D4F", 1.6, None, "front's cut edge, on its zip line, narrowing 3/8"),
     (0.0, FLARE, "#3A6EA5", 1.6, None, "door's cut edge, on its zip line, flaring 3/8"),
     (-ZFOLD, FLARE, "#3A6EA5", 1.6, "4 3", "door's folded edge, 3/8 back"),
     (-FLAP_IN, FLARE, GRID_E, 1.2, "10 3 2 3", "storm flap's rolled edge, 5/8 back"),
@@ -1339,10 +1340,10 @@ for off, fl, col, wdt, dash, lab in layers:
     dd = f' stroke-dasharray="{dash * 1}"' if dash else ""
     add(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{wdt * 1.3:.1f}"{dd} clip-path="url(#zipdet)"/>')
 text(DX0 + DWX / 2, DY0 + DHt + 16, f"detail, 3x: [{frac(DH0)}] to [{frac(DH1)}]", size=11, anchor="middle", fill=MUTED)
-_sub = ["7/8 past the door's zip line", "3/8 back from its cut edge", "the front's cut edge, centered on the teeth",
-        "on its zip line, flaring 3/8", "3/8 back", "5/8 back, over the door's fold"]
-_nm = ["storm flap's fold", "front's folded edge", "zip line", "door's cut edge", "door's folded edge",
-       "storm flap's rolled edge"]
+_sub = ["7/8 past the door's zip line", "3/8 back from its cut edge", "centered on the teeth",
+        "narrows 3/8 round the curve", "flares 3/8 round the curve", "3/8 back", "5/8 back, over the door's fold"]
+_nm = ["storm flap's fold", "front's folded edge", "zip line", "front's cut edge", "door's cut edge",
+       "door's folded edge", "storm flap's rolled edge"]
 LBX = DX0 + DWX + 14
 for i, (off, fl, col, wdt, dash, lab) in enumerate(layers):     # outermost line's dot highest, so no leaders cross
     h_ = DH1 - (DH1 - DH0) * (i + 0.6) / len(layers)
@@ -1377,12 +1378,13 @@ for k_, t_ in enumerate([
         "closed-end, two locking sliders set head to head.",
         "Zip edges: door and front are cut on the zip line and",
         "fold 3/8 under onto the tape, about 3/16 clear of the",
-        "teeth. The storm flap's rolled edge lies over the door's",
-        "fold, and the same seam catches it. Clip the front's fold",
+        "teeth. Round the curve the door's cut line moves 3/8 out",
+        "and the front's 3/8 in, so both folds meet over the",
+        "teeth: the zip stands on edge and the door proud, and",
+        "each edge is the zip's length, so nothing is eased.",
+        "The storm flap's rolled edge lies over the door's fold,",
+        "and the same seam catches it. Clip the front's fold",
         "around the curve; cut small wedges from the door's.",
-        f"The door's curve is {frac(round(math.pi * FLARE * 8) / 8)} in longer than the opening's.",
-        "Spread it evenly between the match marks; it lifts",
-        "the zip on edge and the door proud.",
         "The flap's top ends tack down over the zip's ends."]):
     text(LX, _yn + 10 + k_ * 20, t_, size=13, fill=MUTED)
 
