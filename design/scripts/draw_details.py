@@ -205,7 +205,18 @@ def felled(ox, oy, s=1.0, rot=0, flip=False, sy=None, a_len=90, b_len=90, t=6, a
         return ox + X * c - Y * sn, oy + X * sn + Y * c
 
     L = lambda pts: rpath([(x * s, y * sy) for x, y in pts], r=0.9 * p * min(s, sy))
-    add(f'<g transform="translate({ox:.1f},{oy:.1f}) rotate({rot}) scale({sx},1)">')
+    tf = f'<g transform="translate({ox:.1f},{oy:.1f}) rotate({rot}) scale({sx},1)">'
+
+    def group(f):                              # a highlight group stays outside the transform: the site's highlight
+        add("</g>")                            # filter's region is in the group's own user space, from (0, 0)
+        add(f'<g data-f="{f}">')
+        add(tf)
+
+    def end():
+        add("</g></g>")
+        add(tf)
+
+    add(tf)
     if gb is not None:
         group(gb)
     layer(L([(xBe, yBm), (xBf, yBm), (xBf, yBa), (xEnd + 2, yBa)]), b_fill, ULTRA_E, t)
