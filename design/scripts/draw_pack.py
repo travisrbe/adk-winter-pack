@@ -563,7 +563,8 @@ with tag(layer="seams"):
 # the U's bottom the zip stands on edge between the door's fold and the front's. The storm flap lies on the door down
 # the sides; round the bottom it can't lie flat (a straight strip has no longer outer edge to go round the bend), so
 # it turns down and in over the on-edge zip, its fold reaching back to the front below it.
-_hy, _cy, _by = GROUND - 19.25 * 22, GROUND - 8.5 * 22, GROUND - 4 * 22     # hinge, start of the curve, zip bottom
+_zc = 19.25 - (36.0 - math.pi * 4.5) / 2                                    # as pattern.py: the U for a 36 in zip
+_hy, _cy, _by = GROUND - 19.25 * 22, GROUND - _zc * 22, GROUND - (_zc - 4.5) * 22   # hinge, start of the curve, zip bottom
 _P = 0.75 * 22                                                                # how far the door stands proud at the bottom:
                                                                               # the on-edge zip's width, fold to fold
 _door = (f"M{fx_edge},{_hy} L{fx_edge - _P * 0.6:.1f},{_cy} Q{fx_edge - _P:.1f},{_cy + 40} {fx_edge - _P:.1f},{_by - 6} "
@@ -763,7 +764,7 @@ BAND_Y = GROUND - 22 * 22                           # band seam: the top band ab
 with tag(layer="seams", note="Band seam: the front top-strap loops (2) and axe shaft loops (19) stand up out of it."):
     add(f'<line x1="{fx - HALF_W}" y1="{BAND_Y}" x2="{fx + HALF_W}" y2="{BAND_Y}" {_seam}/>')
 
-ZL, ZR, ZT, ZB = fx - 99, fx + 99, GROUND - 19.25 * 22, 792   # zip from [4] to [19 1/4]: a 36 in zip
+ZL, ZR, ZT, ZB = fx - 99, fx + 99, GROUND - 19.25 * 22, GROUND - (_zc - 4.5) * 22   # zip from [3 13/16] to [19 1/4]
 ZYC = ZB - 99                     # the bottom of the U is one half-circle, 4 1/2 in radius
 
 
@@ -919,7 +920,7 @@ if INTERACTIVE:
         # front: feature heights, an ordinate scale off the left edge
         OX = fx - HALF_W - 22
         add(f'<line x1="{OX}" y1="{GROUND}" x2="{OX}" y2="{TAPER_BOT}" stroke="{DIM}" stroke-width="1.2"/>')
-        for h_in, lab in ((0, "0"), (2, "2"), (4, "4"), (19.25, "19 1/4"), (22, "22"), (24, "24")):
+        for h_in, lab in ((0, "0"), (2, "2"), (_zc - 4.5, "3 13/16"), (19.25, "19 1/4"), (22, "22"), (24, "24")):
             yy_ = GROUND - h_in * IN
             add(f'<line x1="{OX - 4}" y1="{yy_:.1f}" x2="{fx - HALF_W}" y2="{yy_:.1f}" stroke="{DIM}" stroke-width="0.8"/>')
             text(OX - 7, yy_ + 4, lab, size=12, weight=600, anchor="end")

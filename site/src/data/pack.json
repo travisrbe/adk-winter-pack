@@ -27,7 +27,7 @@
    "id": 3,
    "name": "Front U-zip",
    "group": "Top and front",
-   "noteHtml": "<p>Front U-zip, upright: a finished #10 molded-tooth zip, 36 in and closed-end, its bottom one smooth half-circle. Both zip edges fold 3/8 in under onto the tape. Round the curve the door's cut line flares 3/8 in out and the front's opening narrows 3/8 in, so both folds meet over the teeth: the zip stands on edge, bending the easy way, and the door stands proud by the zip's width. Each edge is then the zip's length, so nothing is eased. Around the curve, clip the front's folded allowance so it can spread, and cut small wedges from the door's so it lies flat without bunching. Two locking sliders, set head to head, so either side opens alone; big glove-friendly pulls.</p>",
+   "noteHtml": "<p>Front U-zip, upright: a finished #10 molded-tooth zip, 36 in and closed-end, its bottom one smooth half-circle. Buy the zip first and measure it stop to stop along the teeth before cutting: the pattern is drawn for exactly 36 in, its end stops on the hinge line. If the zip measures differently, keep the hinge and the U's width and move the bottom of the U by half the difference (1/4 in longer drops it 1/8 in), on the front and the door alike. Both zip edges fold 3/8 in under onto the tape. Round the curve the door's cut line flares 3/8 in out and the front's opening narrows 3/8 in, so both folds meet over the teeth: the zip stands on edge, bending the easy way, and the door stands proud by the zip's width. Each edge is then the zip's length, so nothing is eased. Around the curve, clip the front's folded allowance so it can spread, and cut small wedges from the door's so it lies flat without bunching. Two locking sliders, set head to head, so either side opens alone; big glove-friendly pulls.</p>",
    "spec": "Front U-zip with two sliders.",
    "parts": [
     "webbing-cord-and-thread-cord-2-3-mm",
@@ -58,7 +58,7 @@
    "id": 6,
    "name": "Lip below the zip",
    "group": "Top and front",
-   "noteHtml": "<p>Bottom of the U sits ~2 in above the bottom panel, leaving a lip to hold contents.</p>",
+   "noteHtml": "<p>Bottom of the U sits ~1 3/4 in above the bottom panel, leaving a lip to hold contents.</p>",
    "spec": "Lip below the zip opening.",
    "parts": []
   },
@@ -342,7 +342,7 @@
    "section": "padding-frame-and-stiffener",
    "name": "Rigilene, 1/2 in (12 mm)",
    "qty": "about 2 yd",
-   "use": "Roll-top sleeves, two ~17 in strips; storm flap, one ~35 in strip",
+   "use": "Roll-top sleeves, two ~17 in strips; storm flap, one ~35 1/2 in strip",
    "features": [
     1,
     5
@@ -720,7 +720,7 @@
     "piece": "Door",
     "fabric": "Ultra 200X",
     "qty": "1",
-    "cut": "9 3/4 x 16 1/8",
+    "cut": "9 3/4 x 16 1/4",
     "finished": "zip lines 9-9 3/4",
     "note": "cut on the zip line; hinge at [19 1/4]"
    },
@@ -729,8 +729,8 @@
     "piece": "Storm flap",
     "fabric": "UltraGrid",
     "qty": "1",
-    "cut": "3 1/2 x 36 5/8",
-    "finished": "1 1/2 x 35 5/8",
+    "cut": "3 1/2 x 37",
+    "finished": "1 1/2 x 36",
     "note": "folded; in the zip seam; 1/2 in Rigilene; tack ends"
    },
    {
@@ -1172,7 +1172,7 @@
      },
      {
       "n": 10,
-      "html": "Rigilene into the storm flap's channel: cut it to run tack to tack (about 35 in), seal the cut ends, and slide it in from one end.",
+      "html": "Rigilene into the storm flap's channel: cut it to run tack to tack (about 35 1/2 in), seal the cut ends, and slide it in from one end.",
       "sub": [],
       "features": [
        5

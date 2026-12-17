@@ -21,9 +21,13 @@ SLV_CUT, SLV_FIN = (2.5, 20.0), (1.0, 19.0)   # roll-top sleeves: cut W x L, fin
 FIN_H = 32.0      # finished body height, ground to top edge, unrolled
 WID, DEP = 11.0, 8.0
 CORD_UP = 2.0     # Cordura runs this far up the front
-ZX, ZB, ZT = 4.5, 4.0, 19.25    # zip centerline: half-width, bottom, top (hinge); sized for a 36 in zip
+ZIP_STOPS = 36.0                # THE ZIP, MEASURED: stop to stop along the teeth, on the real zip, before cutting.
+                                # The U is drawn to it: the hinge and width stay put and the bottom of the U moves,
+                                # half the difference (a zip 1/4 in longer drops it 1/8 in).
+ZX, ZT = 4.5, 19.25             # zip centerline: half-width, and top (the hinge line, where the zip's end stops sit)
 ZR = ZX                         # the bottom of the U is one smooth half-circle
-ZC = ZB + ZR                    # where the straight sides meet it
+ZC = ZT - (ZIP_STOPS - 3.141592653589793 * ZR) / 2    # where the straight sides meet it
+ZB = ZC - ZR                    # the bottom of the U (3 13/16 for a 36 in zip)
 SLV_X0, SLV_X1 = 2.5, 3.5       # stay sleeves: 1 in webbing, edges this far each side of center
 SLV_TOP = 22.5                  # top of the webbing, just above the ~22 in stay; the top strip folds over here
 TOP_SEAM = 23.0                 # exterior back's top edge: folds 1/2 under, two rows through the interior, just over the

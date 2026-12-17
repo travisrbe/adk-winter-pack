@@ -22,7 +22,7 @@ Quantities are rough, with some spare.
 
 ## Front zipper
 
-Use the real zipper: a finished #10 molded-tooth zip, 36 in, closed-end and two-way, the same as the final pack. The U's curve is the riskiest part of the design, so the prototype should test whether the matched flares (the door's out, the front's in) let this zip stand on edge around the 4 1/2 in radius.
+Use the real zipper: a finished #10 molded-tooth zip, 36 in, closed-end and two-way, the same as the final pack. Measure it stop to stop before cutting and set the U to it (see the Build notes). The U's curve is the riskiest part of the design, so the prototype should test whether the matched flares (the door's out, the front's in) let this zip stand on edge around the 4 1/2 in radius.
 
 - **Sliders:** two locking metal sliders, set head to head, so the zip closes where they meet. Add a cord loop with a big tab to each for gloves.
 - **Buying:** a finished 36 in zip, closed-end and two-way, with its sliders head to head.
@@ -38,7 +38,7 @@ Real parts, not stand-ins. Buckles and hooks are 5/8 in (16 mm) unless noted.
 | Closed-cell foam, 1/2 in | about 12 x 24 in | Shoulder strap pads; the hipbelt's 3 pads |
 | Closed-cell foam, 3-6 mm | about 11 x 23 in | Back foam, permanent between the back layers |
 | Aluminum flat bar, 6061-T6, 1/2 x 1/8 in | 2, about 22 in | Stays |
-| Rigilene, 1/2 in (12 mm) | about 2 yd | Roll-top sleeves, 2 strips of \~17 in; storm flap, 1 strip of \~35 in |
+| Rigilene, 1/2 in (12 mm) | about 2 yd | Roll-top sleeves, 2 strips of \~17 in; storm flap, 1 strip of \~35 1/2 in |
 | Hook-and-loop | 2 pairs, 3 in | Stay sleeve tops |
 | Molded plastic zip, 6 in stop to stop, closed-end (YaHoGa 2-pack, [Amazon](https://www.amazon.com/YaHoGa-Plastic-Zippers-Molded-Clothes/dp/B08HJSFMJ4)) | 1 | Door pocket, across the top |
 | 1 1/2 in (38 mm) side-release buckle | 1 | Hipbelt |

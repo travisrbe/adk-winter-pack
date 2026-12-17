@@ -18,7 +18,7 @@ Four top-strap loops of 16 mm (5/8 in) webbing: two on the front, directly above
 
 ### 3. Front U-zip
 
-Front U-zip, upright: a finished #10 molded-tooth zip, 36 in and closed-end, its bottom one smooth half-circle. Both zip edges fold 3/8 in under onto the tape. Round the curve the door's cut line flares 3/8 in out and the front's opening narrows 3/8 in, so both folds meet over the teeth: the zip stands on edge, bending the easy way, and the door stands proud by the zip's width. Each edge is then the zip's length, so nothing is eased. Around the curve, clip the front's folded allowance so it can spread, and cut small wedges from the door's so it lies flat without bunching. Two locking sliders, set head to head, so either side opens alone; big glove-friendly pulls.
+Front U-zip, upright: a finished #10 molded-tooth zip, 36 in and closed-end, its bottom one smooth half-circle. Buy the zip first and measure it stop to stop along the teeth before cutting: the pattern is drawn for exactly 36 in, its end stops on the hinge line. If the zip measures differently, keep the hinge and the U's width and move the bottom of the U by half the difference (1/4 in longer drops it 1/8 in), on the front and the door alike. Both zip edges fold 3/8 in under onto the tape. Round the curve the door's cut line flares 3/8 in out and the front's opening narrows 3/8 in, so both folds meet over the teeth: the zip stands on edge, bending the easy way, and the door stands proud by the zip's width. Each edge is then the zip's length, so nothing is eased. Around the curve, clip the front's folded allowance so it can spread, and cut small wedges from the door's so it lies flat without bunching. Two locking sliders, set head to head, so either side opens alone; big glove-friendly pulls.
 
 ### 4. Zip top below the roll-top
 
@@ -30,7 +30,7 @@ Storm flap of UltraGrid, for looks: one straight strip folded in half along its 
 
 ### 6. Lip below the zip
 
-Bottom of the U sits \~2 in above the bottom panel, leaving a lip to hold contents.
+Bottom of the U sits \~1 3/4 in above the bottom panel, leaving a lip to hold contents.
 
 ### 7. Trekking pole carry
 
@@ -115,7 +115,7 @@ Everything for the finished pack, with the spec item numbers each part serves. Q
 | Closed-cell foam, 1/2 in | about 12 x 24 in | Shoulder strap pads; the hipbelt's three pads (12, 14) |
 | Closed-cell foam, 3-6 mm | about 11 x 23 in | Back foam, permanent (15) |
 | Aluminum flat bar, 6061-T6, 1/2 x 1/8 in ([Zoro, 6 ft bar](https://www.zoro.com/zoro-select-flat-bar-stock-aluminum-12-in-over-w-61f125x5-72/i/G601840545/)) | 2, about 22 in each, cut from one 6 ft bar | Stays (10) |
-| Rigilene, 1/2 in (12 mm) | about 2 yd | Roll-top sleeves, two \~17 in strips (1); storm flap, one \~35 in strip (5) |
+| Rigilene, 1/2 in (12 mm) | about 2 yd | Roll-top sleeves, two \~17 in strips (1); storm flap, one \~35 1/2 in strip (5) |
 
 ### Webbing, cord and thread
 

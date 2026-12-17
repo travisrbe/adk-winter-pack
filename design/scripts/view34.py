@@ -329,7 +329,7 @@ line3([(HX, TB, 0), (HX, TF, ZM), (HX, TT, ZM)])
 line3([(-HX - EX, TT, ZM), (HX + EX, TT, ZM)])
 
 # --- front details --------------------------------------------------------------
-ZX, ZTOP, ZBOT = 4.5, 19.25, (880 - 792) / 22
+ZX, ZTOP, ZBOT = 4.5, 19.25, (GROUND - ZB) / 22     # the U's bottom, as the spec (set by the zip's length)
 ZC3 = ZBOT + ZX                   # the bottom of the U is one half-circle
 
 
@@ -455,7 +455,7 @@ dim3((OX, 0, 0), (OX, TB, 0))
 ext3((-HX - 0.5, 0, 0), (OX - 0.4, 0, 0))
 ext3((-HX - 0.2, TB, 0), (OX - 0.4, TB, 0))
 marks = [(2.0, "2", "Cordura up the front"),
-         (ZBOT, "4", "bottom of the zip U"),
+         (ZBOT, "3 13/16", "bottom of the zip U"),
          (ZTOP, "~19 1/4", "zip top, panel hinge"),
          (22.0, "22", "band seam: front loops, axe loops")]
 for yy, num, lab in marks:
