@@ -56,7 +56,7 @@ FLAP_IN = 0.625                 # storm flap: its rolled edge lies this far insi
                                 # fold, where the zip seam catches it; it folds over at its outer edge, FLAP past it
 FLAP_ROLL = 0.25                # its raw edges roll this far under together
 FLAP_CH = 0.625                 # its Rigilene channel, this far in from the fold
-PKT_HW, PKT_H = 3.25, 4.0       # door pocket: hangs from the hinge seam, this far each side of center, this tall
+PKT_HW, PKT_H = 3.5, 4.0        # door pocket: 7 wide, so the 6 in zip's stops sit 1/2 inside the side seams; hangs from the hinge seam, this far each side of center, this tall
 BAND_H = 22.0                   # band seam: the top band above, the front and side panels below
 FLOOP_X = 4.5                   # front top-strap loops: out of the band seam, directly above the zip ends
 AXS_X = 0.5                     # axe shaft loops: two, out of the band seam, centered this far each side of center
@@ -1413,7 +1413,7 @@ _BASE = [                                                      # label, piece, u
     ("inner back", "inner_back", 0, 0, 0, False),
     ("side", "side", 0, 12 + _g, 0, False),
     ("front", "front", 0, 21.25, 0, False),
-    ("door pocket", "door_pocket", 7.125, 23.5, 0, False),        # in the front's U opening
+    ("door pocket", "door_pocket", 7.125, 23.25, 0, False),        # in the front's U opening
     ("side", "side_r", 0, 33.375, 0, False),
     ("wedge", "wedge", 5.2, 45.5, 0, False),
     ("wedge", "wedge", 10.0, 45.5, 0, False),

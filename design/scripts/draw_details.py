@@ -48,7 +48,7 @@ ZC = ZT - (ZIP_STOPS - 2 * STOP_UP - math.pi * ZR) / 2    # where the U's straig
 ZB = ZC - ZR
 ZFOLD = 0.375                   # zip edges are cut on the zip line and fold this far under onto the tape
 FLARE = 0.375                   # round the curve the door's cut line flares out this much, the front's narrows in
-PKT_HW, PKT_H = 3.25, 4.0       # door pocket, finished: this far each side of center, this tall
+PKT_HW, PKT_H = 3.5, 4.0        # door pocket, finished (the zip's stops 1/2 inside the side seams): this far each side of center, this tall
 PK_HEM, PK_ZIP, PK_GAP, PK_TOPA, PKZ = 0.375, 0.75, 0.1875, SA, 6.0
 PK_TUCK = 0.25                  # door pocket: each end's raw edge tucks back this far inside its fold
 ZIP_TAPE = 0.625                # #10 zip: tape this far each side of the teeth's center
@@ -674,11 +674,11 @@ def step5():
 
 # ============================== STEP 6: door pocket ===============================================================
 def step6():
-    W, H = 900, 440
+    W, H = 900, 660
     start(W, H, "Step 6: door pocket. a, the piece flat with its folds; b, cross section A\u2013A of it "
                 "wrapped into a flat tube, each end's raw edge tucked back and folded under onto a zip tape, two rows "
-                "on each; c, side seams "
-                "close both ends.")
+                "on each; c, the finished pocket, the zip's stops 1/2 in inside the side seams; d, the side seams, sewn "
+                "inside out with the zip open, then turned through the zip.")
     _up = PK_TOPA + PK_ZIP - PK_GAP
     _front = PKT_H - PK_ZIP - PK_GAP
     _end = PK_HEM + PK_TUCK
@@ -762,23 +762,56 @@ def step6():
     # c: finished, front face: side seams close both ends, the zip's stops just inside them
     K = 27.0
     cx0, cy0 = 640, 110
-    panel(620, 40, "c", "Side seams close both ends")
+    panel(620, 40, "c", "Finished, right side out")
     group(16)
     add(f'<rect x="{cx0}" y="{cy0}" width="{2 * PKT_HW * K:.1f}" height="{PKT_H * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
     zyc = cy0 + PK_ZIP * K
-    zip_path(f"M{cx0:.1f},{zyc:.1f} L{cx0 + 2 * PKT_HW * K:.1f},{zyc:.1f}", w=12)
-    for xs in (cx0 + 3, cx0 + 2 * PKT_HW * K - 3):
-        stitch(f"M{xs:.1f},{cy0:.1f} L{xs:.1f},{cy0 + PKT_H * K:.1f}", w=1.4)
-    for xs in (cx0 + 0.25 * K, cx0 + (2 * PKT_HW - 0.25) * K):
+    sL, sR = cx0 + 0.5 * K, cx0 + (2 * PKT_HW - 0.5) * K       # the stops, 1/2 in inside the side seams
+    add(f'<line x1="{cx0:.1f}" y1="{zyc:.1f}" x2="{cx0 + 2 * PKT_HW * K:.1f}" y2="{zyc:.1f}" stroke="#2A2C30" stroke-width="12"/>')
+    add(f'<line x1="{sL:.1f}" y1="{zyc:.1f}" x2="{sR:.1f}" y2="{zyc:.1f}" stroke="{HW}" stroke-width="3.4" stroke-dasharray="2 1.6"/>')
+    for xs in (sL, sR):
         add(f'<rect x="{xs - 3:.1f}" y="{zyc - 7:.1f}" width="6" height="14" fill="{HW}" stroke="#2A2C30"/>')
     end()
     text(cx0 + 1.6 * K, cy0 - 8, "top fold", size=12, anchor="middle", fill=MUTED)
     xc_ = cx0 + 4.6 * K                        # the section's cut, through the pocket's face and the zip
     cut_line((xc_, cy0 - 14), (xc_, cy0 + PKT_H * K + 14), (1, 0))
-    dim_h(cx0, cx0 + 2 * PKT_HW * K, cy0 + PKT_H * K + 44, "6 1/2 x 4")
-    leader(cx0 + 0.25 * K, zyc + 7, cx0 + 20, cy0 + PKT_H * K + 90, "", rows=["zip stops 1/4 inside", "the side seams"])
-    leader(cx0 + 2 * PKT_HW * K - 3, cy0 + PKT_H * K - 20, cx0 + 20, cy0 + PKT_H * K + 138, "",
-           rows=["side seams, catching", "the tape tails"])
+    dim_h(cx0, cx0 + 2 * PKT_HW * K, cy0 + PKT_H * K + 44, f"{frac(2 * PKT_HW)} x {frac(PKT_H)}")
+    leader(sL, zyc + 7, cx0 + 20, cy0 + PKT_H * K + 90, "", rows=["zip stops 1/2 inside", "the side seams"])
+    leader(cx0 + 0.2 * K, zyc + 4, cx0 + 20, cy0 + PKT_H * K + 138, "",
+           rows=["bare tape tails run on", "into the seams"])
+
+    # d: the side seams, sewn inside out, the zip open to turn it through
+    K = 30.0
+    dx0, dy0 = 90, 480
+    panel(20, 430, "d", "Side seams: inside out, the zip open")
+    dw, dh = (2 * PKT_HW + 2 * SA) * K, PKT_H * K
+    cc = 0.35 * K                               # corners clipped
+    outline = [(dx0 + cc, dy0), (dx0 + dw - cc, dy0), (dx0 + dw, dy0 + cc), (dx0 + dw, dy0 + dh - cc), (dx0 + dw - cc, dy0 + dh),
+               (dx0 + cc, dy0 + dh), (dx0, dy0 + dh - cc), (dx0, dy0 + cc)]
+    group(16)
+    add(f'<path d="{path(outline)}" fill="#5A5D63" stroke="{ULTRA_E}" stroke-width="1.4"/>')
+    zyd = dy0 + PK_ZIP * K
+    add(f'<line x1="{dx0 + 0.25 * K:.1f}" y1="{zyd:.1f}" x2="{dx0 + dw - 0.25 * K:.1f}" y2="{zyd:.1f}" stroke="#2A2C30" stroke-width="12"/>')
+    dL, dR = dx0 + (SA + 0.5) * K, dx0 + dw - (SA + 0.5) * K
+    xsl = dL + 0.45 * (dR - dL)                 # the slider, pulled part way: open from it to the far stop
+    add(f'<line x1="{dL:.1f}" y1="{zyd:.1f}" x2="{xsl:.1f}" y2="{zyd:.1f}" stroke="{HW}" stroke-width="3.4" stroke-dasharray="2 1.6"/>')
+    add(f'<path d="M{xsl:.1f},{zyd:.1f} L{dR:.1f},{zyd - 5:.1f} L{dR:.1f},{zyd + 5:.1f} Z" fill="{PAPER}" stroke="#2A2C30"/>')
+    for yy_ in (zyd - 4, zyd + 4):
+        add(f'<line x1="{xsl + 10:.1f}" y1="{yy_:.1f}" x2="{dR:.1f}" y2="{yy_ + (2 if yy_ > zyd else -2):.1f}" stroke="{HW}" stroke-width="2" stroke-dasharray="2 1.6"/>')
+    add(f'<rect x="{xsl - 12:.1f}" y="{zyd - 8:.1f}" width="14" height="16" rx="2" fill="#2E2E2E" stroke="#000"/>')
+    for xs in (dL, dR):
+        add(f'<rect x="{xs - 3:.1f}" y="{zyd - 7:.1f}" width="6" height="14" fill="{HW}" stroke="#2A2C30"/>')
+    for x_ in (SA, SA - 0.125, 2 * PKT_HW + SA, 2 * PKT_HW + SA + 0.125):   # two rows each side: 1/2 and 3/8 from the edge
+        stitch(f"M{dx0 + x_ * K:.1f},{dy0 + 4:.1f} L{dx0 + x_ * K:.1f},{dy0 + dh - 4:.1f}", w=1.4)
+    end()
+    text(dx0 + dw / 2, dy0 - 8, "top fold", size=12, anchor="middle", fill=MUTED)
+    text(dx0 + dw / 2, dy0 + dh + 18, "bottom fold", size=12, anchor="middle", fill=MUTED)
+    rx_ = dx0 + dw + 30
+    leader(dx0 + dw - SA * K, dy0 + dh - 20, rx_, dy0 + dh - 10, "", rows=["side seams: a plain seam at 1/2, a", "second row 1/8 outside it; the tape", "tails caught, no teeth or stops"])
+    leader(xsl + 40, zyd + 3, rx_, dy0 + 20, "", rows=["zip open first: it's the way", "to turn it"])
+    leader(dx0 + dw - cc / 2, dy0 + cc / 2, rx_ + 250, dy0 - 10, "", rows=["corners clipped,", "allowances trimmed"])
+    lines(rx_ + 210, dy0 + 56, ["Then turn it right side out", "through the zip and push the", "corners out. The side", "allowances stay inside the",
+                                "pocket, out of the way of", "the opening."], fill=MUTED)
     finish(6)
 
 
@@ -957,7 +990,9 @@ def step9():
     add(f'<rect x="{T((-PKT_HW, 0))[0]:.1f}" y="{T((0, ZT))[1]:.1f}" width="{2 * PKT_HW * K:.1f}" height="{PKT_H * K:.1f}" '
         f'fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
     zy = T((0, ZT - PK_ZIP))[1]
-    zip_path(f"M{T((-PKT_HW, 0))[0]:.1f},{zy:.1f} L{T((PKT_HW, 0))[0]:.1f},{zy:.1f}", w=10)
+    add(f'<line x1="{T((-PKT_HW, 0))[0]:.1f}" y1="{zy:.1f}" x2="{T((PKT_HW, 0))[0]:.1f}" y2="{zy:.1f}" stroke="#2A2C30" stroke-width="10"/>')
+    add(f'<line x1="{T((-PKT_HW + 0.5, 0))[0]:.1f}" y1="{zy:.1f}" x2="{T((PKT_HW - 0.5, 0))[0]:.1f}" y2="{zy:.1f}" stroke="{HW}" '
+        f'stroke-width="2.8" stroke-dasharray="2 1.6"/>')                # teeth stop 1/2 in short of the side seams
     end()
     hy = T((0, ZT))[1]
     stitch(f"M{T((-ZX - 0.6, 0))[0]:.1f},{hy:.1f} L{T((ZX + 0.6, 0))[0]:.1f},{hy:.1f}", w=1.8)

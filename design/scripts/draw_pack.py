@@ -813,9 +813,9 @@ with tag(3, "hardware", note="Two locking sliders, head to head, with glove-frie
             f'<rect x="{px - 5.5:.1f}" y="{py + 4:.1f}" width="11" height="30" rx="4" fill="#2E2E2E" stroke="#000" stroke-width="1"/>'
             f'<rect x="{px - 2:.1f}" y="{py + 22:.1f}" width="4" height="8" rx="2" fill="#6A6A6A"/></g>')
 
-# zip pocket hanging inside the door from the hinge seam (hidden line): ~6 1/2 x 4 in, a 6 in zip across its front
-# face 3/4 in below the seam, its stops 1/4 in inside the side seams
-PK_L, PK_R, PK_T, PK_B = fx - 71.5, fx + 71.5, ZT + 2, GROUND - 15.25 * 22
+# zip pocket hanging inside the door from the hinge seam (hidden line): ~7 x 4 in, a 6 in zip across its front
+# face 3/4 in below the seam, its stops 1/2 in inside the side seams
+PK_L, PK_R, PK_T, PK_B = fx - 77, fx + 77, ZT + 2, GROUND - 15.25 * 22
 with tag(16):
     add(f'<rect x="{PK_L}" y="{PK_T}" width="{PK_R - PK_L}" height="{PK_B - PK_T:.1f}" rx="4" fill="{STAY}" fill-opacity="0.10" '
         f'stroke="#141414" stroke-width="5" stroke-opacity="0.35"/>')
@@ -823,9 +823,9 @@ with tag(16):
         f'stroke-width="2.2" stroke-dasharray="6 4"/>')
 PK_ZY = ZT + 0.75 * 22
 with tag(16, "hardware"):
-    add(f'<line x1="{PK_L + 5.5}" y1="{PK_ZY:.1f}" x2="{PK_R - 5.5}" y2="{PK_ZY:.1f}" stroke="{STAY}" stroke-width="3.5" '
+    add(f'<line x1="{PK_L + 11}" y1="{PK_ZY:.1f}" x2="{PK_R - 11}" y2="{PK_ZY:.1f}" stroke="{STAY}" stroke-width="3.5" '
         f'stroke-dasharray="2 2"/>')
-    add(f'<rect x="{PK_R - 16}" y="{PK_ZY - 5:.1f}" width="9" height="10" rx="1.5" fill="{STAY}"/>')   # its slider, closed
+    add(f'<rect x="{PK_R - 21}" y="{PK_ZY - 5:.1f}" width="9" height="10" rx="1.5" fill="{STAY}"/>')   # its slider, closed
 # belly band (hidden line): the lower snowshoe daisy bases carried on through the front corner seams and across the
 # inside of the front at ~9 in, over the door opening; one piece from back corner to back corner
 BB_Y = GROUND - 9 * 22

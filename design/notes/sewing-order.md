@@ -27,7 +27,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
    - hook-and-loop on the stay sleeves and their top flaps
 4. Daisy chains onto their bases: the two upper bases, and the long lower piece with a daisy chain just behind each front corner. Mark where the long piece crosses each corner.
 5. Storm flap: fold the UltraGrid strip in half along its length and sew the Rigilene channel 5/8 in from the fold, through both layers. Press the raw edges 1/4 in under together.
-6. Door pocket: at each end, tuck the raw edge back 1/4 in and fold it 3/8 in under, so nothing raw is left inside the pocket. Wrap it, double-welt each folded end onto one tape of the zip, and sew the side seams.
+6. Door pocket: at each end, tuck the raw edge back 1/4 in and fold it 3/8 in under, so nothing raw is left inside the pocket. Wrap it, double-welt each folded end onto one tape of the zip, its stops 1/2 in inside the side seams. Open the zip, turn the pocket inside out and sew the side seams, plain, with a second row 1/8 in outside the first, catching the bare tape tails. Clip the corners and turn it right side out through the zip.
 
 ## Front
 

@@ -242,7 +242,7 @@
 <text x="813.8" y="551.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1F2328" text-anchor="middle">DOOR</text>
 <text x="813.8" y="568.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6B6F76" text-anchor="middle">cut 1, Ultra 200X</text>
 <g data-m="E">
-<path d="M771.5,511.5 L856.0,511.5 L856.0,459.5 L771.5,459.5 Z" fill="none" stroke="#4A4E55" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>
+<path d="M768.3,511.5 L859.3,511.5 L859.3,459.5 L768.3,459.5 Z" fill="none" stroke="#4A4E55" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>
 <text x="813.8" y="520.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#4A4E55" text-anchor="middle">pocket (E) hangs</text>
 <text x="813.8" y="532.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#8B3A2B" text-anchor="middle">from the hinge seam</text>
 </g>
@@ -299,35 +299,35 @@
 <text x="1023.1" y="591.9" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle" transform="rotate(-90 1023.1 591.9)">11</text>
 </g>
 <g data-p="door_pocket">
-<path d="M1239.1,663.4 L1336.6,663.4 L1336.6,535.0 L1239.1,535.0 Z" fill="#DCDEE1" stroke="#3A3D42" stroke-width="1.8" fill-rule="evenodd"/>
+<path d="M1239.1,663.4 L1343.1,663.4 L1343.1,535.0 L1239.1,535.0 Z" fill="#DCDEE1" stroke="#3A3D42" stroke-width="1.8" fill-rule="evenodd"/>
 <line x1="1245.6" y1="663.4" x2="1245.6" y2="535.0" stroke="#8B3A2B" stroke-width="1.4" stroke-dasharray="6 4"/>
-<line x1="1330.1" y1="663.4" x2="1330.1" y2="535.0" stroke="#8B3A2B" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line x1="1336.6" y1="663.4" x2="1336.6" y2="535.0" stroke="#8B3A2B" stroke-width="1.4" stroke-dasharray="6 4"/>
 <g>
-<line x1="1239.1" y1="615.4" x2="1336.6" y2="615.4" stroke="#4A4E55" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>
+<line x1="1239.1" y1="615.4" x2="1343.1" y2="615.4" stroke="#4A4E55" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>
 </g>
 <g data-m="E">
-<line x1="1239.1" y1="556.9" x2="1336.6" y2="556.9" stroke="#4A4E55" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>
+<line x1="1239.1" y1="556.9" x2="1343.1" y2="556.9" stroke="#4A4E55" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>
 </g>
-<line x1="1248.8" y1="655.2" x2="1326.8" y2="655.2" stroke="#3A6EA5" stroke-width="2.2" stroke-dasharray="2 2"/>
-<line x1="1248.8" y1="543.1" x2="1326.8" y2="543.1" stroke="#3A6EA5" stroke-width="2.2" stroke-dasharray="2 2"/>
-<line x1="1245.6" y1="660.1" x2="1330.1" y2="660.1" stroke="#4A4E55" stroke-width="1.0" stroke-dasharray="10 3 2 3"/>
-<line x1="1245.6" y1="538.2" x2="1330.1" y2="538.2" stroke="#4A4E55" stroke-width="1.0" stroke-dasharray="10 3 2 3"/>
-<text x="1287.8" y="567.9" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#4A4E55" text-anchor="middle">top fold</text>
-<text x="1287.8" y="611.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#4A4E55" text-anchor="middle">bottom fold</text>
-<text x="1287.8" y="553.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#3A6EA5" text-anchor="middle">fold onto zip</text>
-<text x="1287.8" y="651.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#3A6EA5" text-anchor="middle">fold onto zip</text>
-<line x1="1239.1" y1="523.0" x2="1336.6" y2="523.0" stroke="#1F2328" stroke-width="1"/>
+<line x1="1252.1" y1="655.2" x2="1330.1" y2="655.2" stroke="#3A6EA5" stroke-width="2.2" stroke-dasharray="2 2"/>
+<line x1="1252.1" y1="543.1" x2="1330.1" y2="543.1" stroke="#3A6EA5" stroke-width="2.2" stroke-dasharray="2 2"/>
+<line x1="1245.6" y1="660.1" x2="1336.6" y2="660.1" stroke="#4A4E55" stroke-width="1.0" stroke-dasharray="10 3 2 3"/>
+<line x1="1245.6" y1="538.2" x2="1336.6" y2="538.2" stroke="#4A4E55" stroke-width="1.0" stroke-dasharray="10 3 2 3"/>
+<text x="1291.1" y="567.9" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#4A4E55" text-anchor="middle">top fold</text>
+<text x="1291.1" y="611.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#4A4E55" text-anchor="middle">bottom fold</text>
+<text x="1291.1" y="553.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#3A6EA5" text-anchor="middle">fold onto zip</text>
+<text x="1291.1" y="651.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#3A6EA5" text-anchor="middle">fold onto zip</text>
+<line x1="1239.1" y1="523.0" x2="1343.1" y2="523.0" stroke="#1F2328" stroke-width="1"/>
 <line x1="1239.1" y1="518.0" x2="1239.1" y2="528.0" stroke="#1F2328" stroke-width="1"/>
-<line x1="1336.6" y1="518.0" x2="1336.6" y2="528.0" stroke="#1F2328" stroke-width="1"/>
-<text x="1287.8" y="517.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">7 1/2</text>
+<line x1="1343.1" y1="518.0" x2="1343.1" y2="528.0" stroke="#1F2328" stroke-width="1"/>
+<text x="1291.1" y="517.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">8</text>
 <line x1="1227.1" y1="535.0" x2="1227.1" y2="663.4" stroke="#1F2328" stroke-width="1"/>
 <line x1="1222.1" y1="535.0" x2="1232.1" y2="535.0" stroke="#1F2328" stroke-width="1"/>
 <line x1="1222.1" y1="663.4" x2="1232.1" y2="663.4" stroke="#1F2328" stroke-width="1"/>
 <text x="1221.1" y="599.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle" transform="rotate(-90 1221.1 599.2)">9 7/8</text>
-<text x="1287.8" y="457.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1F2328" text-anchor="middle">DOOR POCKET</text>
-<text x="1287.8" y="471.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="middle">cut 1, Ultra 200X; folds at top</text>
-<text x="1287.8" y="485.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="middle">and bottom; ends tuck 1/4, fold</text>
-<text x="1287.8" y="499.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="middle">onto the 6 in zip; top fold in seam</text>
+<text x="1291.1" y="457.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1F2328" text-anchor="middle">DOOR POCKET</text>
+<text x="1291.1" y="471.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="middle">cut 1, Ultra 200X; folds at top</text>
+<text x="1291.1" y="485.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="middle">and bottom; ends tuck 1/4, fold</text>
+<text x="1291.1" y="499.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="400" fill="#6B6F76" text-anchor="middle">onto the 6 in zip; top fold in seam</text>
 </g>
 <g data-p="hipbelt belt_lining belt_center_pad belt_wing_pad">
 <path d="M1378.0,350.5 L1449.5,357.0 L1592.5,357.0 L1664.0,350.5 L1667.4,350.3 L1670.7,349.6 L1673.9,348.5 L1677.0,347.0 L1679.8,345.1 L1682.4,342.9 L1684.6,340.3 L1686.5,337.5 L1688.0,334.4 L1689.1,331.2 L1689.8,327.9 L1690.0,324.5 L1689.8,321.1 L1689.1,317.8 L1688.0,314.6 L1686.5,311.5 L1684.6,308.7 L1682.4,306.1 L1679.8,303.9 L1677.0,302.0 L1673.9,300.5 L1670.7,299.4 L1667.4,298.7 L1664.0,298.5 L1592.5,292.0 L1449.5,292.0 L1378.0,298.5 L1374.6,298.7 L1371.3,299.4 L1368.1,300.5 L1365.0,302.0 L1362.2,303.9 L1359.6,306.1 L1357.4,308.7 L1355.5,311.5 L1354.0,314.6 L1352.9,317.8 L1352.2,321.1 L1352.0,324.5 L1352.2,327.9 L1352.9,331.2 L1354.0,334.4 L1355.5,337.5 L1357.4,340.3 L1359.6,342.9 L1362.2,345.1 L1365.0,347.0 L1368.1,348.5 L1371.3,349.6 L1374.6,350.3 Z" fill="#D6DEE6" stroke="#2F4558" stroke-width="1.8" fill-rule="evenodd"/>
@@ -769,7 +769,7 @@
 <path d="M278.5,4037.1 L278.5,4139.1 L100.0,4139.1 L100.0,4037.1 L278.5,4037.1 Z M243.7,4050.1 L240.8,4050.2 L237.9,4050.3 L235.0,4050.4 L232.0,4050.5 L229.1,4050.7 L226.2,4050.7 L223.2,4050.9 L220.4,4050.9 L217.4,4051.1 L214.5,4051.1 L211.6,4051.2 L208.7,4051.3 L205.7,4051.4 L202.8,4051.6 L199.9,4051.6 L197.0,4051.8 L194.1,4051.8 L191.1,4052.0 L188.3,4052.0 L185.3,4052.2 L182.4,4052.2 L179.5,4052.4 L176.6,4052.4 L173.6,4052.6 L170.7,4052.7 L167.8,4052.8 L164.9,4052.9 L162.0,4052.9 L159.0,4053.1 L157.2,4053.1 L155.4,4053.3 L153.5,4053.5 L151.7,4053.8 L150.0,4054.3 L148.2,4054.8 L146.5,4055.4 L144.8,4056.1 L143.1,4056.9 L141.5,4057.8 L139.9,4058.7 L138.4,4059.7 L136.9,4060.9 L135.6,4062.0 L134.3,4063.3 L133.0,4064.7 L131.8,4066.1 L130.7,4067.5 L129.6,4069.0 L128.7,4070.6 L127.8,4072.2 L127.0,4073.9 L126.3,4075.6 L125.7,4077.3 L125.2,4079.0 L124.7,4080.9 L124.4,4082.6 L124.2,4084.5 L124.0,4086.3 L124.0,4088.1 L124.0,4090.0 L124.2,4091.8 L124.4,4093.6 L124.7,4095.4 L125.2,4097.2 L125.7,4099.0 L126.3,4100.7 L127.0,4102.4 L127.8,4104.0 L128.7,4105.6 L129.6,4107.2 L130.7,4108.7 L131.8,4110.2 L133.0,4111.6 L134.3,4112.9 L135.6,4114.2 L136.9,4115.4 L138.4,4116.5 L139.9,4117.5 L141.5,4118.5 L143.1,4119.4 L144.8,4120.2 L146.5,4120.9 L148.2,4121.5 L150.0,4122.0 L151.7,4122.5 L153.5,4122.8 L155.4,4123.0 L157.2,4123.2 L159.0,4123.2 L162.0,4123.3 L164.9,4123.4 L167.8,4123.5 L170.7,4123.6 L173.6,4123.7 L176.6,4123.8 L179.5,4123.9 L182.4,4124.0 L185.3,4124.1 L188.3,4124.2 L191.1,4124.3 L194.1,4124.4 L197.0,4124.5 L199.9,4124.6 L202.8,4124.7 L205.7,4124.8 L208.7,4124.9 L211.6,4125.0 L214.5,4125.1 L217.4,4125.2 L220.4,4125.3 L223.2,4125.4 L226.2,4125.5 L229.1,4125.6 L232.0,4125.7 L235.0,4125.9 L237.9,4125.9 L240.8,4126.0 L243.7,4126.1 L246.7,4126.2 L246.7,4050.0 L243.7,4050.1 Z " fill="#DCDEE1" stroke="#3A3D42" stroke-width="1.2" fill-rule="evenodd"/>
 </g>
 <g data-p="door_pocket">
-<path d="M160.6,4056.3 L244.5,4056.3 L244.5,4120.0 L160.6,4120.0 L160.6,4056.3 Z " fill="#DCDEE1" stroke="#3A3D42" stroke-width="1.2" fill-rule="evenodd"/>
+<path d="M160.6,4054.1 L244.5,4054.1 L244.5,4122.1 L160.6,4122.1 L160.6,4054.1 Z " fill="#DCDEE1" stroke="#3A3D42" stroke-width="1.2" fill-rule="evenodd"/>
 </g>
 <g data-p="side">
 <path d="M100.0,4140.2 L295.5,4140.2 L295.5,4216.7 L100.0,4216.7 L100.0,4140.2 Z " fill="#DCDEE1" stroke="#3A3D42" stroke-width="1.2" fill-rule="evenodd"/>
@@ -956,7 +956,7 @@
 <path d="M1342.0,4037.1 L1342.0,4139.1 L1163.5,4139.1 L1163.5,4037.1 L1342.0,4037.1 Z M1307.2,4050.1 L1304.3,4050.2 L1301.4,4050.3 L1298.5,4050.4 L1295.5,4050.5 L1292.6,4050.7 L1289.7,4050.7 L1286.8,4050.9 L1283.9,4050.9 L1280.9,4051.1 L1278.0,4051.1 L1275.1,4051.2 L1272.2,4051.3 L1269.2,4051.4 L1266.3,4051.6 L1263.4,4051.6 L1260.5,4051.8 L1257.6,4051.8 L1254.6,4052.0 L1251.8,4052.0 L1248.8,4052.2 L1245.9,4052.2 L1243.0,4052.4 L1240.1,4052.4 L1237.1,4052.6 L1234.2,4052.7 L1231.3,4052.8 L1228.4,4052.9 L1225.5,4052.9 L1222.5,4053.1 L1220.7,4053.1 L1218.9,4053.3 L1217.0,4053.5 L1215.2,4053.8 L1213.5,4054.3 L1211.7,4054.8 L1210.0,4055.4 L1208.3,4056.1 L1206.6,4056.9 L1205.0,4057.8 L1203.5,4058.7 L1201.9,4059.7 L1200.4,4060.9 L1199.1,4062.0 L1197.8,4063.3 L1196.5,4064.7 L1195.3,4066.1 L1194.2,4067.5 L1193.1,4069.0 L1192.2,4070.6 L1191.3,4072.2 L1190.5,4073.9 L1189.8,4075.6 L1189.2,4077.3 L1188.7,4079.0 L1188.2,4080.9 L1187.9,4082.6 L1187.7,4084.5 L1187.5,4086.3 L1187.5,4088.1 L1187.5,4090.0 L1187.7,4091.8 L1187.9,4093.6 L1188.2,4095.4 L1188.7,4097.2 L1189.2,4099.0 L1189.8,4100.7 L1190.5,4102.4 L1191.3,4104.0 L1192.2,4105.6 L1193.1,4107.2 L1194.2,4108.7 L1195.3,4110.2 L1196.5,4111.6 L1197.8,4112.9 L1199.1,4114.2 L1200.4,4115.4 L1201.9,4116.5 L1203.5,4117.5 L1205.0,4118.5 L1206.6,4119.4 L1208.3,4120.2 L1210.0,4120.9 L1211.7,4121.5 L1213.5,4122.0 L1215.2,4122.5 L1217.0,4122.8 L1218.9,4123.0 L1220.7,4123.2 L1222.5,4123.2 L1225.5,4123.3 L1228.4,4123.4 L1231.3,4123.5 L1234.2,4123.6 L1237.1,4123.7 L1240.1,4123.8 L1243.0,4123.9 L1245.9,4124.0 L1248.8,4124.1 L1251.8,4124.2 L1254.6,4124.3 L1257.6,4124.4 L1260.5,4124.5 L1263.4,4124.6 L1266.3,4124.7 L1269.2,4124.8 L1272.2,4124.9 L1275.1,4125.0 L1278.0,4125.1 L1280.9,4125.2 L1283.9,4125.3 L1286.8,4125.4 L1289.7,4125.5 L1292.6,4125.6 L1295.5,4125.7 L1298.5,4125.9 L1301.4,4125.9 L1304.3,4126.0 L1307.2,4126.1 L1310.2,4126.2 L1310.2,4050.0 L1307.2,4050.1 Z " fill="#ECE4D4" stroke="#7A6A4F" stroke-width="1.2" fill-rule="evenodd"/>
 </g>
 <g data-p="door_pocket">
-<path d="M1224.1,4056.3 L1308.0,4056.3 L1308.0,4120.0 L1224.1,4120.0 L1224.1,4056.3 Z " fill="#ECE4D4" stroke="#7A6A4F" stroke-width="1.2" fill-rule="evenodd"/>
+<path d="M1224.1,4054.1 L1308.0,4054.1 L1308.0,4122.1 L1224.1,4122.1 L1224.1,4054.1 Z " fill="#ECE4D4" stroke="#7A6A4F" stroke-width="1.2" fill-rule="evenodd"/>
 </g>
 <g data-p="side">
 <path d="M1163.5,4140.2 L1359.0,4140.2 L1359.0,4216.7 L1163.5,4216.7 L1163.5,4140.2 Z " fill="#ECE4D4" stroke="#7A6A4F" stroke-width="1.2" fill-rule="evenodd"/>

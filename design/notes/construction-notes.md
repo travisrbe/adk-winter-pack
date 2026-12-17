@@ -74,7 +74,7 @@ Back panel: double. The interior back runs the full height and carries the stay 
 
 ### 16. Door pocket
 
-Zip pocket hanging inside the door, about 6 1/2 x 4 in, centered. It's one piece wrapped into a flat tube, folded at the bottom and again at the top, where the door's hinge seam (\~19 1/4 in) catches the fold, so nothing stitches through the door. The two cut ends meet on the front face 3/4 in below the hinge seam, each with its raw edge tucked back 1/4 in inside a 3/8 in fold, so nothing raw is left inside the pocket, and double-welted onto one tape of a 6 in molded zip (stop to stop), its stops about 1/4 in inside the side seams and its tape tails caught in them. The side seams close both ends. Must hold a car key fob (a requirement), plus a credit card, ID and a few folded bills.
+Zip pocket hanging inside the door, about 7 x 4 in, centered. It's one piece wrapped into a flat tube, folded at the bottom and again at the top, where the door's hinge seam (\~19 1/4 in) catches the fold, so nothing stitches through the door. The two cut ends meet on the front face 3/4 in below the hinge seam, each with its raw edge tucked back 1/4 in inside a 3/8 in fold, so nothing raw is left inside the pocket, and double-welted onto one tape of a 6 in molded zip (stop to stop), its stops 1/2 in inside the side seams, so no teeth or stops go into them; only its bare tape tails run on into the seams. The side seams close both ends: plain seams sewn with the pocket inside out and the zip open, a second row 1/8 in outside the first, the corners clipped, then turned right side out through the zip. Must hold a car key fob (a requirement), plus a credit card, ID and a few folded bills.
 
 ### 17. Body fabric
 
