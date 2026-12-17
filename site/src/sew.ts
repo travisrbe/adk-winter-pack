@@ -15,6 +15,9 @@ for (const [file, svg] of Object.entries(files)) {
   // the site sizes it; class "spec" gives it the drawings' font, highlighting and dark-theme colors
   detail.set(n, (svg as string).replace(/<svg ([^>]*?) width="\d+" height="\d+"/, '<svg class="spec detail" $1'));
 }
+// The double-welt seam, drawn once (seam.svg): every step that double-welts sews it this way.
+const seamSvg = Object.values(import.meta.glob("../../design/drawings/details/seam.svg", { query: "?raw", import: "default", eager: true }))[0] as string;
+const seam = seamSvg.replace(/<svg ([^>]*?) width="\d+" height="\d+"/, '<svg class="spec detail" $1');
 // Each drawing defines its own pattern (the UltraGrid fill, id "chiliD"), and the same drawing sits in both views. A
 // url(#id) resolves to the first element with that id in the page, which may be in a hidden view and then paints
 // nothing, so every copy gets its own ids.
@@ -81,7 +84,8 @@ export function renderSew(root: HTMLElement, open: (id: string, note: string | n
     </nav>
     <div class="view view-list">
       <p class="intro">${pack.sew.introHtml}</p>
-      <p class="before"><b>Before sewing.</b> ${pack.sew.beforeHtml}</p>
+      <div class="before"><p><b>Before sewing.</b> ${pack.sew.beforeHtml}</p>
+        <figure class="sheet seam-def">${seam.replace(/id="([^"]+)"/g, 'id="$1-seam"').replace(/url\(#([^)]+)\)/g, "url(#$1-seam)")}</figure></div>
       ${list}
     </div>
     <div class="view view-step">

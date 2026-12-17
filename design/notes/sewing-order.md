@@ -6,7 +6,7 @@ The order the pack goes together in: subassemblies flat first, the bottom on ear
 
 ## Before sewing
 
-Sew test bar tacks on scraps of the real layer stacks and settle the machine settings before starting on the pack.
+Sew test bar tacks on scraps of the real layer stacks and settle the machine settings before starting on the pack. Sew a test double-welt seam too. Every double-welt seam is sewn as drawn here: a plain seam at 1/2 in; roll both allowances together toward A, B's folding round A's so both raw edges are inside (or trim A's to 1/4 in and wrap B's round it); lay A over the roll and sew the second row from A's side, about 1/4 in from the seam, through A, B's allowance and B. Each step names its A.
 
 ## Prep (all flat)
 
@@ -27,13 +27,13 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
    - hook-and-loop on the stay sleeves and their top flaps
 4. Daisy chains onto their bases: the two upper bases, and the long lower piece with a daisy chain just behind each front corner. Mark where the long piece crosses each corner.
 5. Storm flap: fold the UltraGrid strip in half along its length and sew the Rigilene channel 5/8 in from the fold, through both layers. Press the raw edges 1/4 in under together.
-6. Door pocket: at each end, tuck the raw edge back 1/4 in and fold it 3/8 in under. Wrap it, double-welt each folded end onto one tape of the zip, its stops 1/2 in inside the side seams. Open the zip, turn the pocket inside out and sew the side seams, plain, with a second row 1/8 in outside the first, catching the bare tape tails. Clip the corners and turn it right side out through the zip.
+6. Door pocket: at each end, tuck the raw edge back 1/4 in and fold it 3/8 in under. Wrap it, sew each folded end onto one tape of the zip with two rows, its stops 1/2 in inside the side seams. Open the zip, turn the pocket inside out and sew the side seams, plain, with a second row 1/8 in outside the first, catching the bare tape tails. Clip the corners and turn it right side out through the zip.
 
 ## Front
 
 7. Zip onto the front's opening: fold 3/8 under onto the tape, the zip's end stops 1/8 in above the hinge line, so its teeth run the whole opening; its tape tails run on under the front. Round the curve the fold comes in to the teeth and the zip turns up on edge: the fold is then the zip's length, so nothing is eased.
 8. Door and storm flap onto the zip's other tape, in one seam: the door's edge folds 3/8 under onto the tape, and the flap lies on top with its rolled edge over the door's fold, pointing out over the zip. Line up the door's match marks with the front's. The door's flare needs no easing: round the curve the zip turns up on edge to take it, and the door stands proud. Two rows through all three.
-9. Hinge seam: door top to the opening's top, catching the pocket's top fold. Stop at the door's folds, clear of the teeth.
+9. Hinge seam, double-welted with the door as A: the plain seam from inside with the door closed, door top to the opening's top, stopping at the door's folds, clear of the teeth. Roll the allowances down onto the door, slide the pocket's top fold up under the roll, between it and the door, and tape-baste. Sew the second row from outside, through the door, the pocket and the roll.
 10. Rigilene into the storm flap's channel: cut it to run tack to tack (about 36 1/2 in), seal the cut ends, and slide it in from one end.
 11. Tack the storm flap's top ends down 3/8 in above the hinge line, each end turned under 1/2 in, catching the Rigilene and the zip's bare tape tail, past its end stop.
 12. Front to the Cordura's front edge, catching the axe loop's ends. Turn the ends down inside and sew them into the Cordura.
@@ -43,9 +43,9 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 13. Front corner seams, one side at a time:
     - the side's front edge to the front and the Cordura's wrap-up, catching the upper base's front end at 21 in and passing the belly band through at 9 in
     - pivot at the Cordura's fold and carry on along the side's bottom edge to the back-bottom dot
-    - decide the press direction at the band, then double-welt
+    - double-welt it with the side as A, except at the belly band: clip both allowances just above and below the band and press that stretch toward the front, unwelted
 14. Top band: fold the top edge 3/8 in to the inside, then sew on the front roll-top sleeve, the channel for the Rigilene. Leave its ends open.
-15. Band seam: top band to the side, front and side, catching the front top-strap loops and the axe loops. Double-welt it with the allowance pressed down.
+15. Band seam: top band to the side, front and side, catching the front top-strap loops and the axe loops. Double-welt it with the front and sides as A, the roll pressed down.
 
 ## Back
 
@@ -62,10 +62,10 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 23. Exterior top edge: fold it 1/2 in under with the lifter tabs, grab handle and back top-strap loops tucked in. Sew two rows through the interior and the sleeves' top flaps.
 24. First back corner seam, from the dot up:
     - catch the lower strap webbing and wedge at the bottom, their 45° ends along the seam, with a strap backer (UltraGrid, folded) behind them on the side panel's wrong side, and at 9 and 21 in each base's end, with its snowshoe tab's two ends just above and just below it
-    - double-welt it
-25. Second back corner seam, which closes the body into a bucket: same catches, three passes, each one continuous line with no thread cuts:
+    - double-welt it with the backs as A
+25. Second back corner seam, which closes the body into a bucket: same catches, two passes, each one continuous line with no thread cuts:
     - the face seam, right sides together with the pack inside out, in one go from the bottom corner up
-    - turn it right side out and double-welt it from the outside, each of its two rows its own pass from the corner up, with the machine's arm inside the bucket: stop with the needle down every few inches, fold the next short stretch of the wall back on itself and roll it down the arm, and carry on. On a machine that feeds along its arm, sew each row in one pass, from the top down to the corner.
+    - roll the allowances toward the backs, the side's round the backs', and tape-baste the roll; turn it right side out and sew the second row from the outside, one pass from the corner up, with the machine's arm inside the bucket: stop with the needle down every few inches, fold the next short stretch of the wall back on itself and roll it down the arm, and carry on. On a machine that feeds along its arm, sew it from the top down to the corner.
 
 ## Finishing
 
@@ -80,5 +80,4 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 
 ## Calls made at the machine
 
-- **Front corner seams at the belly band (step 13):** press toward the front center, or clip the allowance above and below the band and press only that stretch toward the front.
-- **Closing seam double welt (step 25):** how far to sew between pauses, as far as the machine allows before the wall bunches around the arm.
+- **Closing seam's second row (step 25):** how far to sew between pauses, as far as the machine allows before the wall bunches around the arm.

@@ -678,10 +678,10 @@ p.dims()
 gclose()
 bottom_x, bottom_w = x, p.w * S
 # door pocket beside the bottom piece: one piece wrapped into a flat tube, folded at the bottom and again at the top,
-# where the hinge seam catches the fold. Its two cut ends meet on the front face 3/4 in below the hinge seam, each
+# where the fold slides up under the hinge seam's rolled allowance and its second row catches it. Its two cut ends meet on the front face 3/4 in below the hinge seam, each
 # folded 3/8 under with its raw edge tucked back 1/4 inside that fold (nothing raw in the pocket), and double-welted
 # onto one tape of a 6 in zip (stop to stop); the side seams close both ends.
-PK_HEM, PK_ZIP, PK_GAP, PK_TOPA, PKZ = 0.375, 0.75, 0.1875, SA, 6.0    # hem; zip below the seam; fold to coil; fold above
+PK_HEM, PK_ZIP, PK_GAP, PK_TOPA, PKZ = 0.375, 0.75, 0.1875, 0.0, 6.0   # hem; zip below the seam; fold to coil; fold above
 PK_TUCK = 0.25                                                            # each end's raw edge, tucked back this far
 _pk_up = PK_TOPA + PK_ZIP - PK_GAP                                        # the seam; zip length. Upper strip, fold to edge
 _pk_front = PKT_H - PK_ZIP - PK_GAP                                       # front face, bottom fold to its folded edge
@@ -712,7 +712,7 @@ p3.dims()
 text(X, Y - 78, "DOOR POCKET", size=11, weight=700, anchor="middle")
 text(X, Y - 64, "cut 1, Ultra 200X; folds at top", size=10, anchor="middle", fill=MUTED)
 text(X, Y - 50, "and bottom; ends tuck 1/4, fold", size=10, anchor="middle", fill=MUTED)
-text(X, Y - 36, "onto the 6 in zip; top fold in seam", size=10, anchor="middle", fill=MUTED)
+text(X, Y - 36, "onto the 6 in zip; top fold in welt", size=10, anchor="middle", fill=MUTED)
 gclose()
 # ---- hipbelt: one piece, shell and lining the same shape, three foam pads inside ----------------
 def belt_outline(off, n=24):
@@ -1210,7 +1210,7 @@ rows_b = [
     ("H", "hipbelt pivot lines, on the lumbar", frac(BELT_PIV), *_span(BELT_H0, BELT_H1)),
     ("L", "hipbelt edge lines, on the lumbar", f"center to {frac(BELT_LH)}", f"{frac(BELT_H0 + SA)} and {frac(BELT_H1 + SA)}",
      f"[{frac(BELT_H0)}] and [{frac(BELT_H1)}]"),
-    ("E", "door pocket, in the hinge seam", f"{frac(PKT_HW)} each side", "hangs from the seam",
+    ("E", "door pocket, under the hinge seam's roll", f"{frac(PKT_HW)} each side", "hangs from its second row",
      f"[{frac(ZT - PKT_H)}] to [{frac(ZT)}]"),
     ("M", "front top-strap loops, band seam", f"{frac(FLOOP_X)}, centered",
      f"{frac(BAND_H - SA - _TB0)} to {frac(BAND_H - _TB0)}", f"[{frac(BAND_H - SA)}] to [{frac(BAND_H)}]"),
@@ -1338,7 +1338,7 @@ rows = [
     ("Strap backing", "stretch woven", "2", "S, see piece", "same", "next to you; reverse one"),
     ("Strap pad", "1/2 foam", "2", "inner line", f"tapered, ~{frac(round((STRAP_LEN - 1.0) * 4) / 4)}", "closed-cell; reverse one"),
     ("Door pocket", "Ultra 200X", "1", f"{frac(PKW)} x {frac(PKH)}", f"{frac(2 * PKT_HW)} x {frac(PKT_H)}, 2 layers",
-     "top fold in the hinge seam; 6 in zip"),
+     "top fold in the hinge seam's welt; 6 in zip"),
     ("Hipbelt", "UltraGrid", "1", f"{frac(2 * BELT_TIP + 2 * SA)} x 5", f"{frac(2 * BELT_TIP)} x 4 to 3",
      "one piece; 7 past each edge"),
     ("Belt lining", "stretch woven", "1", "as hipbelt", "same", "next to you"),
@@ -1563,8 +1563,8 @@ notes = [
     "The Cordura closes the bottom and folds 2 in up the front. The front panel stands on it at the Cordura seam, "
     "and each side panel's front edge is one straight seam: its lowest 2 in to the end of the Cordura (match mark), "
     "the rest to the front panel.",
-    f"The door's top edge joins the front's U opening along the hinge seam at [{frac(ZT)}], catching the door pocket's "
-    "top fold, so the pocket hangs inside the door with no stitching through it (E); the pocket's own 6 in zip "
+    f"The door's top edge joins the front's U opening along the hinge seam at [{frac(ZT)}], double-welted with the door "
+    "as A; the door pocket's top fold slides up under the rolled allowance and the second row catches it (E); the pocket's own 6 in zip "
     "crosses its front face 3/4 in below the seam. The main zip runs around the U "
     "between the door and the opening. The door's zip line flares 3/8 in wider toward the bottom, so around the "
     "curve the zip stands on edge and the door's lower edge stands proud over it.",

@@ -486,7 +486,7 @@ notes = [
     "Torso 18.5 in.",
     "Two stays ~22 in, bottom to the load lifters.",
     "Back top-strap loops ~8 in apart, just outboard of the stay tops, coming up out of the exterior back's top edge (~23 in). Front pair ~9 in apart.",
-    "Zip pocket hanging inside the door from its hinge seam, ~6.5 x 4 in; holds a car key fob.",
+    "Zip pocket hanging inside the door from its hinge seam, ~7 x 4 in; holds a car key fob.",
     "Left shoulder strap and hipbelt wing (the right ones show past the back); bottle sleeves. See the hipbelt sheet.",
     "Snowshoe straps on both side panels; compression straps without snowshoes.",
     "Belly band across the inside of the front at ~9 in: the lower snowshoe daisy bases, carried on through the front corner seams.",
