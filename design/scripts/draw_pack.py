@@ -859,7 +859,7 @@ with tag(7, "items"):
 
 # ice ax: loop on the Cordura at front center, shaft loops in the band seam
 # 16 mm (5/8 in) webbing, ~5-6 in around; the ends go into the Cordura seam [2] side by side ~1 in apart,
-# are caught in the Cordura seam and roll up in its double welt; the loop hangs down
+# go in to the raw edges and roll up with its allowances, caught by both rows; the loop hangs down
 SEAM_Y = GROUND - 44
 AXC = 18                                           # leg centers: 1 in gap + half the 5/8 in width
 LP = (f"M{fx - AXC},{SEAM_Y} L{fx - AXC},{SEAM_Y + 20} Q{fx - AXC},{SEAM_Y + 38} {fx},{SEAM_Y + 38} "

@@ -174,14 +174,16 @@ def rpath(pts, r=4.0):
 
 
 def felled(ox, oy, s=1.0, rot=0, flip=False, sy=None, a_len=90, b_len=90, t=6, a_fills=(ULTRA,), b_fill="#5A5D63",
-           pocket=False, web=False, loop=False, ga=None, gb=None):
+           pocket=False, web=False, loop=False, wrap=False, ga=None, gb=None):
     """The double-welt seam, in section, as the user drew it: piece A comes in on top, turns round its fold and back,
     its raw edge hooked inside; piece B comes in underneath, folds back on itself and runs on inside A's fold. Row 1,
     the plain seam, goes through A's return and B; row 2 through A, B's allowance and B, three layers. Drawn in
     local units with A off to the left (-x), B to the right (+x) and A's outside face up (-y); rot (degrees) and
     flip place it. a_fills: A's layers, innermost first (the backs are two). pocket: a pocket's top fold slid in
     between A and the folds, from A's side, caught by row 2 only. web / loop: webbing (or a loop's two legs) caught
-    in the plain seam, coming out on B's outside face. Returns at(name): a named point, on the page."""
+    in the plain seam, coming out on B's outside face. wrap: webbing taken in to the raw edges and rolled up with the
+    allowances, round A's hooked edge, so both rows catch it; outside, it comes out past A's fold and turns back
+    over A. Returns at(name): a named point, on the page."""
     p, q = 11.0, 8.0                           # layer pitch; between A's own layers
     n = len(a_fills)
     xBf, xR2, xEnd, xR1, xPf = 0.0, 14.0, 80.0, 86.0, 60.0
@@ -189,9 +191,9 @@ def felled(ox, oy, s=1.0, rot=0, flip=False, sy=None, a_len=90, b_len=90, t=6, a
     yBa = 0.0
     yP = (-p, -2 * p) if pocket else ()
     yA = -3 * p if pocket else -p              # A's innermost layer, on top
-    yAc = yBa + p + (n - 1) * q                # its hooked raw edge
+    yAc = yBa + p + (n - 1) * q + (9 if wrap else 0)   # its hooked raw edge
     yAr = yAc + p                              # its return, under the folds
-    yBm = yAr + (n - 1) * q + p + (8 if web else 0) + (16 if loop else 0)
+    yBm = yAr + (n - 1) * q + p + (8 if web else 0) + (16 if loop else 0) + (9 if wrap else 0)
     xBe = xAf + (n - 1) * q + b_len            # B's far end
     sx = -1 if flip else 1
     sy = s if sy is None else sy               # the scale across the layers
@@ -225,6 +227,12 @@ def felled(ox, oy, s=1.0, rot=0, flip=False, sy=None, a_len=90, b_len=90, t=6, a
               a_fills[i], ULTRA_E, t)
     if ga is not None:
         end()
+    ym1, ym2 = (yBa + yAc - (n - 1) * q) / 2, yBm - 9.5     # wrap: over A's hook, then under A's return
+    if wrap:
+        group(19)
+        web_line(L([(70, ym1), (9, ym1), (9, ym2), (xAf + 18, ym2), (xAf + 18, yA - (n - 1) * q - 12),
+                    (-0.55 * a_len, yA - (n - 1) * q - 12)]), 4)
+        end()
     if pocket:
         group(16)
         layer(L([(-0.95 * a_len, yP[1]), (xPf, yP[1]), (xPf, yP[0]), (-0.95 * a_len, yP[0])]), "#5A5D63", ULTRA_E, t)
@@ -238,7 +246,8 @@ def felled(ox, oy, s=1.0, rot=0, flip=False, sy=None, a_len=90, b_len=90, t=6, a
            "Bfold": (xBf, (yBa + yBm) / 2), "Barm": (50, yBa), "curl": (xAc, (yAc + yAr) / 2), "row1": (xR1, yBm + 7),
            "row1top": (xR1, yAr - 5), "row2": (xR2, yBm + 7), "row2top": (xR2, top - 7), "Aret": (55, yAr + (n - 1) * q),
            "pocket": (-0.6 * a_len, yP[0] if pocket else 0), "pfold": (xPf, -1.5 * p), "web": (xBe - 0.3 * b_len, yBm - 8),
-           "loop": (xAf + (n - 1) * q + 0.55 * b_len, yBm - 11.5), "Bout": (xAf + 0.5 * b_len, yBm - 5)}
+           "loop": (xAf + (n - 1) * q + 0.55 * b_len, yBm - 11.5), "Bout": (xAf + 0.5 * b_len, yBm - 5),
+           "wrap": (45, ym2), "wrapin": (45, ym1), "hang": (-0.35 * a_len, yA - (n - 1) * q - 12)}
     return lambda name: P(*pts[name])
 
 
@@ -1384,8 +1393,8 @@ def step11():
 # ============================== STEP 12: front to the Cordura, the axe loop caught ================================
 def step12():
     W, H = 900, 470
-    start(W, H, "Step 12: the front to the Cordura's front edge, double-welted with the front as A, the axe loop's "
-                "ends caught in the plain seam and rolled up with the allowances.")
+    start(W, H, "Step 12: the front to the Cordura's front edge, double-welted with the Cordura as A, the roll turned "
+                "down; the axe loop's ends go in to the raw edges and roll up with the allowances, caught by both rows.")
     CORD_UP, AXL_X = 2.0, 0.8125
     K = 34.0
     ox, oy = 230, 90
@@ -1399,7 +1408,7 @@ def step12():
     end()
     sy_ = T((0, CORD_UP))[1]
     add(f'<line x1="{T((-5.5, 0))[0]:.1f}" y1="{sy_:.1f}" x2="{T((5.5, 0))[0]:.1f}" y2="{sy_:.1f}" stroke="{ULTRA_E}" stroke-width="2.4"/>')
-    stitch(f"M{T((-5.5, 0))[0]:.1f},{T((0, CORD_UP + 0.25))[1]:.1f} L{T((5.5, 0))[0]:.1f},{T((0, CORD_UP + 0.25))[1]:.1f}", w=1.3, dash="3 3")
+    stitch(f"M{T((-5.5, 0))[0]:.1f},{T((0, CORD_UP - 0.25))[1]:.1f} L{T((5.5, 0))[0]:.1f},{T((0, CORD_UP - 0.25))[1]:.1f}", w=1.3, dash="3 3")
     group(19)
     lx = AXL_X * K
     d = (f"M{ox - lx:.1f},{sy_:.1f} L{ox - lx:.1f},{sy_ + 1.4 * K:.1f} A{lx:.1f},{lx:.1f} 0 0 0 {ox + lx:.1f},{sy_ + 1.4 * K:.1f} "
@@ -1409,26 +1418,28 @@ def step12():
     end()
     dim_h(ox - lx - 0.3125 * K, ox + lx + 0.3125 * K, sy_ - 34, "", below=False)
     text(ox - lx - 0.3125 * K - 8, sy_ - 30, "ends 1 in apart (P)", size=12, anchor="end")
-    leader(T((4.6, 0))[0], sy_, T((5.5, 0))[0] + 20, sy_ + 4, "", rows=["Cordura seam [2]: the", "front's fold over it"])
-    leader(T((4.2, 0))[0], T((0, CORD_UP + 0.25))[1], T((5.5, 0))[0] + 20, T((0, CORD_UP + 0.25))[1] - 30, "", rows=["row 2, 1/4 above"])
+    leader(T((4.6, 0))[0], sy_, T((5.5, 0))[0] + 20, sy_ - 26, "", rows=["Cordura seam [2]: the", "Cordura's fold over it"])
+    leader(T((4.2, 0))[0], T((0, CORD_UP - 0.25))[1], T((5.5, 0))[0] + 20, T((0, CORD_UP - 0.25))[1] + 14, "", rows=["row 2, 1/4 below,", "on the Cordura"])
     leader(T((3, 4.5))[0], T((3, 4.5))[1], T((5.5, 0))[0] + 20, T((0, 4.5))[1], "", rows=["front"])
-    leader(T((3, 1.0))[0], T((3, 1.0))[1], T((5.5, 0))[0] + 20, T((0, 0.8))[1] + 10, "", rows=["Cordura bottom,", "2 in up the front"])
-    leader(ox + lx, sy_ + 1.6 * K, ox + lx + 80, sy_ + 2.4 * K, "", rows=["axe loop, about 5-6 in", "around, hanging free"])
+    leader(T((3, 1.0))[0], T((3, 1.0))[1], T((5.5, 0))[0] + 20, sy_ + 66, "", rows=["Cordura bottom,", "2 in up the front"])
+    leader(ox + lx, sy_ + 1.6 * K, ox + lx + 60, sy_ + 3.0 * K, "", rows=["axe loop, about 5-6 in", "around, hanging free"])
 
     cut_line((ox + lx, T((0, 6.9))[1]), (ox + lx, sy_ + 2.6 * K), (1, 0))
 
-    # b: section at one of the loop's ends: the user's double welt, the front (A) up, the Cordura (B) down, outside
-    # on the left; the loop's end caught in the plain seam, the loop hanging down over the Cordura's outside face
+    # b: section at one of the loop's ends: the user's double welt, the Cordura (A) down, the front (B) up, outside on
+    # the left; the loop's end taken in to the raw edges and rolled up with the allowances, so both rows catch it
     panel(560, 40, "b", "Cross section A\u2013A, at the loop")
-    at = felled(700, 180, s=1.7, sy=1.3, rot=-90, flip=True, a_len=60, b_len=70, t=6, a_fills=(ULTRA,), b_fill=CORDURA,
-                web=True, ga=17, gb=18)
+    at = felled(660, 300, s=1.6, sy=1.3, rot=-90, a_len=45, b_len=45, t=6, a_fills=(CORDURA,), b_fill=ULTRA,
+                wrap=True, ga=18, gb=17)
     text(600, 76, "outside", size=12.5, fill=MUTED, anchor="middle")
     text(800, 76, "inside", size=12.5, fill=MUTED, anchor="middle")
-    leader(*at("A"), at("A")[0] - 40, at("A")[1], "", anchor="end", rows=["front (A)"])
-    leader(*at("B"), at("B")[0] + 40, at("B")[1], "", rows=["Cordura (B)"])
-    leader(*at("web"), at("web")[0] - 40, at("web")[1] - 60, "", anchor="end", rows=["loop, hanging down", "outside; its end in", "the plain seam"])
-    leader(*at("row1"), at("row1")[0] + 30, at("row1")[1] + 10, "", rows=["1: Cordura seam"])
-    leader(*at("row2"), at("row2")[0] + 20, at("row2")[1] - 10, "", rows=["2: second row,", "from outside; the", "roll pressed up"])
+    leader(*at("B"), at("B")[0] + 24, at("B")[1], "", rows=["front (B)"])
+    leader(*at("A"), at("A")[0] + 40, at("A")[1] + 10, "", rows=["Cordura (A)"])
+    leader(*at("hang"), at("hang")[0] - 24, at("hang")[1] + 16, "", anchor="end", rows=["loop, hanging", "down outside"])
+    leader(*at("wrapin"), at("wrapin")[0] + 70, at("wrapin")[1] - 10, "", rows=["its end, in to the", "raw edges, rolled", "up with the", "allowances"])
+    leader(*at("row1"), at("row1")[0] + 30, at("row1")[1] - 26, "", rows=["1: Cordura seam"])
+    leader(*at("row2"), at("row2")[0] + 30, at("row2")[1] + 24, "", rows=["2: second row, on", "the Cordura"])
+    lines(560, H - 30, ["Hold the loop up out of the way while sewing row 2."], fill=MUTED)
     finish(12)
 
 
