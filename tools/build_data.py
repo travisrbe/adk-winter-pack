@@ -127,7 +127,7 @@ STEP_LINKS = {
     16: ([12, 15], ["upper_back", "main_back", "strap"]),
     17: ([18, 15], ["main_back", "lumbar"]),
     18: ([14], ["hipbelt", "lumbar"]),
-    19: ([15, 1], ["inner_back"]),
+    19: ([1], ["roll_sleeve"]),
     20: ([18, 15, 10], ["bottom", "lumbar", "inner_back"]),
     21: ([10], ["inner_back"]),
     22: ([15], ["back_foam"]),

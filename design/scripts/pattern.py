@@ -16,7 +16,7 @@ STITCH = "#8B3A2B"
 MARK = "#4A4E55"
 
 SA = 0.5          # seam allowance
-HEM = 0.375       # top edge folds 3/8 to the inside, under the roll-top sleeves
+HEM = -0.625      # top edge: cut raw 5/8 below the finished top, up against the roll-top sleeve's channel row
 SLV_CUT, SLV_FIN = (2.5, 20.0), (1.0, 19.0)   # roll-top sleeves: cut W x L, finished H x L
 FIN_H = 32.0      # finished body height, ground to top edge, unrolled
 WID, DEP = 11.0, 8.0
@@ -197,9 +197,11 @@ def cut_outline(p, d, fill, edge):
 
 
 def hem(p, fin_top):
-    """Top edge: fold 3/8 to the inside at the finished top; the sleeve's bottom stitch line 7/8 below it."""
-    p.line(0, fin_top, p.w, fin_top, color=MARK, w=1.2, dash="10 3 2 3")
-    p.line(SA, fin_top - (SLV_FIN[0] - 0.125), p.w - SA, fin_top - (SLV_FIN[0] - 0.125))
+    """Top edge: cut raw 5/8 below the finished top; the roll-top sleeve straddles it to 1 in below, sewn on with
+    two rows 13/16 and 15/16 below the finished top (3/16 and 5/16 below the cut edge)."""
+    p.line(0, fin_top - SLV_FIN[0], p.w, fin_top - SLV_FIN[0], color=MARK, w=1.2, dash="10 3 2 3")   # sleeve's edge
+    for d_ in (0.8125, 0.9375):
+        p.line(SA, fin_top - d_, p.w - SA, fin_top - d_)
 
 
 
@@ -341,7 +343,7 @@ text(60, 64, "Winter Peak Pack: reference pattern", size=30, weight=700)
 text(60, 96, "Fabric pieces only; webbing, cord and hardware left off. Inches. Solid lines are cut lines; dashed lines are "
      "seam, zip and hem stitch lines; dash-dot lines are folds and placement marks.", size=15, fill=MUTED)
 text(60, 118, "1/2 in seam allowance is included on every edge except the zip edges, which are cut on the zip line and "
-     "fold 3/8 under, and the top edge, which folds 3/8 inside under the roll-top sleeves. [Pack heights] are from the ground.",
+     "fold 3/8 under, and the top edge, cut 5/8 below the finished top and bound by the roll-top sleeves. [Pack heights] are from the ground.",
      size=15, fill=MUTED)
 text(W - 60, 64, "Rev BC", size=16, weight=600, fill=MUTED, anchor="end")
 add(f'<line x1="60" y1="140" x2="{W - 60}" y2="140" stroke="#D9D4CC" stroke-width="1.5"/>')
@@ -951,7 +953,7 @@ _slv_cap = ([("long edges fold 1/4 in, then in half on the center line;", {"size
             [("long edges fold 1/4 to the middle, then it folds in half", {"size": 10, "fill": MUTED}),
              ("on the center line, which becomes its top edge; ends turn", {"size": 10, "fill": MUTED}),
              ("under 1/2. The channel, 5/8 below that fold, holds the", {"size": 10, "fill": MUTED}),
-             ("1/2 in Rigilene, ~17 in (shaded). Inside the top edge.", {"size": 10, "fill": MUTED})])
+             ("1/2 in Rigilene, ~17 in (shaded). Straddles the top edge.", {"size": 10, "fill": MUTED})])
 for k_, (t_, kw_) in enumerate([("ROLL-TOP SLEEVE", {"weight": 700, "size": 11, "fill": INK}),
                                 ("cut 2, Ultra 200X; 1 x 19 finished", {"size": 10, "fill": MUTED})] + _slv_cap):
     text(X, Y + 18 + 14 * k_, t_, anchor="middle", **kw_)
@@ -1332,7 +1334,7 @@ rows = [
     ("Storm flap", "UltraGrid", "1", f"{frac(FL_CUT[1])} x {frac(FL_CUT[0])}", f"{frac(FL_FIN)} x {frac(FL_LEN)}",
      "folded; in the zip seam; 1/2 in Rigilene; tack ends"),
     ("Roll-top sleeve", "Ultra 200X", "2", f"{frac(SLV_CUT[0])} x {frac(SLV_CUT[1])}", f"{frac(SLV_FIN[0])} x {frac(SLV_FIN[1])}",
-     "inside the top edge; 1/2 in Rigilene"),
+     "straddles the top edge; 1/2 in Rigilene"),
     ("Bottom", "1000D Cordura", "1", "12 x 11", "11 x 8 + 2 up", "fold at the front bottom edge"),
     ("Shoulder strap", "UltraGrid", "2", "S, see piece", f"3-2 x ~{frac(round(STRAP_LEN * 4) / 4)}", "end 1/2 into the strap seam; 18 straight"),
     ("Strap backing", "stretch woven", "2", "S, see piece", "same", "next to you; reverse one"),
@@ -1576,10 +1578,11 @@ notes = [
     "on edge, it hangs down over the zip, or pops up to stand like a collar for access. A 1/2 in Rigilene strip in a "
     "channel along the fold holds it in either place; it runs tack to tack and both tacks catch it, over the zip's "
     "ends, so the Rigilene holds its arch around the U.",
-    "The top edge folds 3/8 in to the inside, and two sleeves cover it there, one along each side of the flat top; "
+    "The top edge is cut 5/8 in below the finished top and two sleeves bind it, one along each side of the flat top; "
     "closed, each side folds out at its center, so the flat top is 19 in wide. Each sleeve's long edges fold "
     "1/4 in to the middle, then it folds in half to 1 in, its ends turn under to 19 in, and a channel 5/8 in below "
-    "its top fold holds a 1/2 in Rigilene strip. It stitches on along its top and bottom edges. At each corner a short "
+    "its top fold holds a 1/2 in Rigilene strip. Made first, it straddles the raw top edge, one leg each side, and "
+    "two rows through it and the body hold it, 13/16 and 15/16 in below its fold. At each corner a short "
     "piece of 1/2 in webbing through the buckle has one end sewn into each sleeve's end, closing it.",
     "Shoulder straps: shell and stretch woven backing sewn together around the stitch line with the foam pad inside. "
     "The 1 1/2 in tail folds under at the fold line and box-stitches to the inner back at A-B-D-C, pointing down, "

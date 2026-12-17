@@ -44,7 +44,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
     - the side's front edge to the front and the Cordura's wrap-up, catching the upper base's front end at 21 in and passing the belly band through at 9 in
     - pivot at the Cordura's fold and carry on along the side's bottom edge to the back-bottom dot
     - double-welt it with the side as A, except at the belly band: clip both allowances just above and below the band and press that stretch toward the front, unwelted
-14. Top band: fold the top edge 3/8 in to the inside, then sew on the front roll-top sleeve, the channel for the Rigilene. Leave its ends open.
+14. Front roll-top sleeve: fold the strip's long edges 1/4 in to the middle, fold it in half and turn its ends under, then sew the Rigilene channel row 5/8 in below the fold. Slip the top band's raw top edge into it, up to the channel row, one leg outside and one inside, and sew two rows through everything, 13/16 and 15/16 in below the fold. Leave its ends open.
 15. Band seam: top band to the side, front and side, catching the front top-strap loops and the axe loops. Double-welt it with the front and sides as A, the roll pressed down.
 
 ## Back
@@ -52,7 +52,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 16. Strap seam: upper and main exterior pieces with the strap ends sandwiched in. Bind the allowance with 1 in webbing and topstitch it down.
 17. Lumbar seam: main piece to the Cordura lumbar panel.
 18. Hipbelt onto the lumbar panel, through the exterior only. The bottom edge stitching across the middle catches the belt's folded-in opening and closes it.
-19. Interior back: fold its top edge 3/8 in to the inside.
+19. Back roll-top sleeve: make it as the front one (step 14), its channel row sewn. It goes on at step 26.
 
 ## Joining
 
@@ -69,7 +69,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 
 ## Finishing
 
-26. Back roll-top sleeve, the Rigilene's channel along the top edge, across the interior back and the top band's ends.
+26. Back roll-top sleeve onto the top edge, across the interior back and the top band's ends: it straddles the raw edge as the front one does (step 14), with two rows through everything.
 27. Rigilene into both roll-top sleeves. Then at each corner, pass a short piece of 1/2 in webbing through the buckle's bar and push one end 3/4 in into each sleeve's open end; sew across each sleeve's end through the webbing and the top edge.
 28. Thread the hardware:
     - snowshoe straps and their G-hooks

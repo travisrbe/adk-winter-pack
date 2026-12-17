@@ -48,6 +48,7 @@ ZC = ZT - (ZIP_STOPS - 2 * STOP_UP - math.pi * ZR) / 2    # where the U's straig
 ZB = ZC - ZR
 ZFOLD = 0.375                   # zip edges are cut on the zip line and fold this far under onto the tape
 FLARE = 0.375                   # round the curve the door's cut line flares out this much, the front's narrows in
+SLV_FIN_H = 1.0                 # roll-top sleeve, finished height
 PKT_HW, PKT_H = 3.5, 4.0        # door pocket, finished (the zip's stops 1/2 inside the side seams): this far each side of center, this tall
 PK_HEM, PK_ZIP, PK_GAP, PK_TOPA, PKZ = 0.375, 0.75, 0.1875, 0.0, 6.0
 PK_TUCK = 0.25                  # door pocket: each end's raw edge tucks back this far inside its fold
@@ -230,8 +231,10 @@ def felled(ox, oy, s=1.0, rot=0, flip=False, sy=None, a_len=90, b_len=90, t=6, a
     ym1, ym2 = (yBa + yAc - (n - 1) * q) / 2, yBm - 9.5     # wrap: over A's hook, then under A's return
     if wrap:
         group(19)
-        web_line(L([(70, ym1), (9, ym1), (9, ym2), (xAf + 18, ym2), (xAf + 18, yA - (n - 1) * q - 12),
-                    (-0.55 * a_len, yA - (n - 1) * q - 12)]), 4)
+        dw = L([(62, ym1), (10, ym1), (10, ym2), (xAf + 18, ym2), (xAf + 18, yA - (n - 1) * q - 14),
+                (-0.55 * a_len, yA - (n - 1) * q - 14)])
+        add(f'<path d="{dw}" fill="none" stroke="#B9B2A8" stroke-width="9" stroke-linejoin="round"/>')   # reads in dark mode
+        web_line(dw, 4)
         end()
     if pocket:
         group(16)
@@ -1542,8 +1545,8 @@ def hstitch(x0, x1, y):
 # ============================== STEP 14: top band: hem and front sleeve ==========================================
 def step14():
     W, H = 900, 470
-    start(W, H, "Step 14: top band. Fold the top edge 3/8 to the inside, then sew on the front roll-top sleeve with "
-                "its channel, ends left open for the Rigilene.")
+    start(W, H, "Step 14: the front roll-top sleeve, made first with its Rigilene channel sewn, then slipped over the "
+                "top band's raw top edge, one leg each side, and sewn on with two rows through everything; ends left open.")
     # a: the band's front stretch from inside, the sleeve along the top
     K = 26.0
     ox, oy = 60, 110
@@ -1556,44 +1559,54 @@ def step14():
     sx0, sx1 = ox + (WID + 2 * DEP) * k1 / 2 - 9.5 * k1, ox + (WID + 2 * DEP) * k1 / 2 + 9.5 * k1
     group(1)
     add(f'<rect x="{sx0:.1f}" y="{oy:.1f}" width="{sx1 - sx0:.1f}" height="{1.0 * K:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
-    for yy in (oy + 0.08 * K, oy + 0.625 * K, oy + 0.875 * K):
+    for yy in (oy + 0.625 * K, oy + 0.8125 * K, oy + 0.9375 * K):
         stitch(f"M{sx0 + 4:.1f},{yy:.1f} L{sx1 - 4:.1f},{yy:.1f}", w=1.2)
     end()
     for xc in (ox + (WID + 2 * DEP) * k1 / 2 - 5.5 * k1, ox + (WID + 2 * DEP) * k1 / 2 + 5.5 * k1):
         add(f'<line x1="{xc:.1f}" y1="{oy - 8:.1f}" x2="{xc:.1f}" y2="{oy + band_h * k1 + 8:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
     xc0 = ox + (WID + 2 * DEP) * k1 / 2 - 5.5 * k1
     text(xc0 - 4, oy + band_h * k1 + 22, "front corner folds", size=12, fill=MUTED, anchor="middle")
-    leader(sx1 - 4, oy + 0.5 * K, sx1 + 30, oy + 0.5 * K + 70, "", rows=["ends open: the Rigilene", "goes in at step 27"])
+    leader(sx1 - 4, oy + 0.5 * K, sx1 - 40, oy + band_h * k1 + 30, "", rows=["ends open: the Rigilene", "goes in at step 27"])
     leader((sx0 + sx1) / 2, oy + 0.3 * K, (sx0 + sx1) / 2 + 40, oy - 30, "", rows=["front roll-top sleeve, 1 x 19:", "the Rigilene's channel"])
-    lines(30, oy + band_h * k1 + 60, ["The back roll-top sleeve goes on at step 26."])
+    lines(30, oy + band_h * k1 + 80, ["The back roll-top sleeve is made at step 19 and goes on at step 26."])
 
     cx14 = (sx0 + sx1) / 2 - 40
     cut_line((cx14, oy - 16), (cx14, oy + band_h * k1 + 12), (1, 0))
 
-    # b: section through the top edge
-    k = 70.0
-    bx, by = 640, 120                          # the finished top edge, band's outer face at bx
-    panel(520, 40, "b", "Cross section A–A, at the top edge")
+    # b: section through the top edge, as the user drew it: the sleeve, made first with its channel row, straddles
+    # the band's raw top edge, each leg's edge turned in against the body; two rows through everything below the
+    # channel row
+    k = 150.0
+    bx, by = 730, 100                          # the band's center line; the sleeve's top fold
+    panel(520, 40, "b", "Cross section A\u2013A, at the top edge")
     t = 6
+    lo, hi = 22, 11                            # legs, and their turned-in edges, off the band's center line
+    yb = by + SLV_FIN_H * k                    # the sleeve's folded bottom edges
     group(17)
-    layer(f"M{bx:.1f},{by + 3.6 * k:.1f} L{bx:.1f},{by + 4:.1f} A4,4 0 0 1 {bx + 8:.1f},{by + 4:.1f} L{bx + 8:.1f},{by + 0.375 * k:.1f}", ULTRA, ULTRA_E, t)
+    layer(f"M{bx:.1f},{by + 2.5 * k:.1f} L{bx:.1f},{by + 0.66 * k:.1f}", ULTRA, ULTRA_E, t)   # band, raw edge up
     end()
     group(1)
-    # the sleeve: 1 in tall, its top fold at the finished top edge, against the inside
-    sx = bx + 18
-    layer(f"M{sx + 14:.1f},{by + 1.0 * k:.1f} L{sx + 14:.1f},{by + 6:.1f} A7,7 0 0 0 {sx:.1f},{by + 6:.1f} L{sx:.1f},{by + 1.0 * k:.1f}", "#5A5D63", ULTRA_E, 5)
-    add(f'<rect x="{sx + 3:.1f}" y="{by + 10:.1f}" width="8" height="{0.5 * k:.1f}" fill="{HW}" fill-opacity="0.5" stroke="#2A2C30" stroke-dasharray="2 2"/>')
+    for sg in (-1, 1):                         # each leg down from the fold, its edge turned in and up
+        xl, xh = bx + sg * lo, bx + sg * hi
+        layer(f"M{bx:.1f},{by:.1f} Q{xl:.1f},{by:.1f} {xl:.1f},{by + lo:.1f} L{xl:.1f},{yb - 6:.1f} "
+              f"Q{xl:.1f},{yb:.1f} {(xl + xh) / 2:.1f},{yb:.1f} Q{xh:.1f},{yb:.1f} {xh:.1f},{yb - 6:.1f} "
+              f"L{xh:.1f},{yb - 0.25 * k:.1f}", "#5A5D63", ULTRA_E, 5)
+    add(f'<rect x="{bx - 3:.1f}" y="{by + 0.08 * k:.1f}" width="6" height="{0.5 * k:.1f}" fill="{RIGIL}" fill-opacity="0.8" '
+        f'stroke="#56738A"/>')                 # the Rigilene, in at step 27
     end()
-    for yy, lab in ((by + 0.08 * k + 2, None), (by + 0.625 * k, "channel row, 5/8 down"), (by + 0.875 * k, "bottom row, 7/8 down")):
-        hstitch(bx - 6, sx + 22, yy)
-        if lab:
-            text(sx + 30, yy + 4, lab, size=12)
-    dim_h(bx - 30, bx - 30, by, "")
+    hstitch(bx - lo - 6, bx + lo + 6, by + 0.625 * k)               # the channel row: the sleeve alone
+    for d_ in (0.8125, 0.9375):                                     # the two rows: leg, edge, band, edge, leg
+        hstitch(bx - lo - 6, bx + lo + 6, by + d_ * k)
+    text(bx - 90, by - 14, "outside", size=12.5, fill=MUTED, anchor="end")
+    text(bx + 90, by - 14, "inside", size=12.5, fill=MUTED)
+    leader(bx + lo + 6, by + 0.625 * k, bx + 50, by + 0.45 * k, "", rows=["channel row, 5/8:", "the sleeve alone,", "sewn first"])
+    leader(bx + lo + 6, by + 0.8125 * k, bx + 50, by + 1.05 * k, "", rows=["two rows, 13/16", "and 15/16, through", "everything"])
+    leader(bx, by + 0.3 * k, bx - 70, by + 0.25 * k, "", anchor="end", rows=["Rigilene's place,", "step 27"])
+    leader(bx - hi, yb - 0.1 * k, bx - 70, yb + 24, "", anchor="end", rows=["each leg's edge", "turned in 1/4"])
+    leader(bx, by + 0.66 * k, bx - 70, by + 0.66 * k, "", anchor="end", rows=["band's raw edge, up", "to the channel row"])
+    leader(bx, by + 2.0 * k, bx - 40, by + 2.2 * k, "", anchor="end", rows=["top band"])
+    dim_h(bx + lo + 40, bx + lo + 40, by, "")
     out.pop(); out.pop(); out.pop(); out.pop()
-    leader(bx + 8, by + 0.3 * k, bx - 50, by + 0.5 * k, "", anchor="end", rows=["top edge: 3/8", "folded inside"])
-    leader(sx + 7, by + 0.3 * k, sx + 50, by - 30, "", rows=["Rigilene's place,", "step 27"])
-    leader(bx, by + 2.6 * k, bx - 30, by + 2.8 * k, "", anchor="end", rows=["top band,", "outer face left"])
-    leader(sx + 14, by + 1.0 * k - 6, sx + 60, by + 1.6 * k, "", rows=["sleeve, folded: no", "raw edges show"])
     finish(14)
 
 
@@ -2102,8 +2115,8 @@ def step25():
 # ============================== STEP 26: back sleeve ==============================================================
 def step26():
     W, H = 900, 330
-    start(W, H, "Step 26: the back roll-top sleeve, the Rigilene's channel along the top edge, across the interior back and "
-                "the top band's ends, from one side's center to the other's. It waits for the bucket because it crosses both back corner seams.")
+    start(W, H, "Step 26: the back roll-top sleeve (made at step 19), straddling the raw top edge across the interior back and "
+                "the top band's ends, from one side's center to the other's.")
     K = 21.0
     ox, oy = 50, 150
     panel(20, 40, "a", "Roll-top sleeves: the top edge from inside, opened out around the pack")
@@ -2129,8 +2142,9 @@ def step26():
     for xc in (xs[1], xs[2]):
         leader(xc, oy + 2.0 * K, xc + 20, oy + 4.6 * K, "", rows=["back corner seam"])
     leader(ox, oy + 0.5 * K, ox + 10, oy - 40, "", rows=["ends meet the front sleeve's at each side's center"])
-    lines(30, oy + 6.2 * K, ["Stitched along its top and bottom edges, as the front sleeve was (section in step 14); its ends stay",
-                             "open for the Rigilene. Sew it with the top edge turned out, a stretch at a time, as in step 25."])
+    lines(30, oy + 6.2 * K, ["Made at step 19; it straddles the raw top edge and two rows hold it, as the front sleeve does (section",
+                             "in step 14); its ends stay open for the Rigilene. Sew it with the top edge turned out, a stretch at a time,",
+                             "as in step 25."])
     finish(26)
 
 

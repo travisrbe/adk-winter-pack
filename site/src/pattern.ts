@@ -67,7 +67,7 @@ export function renderPattern(root: HTMLElement): void {
   root.innerHTML = `
     <p class="legend pat-legend">Inches. Solid lines are cut lines; dashed lines are seam, zip and hem stitch lines;
       dash-dot lines are folds and placement marks. A 1/2 in seam allowance is included on every edge except the zip
-      edges, which are cut on the zip line (moving 3/8 off it round the curve) and fold 3/8 onto the tape, and the top edge, which folds 3/8 inside. Numbers in brackets, like [22],
+      edges, which are cut on the zip line (moving 3/8 off it round the curve) and fold 3/8 onto the tape, and the top edge, cut 5/8 below the finished top and bound by the roll-top sleeves. Numbers in brackets, like [22],
       are heights on the finished pack, measured up from the ground. Finished body: 11 × 8 (38 in around) × 32 in to
       the top edge, unrolled.</p>
     <div class="pat-grid">

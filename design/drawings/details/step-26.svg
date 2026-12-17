@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" role="img" aria-label="Step 26: the back roll-top sleeve, the Rigilene's channel along the top edge, across the interior back and the top band's ends, from one side's center to the other's. It waits for the bucket because it crosses both back corner seams.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" role="img" aria-label="Step 26: the back roll-top sleeve (made at step 19), straddling the raw top edge across the interior back and the top band's ends, from one side's center to the other's.">
 <defs><pattern id="chiliD" width="4.33" height="4.33" patternUnits="userSpaceOnUse"><rect width="4.33" height="4.33" fill="#93402A"/><path d="M0,0.35 H4.33 M0,0.95 H4.33 M0.35,0 V4.33 M0.95,0 V4.33" stroke="#24120D" stroke-width="0.28" fill="none"/></pattern></defs>
 <rect width="900" height="330" fill="#FAF8F5"/>
 <circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
@@ -35,6 +35,7 @@
 <line x1="50.0" y1="160.5" x2="60.0" y2="110.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="50.0" cy="160.5" r="2.4" fill="#1F2328"/>
 <text x="65.0" y="114.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">ends meet the front sleeve's at each side's center</text>
-<text x="30.0" y="280.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Stitched along its top and bottom edges, as the front sleeve was (section in step 14); its ends stay</text>
-<text x="30.0" y="296.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">open for the Rigilene. Sew it with the top edge turned out, a stretch at a time, as in step 25.</text>
+<text x="30.0" y="280.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Made at step 19; it straddles the raw top edge and two rows hold it, as the front sleeve does (section</text>
+<text x="30.0" y="296.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">in step 14); its ends stay open for the Rigilene. Sew it with the top edge turned out, a stretch at a time,</text>
+<text x="30.0" y="312.7" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">as in step 25.</text>
 </svg>
