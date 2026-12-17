@@ -27,7 +27,7 @@
    "id": 3,
    "name": "Front U-zip",
    "group": "Top and front",
-   "noteHtml": "<p>Front U-zip, upright: a finished #10 molded-tooth zip, 36 in and closed-end, its bottom one smooth half-circle. The zip's end stops sit 1/8 in above the hinge line, under the front, so its teeth run the whole opening, with nothing that won't zip; its bare tape tails run on above, where the storm flap's tacks catch them. No needle meets a tooth or a stop. The pattern is drawn for 36 in stop to stop. A zip within 1/4 in of that needs no new pattern: hold it at the ends and at the bottom center and fold the edges a little more or less near the bottom (a longer zip: the front deeper, the door shallower). Further off, keep the hinge and the U's width and move the bottom of the U by half the difference. Both zip edges fold 3/8 in under onto the tape. Round the curve the door's cut line flares 3/8 in out and the front's opening narrows 3/8 in, so both folds meet over the teeth: the zip stands on edge, bending the easy way, and the door stands proud by the zip's width. Each edge is then the zip's length, so nothing is eased. Around the curve, clip the front's folded allowance so it can spread, and cut small wedges from the door's so it lies flat without bunching. Two locking sliders, set head to head, so either side opens alone; big glove-friendly pulls.</p>",
+   "noteHtml": "<p>Front U-zip, upright: a finished #10 molded-tooth zip, 36 in and closed-end, its bottom one smooth half-circle. The zip's end stops sit 1/8 in above the hinge line, under the front, so its teeth run the whole opening, with nothing that won't zip; its bare tape tails run on above, where the storm flap's tacks catch them, trimmed just past the tacks if they run on. No needle meets a tooth or a stop. The pattern is drawn for 36 in stop to stop. A zip within 1/4 in of that needs no new pattern: hold it at the ends and at the bottom center and fold the edges a little more or less near the bottom (a longer zip: the front deeper, the door shallower). Further off, keep the hinge and the U's width and move the bottom of the U by half the difference. Both zip edges fold 3/8 in under onto the tape. Round the curve the door's cut line flares 3/8 in out and the front's opening narrows 3/8 in, so both folds meet over the teeth: the zip stands on edge, bending the easy way, and the door stands proud by the zip's width. Each edge is then the zip's length, so nothing is eased. Around the curve, clip the front's folded allowance so it can spread, and cut small wedges from the door's so it lies flat without bunching. Two locking sliders, set head to head, so either side opens alone; big glove-friendly pulls.</p>",
    "spec": "Front U-zip with two sliders.",
    "parts": [
     "webbing-cord-and-thread-cord-2-3-mm",
@@ -183,7 +183,7 @@
    "id": 17,
    "name": "Body fabric",
    "group": "Back, body and axe carry",
-   "noteHtml": "<p>Body: Challenge Ultra 200X, black, in four pieces. A top band wraps the sides and front from the band seam (~22 in) up to the top edge, folding at the front corners. Below it, a front panel runs from the Cordura up and two side panels from the bottom seam up, joined by seams at the front corners. The band seam runs all the way around the sides and front. The body's seams, the front corner seams, the band seam and both back corner seams, and the door's hinge seam are double-welted, exactly as drawn under Before sewing on the Sew tab: a plain seam at 1/2 in; both allowances rolled together toward one piece (A), the other piece's (B's) folding round A's so both raw edges are inside (or A's trimmed to 1/4 in and B's wrapped round it); A laid over the roll; and a second row about 1/4 in from the seam through A, B's allowance and B. From outside, A's fold covers the seam and one row shows. A is the door on the hinge seam, the side on the front corners, the front and sides on the band seam (the roll pressed down), and the backs on the back corners. Shoulder strap and hipbelt shells, the outer faces: UltraGrid in Dark Chili, recycled 210D nylon with a 5 mm Ultra grid and a PU backing, chosen for tear resistance. The sides against you stay black stretch woven nylon.</p>",
+   "noteHtml": "<p>Body: Challenge Ultra 200X, black, in four pieces. A top band wraps the sides and front from the band seam (~22 in) up to the top edge, folding at the front corners. Below it, a front panel runs from the Cordura up and two side panels from the bottom seam up, joined by seams at the front corners. The band seam runs all the way around the sides and front. The body's seams, the front corner seams, the band seam and both back corner seams, and the door's hinge seam are double-welted, exactly as drawn under Before sewing on the Sew tab: a plain seam at 1/2 in; both allowances rolled together toward one piece (A), the other piece's (B's) folding round A's so both raw edges are inside (or A's trimmed to 1/4 in and B's wrapped round it); A laid over the roll; and a second row about 1/4 in from the seam through A, B's allowance and B. From outside, A's fold covers the seam and one row shows. A is the front on the Cordura seam (the roll pressed up), the door on the hinge seam, the side on the front corners, the front and sides on the band seam (the roll pressed down), and the backs on the back corners. Shoulder strap and hipbelt shells, the outer faces: UltraGrid in Dark Chili, recycled 210D nylon with a 5 mm Ultra grid and a PU backing, chosen for tear resistance. The sides against you stay black stretch woven nylon.</p>",
    "spec": "Ultra 200X body, black; Dark Chili UltraGrid strap and hipbelt shells and storm flap.",
    "parts": [
     "cloth-challenge-ultra-200x-black",
@@ -204,7 +204,7 @@
    "id": 19,
    "name": "Ice axe carry loop and top anchor",
    "group": "Back, body and axe carry",
-   "noteHtml": "<p>Ice axe loop: 16 mm (5/8 in) webbing, about 5-6 in around, hanging over the Cordura at front center (may go wider or change material after prototyping). Its ends enter the Cordura seam about 1 in apart, turn down inside and sew into the Cordura. Not weight-bearing like the grab handle.</p>\n<p>Shaft anchor at front center: two short loops of 16 mm webbing side by side, ~1/2 in each side of center, each standing ~3/4 in up out of the band seam (~22 in), its ends caught in the seam. A 3 mm shock-cord loop larks-heads onto one; a mini-combo-hook on its other end stretches across the shaft and hooks onto the other, holding the shaft flush. With no axe on, the hook stays clipped to its loop. Sized for a 75 cm axe; swap the cord for other tools.</p>",
+   "noteHtml": "<p>Ice axe loop: 16 mm (5/8 in) webbing, about 5-6 in around, hanging over the Cordura at front center (may go wider or change material after prototyping). Its ends are caught in the Cordura seam about 1 in apart and roll up in its double welt. Not weight-bearing like the grab handle.</p>\n<p>Shaft anchor at front center: two short loops of 16 mm webbing side by side, ~1/2 in each side of center, each standing ~3/4 in up out of the band seam (~22 in), its ends caught in the seam. A 3 mm shock-cord loop larks-heads onto one; a mini-combo-hook on its other end stretches across the shaft and hooks onto the other, holding the shaft flush. With no axe on, the hook stays clipped to its loop. Sized for a 75 cm axe; swap the cord for other tools.</p>",
    "spec": "Ice axe carry loop and top anchor.",
    "parts": [
     "webbing-cord-and-thread-webbing-16-mm-5-8-in",
@@ -1183,7 +1183,7 @@
      },
      {
       "n": 11,
-      "html": "Tack the storm flap's top ends down 3/8 in above the hinge line, each end turned under 1/2 in, catching the Rigilene and the zip's bare tape tail, past its end stop.",
+      "html": "Tack the storm flap's top ends down 3/8 in above the hinge line, each end turned under 1/2 in, catching the Rigilene and the zip's bare tape tail, past its end stop. Trim the tail just past the tack if it runs on.",
       "sub": [],
       "features": [
        5
@@ -1194,7 +1194,7 @@
      },
      {
       "n": 12,
-      "html": "Front to the Cordura's front edge, catching the axe loop's ends. Turn the ends down inside and sew them into the Cordura.",
+      "html": "Front to the Cordura's front edge, double-welted with the front as A, the roll pressed up. The axe loop's ends are caught in the plain seam and roll up with the allowances.",
       "sub": [],
       "features": [
        18,

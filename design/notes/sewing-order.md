@@ -35,8 +35,8 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 8. Door and storm flap onto the zip's other tape, in one seam: the door's edge folds 3/8 under onto the tape, and the flap lies on top with its rolled edge over the door's fold, pointing out over the zip. Line up the door's match marks with the front's. The door's flare needs no easing: round the curve the zip turns up on edge to take it, and the door stands proud. Two rows through all three.
 9. Hinge seam, double-welted with the door as A: the plain seam from inside with the door closed, door top to the opening's top, stopping at the door's folds, clear of the teeth. Roll the allowances down onto the door, slide the pocket's top fold up under the roll, between it and the door, and tape-baste. Sew the second row from outside, through the door, the pocket and the roll.
 10. Rigilene into the storm flap's channel: cut it to run tack to tack (about 36 1/2 in), seal the cut ends, and slide it in from one end.
-11. Tack the storm flap's top ends down 3/8 in above the hinge line, each end turned under 1/2 in, catching the Rigilene and the zip's bare tape tail, past its end stop.
-12. Front to the Cordura's front edge, catching the axe loop's ends. Turn the ends down inside and sew them into the Cordura.
+11. Tack the storm flap's top ends down 3/8 in above the hinge line, each end turned under 1/2 in, catching the Rigilene and the zip's bare tape tail, past its end stop. Trim the tail just past the tack if it runs on.
+12. Front to the Cordura's front edge, double-welted with the front as A, the roll pressed up. The axe loop's ends are caught in the plain seam and roll up with the allowances.
 
 ## Body below the band
 

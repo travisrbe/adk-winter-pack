@@ -859,12 +859,12 @@ with tag(7, "items"):
 
 # ice ax: loop on the Cordura at front center, shaft loops in the band seam
 # 16 mm (5/8 in) webbing, ~5-6 in around; the ends go into the Cordura seam [2] side by side ~1 in apart,
-# turn down inside and sew into the Cordura; the loop hangs down
+# are caught in the Cordura seam and roll up in its double welt; the loop hangs down
 SEAM_Y = GROUND - 44
 AXC = 18                                           # leg centers: 1 in gap + half the 5/8 in width
 LP = (f"M{fx - AXC},{SEAM_Y} L{fx - AXC},{SEAM_Y + 20} Q{fx - AXC},{SEAM_Y + 38} {fx},{SEAM_Y + 38} "
       f"Q{fx + AXC},{SEAM_Y + 38} {fx + AXC},{SEAM_Y + 20} L{fx + AXC},{SEAM_Y}")
-with tag(19, "webbing", note="Axe loop, its ends sewn into the Cordura."):
+with tag(19, "webbing", note="Axe loop, its ends caught in the Cordura seam."):
     add(f'<path d="{LP}" fill="none" stroke="#000" stroke-width="16"/>')
     add(f'<path d="{LP}" fill="none" stroke="{WEB}" stroke-width="13"/>')
 # shaft anchor: two short 16 mm loops side by side at center, standing up out of the band seam; the shock-cord

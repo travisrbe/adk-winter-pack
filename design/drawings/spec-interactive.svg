@@ -476,7 +476,7 @@
 <text x="1617.0" y="138.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8A8F98" text-anchor="start" font-style="italic">pole</text>
 <text x="1617.0" y="154.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8A8F98" text-anchor="start" font-style="italic">(carried)</text>
 </g>
-<g data-f="19" data-layer="webbing" data-note="Axe loop, its ends sewn into the Cordura.">
+<g data-f="19" data-layer="webbing" data-note="Axe loop, its ends caught in the Cordura seam.">
 <path d="M1452,836 L1452,856 Q1452,874 1470,874 Q1488,874 1488,856 L1488,836" fill="none" stroke="#000" stroke-width="16"/>
 <path d="M1452,836 L1452,856 Q1452,874 1470,874 Q1488,874 1488,856 L1488,836" fill="none" stroke="#262626" stroke-width="13"/>
 </g>

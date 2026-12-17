@@ -912,6 +912,23 @@ def front_opening(T, fill=ULTRA):
     add(f'<path d="{path(outer)} {path(hole)}" fill="{fill}" fill-rule="evenodd" stroke="{ULTRA_E}" stroke-width="1.4"/>')
 
 
+def front_finished(T, x_half, h_top, h_bot, fill="#5A5D63"):
+    """The front after step 7, cropped: its edge folded onto the zip, so the opening is the zip line, closed at the
+    hinge line; with the hinge line marked across."""
+    outer = [T((-x_half, h_top)), T((x_half, h_top)), T((x_half, h_bot)), T((-x_half, h_bot))]
+    hole = [T(p) for p in u_pts(ZX, ZT)]
+    group(17)
+    add(f'<path d="{path(outer)} {path(hole)}" fill="{fill}" fill-rule="evenodd" stroke="{ULTRA_E}" stroke-width="1.2"/>')
+    end()
+
+
+def hinge_mark(T, x_half):
+    y_ = T((0, ZT))[1]
+    add(f'<line x1="{T((-x_half, 0))[0]:.1f}" y1="{y_:.1f}" x2="{T((x_half, 0))[0]:.1f}" y2="{y_:.1f}" stroke="{THREAD}" '
+        f'stroke-width="1.1" stroke-dasharray="10 3 2 3"/>')
+    return y_
+
+
 def step7():
     W, H = 900, 520
     start(W, H, "Step 7: zip onto the front's opening. a, the zip along the U opening, the front's edge folded 3/8 "
@@ -981,12 +998,14 @@ def step8():
     ox, oy = 210, 70
     T = lambda p: (ox + p[0] * K, oy + (ZT + 0.8 - p[1]) * K)
     panel(20, 40, "a", "The door's flare: line up the match marks, no easing")
+    front_finished(T, ZX + 1.3, ZT + 0.75, ZB - 1.0)
     group(3)
     door = [T(p) for p in u_pts(ZX - ZFOLD, ZT + SA, flare=FLARE)]
     add(f'<path d="{path(door)}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
     end()
     group(5)
-    band = [T(p) for p in u_pts(ZX + FLAP, ZT, flare=FLARE)] + [T(p) for p in u_pts(ZX - FLAP_IN, ZT, flare=FLARE)][::-1]
+    FT8 = ZT + FLAP_TACK + 0.125                # the flap runs on above the hinge line, to its tacks (step 11)
+    band = [T(p) for p in u_pts(ZX + FLAP, FT8, flare=FLARE)] + [T(p) for p in u_pts(ZX - FLAP_IN, FT8, flare=FLARE)][::-1]
     add(f'<path d="{path(band)}" fill="url(#chiliD)" fill-opacity="0.85" stroke="{GRID_E}" stroke-width="1.2"/>')
     stitch(path([T(p) for p in u_pts(ZX - ZFOLD - 0.1, ZT, flare=FLARE)], close=False))
     stitch(path([T(p) for p in u_pts(ZX - ZFOLD - 0.2, ZT, flare=FLARE)], close=False))
@@ -1008,6 +1027,8 @@ def step8():
     text(dx_ + 28, dy_, "DOOR", size=12.5, weight=700, anchor="middle", fill=THREAD)
     zx_, zy_ = T((ZX, 17.5))
     leader(zx_, zy_, zx_ + 90, zy_ - 56, "", rows=["the zip line, on the", "teeth (no flare)"])
+    hy8 = hinge_mark(T, ZX + 1.3)
+    leader(*T((-(ZX + 1.1), ZT)), T((-(ZX + 1.3), 0))[0] - 6, hy8 + 40, "", anchor="end", rows=["hinge line;", "the flap runs", "on past it to", "its tacks", "(step 11)"])
 
     cut_line(T((-(ZX + FLAP + 1.0), 12.5)), T((ZX + FLAP + 1.0, 12.5)), (0, 1))
 
@@ -1277,8 +1298,9 @@ def step10():
     ox, oy = 240, 84
     T = lambda p: (ox + p[0] * K, oy + (ZT + 0.8 - p[1]) * K)
     panel(20, 40, "a", "From outside: the flap round the door, the Rigilene in its channel")
+    front_finished(T, ZX + 2.0, ZT + 0.75, ZB - 1.2)
     group(3)
-    add(f'<path d="{path([T(p) for p in u_pts(ZX - ZFOLD, ZT + SA, flare=FLARE)])}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
+    add(f'<path d="{path([T(p) for p in u_pts(ZX - ZFOLD, ZT, flare=FLARE)])}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
     end()
     group(5)
     FT = ZT + FLAP_TACK + 0.125           # the flap's ends, past the tacks above the hinge line
@@ -1295,7 +1317,9 @@ def step10():
     hx, hy = T((ZX + FLAP - 0.3, 12.0))
     leader(hx + 4, hy, hx + 110, hy - 30, "", rows=[f"Rigilene, 1/2 in, ~{frac(rl)} in:", "in the channel by the fold"])
     tx, ty = T((ZX + FLAP, ZT + FLAP_TACK))
-    leader(tx, ty, tx + 110, ty - 20, "", rows=["tack lines (step 11): it", "runs from one to the other"])
+    leader(tx, ty, tx + 110, ty - 20, "", rows=["tack lines, 3/8 above the hinge", "(step 11): it runs from one", "to the other"])
+    hy10 = hinge_mark(T, ZX + 2.0)
+    leader(*T((-(ZX + 1.6), ZT)), T((-(ZX + 2.0), 0))[0] - 6, hy10 + 24, "", anchor="end", rows=["hinge line: the", "door's top"])
     bx, by = T((0, ZB - FLARE - FLAP + 0.3))
     leader(bx, by, bx + 150, by + 40, "", rows=["it bends round the U on its", "flat face, the way the zip does"])
     lines(600, 330, ["Seal each cut end: melt it, or cap it.",
@@ -1307,7 +1331,8 @@ def step10():
 def step11():
     W, H = 900, 470
     start(W, H, "Step 11: tack the storm flap's top ends down 3/8 in above the hinge line, past the zip's end stops, "
-                "through the flap's turned-under end, the Rigilene's end and the zip's bare tape tail under the front.")
+                "through the flap's turned-under end, the Rigilene's end and the zip's bare tape tail under the front, the tail trimmed "
+                "just past the tack.")
     K = 60.0
     ox, oy = 380, 190                         # the hinge line, at the right-hand zip end
     T = lambda p: (ox + (p[0] - ZX) * K, oy + (ZT - p[1]) * K)
@@ -1321,7 +1346,7 @@ def step11():
     end()
     tw = 2 * ZIP_TAPE * K * 0.6
     xz = T((ZX, 0))[0]
-    y_h, y_s, y_t = T((0, ZT))[1], T((0, ZT + STOP_UP))[1], T((0, ZT + STOP_UP + 0.8))[1]
+    y_h, y_s, y_t = T((0, ZT))[1], T((0, ZT + STOP_UP))[1], T((0, ZT + FLAP_TACK + 0.125))[1]   # tail trimmed past the tack
     group(5)
     FT = ZT + FLAP_TACK + 0.125               # the flap's end, past its tack
     fx0, fx1 = T((ZX - FLAP_IN, 0))[0], T((ZX + FLAP, 0))[0]
@@ -1346,7 +1371,7 @@ def step11():
     leader(tx1, ty, tx1 + 120, ty - 70, "", rows=["tack across the flap, 3/8 above", "the hinge line: its end, the", "Rigilene's, and the zip's tape tail"])
     leader(T((ZX + 2.4, 0))[0], y_h, T((ZX + 2.8, 0))[0] + 10, y_h + 8, "", rows=["hinge line [19 1/4]"])
     leader(xz + 9, y_s + 6, T((ZX + 2.8, 0))[0] + 10, y_s - 30, "", rows=["zip's end stop, 1/8 above (hidden,", "under the front): teeth to the hinge"])
-    leader(xz - tw / 2, y_t + 8, T((ZX - 1.6, 0))[0] - 20, y_t - 20, "", anchor="end", rows=["bare tape tail", "(hidden)"])
+    leader(xz - tw / 2, y_t + 4, T((ZX - 1.6, 0))[0] - 20, y_t - 30, "", anchor="end", rows=["bare tape tail (hidden),", "trimmed just past the", "tack if it runs on"])
     leader((rx0 + rx1) / 2, ty + 120, fx1 + 120, ty + 110, "", rows=["Rigilene (hidden), its", "end under the tack"])
     leader(fx0 + 8, ye, T((ZX - 1.6, 0))[0] - 20, ye + 40, "", anchor="end", rows=["flap's end, turned", "under 1/2 (hidden)"])
     leader(T((ZX - 1.2, 0))[0], y_h + 120, T((ZX - 1.6, 0))[0] - 20, y_h + 150, "", anchor="end", rows=["door"])
@@ -1359,8 +1384,8 @@ def step11():
 # ============================== STEP 12: front to the Cordura, the axe loop caught ================================
 def step12():
     W, H = 900, 470
-    start(W, H, "Step 12: the front to the Cordura's front edge, catching the axe loop's ends; the ends turn down "
-                "inside and sew into the Cordura.")
+    start(W, H, "Step 12: the front to the Cordura's front edge, double-welted with the front as A, the axe loop's "
+                "ends caught in the plain seam and rolled up with the allowances.")
     CORD_UP, AXL_X = 2.0, 0.8125
     K = 34.0
     ox, oy = 230, 90
@@ -1373,7 +1398,8 @@ def step12():
     add(f'<rect x="{T((-5.5, 0))[0]:.1f}" y="{T((0, CORD_UP))[1]:.1f}" width="{11 * K:.1f}" height="{CORD_UP * K:.1f}" fill="{CORDURA}" stroke="{ULTRA_E}"/>')
     end()
     sy_ = T((0, CORD_UP))[1]
-    stitch(f"M{T((-5.5, 0))[0]:.1f},{sy_ + 4:.1f} L{T((5.5, 0))[0]:.1f},{sy_ + 4:.1f}")
+    add(f'<line x1="{T((-5.5, 0))[0]:.1f}" y1="{sy_:.1f}" x2="{T((5.5, 0))[0]:.1f}" y2="{sy_:.1f}" stroke="{ULTRA_E}" stroke-width="2.4"/>')
+    stitch(f"M{T((-5.5, 0))[0]:.1f},{T((0, CORD_UP + 0.25))[1]:.1f} L{T((5.5, 0))[0]:.1f},{T((0, CORD_UP + 0.25))[1]:.1f}", w=1.3, dash="3 3")
     group(19)
     lx = AXL_X * K
     d = (f"M{ox - lx:.1f},{sy_:.1f} L{ox - lx:.1f},{sy_ + 1.4 * K:.1f} A{lx:.1f},{lx:.1f} 0 0 0 {ox + lx:.1f},{sy_ + 1.4 * K:.1f} "
@@ -1381,45 +1407,28 @@ def step12():
     add(f'<path d="{d}" fill="none" stroke="{WEB_E}" stroke-width="{0.625 * K + 2:.1f}"/>')
     add(f'<path d="{d}" fill="none" stroke="{WEB}" stroke-width="{0.625 * K:.1f}"/>')
     end()
-    dim_h(ox - lx - 0.3125 * K, ox + lx + 0.3125 * K, sy_ - 22, "", below=False)
-    text(ox - lx - 0.3125 * K - 8, sy_ - 18, "ends 1 in apart (P)", size=12, anchor="end")
-    leader(T((4.6, 0))[0], sy_ + 4, T((5.5, 0))[0] + 20, sy_ + 4, "", rows=["Cordura seam [2]"])
+    dim_h(ox - lx - 0.3125 * K, ox + lx + 0.3125 * K, sy_ - 34, "", below=False)
+    text(ox - lx - 0.3125 * K - 8, sy_ - 30, "ends 1 in apart (P)", size=12, anchor="end")
+    leader(T((4.6, 0))[0], sy_, T((5.5, 0))[0] + 20, sy_ + 4, "", rows=["Cordura seam [2]: the", "front's fold over it"])
+    leader(T((4.2, 0))[0], T((0, CORD_UP + 0.25))[1], T((5.5, 0))[0] + 20, T((0, CORD_UP + 0.25))[1] - 30, "", rows=["row 2, 1/4 above"])
     leader(T((3, 4.5))[0], T((3, 4.5))[1], T((5.5, 0))[0] + 20, T((0, 4.5))[1], "", rows=["front"])
     leader(T((3, 1.0))[0], T((3, 1.0))[1], T((5.5, 0))[0] + 20, T((0, 0.8))[1] + 10, "", rows=["Cordura bottom,", "2 in up the front"])
     leader(ox + lx, sy_ + 1.6 * K, ox + lx + 80, sy_ + 2.4 * K, "", rows=["axe loop, about 5-6 in", "around, hanging free"])
 
     cut_line((ox + lx, T((0, 6.9))[1]), (ox + lx, sy_ + 2.6 * K), (1, 0))
 
-    # b: section at the loop
-    k = 40.0
-    sx, sy = 690, 230                          # the seam
-    panel(560, 40, "b", "Cross section A–A, at the loop")
-    t = 7
-    group(17)
-    layer(f"M{sx:.1f},{sy - 3.2 * k:.1f} L{sx:.1f},{sy - 2:.1f} L{sx + SA * k + 4:.1f},{sy - 2:.1f}", ULTRA, ULTRA_E, t)
-    end()
-    group(18)
-    layer(f"M{sx:.1f},{sy + 2.4 * k:.1f} L{sx:.1f},{sy + 14:.1f} L{sx + SA * k + 4:.1f},{sy + 14:.1f}", CORDURA, ULTRA_E, t)
-    end()
-    group(19)
-    # outside: the loop hangs down over the Cordura; its end runs through the seam and turns down inside
-    d = (f"M{sx - 8:.1f},{sy + 6:.1f} L{sx - 14:.1f},{sy + 6:.1f} Q{sx - 30:.1f},{sy + 6:.1f} {sx - 30:.1f},{sy + 30:.1f} "
-         f"L{sx - 30:.1f},{sy + 1.6 * k:.1f} M{sx - 8:.1f},{sy + 6:.1f} L{sx + SA * k + 4:.1f},{sy + 6:.1f} "
-         f"Q{sx + SA * k + 14:.1f},{sy + 6:.1f} {sx + SA * k + 14:.1f},{sy + 20:.1f} L{sx + 14:.1f},{sy + 20:.1f} L{sx + 14:.1f},{sy + 1.5 * k:.1f}")
-    web_line(d, 5)
-    end()
-    thread_through_h = lambda y_: (add(f'<line x1="{sx - 4:.1f}" y1="{y_:.1f}" x2="{sx + 22:.1f}" y2="{y_:.1f}" stroke="{INK}" stroke-width="3.4"/>'),
-                                   add(f'<line x1="{sx - 4:.1f}" y1="{y_:.1f}" x2="{sx + 22:.1f}" y2="{y_:.1f}" stroke="{THREAD}" stroke-width="1.6"/>'))
-    thread_through_h(sy + 1.2 * k)
-    add(f'<line x1="{sx + 0.4 * k:.1f}" y1="{sy - 12:.1f}" x2="{sx + 0.4 * k:.1f}" y2="{sy + 26:.1f}" stroke="{INK}" stroke-width="3.4"/>')
-    add(f'<line x1="{sx + 0.4 * k:.1f}" y1="{sy - 12:.1f}" x2="{sx + 0.4 * k:.1f}" y2="{sy + 26:.1f}" stroke="{THREAD}" stroke-width="1.6"/>')
-    text(sx - 70, sy - 2.6 * k, "outside", size=12.5, fill=MUTED, anchor="end")
-    text(sx + 60, sy - 2.6 * k, "inside", size=12.5, fill=MUTED)
-    leader(sx, sy - 1.8 * k, sx - 40, sy - 1.9 * k, "", anchor="end", rows=["front"])
-    leader(sx, sy + 2.0 * k, sx - 40, sy + 2.3 * k, "", anchor="end", rows=["Cordura"])
-    leader(sx - 30, sy + 1.4 * k, sx - 50, sy + 1.2 * k, "", anchor="end", rows=["loop, outside"])
-    leader(sx + 0.4 * k, sy - 10, sx + 50, sy - 50, "", rows=["the seam catches", "the end"])
-    leader(sx + 20, sy + 1.2 * k, sx + 50, sy + 1.9 * k, "", rows=["end turned down", "inside, sewn into", "the Cordura"])
+    # b: section at one of the loop's ends: the user's double welt, the front (A) up, the Cordura (B) down, outside
+    # on the left; the loop's end caught in the plain seam, the loop hanging down over the Cordura's outside face
+    panel(560, 40, "b", "Cross section A\u2013A, at the loop")
+    at = felled(700, 180, s=1.7, sy=1.3, rot=-90, flip=True, a_len=60, b_len=70, t=6, a_fills=(ULTRA,), b_fill=CORDURA,
+                web=True, ga=17, gb=18)
+    text(600, 76, "outside", size=12.5, fill=MUTED, anchor="middle")
+    text(800, 76, "inside", size=12.5, fill=MUTED, anchor="middle")
+    leader(*at("A"), at("A")[0] - 40, at("A")[1], "", anchor="end", rows=["front (A)"])
+    leader(*at("B"), at("B")[0] + 40, at("B")[1], "", rows=["Cordura (B)"])
+    leader(*at("web"), at("web")[0] - 40, at("web")[1] - 60, "", anchor="end", rows=["loop, hanging down", "outside; its end in", "the plain seam"])
+    leader(*at("row1"), at("row1")[0] + 30, at("row1")[1] + 10, "", rows=["1: Cordura seam"])
+    leader(*at("row2"), at("row2")[0] + 20, at("row2")[1] - 10, "", rows=["2: second row,", "from outside; the", "roll pressed up"])
     finish(12)
 
 
