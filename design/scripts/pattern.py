@@ -1300,13 +1300,11 @@ gp = Piece(150, Y2 + 70, 2 * (ZX + FLARE + _GO) + 2, (ZT + 1) - (ZB - FLARE - _G
 gcx = gp.w / 2
 gh = lambda h: h - (ZB - FLARE - _GO - 0.5)
 layers = [  # (offset, flare: + the door's, - the front's, color, width, dash, label)
-    (FLAP, FLARE, GRID_E, 1.6, None, "storm flap's fold, 7/8 past the door's zip line"),
     (ZFOLD, -FLARE, "#2E7D4F", 1.6, "4 3", "front's folded edge, 3/8 back from its cut edge"),
     (0.0, 0.0, STITCH, 2.6, "7 4", "zip line, centered on the teeth"),
     (0.0, -FLARE, "#2E7D4F", 1.6, None, "front's cut edge, on its zip line, narrowing 3/8"),
     (0.0, FLARE, "#3A6EA5", 1.6, None, "door's cut edge, on its zip line, flaring 3/8"),
     (-ZFOLD, FLARE, "#3A6EA5", 1.6, "4 3", "door's folded edge, 3/8 back"),
-    (-FLAP_IN, FLARE, GRID_E, 1.2, "10 3 2 3", "storm flap's rolled edge, 5/8 back"),
 ]
 for off, fl, col, wdt, dash, lab in layers:
     d = pts_path(gp, gcx, gh, u_pts(ZX + off, ZR + off, ZT, flare=fl))
@@ -1340,10 +1338,10 @@ for off, fl, col, wdt, dash, lab in layers:
     dd = f' stroke-dasharray="{dash * 1}"' if dash else ""
     add(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{wdt * 1.3:.1f}"{dd} clip-path="url(#zipdet)"/>')
 text(DX0 + DWX / 2, DY0 + DHt + 16, f"detail, 3x: [{frac(DH0)}] to [{frac(DH1)}]", size=11, anchor="middle", fill=MUTED)
-_sub = ["7/8 past the door's zip line", "3/8 back from its cut edge", "centered on the teeth",
-        "narrows 3/8 round the curve", "flares 3/8 round the curve", "3/8 back", "5/8 back, over the door's fold"]
-_nm = ["storm flap's fold", "front's folded edge", "zip line", "front's cut edge", "door's cut edge",
-       "door's folded edge", "storm flap's rolled edge"]
+_sub = ["3/8 back from its cut edge", "centered on the teeth",
+        "narrows 3/8 round the curve", "flares 3/8 round the curve", "3/8 back"]
+_nm = ["front's folded edge", "zip line", "front's cut edge", "door's cut edge",
+       "door's folded edge"]
 LBX = DX0 + DWX + 14
 for i, (off, fl, col, wdt, dash, lab) in enumerate(layers):     # outermost line's dot highest, so no leaders cross
     h_ = DH1 - (DH1 - DH0) * (i + 0.6) / len(layers)
