@@ -1283,7 +1283,7 @@ def step3():
         f'fill-opacity="0.65" stroke="#2A2C30" stroke-dasharray="2 2"/>')
     end()
     lines(x + 6 * K + 14, y - 6, ["1 in webbing; 3 in of hook-and-loop at the sleeve's top end, and the mating", "3 in on its top flap: a strip whose tail tucks 1 1/2 under the sleeve's top",
-                                          "(step 21) and which the top seam catches (step 23)."], fill=INK)
+                                          "(step 20) and which the top seam catches (step 23)."], fill=INK)
     finish(3)
 
 
@@ -1764,13 +1764,88 @@ def step18():
 
 
 SLV_X0_, SLV_X1_ = 2.5, 3.5
+SLV_BOT_ = 0.375                # the sleeve's bottom fold, this far above the bottom seam line, clear of its roll
 
 
-# ============================== STEP 20: bottom seam ==============================================================
+# ============================== STEP 20: stay sleeves onto the interior back =======================================
 def step20():
-    W, H = 900, 480
-    start(W, H, "Step 20: bottom seam. The Cordura's back edge to the exterior and interior backs together, catching "
-                "the stay sleeves' turned-up bottom ends; dot to dot, 1/2 in short of each end.")
+    W, H = 900, 560
+    start(W, H, "Step 20: stay sleeves onto the inside of the interior back, flat: each bottom end turned up 2 in under "
+                "itself, its fold 3/8 above the bottom seam line, each top flap's tail under its top; both edges sewn.")
+    K = 15.0
+    ox, oy = 300, 505
+    T = lambda u, h: (ox + u * K, oy - h * K)
+    panel(20, 40, "a", "The interior back's inside face, laid flat")
+    group(15)
+    xl_, xr_, yt_ = T(-5.5, 0)[0], T(5.5, 0)[0], T(0, 28.3)[1]          # on up past the top seam: a break line, it carries on to [32]
+    zz = " ".join(f"L{xr_ - i * (xr_ - xl_) / 10:.1f},{yt_ + (4 if i % 2 else -4):.1f}" for i in range(11))
+    add(f'<path d="M{xl_:.1f},{T(0, -SA)[1]:.1f} L{xr_:.1f},{T(0, -SA)[1]:.1f} {zz} Z" fill="#5A5D63" stroke="{ULTRA_E}"/>')
+    end()
+    for h_ in (23, 0):
+        add(f'<line x1="{xl_:.1f}" y1="{T(0, h_)[1]:.1f}" x2="{xr_:.1f}" y2="{T(0, h_)[1]:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
+    group(10)
+    for sg in (-1, 1):
+        x0, x1 = sorted((T(sg * SLV_X0_, 0)[0], T(sg * SLV_X1_, 0)[0]))
+        add(f'<rect x="{x0:.1f}" y="{T(0, 22.5)[1]:.1f}" width="{x1 - x0:.1f}" height="{(22.5 - SLV_BOT_) * K:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
+        add(f'<rect x="{x0 + 1:.1f}" y="{T(0, SLV_BOT_ + 2)[1]:.1f}" width="{x1 - x0 - 2:.1f}" height="{2 * K:.1f}" fill="none" '
+            f'stroke="{WEB_E}" stroke-width="1" stroke-dasharray="2 2"/>')          # the turned-up end, under it
+        for xx in (x0 + 2.5, x1 - 2.5):
+            stitch(f"M{xx:.1f},{T(0, 22.3)[1]:.1f} L{xx:.1f},{T(0, SLV_BOT_ + 0.1)[1]:.1f}", w=1.2, dash="4 3")
+        add(f'<rect x="{x0 + 2:.1f}" y="{T(0, 22.5)[1]:.1f}" width="{x1 - x0 - 4:.1f}" height="{3.0 * K:.1f}" fill="{HW}" fill-opacity="0.5"/>')
+        # the top flap: its tail under the sleeve's top, caught only by the sleeve's edge stitching; the rest
+        # points up, loose until the exterior's top seam catches it (step 23), then folds down over the sleeve's top
+        add(f'<rect x="{x0:.1f}" y="{T(0, 27.0)[1]:.1f}" width="{x1 - x0:.1f}" height="{4.5 * K:.1f}" fill="{WEB}" stroke="{WEB_E}" '
+            f'stroke-dasharray="3 2" fill-opacity="0.6"/>')
+        add(f'<rect x="{x0:.1f}" y="{T(0, 22.5)[1]:.1f}" width="{x1 - x0:.1f}" height="{1.5 * K:.1f}" fill="none" stroke="{THREAD}" '
+            f'stroke-width="1" stroke-dasharray="3 2"/>')
+    end()
+    xr = T(3.5, 0)[0]
+    leader(xr - 2, T(0, 12)[1], xr_ + 30, T(0, 12)[1], "", rows=["both edges stitched, fold to", "the top of the webbing", "[22 1/2]; nothing across", "the sleeve itself"])
+    leader(xr - 4, T(0, 21)[1], xr_ + 30, T(0, 21.4)[1], "", rows=["hook-and-loop, 3 in,", "at the sleeve's top"])
+    leader(xr - 4, T(0, 25.5)[1], xr_ + 30, T(0, 26.6)[1], "", rows=["top flap, pointing up: loose", "until the top seam (23), then", "folds down over the sleeve"])
+    leader(xr - 4, T(0, 1.5)[1], xr_ + 30, T(0, 4.6)[1], "", rows=["its end turned up 2 in", "under it, caught by both", "edge rows"])
+    leader(T(-4.5, 0)[0], T(0, 23)[1], xl_ - 20, T(0, 23.6)[1], "", anchor="end", rows=["[23]: the exterior's", "top seam, step 23"])
+    leader(T(-1.0, 0)[0], T(0, 27.2)[1], xl_ - 20, T(0, 28.0)[1], "", anchor="end", rows=["interior back, on", "up to the top [32]"])
+    leader(T(-3.0, 0)[0], T(0, 21.75)[1], xl_ - 20, T(0, 20.6)[1], "", anchor="end",
+           rows=["flap's tail, 1 1/2 under the", "sleeve's top, caught by the", "sleeve's edge stitching"])
+    leader(T(-3.5, 0)[0] + 2, T(0, 8)[1], xl_ - 20, T(0, 8)[1], "", anchor="end", rows=["1 in webbing, edges", "2 1/2 and 3 1/2", "from center"])
+    leader(T(-4.8, 0)[0], T(0, 0)[1], xl_ - 20, T(0, 1.8)[1], "", anchor="end", rows=["bottom seam line,", "1/2 above the cut edge;", "the fold 3/8 above it"])
+
+    cut_line(T(-2.5, 29.2), T(-2.5, -1.6), (1, 0))
+
+    # b: section along the left sleeve's edge row, as the user drew it
+    k = 60.0
+    bx = 790                                   # the interior back
+    by = lambda h: 500 - (h + SA) * k
+    panel(640, 40, "b", "Section A–A, along an edge row")
+    group(15)
+    layer(f"M{bx:.1f},{by(-SA):.1f} L{bx:.1f},{by(6.2):.1f}", "#5A5D63", ULTRA_E, 6)
+    end()
+    group(10)
+    web_line(rpath([(bx - 22, by(6.2)), (bx - 22, by(SLV_BOT_)), (bx - 8, by(SLV_BOT_)), (bx - 8, by(SLV_BOT_ + 2))], r=6), 4)
+    end()
+    for i in range(12):
+        h_ = SLV_BOT_ + 0.25 + i * 0.5
+        add(f'<line x1="{bx - 30:.1f}" y1="{by(h_):.1f}" x2="{bx + 8:.1f}" y2="{by(h_):.1f}" stroke="#E79AA8" stroke-width="1.6"/>')
+    add(f'<line x1="{bx - 40:.1f}" y1="{by(0):.1f}" x2="{bx + 20:.1f}" y2="{by(0):.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
+    text(bx - 120, by(6.0), "inside", size=12, fill=MUTED)
+    text(bx + 14, by(6.0), "harness", size=12, fill=MUTED)
+    text(bx + 14, by(6.0) + 15, "side", size=12, fill=MUTED)
+    leader(bx - 22, by(4.6), bx - 50, by(5.1), "", anchor="end", rows=["stay sleeve"])
+    leader(bx - 8, by(1.6), bx - 50, by(3.6), "", anchor="end", rows=["turned-up", "end"])
+    leader(bx - 26, by(0.62), bx - 50, by(1.9), "", anchor="end", rows=["edge row,", "every stitch", "through the", "end too"])
+    leader(bx - 15, by(SLV_BOT_) + 4, bx - 50, by(0.5) + 16, "", anchor="end", rows=["fold"])
+    leader(bx + 3, by(2.8), bx + 24, by(3.1), "", rows=["interior", "back"])
+    leader(bx + 14, by(0), bx + 24, by(0.35), "", rows=["seam line"])
+    lines(660, 525, ["The stay drops in later, between", "the sleeve and its turned-up end."], size=11.5)
+    finish(20)
+
+
+# ============================== STEP 21: bottom seam ===============================================================
+def step21():
+    W, H = 900, 540
+    start(W, H, "Step 21: bottom seam, double-welted with the backs as A: the Cordura's back edge to the exterior and "
+                "interior backs together, the roll turned up, under the stay sleeves; dot to dot, 1/2 in short of each end.")
     K = 26.0
     ox, oy = 300, 290
     T = lambda u, h: (ox + u * K, oy - h * K)
@@ -1783,98 +1858,49 @@ def step20():
     end()
     group(10)
     for sg in (-1, 1):
-        x0, x1 = sorted((T(sg * 2.5, 0)[0], T(sg * 3.5, 0)[0]))
-        add(f'<rect x="{x0:.1f}" y="{T(0, 6)[1]:.1f}" width="{x1 - x0:.1f}" height="{(6 + SA) * K:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
-        add(f'<line x1="{x0:.1f}" y1="{T(0, 0.15)[1]:.1f}" x2="{x1:.1f}" y2="{T(0, 0.15)[1]:.1f}" stroke="{WEB_E}" stroke-width="1.2"/>')
+        x0, x1 = sorted((T(sg * SLV_X0_, 0)[0], T(sg * SLV_X1_, 0)[0]))
+        add(f'<rect x="{x0:.1f}" y="{T(0, 6)[1]:.1f}" width="{x1 - x0:.1f}" height="{(6 - SA - SLV_BOT_) * K:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
+        for xx in (x0 + 2.5, x1 - 2.5):
+            stitch(f"M{xx:.1f},{T(0, 6)[1]:.1f} L{xx:.1f},{T(0, SA + SLV_BOT_ + 0.1)[1]:.1f}", w=1.2, dash="4 3")
     end()
     sy_ = T(0, 0)[1] - SA * K
     stitch(f"M{T(-5.5, 0)[0]:.1f},{sy_:.1f} L{T(5.5, 0)[0]:.1f},{sy_:.1f}", w=1.8, dash="7 4")
     for sg in (-1, 1):
         add(f'<circle cx="{T(sg * 5.5, 0)[0]:.1f}" cy="{sy_:.1f}" r="4.5" fill="{INK}" stroke="{PAPER}" stroke-width="1"/>')
     leader(T(5.5, 0)[0], sy_, T(4.0, 0)[0], T(0, -3)[1] + 30, "", rows=["dot: stop 1/2 from the end"])
-    leader(*T(-3.0, 3.5), T(-5.5 - SA, 0)[0] - 10, T(0, 4.5)[1], "", anchor="end", rows=["stay sleeve:", "1 in webbing"])
-    leader(*T(-0.5, 1.5), T(-5.5 - SA, 0)[0] - 10, T(0, 1.2)[1], "", anchor="end", rows=["interior back"])
+    leader(*T(-3.0, 3.5), T(-5.5 - SA, 0)[0] - 10, T(0, 4.5)[1], "", anchor="end", rows=["stay sleeve (20):", "its fold 3/8", "above the seam"])
+    leader(*T(-0.5, 1.5), T(-5.5 - SA, 0)[0] - 10, T(0, 1.6)[1], "", anchor="end", rows=["interior back"])
     leader(*T(-1.0, -1.8), T(-5.5 - SA, 0)[0] - 10, T(0, -2.0)[1], "", anchor="end", rows=["bottom", "(Cordura)"])
     lines(T(-6, 0)[0], T(0, -3)[1] + 60, ["The exterior back lies under the interior, face to the Cordura."])
 
     cut_line(T(-3.0, 6.4), T(-3.0, -3.4), (1, 0))
 
-    # b: section, side on
-    k = 60.0
-    cx, cy = 770, 330                          # the outside corner
-    panel(600, 40, "b", "Cross section A–A: a sleeve")
-    t = 6
-    a = SA * k
-    group(15)   # exterior back: down the harness side, its allowance turned up inside
-    layer(f"M{cx:.1f},{cy - 3.4 * k:.1f} L{cx:.1f},{cy - 4:.1f} Q{cx:.1f},{cy:.1f} {cx - 6:.1f},{cy:.1f} L{cx - 8:.1f},{cy:.1f} "
-          f"Q{cx - 12:.1f},{cy:.1f} {cx - 12:.1f},{cy - 6:.1f} L{cx - 12:.1f},{cy - a:.1f}", ULTRA, ULTRA_E, t)
-    end()
-    group(18)   # the bottom: along the ground, turned up beside it
-    layer(f"M{cx - 2.6 * k:.1f},{cy:.1f} L{cx - 20:.1f},{cy:.1f} Q{cx - 20:.1f},{cy:.1f} {cx - 20:.1f},{cy - 6:.1f} L{cx - 20:.1f},{cy - a:.1f}",
-          CORDURA, ULTRA_E, t)
-    end()
-    group(10)   # the sleeve, its bottom end turned up on itself
-    web_line(f"M{cx - 30:.1f},{cy - 3.0 * k:.1f} L{cx - 30:.1f},{cy - 8:.1f} A4,4 0 0 1 {cx - 38:.1f},{cy - 8:.1f} L{cx - 38:.1f},{cy - a + 4:.1f}", 4)
-    end()
-    group(15)   # interior back
-    layer(f"M{cx - 46:.1f},{cy - 3.4 * k:.1f} L{cx - 46:.1f},{cy - 6:.1f}", "#5A5D63", ULTRA_E, t)
-    end()
-    hstitch(cx - 52, cx - 6, cy - a / 2 - 2)
-    text(cx + 16, cy - 3.0 * k, "harness side", size=12, fill=MUTED)
-    text(cx - 2.6 * k, cy - 3.0 * k, "inside", size=12, fill=MUTED)
-    leader(cx, cy - 2.4 * k, cx + 30, cy - 2.2 * k, "", rows=["exterior back"])
-    leader(cx - 46, cy - 2.4 * k, cx - 90, cy - 2.2 * k, "", anchor="end", rows=["interior back"])
-    leader(cx - 30, cy - 1.6 * k, cx - 90, cy - 1.4 * k, "", anchor="end", rows=["stay sleeve"])
-    leader(cx - 38, cy - a + 10, cx - 90, cy - 0.5 * k, "", anchor="end", rows=["its end turned up"])
-    leader(cx - 6, cy - a / 2 - 2, cx + 30, cy - 0.9 * k, "", rows=["bottom seam:", "all four layers"])
-    leader(cx - 1.6 * k, cy, cx - 1.6 * k, cy + 36, "", rows=["bottom (Cordura)"])
-    finish(20)
-
-
-# ============================== STEP 21: stay sleeves up the interior back ========================================
-def step21():
-    W, H = 900, 540
-    start(W, H, "Step 21: lay each top flap's tail where its sleeve's top will cover it, then sew the stay "
-                "sleeves up the inside of the interior back over it, both edges, from the bottom seam to the top of the "
-                "webbing at 22 1/2, with the exterior folded out of the way.")
-    K = 15.0
-    ox, oy = 330, 500
-    T = lambda u, h: (ox + u * K, oy - h * K)
-    panel(20, 40, "a", "Exterior folded down; the interior back's inside face")
-    group(15)
-    xl_, xr_, yt_ = T(-5.5, 0)[0], T(5.5, 0)[0], T(0, 28.3)[1]          # on up past the top seam: a break line, it carries on to [32]
-    zz = " ".join(f"L{xr_ - i * (xr_ - xl_) / 10:.1f},{yt_ + (4 if i % 2 else -4):.1f}" for i in range(11))
-    add(f'<path d="M{xl_:.1f},{T(0, 0)[1]:.1f} L{xr_:.1f},{T(0, 0)[1]:.1f} {zz} Z" fill="#5A5D63" stroke="{ULTRA_E}"/>')
-    end()
-    add(f'<line x1="{xl_:.1f}" y1="{T(0, 23)[1]:.1f}" x2="{xr_:.1f}" y2="{T(0, 23)[1]:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
+    # b: the double welt in section, A up, the harness side on the right; the bottom turns forward under it
+    cx, cy, s_, sy2 = 735, 265, 1.5, 1.3
+    panel(560, 40, "b", "Cross section A–A: a sleeve")
+    at = felled(cx, cy, s=s_, sy=sy2, rot=90, a_len=110, b_len=14, t=6, a_fills=("#5A5D63", CORDURA), b_fill=CORDURA,
+                ga=15, gb=18)
+    xB, yB = at("B")
+    xB = cx - 49 * sy2
     group(18)
-    add(f'<rect x="{T(-5.5, 0)[0]:.1f}" y="{T(0, 0)[1]:.1f}" width="{WID * K:.1f}" height="16" fill="{CORDURA}" stroke="{ULTRA_E}"/>')
+    layer(rpath([(xB, cy + 116 * s_), (xB, cy + 136 * s_), (xB - 150, cy + 136 * s_)], r=12), CORDURA, ULTRA_E, 6)
     end()
-    group(10)
-    for sg in (-1, 1):
-        x0, x1 = sorted((T(sg * 2.5, 0)[0], T(sg * 3.5, 0)[0]))
-        add(f'<rect x="{x0:.1f}" y="{T(0, 22.5)[1]:.1f}" width="{x1 - x0:.1f}" height="{22.5 * K:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
-        for xx in (x0 + 2.5, x1 - 2.5):
-            stitch(f"M{xx:.1f},{T(0, 22.3)[1]:.1f} L{xx:.1f},{T(0, 0.3)[1]:.1f}", w=1.2, dash="4 3")
-        add(f'<rect x="{x0 + 2:.1f}" y="{T(0, 22.5)[1]:.1f}" width="{x1 - x0 - 4:.1f}" height="{3.0 * K:.1f}" fill="{HW}" fill-opacity="0.5"/>')
-        # the top flap: its tail under the sleeve's top, caught only by the sleeve's edge stitching; the rest
-        # points up, loose until the exterior's top seam catches it (step 23), then folds down over the sleeve's top
-        add(f'<rect x="{x0:.1f}" y="{T(0, 27.0)[1]:.1f}" width="{x1 - x0:.1f}" height="{4.5 * K:.1f}" fill="{WEB}" stroke="{WEB_E}" '
-            f'stroke-dasharray="3 2" fill-opacity="0.6"/>')
-        add(f'<rect x="{x0:.1f}" y="{T(0, 22.5)[1]:.1f}" width="{x1 - x0:.1f}" height="{1.5 * K:.1f}" fill="none" stroke="{THREAD}" '
-            f'stroke-width="1" stroke-dasharray="3 2"/>')
+    group(10)          # the sleeve, against the interior's inside face, its fold just above the roll
+    xi, xo = cx + 6.5, cx - 8
+    add(f'<rect x="{cx - 3:.1f}" y="{cy - 160:.1f}" width="5" height="{146:.1f}" fill="{HW}" stroke="#2A2C30" stroke-width="0.8"/>')
+    web_line(rpath([(xo, cy - 168), (xo, cy - 11), (xi, cy - 11), (xi, cy - 80)], r=6), 4)
     end()
-    xr = T(3.5, 0)[0]
-    leader(xr - 2, T(0, 12)[1], T(5.5, 0)[0] + 30, T(0, 12)[1], "", rows=["both edges stitched, bottom", "seam to the top of the", "webbing [22 1/2]; nothing", "across the sleeve itself"])
-    leader(xr - 4, T(0, 21)[1], T(5.5, 0)[0] + 30, T(0, 21.4)[1], "", rows=["hook-and-loop, 3 in,", "at the sleeve's top"])
-    leader(xr - 4, T(0, 25.5)[1], T(5.5, 0)[0] + 30, T(0, 26.6)[1], "", rows=["top flap, pointing up: loose", "until the top seam (23), then", "folds down over the sleeve"])
-    leader(T(-4.5, 0)[0], T(0, 23)[1], T(-5.5, 0)[0] - 20, T(0, 23.6)[1], "", anchor="end", rows=["[23]: the exterior's", "top seam, step 23"])
-    leader(T(-1.0, 0)[0], T(0, 27.2)[1], T(-5.5, 0)[0] - 20, T(0, 28.0)[1], "", anchor="end", rows=["interior back, on", "up to the top [32]"])
-    leader(T(-3.0, 0)[0], T(0, 21.75)[1], T(-5.5, 0)[0] - 20, T(0, 20.6)[1], "", anchor="end",
-           rows=["flap's tail, 1 1/2 under the", "sleeve's top, caught by the", "sleeve's edge stitching"])
-    text(T(0, 0)[0], T(0, 0)[1] + 12, "bottom seam (20)", size=11, anchor="middle", fill="#F3E7DD")
-    leader(T(-3.5, 0)[0] + 2, T(0, 8)[1], T(-5.5, 0)[0] - 20, T(0, 8)[1], "", anchor="end", rows=["1 in webbing, edges", "2 1/2 and 3 1/2", "from center"])
-    lines(T(5.5, 0)[0] + 30, T(0, 5)[1], ["Stitch from the bottom seam up, with", "the sleeve flat on the fabric; the", "stays slide in from the top later."], fill=MUTED)
+    text(cx - 175, cy - 180, "inside", size=12, fill=MUTED)
+    text(cx + 40, cy - 180, "harness side", size=12, fill=MUTED)
+    leader(*at("A"), cx + 40, cy - 140, "", rows=["exterior lumbar,", "Cordura (A)"])
+    leader(cx + 14, cy - 50, cx + 40, cy - 80, "", rows=["interior", "back (A)"])
+    leader(*at("row2"), cx + 40, cy + 30, "", rows=["2: from inside,", "along the roll's", "top edge, just", "under the", "sleeves' folds"])
+    leader(*at("row1"), cx + 40, cy + 150, "", rows=["1: plain seam,", "1/2 in"])
+    leader(xo, cy - 130, cx - 60, cy - 145, "", anchor="end", rows=["stay sleeve"])
+    leader(cx - 0.5, cy - 105, cx - 60, cy - 105, "", anchor="end", rows=["stay, on the fold"])
+    leader(xi, cy - 50, cx - 60, cy - 62, "", anchor="end", rows=["its end turned up"])
+    leader(*at("curl"), cx - 100, cy + 70, "", anchor="end", rows=["the roll, turned up:", "the backs' allowances", "trimmed to 1/4, the", "bottom's wrapped", "round them"])
+    leader(xB - 90, cy + 136 * s_, xB - 90, cy + 136 * s_ + 26, "", rows=["bottom, Cordura (B)"])
     finish(21)
 
 

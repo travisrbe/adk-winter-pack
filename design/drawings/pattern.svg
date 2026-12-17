@@ -15,10 +15,12 @@
 <line x1="110.0" y1="240.9" x2="266.0" y2="240.9" stroke="#4A4E55" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>
 <line x1="116.5" y1="238.4" x2="259.5" y2="238.4" stroke="#8B3A2B" stroke-width="1.4" stroke-dasharray="6 4"/>
 <line x1="116.5" y1="240.1" x2="259.5" y2="240.1" stroke="#8B3A2B" stroke-width="1.4" stroke-dasharray="6 4"/>
-<line x1="155.5" y1="650.4" x2="155.5" y2="351.4" stroke="#4A4E55" stroke-width="1.0" stroke-dasharray="10 3 2 3"/>
-<line x1="142.5" y1="650.4" x2="142.5" y2="351.4" stroke="#4A4E55" stroke-width="1.0" stroke-dasharray="10 3 2 3"/>
-<line x1="220.5" y1="650.4" x2="220.5" y2="351.4" stroke="#4A4E55" stroke-width="1.0" stroke-dasharray="10 3 2 3"/>
-<line x1="233.5" y1="650.4" x2="233.5" y2="351.4" stroke="#4A4E55" stroke-width="1.0" stroke-dasharray="10 3 2 3"/>
+<line x1="155.5" y1="639.0" x2="155.5" y2="351.4" stroke="#4A4E55" stroke-width="1.0" stroke-dasharray="10 3 2 3"/>
+<line x1="142.5" y1="639.0" x2="142.5" y2="351.4" stroke="#4A4E55" stroke-width="1.0" stroke-dasharray="10 3 2 3"/>
+<line x1="155.5" y1="639.0" x2="142.5" y2="639.0" stroke="#4A4E55" stroke-width="1.0" stroke-dasharray="6 4"/>
+<line x1="220.5" y1="639.0" x2="220.5" y2="351.4" stroke="#4A4E55" stroke-width="1.0" stroke-dasharray="10 3 2 3"/>
+<line x1="233.5" y1="639.0" x2="233.5" y2="351.4" stroke="#4A4E55" stroke-width="1.0" stroke-dasharray="10 3 2 3"/>
+<line x1="220.5" y1="639.0" x2="233.5" y2="639.0" stroke="#4A4E55" stroke-width="1.0" stroke-dasharray="6 4"/>
 <circle cx="115.0" cy="435.9" r="3" fill="#4A4E55"/>
 <circle cx="261.0" cy="435.9" r="3" fill="#4A4E55"/>
 <line x1="188.0" y1="611.4" x2="188.0" y2="533.4" stroke="#4A4E55" stroke-width="1.2"/>
@@ -675,8 +677,8 @@
 <text x="1380.0" y="1863.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">[9]</text>
 <text x="794.0" y="1890.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">stay sleeve edges</text>
 <text x="1030.0" y="1890.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">2 1/2 and 3 1/2</text>
-<text x="1210.0" y="1890.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">cut edge to 23</text>
-<text x="1380.0" y="1890.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">bottom seam to [22 1/2]</text>
+<text x="1210.0" y="1890.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">7/8 to 23</text>
+<text x="1380.0" y="1890.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">[3/8] to [22 1/2]</text>
 <text x="794.0" y="1917.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">exterior top edge, folded</text>
 <text x="1030.0" y="1917.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">full width</text>
 <text x="1210.0" y="1917.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1F2328" text-anchor="start">23 1/2</text>
@@ -1094,11 +1096,11 @@
 <text x="936.0" y="4779.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">item 15).</text>
 <circle cx="924" cy="4805.500501962226" r="2.5" fill="#6B6F76"/>
 <text x="936.0" y="4810.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">Stay sleeves, built like the older Long Haul's but in 1 in webbing: sewn down both edges at the marks.</text>
-<text x="936.0" y="4829.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">At the bottom it wraps under the stay and back up 2 in, and the turn runs into the bottom seam</text>
-<text x="936.0" y="4848.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">allowance, so the bottom seam catches it and the stay bottoms out on a seam. At the top a separate strip</text>
-<text x="936.0" y="4867.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">folds over the stay and closes with 3 in of hook and loop: its tail tucks 1 1/2 in under the sleeve's</text>
-<text x="936.0" y="4886.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">top, caught by the sleeve's edge stitching, and it runs up through the exterior's top seam with the</text>
-<text x="936.0" y="4905.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">lifter tab, so the lifters pull on the whole sleeve. Nothing else may stitch across a sleeve, so the</text>
+<text x="936.0" y="4829.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">At the bottom it turns up 2 in under itself, its fold 3/8 in above the bottom seam, clear of that seam's</text>
+<text x="936.0" y="4848.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">roll, and both edge rows catch the turn, so the stay bottoms out on the fold. At the top a separate</text>
+<text x="936.0" y="4867.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">strip folds over the stay and closes with 3 in of hook and loop: its tail tucks 1 1/2 in under the</text>
+<text x="936.0" y="4886.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">sleeve's top, caught by the sleeve's edge stitching, and it runs up through the exterior's top seam with</text>
+<text x="936.0" y="4905.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">the lifter tab, so the lifters pull on the whole sleeve. Nothing else may stitch across a sleeve, so the</text>
 <text x="936.0" y="4924.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">stay can still come out for shaping. That takes about 1 2/3 yd of webbing and two 3 in hook-and-loop</text>
 <text x="936.0" y="4943.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1F2328" text-anchor="start">pairs.</text>
 <circle cx="924" cy="4969.500501962226" r="2.5" fill="#6B6F76"/>

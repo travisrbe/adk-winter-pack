@@ -33,6 +33,7 @@ ZR = ZX                         # the bottom of the U is one smooth half-circle
 ZC = ZT - (ZIP_STOPS - 2 * STOP_UP - 3.141592653589793 * ZR) / 2    # where the straight sides meet it
 ZB = ZC - ZR                    # the bottom of the U (3 7/8 for a 36 in zip)
 SLV_X0, SLV_X1 = 2.5, 3.5       # stay sleeves: 1 in webbing, edges this far each side of center
+SLV_BOT = 0.375                 # stay sleeves: the bottom turn's fold, this far above the bottom seam, clear of its roll
 SLV_TOP = 22.5                  # top of the webbing, just above the ~22 in stay; the top strip folds over here
 TOP_SEAM = 23.0                 # exterior back's top edge: folds 1/2 under, two rows through the interior, just over the
                                 # stay sleeve tops; catches the stay flaps, lifters, grab handle and back top-strap loops
@@ -369,9 +370,10 @@ p.line(SA, SA, p.w - SA, SA)
 hem(p, SA + FIN_H)
 cx = p.w / 2
 gopen(m="sleeves")
-for s_ in (-1, 1):                                              # webbing stay sleeves, inside; the bottom turn runs
-    for xe in (SLV_X0, SLV_X1):                                 # into the bottom seam allowance, which catches it
-        p.line(cx + s_ * xe, 0, cx + s_ * xe, SA + SLV_TOP, color=MARK, w=1.0, dash="10 3 2 3")
+for s_ in (-1, 1):                                              # webbing stay sleeves, inside, from the bottom turn's
+    for xe in (SLV_X0, SLV_X1):                                 # fold, just above the bottom seam's roll, to the top
+        p.line(cx + s_ * xe, SA + SLV_BOT, cx + s_ * xe, SA + SLV_TOP, color=MARK, w=1.0, dash="10 3 2 3")
+    p.line(cx + s_ * SLV_X0, SA + SLV_BOT, cx + s_ * SLV_X1, SA + SLV_BOT, color=MARK, w=1.0)
 gclose()
 p.notch(0, SA + FIN_H / 2, "L")
 p.notch(p.w, SA + FIN_H / 2, "R")
@@ -1227,7 +1229,7 @@ rows_b = [
     ("", "daisy chain bases, sides", "corner seam to corner seam", f"{frac(SS_H[0] + SA)} and {frac(SS_H[1] + SA)}",
      f"[{frac(SS_H[0])}] and [{frac(SS_H[1])}]"),
     ("", "belly band, inside the front", "corner seam to corner seam", frac(BELLY_H - _FR0), f"[{frac(BELLY_H)}]"),
-    ("", "stay sleeve edges", "2 1/2 and 3 1/2", f"cut edge to {frac(SLV_TOP + SA)}", f"bottom seam to [{frac(SLV_TOP)}]"),
+    ("", "stay sleeve edges", "2 1/2 and 3 1/2", f"{frac(SLV_BOT + SA)} to {frac(SLV_TOP + SA)}", f"[{frac(SLV_BOT)}] to [{frac(SLV_TOP)}]"),
     ("", "exterior top edge, folded", "full width", *_pt(TOP_SEAM)),
     ("", "exterior strap seam", "along A-B to a center peak", f"{frac(q8(FOLD_EDGE_H) + SA)} to {frac(q8(PEAK_H) + SA)}",
      f"[{frac(q8(FOLD_EDGE_H))}] at edges, [{frac(q8(PEAK_H))}] at center"),
@@ -1591,9 +1593,8 @@ notes = [
     "The back is double: the interior back carries the stay sleeves, inside, and the three-piece exterior goes over "
     "it, against you, joined only around its edge, with the thin foam permanently between (spec item 15).",
     "Stay sleeves, built like the older Long Haul's but in 1 in webbing: sewn down both edges at the "
-    "marks. At the bottom it wraps under the stay and "
-    "back up 2 in, and the turn runs into the bottom seam allowance, so the bottom seam catches it and the stay "
-    "bottoms out on a seam. At the top a separate strip folds over the stay and closes with 3 in of hook and loop: "
+    "marks. At the bottom it turns up 2 in under itself, its fold 3/8 in above the bottom seam, clear of that "
+    "seam's roll, and both edge rows catch the turn, so the stay bottoms out on the fold. At the top a separate strip folds over the stay and closes with 3 in of hook and loop: "
     "its tail tucks 1 1/2 in under the sleeve's top, caught by the sleeve's edge stitching, and it runs up "
     "through the exterior's top seam with the lifter tab, so the lifters pull on the whole sleeve. Nothing else may stitch across a sleeve, so the "
     "stay can still come out for shaping. That takes about 1 2/3 yd of webbing and two "

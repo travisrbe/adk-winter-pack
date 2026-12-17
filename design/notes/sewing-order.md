@@ -56,8 +56,8 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 
 ## Joining
 
-20. Bottom seam: the Cordura's back edge to the exterior and interior backs together, catching the stay sleeves' turned-up bottom ends. Stop on the dots.
-21. Stay sleeves, with the exterior folded out of the way. Lay each top flap's tail on the inside of the interior back, 1 1/2 in under where its sleeve's top will be, then sew the sleeves up both edges over it, catching the tail.
+20. Stay sleeves onto the inside of the interior back, flat, on their marks. Turn each sleeve's bottom end up 2 in under itself, its fold 7/8 in above the cut edge (3/8 in above the bottom seam line). Lay each top flap's tail 1 1/2 in under where its sleeve's top will be. Sew both edges, fold to top, catching the turned-up end and the flap's tail; nothing across the sleeve.
+21. Bottom seam: the Cordura's back edge to the exterior and interior backs together, double-welted with the backs as A, the roll turned up. Sew the plain seam at 1/2 in, dot to dot. Trim the backs' allowances to 1/4 in, wrap the bottom's round them and roll them up against the interior back. From inside, sew the second row along the roll's top edge, through the roll and both backs, the needle just under the sleeves' folds (catching the very bottom of a fold is fine). Stop on the dots.
 22. Foam in between the two backs.
 23. Exterior top edge: fold it 1/2 in under with the lifter tabs, grab handle and back top-strap loops tucked in. Sew two rows through the interior and the sleeves' top flaps.
 24. First back corner seam, from the dot up:

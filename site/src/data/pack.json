@@ -97,7 +97,7 @@
    "id": 10,
    "name": "Removable stays",
    "group": "Sides and harness",
-   "noteHtml": "<p>Two aluminum flat-bar stays, 1/2 x ~22 in, ~6 in apart on centers, in sleeves inside the pack on the interior back, from the bottom seam, which catches each sleeve's turned-up bottom end so the stay bottoms out on a seam, to the exterior's top seam, which catches their top flaps. Each flap is one strip: its tail runs 1 1/2 in down under its sleeve's top, caught by the sleeve's edge stitching, then up through both rows of the top seam, where the load lifter tab is caught too, and folds back down over the sleeve's top. So the lifters pull on the whole length of the sleeve's stitching, not only on the body fabric at the seam. Each comes out to bend on its own, like the older Long Haul's (not the newer one's tensioned rods).</p>",
+   "noteHtml": "<p>Two aluminum flat-bar stays, 1/2 x ~22 in, ~6 in apart on centers, in sleeves inside the pack on the interior back. Each sleeve's bottom end turns up 2 in under itself, between the stay and the back, and both edge rows catch it, so the stay bottoms out on the sleeve's fold, 3/8 in above the bottom seam, just above the bottom seam's roll; the sleeves go on before the bottom seam, so no seam catches them. At the top, the exterior's top seam catches their top flaps. Each flap is one strip: its tail runs 1 1/2 in down under its sleeve's top, caught by the sleeve's edge stitching, then up through both rows of the top seam, where the load lifter tab is caught too, and folds back down over the sleeve's top. So the lifters pull on the whole length of the sleeve's stitching, not only on the body fabric at the seam. Each comes out to bend on its own, like the older Long Haul's (not the newer one's tensioned rods).</p>",
    "spec": "Two removable aluminum stays.",
    "parts": [
     "padding-frame-and-stiffener-aluminum-flat-bar-6061-t6-1-2-x-",
@@ -183,7 +183,7 @@
    "id": 17,
    "name": "Body fabric",
    "group": "Back, body and axe carry",
-   "noteHtml": "<p>Body: Challenge Ultra 200X, black, in four pieces. A top band wraps the sides and front from the band seam (~22 in) up to the top edge, folding at the front corners. Below it, a front panel runs from the Cordura up and two side panels from the bottom seam up, joined by seams at the front corners. The band seam runs all the way around the sides and front. The body's seams, the front corner seams, the band seam and both back corner seams, and the door's hinge seam are double-welted, exactly as drawn under Before sewing on the Sew tab: a plain seam at 1/2 in; both allowances rolled together toward one piece (A), the other piece's (B's) folding round A's so both raw edges are inside (or A's trimmed to 1/4 in and B's wrapped round it); A laid over the roll; and a second row about 1/4 in from the seam through A, B's allowance and B. From outside, A's fold covers the seam and one row shows. A is the Cordura on the Cordura seam (the roll turned down, the second row on the Cordura), the door on the hinge seam, the side on the front corners, the front and sides on the band seam (the roll pressed down), and the backs on the back corners. Shoulder strap and hipbelt shells, the outer faces: UltraGrid in Dark Chili, recycled 210D nylon with a 5 mm Ultra grid and a PU backing, chosen for tear resistance. The sides against you stay black stretch woven nylon.</p>",
+   "noteHtml": "<p>Body: Challenge Ultra 200X, black, in four pieces. A top band wraps the sides and front from the band seam (~22 in) up to the top edge, folding at the front corners. Below it, a front panel runs from the Cordura up and two side panels from the bottom seam up, joined by seams at the front corners. The band seam runs all the way around the sides and front. The body's seams, the Cordura seam, the bottom seam, the front corner seams, the band seam and both back corner seams, and the door's hinge seam are double-welted, exactly as drawn under Before sewing on the Sew tab: a plain seam at 1/2 in; both allowances rolled together toward one piece (A), the other piece's (B's) folding round A's so both raw edges are inside (or A's trimmed to 1/4 in and B's wrapped round it); A laid over the roll; and a second row about 1/4 in from the seam through A, B's allowance and B. From outside, A's fold covers the seam and one row shows. A is the Cordura on the Cordura seam (the roll turned down, the second row on the Cordura), the door on the hinge seam, the side on the front corners, the front and sides on the band seam (the roll pressed down), the backs on the bottom seam (the backs' allowances trimmed to 1/4 in, the bottom's wrapped round them, the roll turned up, its second row run just under the stay sleeves' folds), and the backs on the back corners. Shoulder strap and hipbelt shells, the outer faces: UltraGrid in Dark Chili, recycled 210D nylon with a 5 mm Ultra grid and a PU backing, chosen for tear resistance. The sides against you stay black stretch woven nylon.</p>",
    "spec": "Ultra 200X body, black; Dark Chili UltraGrid strap and hipbelt shells and storm flap.",
    "parts": [
     "cloth-challenge-ultra-200x-black",
@@ -990,8 +990,8 @@
     "letter": "",
     "what": "stay sleeve edges",
     "across": "2 1/2 and 3 1/2",
-    "up": "cut edge to 23",
-    "height": "bottom seam to [22 1/2]"
+    "up": "7/8 to 23",
+    "height": "[3/8] to [22 1/2]"
    },
    {
     "id": "topedge",
@@ -1323,7 +1323,18 @@
     "steps": [
      {
       "n": 20,
-      "html": "Bottom seam: the Cordura's back edge to the exterior and interior backs together, catching the stay sleeves' turned-up bottom ends. Stop on the dots.",
+      "html": "Stay sleeves onto the inside of the interior back, flat, on their marks. Turn each sleeve's bottom end up 2 in under itself, its fold 7/8 in above the cut edge (3/8 in above the bottom seam line). Lay each top flap's tail 1 1/2 in under where its sleeve's top will be. Sew both edges, fold to top, catching the turned-up end and the flap's tail; nothing across the sleeve.",
+      "sub": [],
+      "features": [
+       10
+      ],
+      "pieces": [
+       "inner_back"
+      ]
+     },
+     {
+      "n": 21,
+      "html": "Bottom seam: the Cordura's back edge to the exterior and interior backs together, double-welted with the backs as A, the roll turned up. Sew the plain seam at 1/2 in, dot to dot. Trim the backs' allowances to 1/4 in, wrap the bottom's round them and roll them up against the interior back. From inside, sew the second row along the roll's top edge, through the roll and both backs, the needle just under the sleeves' folds (catching the very bottom of a fold is fine). Stop on the dots.",
       "sub": [],
       "features": [
        18,
@@ -1333,17 +1344,6 @@
       "pieces": [
        "bottom",
        "lumbar",
-       "inner_back"
-      ]
-     },
-     {
-      "n": 21,
-      "html": "Stay sleeves, with the exterior folded out of the way. Lay each top flap's tail on the inside of the interior back, 1 1/2 in under where its sleeve's top will be, then sew the sleeves up both edges over it, catching the tail.",
-      "sub": [],
-      "features": [
-       10
-      ],
-      "pieces": [
        "inner_back"
       ]
      },
