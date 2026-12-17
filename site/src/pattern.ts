@@ -1,4 +1,4 @@
-// Pattern tab: the pieces, the cut list, the cut layouts, the placement marks and the front zip geometry.
+// Pattern tab: the pieces, the cut list, the cut layouts, and the placement marks.
 // A pattern, not prose: pattern.py --interactive leaves the sheet's paragraphs out.
 //
 // Pieces, cut-layout pieces and cut-list rows share ids (data-p); placement marks and the marks table share ids
@@ -105,10 +105,7 @@ export function renderPattern(root: HTMLElement): void {
         <thead><tr><th></th><th>Mark</th><th>Across, from center</th><th>Up, from cut bottom</th><th>[Pack height]</th></tr></thead>
         <tbody>${marksTable()}</tbody>
       </table>
-    </div>
-    <h2 class="pat-h">Front zip geometry</h2>
-    <p class="pat-sub">Everything is measured off the zip line, the centerline of the teeth.</p>
-    <figure class="sheet pat-zip">${drawing("zip", "Front zip geometry")}</figure>`;
+    </div>`;
 
   root.querySelectorAll<HTMLElement>(".pat-main figure").forEach(panZoom);
 

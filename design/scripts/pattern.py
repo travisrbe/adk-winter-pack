@@ -1286,109 +1286,15 @@ for n_ in notes_b:
 ROWB_H = round(max(PLACE_BOTTOM, yy) - YB + 60)
 prose(False)
 
-# ============================== U-ZIP GEOMETRY ========================================
+# ============================== CUT LIST ROW ==============================================
 Y2 = YB + ROWB_H
 prose(True)
 add(f'<line x1="60" y1="{Y2 - 34}" x2="{W - 60}" y2="{Y2 - 34}" stroke="#D9D4CC" stroke-width="1.5"/>')
-text(60, Y2, "FRONT ZIP GEOMETRY", size=16, weight=700)
-text(60, Y2 + 22, "Everything is measured off the zip line, the centerline of the teeth.", size=13, fill=MUTED)
 prose(False)
-gopen(section="zip")
-GS = 22
-_GO = FLAP + 0.75                                               # room outside the flap's fold
-gp = Piece(150, Y2 + 70, 2 * (ZX + FLARE + _GO) + 2, (ZT + 1) - (ZB - FLARE - _GO - 0.5), GS)
-gcx = gp.w / 2
-gh = lambda h: h - (ZB - FLARE - _GO - 0.5)
-layers = [  # (offset, flare: + the door's, - the front's, color, width, dash, label)
-    (ZFOLD, -FLARE, "#2E7D4F", 1.6, "4 3", "front's folded edge, 3/8 back from its cut edge"),
-    (0.0, 0.0, STITCH, 2.6, "7 4", "zip line, centered on the teeth"),
-    (0.0, -FLARE, "#2E7D4F", 1.6, None, "front's cut edge, on its zip line, narrowing 3/8"),
-    (0.0, FLARE, "#3A6EA5", 1.6, None, "door's cut edge, on its zip line, flaring 3/8"),
-    (-ZFOLD, FLARE, "#3A6EA5", 1.6, "4 3", "door's folded edge, 3/8 back"),
-]
-for off, fl, col, wdt, dash, lab in layers:
-    d = pts_path(gp, gcx, gh, u_pts(ZX + off, ZR + off, ZT, flare=fl))
-    dd = f' stroke-dasharray="{dash}"' if dash else ""
-    add(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{wdt}"{dd}/>')
-gp.line(gcx - ZX - _GO - 0.4, gh(ZT), gcx + ZX + _GO + 0.4, gh(ZT), color=STITCH, w=1.4, dash="7 4")
-X, Y = gp.m(gcx + ZX + _GO + 0.5, gh(ZT))
-text(X + 4, Y + 4, f"hinge seam [{frac(ZT)}]: door joins the opening", size=12, fill=STITCH)
-# the six layer lines run within 3/16 in of each other along the legs, too close to label at this scale: a window on
-# the right leg, drawn 3x beside the U, where each line gets its own dot, level with its label
-LX = gp.ox + gp.w * GS + 110
-DM = 3 * GS                                                     # detail scale, px per inch
-DU0, DU1, DH0, DH1 = -0.45, 2.05, 12.35, 15.35                  # window: across from the zip line; pack heights
-wx0, wy0 = gp.m(gcx + ZX + DU0, gh(DH1))
-wx1, wy1 = gp.m(gcx + ZX + DU1, gh(DH0))
-add(f'<rect x="{wx0:.1f}" y="{wy0:.1f}" width="{wx1 - wx0:.1f}" height="{wy1 - wy0:.1f}" fill="none" stroke="{INK}" '
-    f'stroke-width="1"/>')
-DX0 = wx1 + 22
-DY0 = (wy0 + wy1) / 2 - (DH1 - DH0) * DM / 2
-DWX, DHt = (DU1 - DU0) * DM, (DH1 - DH0) * DM
-dmx = lambda u: DX0 + (u - DU0) * DM
-dmy = lambda h: DY0 + (DH1 - h) * DM
-for Xa, Ya, Xb, Yb_ in ((wx1, wy0, DX0, DY0), (wx1, wy1, DX0, DY0 + DHt)):     # the window opens out to the detail
-    add(f'<line x1="{Xa:.1f}" y1="{Ya:.1f}" x2="{Xb:.1f}" y2="{Yb_:.1f}" stroke="{MUTED}" stroke-width="0.8"/>')
-add('<defs><clipPath id="zipdet"><rect x="{:.1f}" y="{:.1f}" width="{:.1f}" height="{:.1f}"/></clipPath></defs>'.format(
-    DX0, DY0, DWX, DHt))
-add(f'<rect x="{DX0:.1f}" y="{DY0:.1f}" width="{DWX:.1f}" height="{DHt:.1f}" fill="#FFFFFF" stroke="{INK}" stroke-width="1"/>')
-_hs = [DH0 + (DH1 - DH0) * k / 24 for k in range(25)]
-for off, fl, col, wdt, dash, lab in layers:
-    d = "M" + " L".join(f"{dmx(off + fl * flare_at(h)):.1f},{dmy(h):.1f}" for h in _hs)
-    dd = f' stroke-dasharray="{dash * 1}"' if dash else ""
-    add(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{wdt * 1.3:.1f}"{dd} clip-path="url(#zipdet)"/>')
-text(DX0 + DWX / 2, DY0 + DHt + 16, f"detail, 3x: [{frac(DH0)}] to [{frac(DH1)}]", size=11, anchor="middle", fill=MUTED)
-_sub = ["3/8 back from its cut edge", "centered on the teeth",
-        "narrows 3/8 round the curve", "flares 3/8 round the curve", "3/8 back"]
-_nm = ["front's folded edge", "zip line", "front's cut edge", "door's cut edge",
-       "door's folded edge"]
-LBX = DX0 + DWX + 14
-for i, (off, fl, col, wdt, dash, lab) in enumerate(layers):     # outermost line's dot highest, so no leaders cross
-    h_ = DH1 - (DH1 - DH0) * (i + 0.6) / len(layers)
-    ax, ay = dmx(off + fl * flare_at(h_)), dmy(h_)
-    add(f'<line x1="{ax:.1f}" y1="{ay:.1f}" x2="{LBX - 4:.1f}" y2="{ay:.1f}" stroke="{col}" stroke-width="1"/>')
-    add(f'<circle cx="{ax:.1f}" cy="{ay:.1f}" r="3.2" fill="{col}" stroke="#FFFFFF" stroke-width="1"/>')
-    text(LBX, ay + 1, _nm[i], size=13, fill=col, weight=600 if off == 0 and not fl else 400)
-    text(LBX, ay + 15, _sub[i], size=11, fill=MUTED)
-# key dimensions of the zip line
-X0, Yb = gp.m(gcx - ZX, gh(ZB) - 0.9)
-X1, _ = gp.m(gcx + ZX, gh(ZB) - 0.9)
-add(f'<line x1="{X0:.1f}" y1="{Yb + 18:.1f}" x2="{X1:.1f}" y2="{Yb + 18:.1f}" stroke="{INK}" stroke-width="1"/>')
-for Xq in (X0, X1):
-    add(f'<line x1="{Xq:.1f}" y1="{Yb + 12:.1f}" x2="{Xq:.1f}" y2="{Yb + 24:.1f}" stroke="{INK}" stroke-width="1"/>')
-text((X0 + X1) / 2, Yb + 38, "9 in between zip lines", size=13, anchor="middle")
-Xl, Ytop = gp.m(gcx - ZX - FLARE - _GO - 1.0, gh(ZT))
-_, Ybot = gp.m(0, gh(ZB))
-add(f'<line x1="{Xl:.1f}" y1="{Ytop:.1f}" x2="{Xl:.1f}" y2="{Ybot:.1f}" stroke="{INK}" stroke-width="1"/>')
-for Yq in (Ytop, Ybot):
-    add(f'<line x1="{Xl - 6:.1f}" y1="{Yq:.1f}" x2="{Xl + 6:.1f}" y2="{Yq:.1f}" stroke="{INK}" stroke-width="1"/>')
-text(Xl - 10, (Ytop + Ybot) / 2, f"{frac(ZT - ZB)} in: zip from [{frac(ZB)}] to [{frac(ZT)}]", size=13, anchor="middle", rot=-90)
-Xr, Yr = gp.m(gcx + ZR * 0.7071, gh(ZC - ZR * 0.7071))
-text((X0 + X1) / 2, Yb + 64, "bottom: one half-circle, 4 1/2 radius", size=12, fill=STITCH, anchor="middle")
-text((X0 + X1) / 2, Yb + 80, "on the zip line, no straight run", size=12, fill=STITCH, anchor="middle")
-gclose()
-SECTIONS["zip"] = [100, round(Y2 + 50), 880, round(Yb + 96 - (Y2 + 50))]
-prose(True)
-_yn = DY0 + DHt + 46
-for k_, t_ in enumerate([
-        "Bottom of the U sits 2 in above the Cordura seam.",
-        "Front zip: a finished #10 molded-tooth zip, 36 in,",
-        "closed-end, two locking sliders set head to head.",
-        "Zip edges: door and front are cut on the zip line and",
-        "fold 3/8 under onto the tape, about 3/16 clear of the",
-        "teeth. Round the curve the door's cut line moves 3/8 out",
-        "and the front's 3/8 in, so both folds meet over the",
-        "teeth: the zip stands on edge and the door proud, and",
-        "each edge is the zip's length, so nothing is eased.",
-        "The storm flap's rolled edge lies over the door's fold,",
-        "and the same seam catches it. Clip the front's fold",
-        "around the curve; cut small wedges from the door's.",
-        "The flap's top ends tack down over the zip's ends."]):
-    text(LX, _yn + 10 + k_ * 20, t_, size=13, fill=MUTED)
 
 # ============================== CUT LIST ================================================
 prose(True)
-TX = 960
+TX = 60
 text(TX, Y2, "CUT LIST", size=16, weight=700)
 cols = [("Piece", 0), ("Fabric", 110), ("Qty", 228), ("Cut, W x H", 266), ("Finished", 386), ("Notes", 520)]
 ty = Y2 + 34
@@ -1409,8 +1315,8 @@ rows = [
     ("Front", "Ultra 200X", "1", f"{frac(WID + 2 * SA)} x {frac(FRH)}", f"11 x {frac(BAND_H - CORD_UP)}", "U opening; on the Cordura"),
     ("Side", "Ultra 200X", "2", f"{frac(DEP + 2 * SA)} x {frac(SDH)}", f"8 x {frac(BAND_H)}", "front corner seams; mirror the marks"),
     ("Door", "Ultra 200X", "1", f"{frac(DW)} x {frac(DH)}", "zip lines 9-9 3/4", f"cut on the zip line; hinge at [{frac(ZT)}]"),
-    ("Storm flap", "UltraGrid", "1", f"{frac(FL_CUT[1])} x {frac(FL_CUT[0])}", f"{frac(FL_FIN)} x {frac(FL_LEN)}, folded",
-     "in the zip seam; 1/2 in Rigilene; tack ends"),
+    ("Storm flap", "UltraGrid", "1", f"{frac(FL_CUT[1])} x {frac(FL_CUT[0])}", f"{frac(FL_FIN)} x {frac(FL_LEN)}",
+     "folded; in the zip seam; 1/2 in Rigilene; tack ends"),
     ("Roll-top sleeve", "Ultra 200X", "2", f"{frac(SLV_CUT[0])} x {frac(SLV_CUT[1])}", f"{frac(SLV_FIN[0])} x {frac(SLV_FIN[1])}",
      "inside the top edge; 1/2 in Rigilene"),
     ("Bottom", "1000D Cordura", "1", "12 x 11", "11 x 8 + 2 up", "fold at the front bottom edge"),

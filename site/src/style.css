@@ -321,7 +321,6 @@ main:has(> #tab-pattern:not([hidden])) { max-width: 1760px; }
 }
 .pat-side .pat-h { margin-top: 12px; }
 .pat-proto { max-width: 620px; }
-.pat-zip { max-width: 960px; }
 
 svg.pattern [data-p], svg.pattern [data-m] { cursor: default; }
 

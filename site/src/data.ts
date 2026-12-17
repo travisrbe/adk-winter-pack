@@ -55,7 +55,7 @@ export interface Mark {
 
 export interface Pattern {
   /** Parts of pattern-interactive.svg the site shows on their own: [x, y, w, h] in the sheet's coordinates. */
-  sections: Record<"pieces" | "placement" | "zip" | "layout-final" | "layout-proto", [number, number, number, number]>;
+  sections: Record<"pieces" | "placement" | "layout-final" | "layout-proto", [number, number, number, number]>;
   cuts: Cut[];
   fabrics: { name: string; color: string; amount: string }[];
   marks: Mark[];

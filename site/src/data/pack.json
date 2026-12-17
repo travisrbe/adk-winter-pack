@@ -629,12 +629,6 @@
     650,
     594
    ],
-   "zip": [
-    100,
-    3065,
-    880,
-    493
-   ],
    "layout-final": [
     60,
     3787,
@@ -736,8 +730,8 @@
     "fabric": "UltraGrid",
     "qty": "1",
     "cut": "3 1/2 x 36 5/8",
-    "finished": "1 1/2 x 35 5/8, folded",
-    "note": "in the zip seam; 1/2 in Rigilene; tack ends"
+    "finished": "1 1/2 x 35 5/8",
+    "note": "folded; in the zip seam; 1/2 in Rigilene; tack ends"
    },
    {
     "id": "roll_sleeve",
