@@ -674,8 +674,9 @@ def step5():
 # ============================== STEP 6: door pocket ===============================================================
 def step6():
     W, H = 900, 440
-    start(W, H, "Step 6: door pocket. a, the piece flat with its folds and hems; b, wrapped into a flat tube, the "
-                "ends folded under onto the zip's tapes; c, side seams close both ends.")
+    start(W, H, "Step 6: door pocket. a, the piece flat with its folds and hems; b, cross section A\u2013A of it "
+                "wrapped into a flat tube, the ends folded under onto the zip's tapes, two rows on each; c, side seams "
+                "close both ends.")
     _up = PK_TOPA + PK_ZIP - PK_GAP
     _front = PKT_H - PK_ZIP - PK_GAP
     PKW, PKH = 2 * PKT_HW + 2 * SA, 2 * PK_HEM + _up + (PK_TOPA + PKT_H) + _front
@@ -702,9 +703,10 @@ def step6():
     leader(x0 + PKW * K - 26, Y(ys[0]), x0 + PKW * K + 12, Y(ys[0]) + 16, "", rows=["ends: 3/8 under,", "onto the zip"])
     lines(x0 + 2, Y(0) + 22, ["side seams: dotted, 1/2 in"], fill=MUTED)
 
-    # b: wrapped, seen edge on: the cut ends meet on the front face at the zip
+    # b: cross section A-A, through the wrapped pocket: the cut ends meet on the front face at the zip, each folded
+    # 3/8 under (to the inside) and laid on its tape, two rows of topstitching through fold, allowance and tape
     k = 52.0
-    panel(330, 40, "b", "Wrapped, edge on")
+    panel(330, 40, "b", "Cross section A\u2013A, wrapped")
     gap = 44                                   # between the back and front faces, for clarity
     xb = 420
     xf = xb + gap
@@ -715,32 +717,37 @@ def step6():
     eu, el = zy - PK_GAP * k, zy + PK_GAP * k # the folded edges either side of the teeth
     t = 6
     r = gap / 2
-    group(16)
-    d1 = (f"M{xf:.1f},{el:.1f} L{xf:.1f},{bot_y - r:.1f} A{r:.1f},{r:.1f} 0 0 1 {xb:.1f},{bot_y - r:.1f} "
-          f"L{xb:.1f},{top_y + r:.1f} A{r:.1f},{r:.1f} 0 0 1 {xf:.1f},{top_y + r:.1f} L{xf:.1f},{eu:.1f}")
-    layer(d1, ULTRA, ULTRA_E, t)
-    for ye, sg in ((eu, -1), (el, 1)):         # each cut end folds 3/8 under, to the inside
-        d2 = f"M{xf:.1f},{ye:.1f} A5,5 0 0 {1 if sg < 0 else 0} {xf - 10:.1f},{ye:.1f} L{xf - 10:.1f},{ye + sg * ZFOLD * k:.1f}"
-        layer(d2, ULTRA, ULTRA_E, t)
-    end()
-    xt = xf - 17                               # the tapes, inside the folded-under ends
+    d = t + 5                                  # fold: the allowance lies this far inside the face
+    fr = d / 2
+    xa = xf - d                                # the turned-under allowances
+    group(16)                                  # the zip first: its tapes inside the allowances, its teeth in the gap
+    xt = xa - t / 2 - 2.5
     add(f'<line x1="{xt:.1f}" y1="{zy - ZIP_TAPE * k:.1f}" x2="{xt:.1f}" y2="{zy + ZIP_TAPE * k:.1f}" stroke="#2A2C30" stroke-width="3"/>')
-    add(f'<rect x="{xt - 4:.1f}" y="{zy - TEETH * k:.1f}" width="{xf - xt + 8:.1f}" height="{2 * TEETH * k:.1f}" rx="3" '
+    add(f'<rect x="{xt - 3:.1f}" y="{zy - TEETH * k:.1f}" width="{xf + t / 2 - xt + 3:.1f}" height="{2 * TEETH * k:.1f}" rx="3" '
         f'fill="{HW}" stroke="#2A2C30"/>')
-    for ys_ in (eu - 0.12 * k, el + 0.12 * k):
-        add(f'<line x1="{xt - 6:.1f}" y1="{ys_:.1f}" x2="{xf + 8:.1f}" y2="{ys_:.1f}" stroke="{INK}" stroke-width="3.4"/>')
-        add(f'<line x1="{xt - 6:.1f}" y1="{ys_:.1f}" x2="{xf + 8:.1f}" y2="{ys_:.1f}" stroke="{THREAD}" stroke-width="1.6"/>')
+    end()
+    group(16)
+    d1 = (f"M{xa:.1f},{el + ZFOLD * k:.1f} L{xa:.1f},{el:.1f} A{fr:.1f},{fr:.1f} 0 0 1 {xf:.1f},{el:.1f} "
+          f"L{xf:.1f},{bot_y - r:.1f} A{r:.1f},{r:.1f} 0 0 1 {xb:.1f},{bot_y - r:.1f} "
+          f"L{xb:.1f},{top_y + r:.1f} A{r:.1f},{r:.1f} 0 0 1 {xf:.1f},{top_y + r:.1f} "
+          f"L{xf:.1f},{eu:.1f} A{fr:.1f},{fr:.1f} 0 0 1 {xa:.1f},{eu:.1f} L{xa:.1f},{eu - ZFOLD * k:.1f}")
+    layer(d1, ULTRA, ULTRA_E, t)
+    end()
+    rows_y = [eu - 0.125 * k, eu - 0.25 * k, el + 0.125 * k, el + 0.25 * k]   # two rows on each tape: a welted seam
+    for ys_ in rows_y:
+        add(f'<line x1="{xt - 5:.1f}" y1="{ys_:.1f}" x2="{xf + t / 2 + 4:.1f}" y2="{ys_:.1f}" stroke="{INK}" stroke-width="3.4"/>')
+        add(f'<line x1="{xt - 5:.1f}" y1="{ys_:.1f}" x2="{xf + t / 2 + 4:.1f}" y2="{ys_:.1f}" stroke="{THREAD}" stroke-width="1.6"/>')
     add(f'<line x1="{xb - 30:.1f}" y1="{hinge_y:.1f}" x2="{xf + 30:.1f}" y2="{hinge_y:.1f}" stroke="{INK}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
-    text(xb - 34, hinge_y + 4, "hinge", size=12, anchor="end")
-    text(xb - 34, hinge_y + 18, "seam", size=12, anchor="end")
-    leader(xb, (hinge_y + bot_y) / 2 + 40, xb - 24, bot_y + 30, "", anchor="end", rows=["back face,", "on the door"])
-    leader(xf + 4, zy, xf + 44, zy + 50, "", rows=["zip, 6 in: the", "ends fold 3/8", "under onto its", "tapes"])
-    leader(xf, bot_y - 30, xf + 24, bot_y + 30, "", rows=["front face"])
-    dvx = xf + 36
+    text(xb - 34, hinge_y - 6, "hinge seam", size=12, anchor="end")
+    dvx = xb - 18                              # 3/4 from the hinge seam down to the zip
     add(f'<line x1="{dvx:.1f}" y1="{hinge_y:.1f}" x2="{dvx:.1f}" y2="{zy:.1f}" stroke="{INK}" stroke-width="1"/>')
     for yq in (hinge_y, zy):
         add(f'<line x1="{dvx - 5:.1f}" y1="{yq:.1f}" x2="{dvx + 5:.1f}" y2="{yq:.1f}" stroke="{INK}" stroke-width="1"/>')
-    text(dvx + 8, (hinge_y + zy) / 2 + 4, "3/4", size=12)
+    text(dvx - 8, (hinge_y + zy) / 2 + 8, "3/4", size=12, anchor="end")
+    leader(xf + t / 2 + 2, zy, xf + 50, zy - 40, "", rows=["zip, 6 in"])
+    leader(xf + t / 2 + 4, rows_y[3], xf + 50, rows_y[3] + 34, "", rows=["each end folded 3/8", "under onto its tape;", "two rows on each tape,", "a welted seam"])
+    leader(xb, (hinge_y + bot_y) / 2 + 40, xb - 24, bot_y + 30, "", anchor="end", rows=["back face,", "on the door"])
+    leader(xf, bot_y - 30, xf + 24, bot_y + 30, "", rows=["front face"])
 
     # c: finished, front face: side seams close both ends, the zip's stops just inside them
     K = 27.0
@@ -755,10 +762,12 @@ def step6():
     for xs in (cx0 + 0.25 * K, cx0 + (2 * PKT_HW - 0.25) * K):
         add(f'<rect x="{xs - 3:.1f}" y="{zyc - 7:.1f}" width="6" height="14" fill="{HW}" stroke="#2A2C30"/>')
     end()
-    text(cx0 + PKT_HW * K, cy0 - 8, "top fold", size=12, anchor="middle", fill=MUTED)
-    dim_h(cx0, cx0 + 2 * PKT_HW * K, cy0 + PKT_H * K + 18, "6 1/2 x 4")
-    leader(cx0 + 0.25 * K, zyc + 7, cx0 + 20, cy0 + PKT_H * K + 64, "", rows=["zip stops 1/4 inside", "the side seams"])
-    leader(cx0 + 2 * PKT_HW * K - 3, cy0 + PKT_H * K - 20, cx0 + 20, cy0 + PKT_H * K + 112, "",
+    text(cx0 + 1.6 * K, cy0 - 8, "top fold", size=12, anchor="middle", fill=MUTED)
+    xc_ = cx0 + 4.6 * K                        # the section's cut, through the pocket's face and the zip
+    cut_line((xc_, cy0 - 14), (xc_, cy0 + PKT_H * K + 14), (1, 0))
+    dim_h(cx0, cx0 + 2 * PKT_HW * K, cy0 + PKT_H * K + 44, "6 1/2 x 4")
+    leader(cx0 + 0.25 * K, zyc + 7, cx0 + 20, cy0 + PKT_H * K + 90, "", rows=["zip stops 1/4 inside", "the side seams"])
+    leader(cx0 + 2 * PKT_HW * K - 3, cy0 + PKT_H * K - 20, cx0 + 20, cy0 + PKT_H * K + 138, "",
            rows=["side seams, catching", "the tape tails"])
     finish(6)
 
