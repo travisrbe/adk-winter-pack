@@ -43,6 +43,5 @@
 <line x1="705.0" y1="200.0" x2="735.0" y2="324.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="705.0" cy="200.0" r="2.4" fill="#1F2328"/>
 <text x="740.0" y="328.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">wings free past H</text>
-<text x="30.0" y="430.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Through the belt and the lumbar panel only; the interior back is not on yet, so nothing reaches it.</text>
-<text x="30.0" y="446.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">No stitching through foam.</text>
+<text x="30.0" y="430.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Through the belt and the lumbar panel only. Keep the stitching off the foam.</text>
 </svg>

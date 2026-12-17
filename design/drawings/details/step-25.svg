@@ -59,12 +59,11 @@
 <line x1="762.0" y1="299.0" x2="600.0" y2="120.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="762.0" cy="299.0" r="2.4" fill="#1F2328"/>
 <text x="605.0" y="124.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">machine's arm, inside the bucket</text>
-<text x="560.0" y="416.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Seen from above. The bottom is already in, so the arm</text>
-<text x="560.0" y="432.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">reaches in from the top. Each row is sewn from outside:</text>
-<text x="560.0" y="448.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">fold a short stretch of the wall back on itself, inside</text>
-<text x="560.0" y="464.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">out, and roll that fold down as you go. Awkward, but</text>
-<text x="560.0" y="481.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">doable.</text>
-<text x="560.0" y="497.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">A machine that feeds along its arm would sew each row</text>
-<text x="560.0" y="513.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">in one pass, from the top down into the bag to the</text>
-<text x="560.0" y="529.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">corner.</text>
+<text x="560.0" y="416.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Seen from above, the arm in from the top. Sew each</text>
+<text x="560.0" y="432.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">row from outside: fold a short stretch of the wall</text>
+<text x="560.0" y="448.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">back on itself, inside out, and roll that fold down</text>
+<text x="560.0" y="464.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">as you go.</text>
+<text x="560.0" y="481.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start"></text>
+<text x="560.0" y="497.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">On a machine that feeds along its arm, sew each row</text>
+<text x="560.0" y="513.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">in one pass, from the top down to the corner.</text>
 </svg>

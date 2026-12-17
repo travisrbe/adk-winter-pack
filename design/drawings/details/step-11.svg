@@ -52,7 +52,7 @@
 <line x1="512.0" y1="340.0" x2="558.0" y2="350.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="512.0" cy="340.0" r="2.4" fill="#1F2328"/>
 <text x="563.0" y="354.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">front</text>
-<text x="560.0" y="400.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">No needle meets a tooth or a stop: the tack sits on</text>
-<text x="560.0" y="416.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">bare tape, past the stop, and the hinge seam stops</text>
-<text x="560.0" y="432.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">at the door's folds, clear of the teeth.</text>
+<text x="560.0" y="400.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Tack on bare tape, past the stop. The hinge</text>
+<text x="560.0" y="416.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">seam (step 9) stops at the door's folds,</text>
+<text x="560.0" y="432.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">clear of the teeth.</text>
 </svg>

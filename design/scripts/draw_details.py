@@ -387,10 +387,9 @@ def step1():
     leader(cx + hw - 40, cy - 4, cx + hw - 20, cy - 76, "", anchor="start", rows=["foam"])
     leader(cx - hw + 40, y_shell + 3, cx - hw - 10, y_shell + 54, "", anchor="start", rows=["shell"])
     leader(cx + wx - 4, y_web + t_web - 1, cx + hw - 50, y_web + 62, "", anchor="start", rows=["daisy chain"])
-    lines(620, y_web + 120, ["Section across the strap at a tack.",
-                             "The tack is wider than the webbing,",
-                             "so sewn from the back it still",
-                             "lands on it."], fill=MUTED)
+    lines(620, y_web + 120, ["Section across the strap at a tack,",
+                             "sewn from the backing side, about",
+                             "1 in wide."], fill=MUTED)
     finish(1)
 
 
@@ -557,8 +556,7 @@ def step4():
         tx_ = sx + SSD_L * K * i / 3
         add(f'<rect x="{tx_ - 2:.1f}" y="{sy - 7:.1f}" width="4" height="10" fill="{INK}" fill-opacity="0.6"/>')
     lines(sx + SSD_L * K / 2, sy + 22, ["edge on: flush loops,", "sewn taut"], anchor="middle")
-    lines(sx - 20, sy + 70, ["Bar tacks at each end and between", "the loops spread the strap's pull",
-                             "along the base."], fill=MUTED)
+    lines(sx - 20, sy + 70, ["Bar tack at each end and between", "the loops."], fill=MUTED)
 
     # b: the long lower piece, back corner seam to back corner seam, through both front corner seams
     y = 365
@@ -808,10 +806,9 @@ def step6():
     text(dx0 + dw / 2, dy0 + dh + 18, "bottom fold", size=12, anchor="middle", fill=MUTED)
     rx_ = dx0 + dw + 30
     leader(dx0 + dw - SA * K, dy0 + dh - 20, rx_, dy0 + dh - 10, "", rows=["side seams: a plain seam at 1/2, a", "second row 1/8 outside it; the tape", "tails caught, no teeth or stops"])
-    leader(xsl + 40, zyd + 3, rx_, dy0 + 20, "", rows=["zip open first: it's the way", "to turn it"])
+    leader(xsl + 40, zyd + 3, rx_, dy0 + 20, "", rows=["open the zip first"])
     leader(dx0 + dw - cc / 2, dy0 + cc / 2, rx_ + 250, dy0 - 10, "", rows=["corners clipped,", "allowances trimmed"])
-    lines(rx_ + 210, dy0 + 56, ["Then turn it right side out", "through the zip and push the", "corners out. The side", "allowances stay inside the",
-                                "pocket, out of the way of", "the opening."], fill=MUTED)
+    lines(rx_ + 210, dy0 + 56, ["Then turn it right side out", "through the zip and push the", "corners out."], fill=MUTED)
     finish(6)
 
 
@@ -886,9 +883,9 @@ def step7():
     leader(xf + 0.12 * k, sy + 22, xf + 60, sy + 80, "", rows=["topstitch through the fold", "and the tape"])
     leader(sx, sy + 18, sx - 30, sy + 80, "", anchor="end", rows=["teeth: the zip line;", "the edge was cut here"])
     leader(sx - ZIP_TAPE * k + 10, sy + 12, sx - ZIP_TAPE * k - 10, sy - 40, "", anchor="end", rows=["other tape: the door", "and storm flap (step 8)"])
-    lines(470, sy + 170, ["Inside the U the door goes on the other tape. The zip's", "top ends stop at the hinge seam.", "",
-                          "Down the sides, as here, the zip lies flat. Round the", "curve the front's fold comes in to the teeth, and the",
-                          "zip turns up on edge: the fold is the zip's length,", "so nothing is eased."], fill=MUTED)
+    lines(470, sy + 170, ["The door goes on the other tape (step 8). The zip's end", "stops sit 1/8 above the hinge line.", "",
+                          "Down the sides, as here, the zip lies flat. Round the", "curve the front's fold comes in to the teeth and the zip",
+                          "turns up on edge: the fold is the zip's length, so", "nothing is eased."], fill=MUTED)
     finish(7)
 
 
@@ -1165,8 +1162,8 @@ def step3():
            rows=["45\u00b0 end: 1/2 into the back corner", "seam, the webbing's end with it"])
     leader((bx0 + bx1) / 2, by0, bx0 + 62, 336, "", anchor="start", rows=["box-X: wedge and webbing as one"])
     lines(D[0] + 6, yf + 14, ["webbing out of the tip"], fill=INK)
-    lines(x0 - 20, yf + 96, ["Folded along its long edge over the webbing; both ends cut", "at 45\u00b0, so the strap leaves the seam angled up, the way it",
-                             "pulls when worn. Box-X them together just outside the seam,", "stitch the open edges (dashed); flip it for the other corner."])
+    lines(x0 - 20, yf + 96, ["Fold it along its long edge over the webbing; cut both ends", "at 45\u00b0. Box-X them together just outside the seam,",
+                             "stitch the open edges (dashed); flip it for the other corner."])
 
     # 6: stay sleeves
     panel(20, 580, "6", "Stay sleeves (2): hook-and-loop")
@@ -1225,7 +1222,7 @@ def step10():
     leader(tx, ty, tx + 110, ty - 20, "", rows=["tack lines (step 11): it", "runs from one to the other"])
     bx, by = T((0, ZB - FLARE - FLAP + 0.3))
     leader(bx, by, bx + 150, by + 40, "", rows=["it bends round the U on its", "flat face, the way the zip does"])
-    lines(600, 330, ["Seal each cut end (melt it, or cap it) so it", "can't poke through the UltraGrid.",
+    lines(600, 330, ["Seal each cut end: melt it, or cap it.",
                      "", "Slide it in from one top end of the flap,", "with the flap lying flat."], fill=INK)
     finish(10)
 
@@ -1278,8 +1275,8 @@ def step11():
     leader(fx0 + 8, ye, T((ZX - 1.6, 0))[0] - 20, ye + 40, "", anchor="end", rows=["flap's end, turned", "under 1/2 (hidden)"])
     leader(T((ZX - 1.2, 0))[0], y_h + 120, T((ZX - 1.6, 0))[0] - 20, y_h + 150, "", anchor="end", rows=["door"])
     leader(T((ZX + 2.2, 0))[0], y_h + 150, T((ZX + 2.8, 0))[0] + 10, y_h + 160, "", rows=["front"])
-    lines(560, 400, ["No needle meets a tooth or a stop: the tack sits on", "bare tape, past the stop, and the hinge seam stops",
-                     "at the door's folds, clear of the teeth."], fill=MUTED)
+    lines(560, 400, ["Tack on bare tape, past the stop. The hinge", "seam (step 9) stops at the door's folds,",
+                     "clear of the teeth."], fill=MUTED)
     finish(11)
 
 
@@ -1417,7 +1414,7 @@ def step13():
     text(ox + 3.0 * k, oy - 12, "outside", size=11.5, fill=MUTED, anchor="middle")
     text(ox + 3.0 * k, oy + 46, "inside: the band across the front", size=11.5, fill=MUTED, anchor="middle")
     text(ox - 20, oy + 3.0 * k + 14, "side", size=11.5, fill=MUTED, anchor="middle")
-    lines(ox + 6, oy + 82, ["The band bends once, but the allowance", "lies over the zip tape's outer edge: only", "5/8 from the corner to the U."], fill=INK)
+    lines(ox + 6, oy + 82, ["The band bends once; the allowance", "lies over the zip tape's outer edge,", "5/8 from the corner to the U."], fill=INK)
 
     # 2: from inside, the seam's allowance pressed toward the side, clipped above and below the band, and
     #    only that stretch pressed toward the front
@@ -1484,7 +1481,7 @@ def step14():
     text(xc0 - 4, oy + band_h * k1 + 22, "front corner folds", size=12, fill=MUTED, anchor="middle")
     leader(sx1 - 4, oy + 0.5 * K, sx1 + 30, oy + 0.5 * K + 70, "", rows=["ends open: the Rigilene", "goes in at step 27"])
     leader((sx0 + sx1) / 2, oy + 0.3 * K, (sx0 + sx1) / 2 + 40, oy - 30, "", rows=["front roll-top sleeve, 1 x 19:", "the Rigilene's channel"])
-    lines(30, oy + band_h * k1 + 60, ["The back roll-top sleeve waits for the bucket (step 26): it crosses both back corner seams."])
+    lines(30, oy + band_h * k1 + 60, ["The back roll-top sleeve goes on at step 26."])
 
     cx14 = (sx0 + sx1) / 2 - 40
     cut_line((cx14, oy - 16), (cx14, oy + band_h * k1 + 12), (1, 0))
@@ -1680,8 +1677,7 @@ def step18():
     leader(*T(-1.2, 4.875), T(-6.5, 0)[0], T(0, 5.8)[1], "", anchor="end", rows=["L: top edge line"])
     leader(*T(SLV_X0_, 0.3), T(1.2, 0)[0], T(0, 0)[1] + 34, "", rows=["where the stay sleeves", "will sit: dotted"])
     leader(*T(8.5, 3.0), T(9.5, 0)[0], T(0, 0)[1] + 34, "", rows=["wings free past H"])
-    lines(30, H - 40, ["Through the belt and the lumbar panel only; the interior back is not on yet, so nothing reaches it.",
-                       "No stitching through foam."], fill=MUTED)
+    lines(30, H - 40, ["Through the belt and the lumbar panel only. Keep the stitching off the foam."], fill=MUTED)
     finish(18)
 
 
@@ -2003,8 +1999,8 @@ def step24():
     leader(xL + 0.9 * k, ys, xL + 0.5 * k, cy + 70, "", rows=["side panel"])
     leader(cx + 2, ys + 4, cx + 0.15 * k, cy + 125, "", rows=["face seam, 1/2 in, in the", "fold: side, webbing, backs"])
     leader(cx + a - 4, (yea + yia) / 2, cx + 1.15 * k, cy + 60, "", rows=["allowances,", "pressed toward", "the back"])
-    lines(560, H - 66, ["Lay the tabs and base ends on the side panel and", "the strap webbing on the exterior, so each comes out", "on its own side. The tab's two ends go in 3/4 above",
-                        "and below the base, out of this section."], fill=INK)
+    lines(560, H - 66, ["Lay the tabs and base ends on the side panel and", "the strap webbing on the exterior. The tab's two",
+                        "ends go in 3/4 above and below the base, out of", "this section."], fill=INK)
     finish(24)
 
 
@@ -2051,9 +2047,9 @@ def step25():
     add(f'<circle cx="{bx + WID * k:.1f}" cy="{by + DEP * k:.1f}" r="5" fill="{INK}"/>')
     leader(bx + WID * k, by + DEP * k, bx + WID * k - 10, by + DEP * k + 50, "", anchor="end", rows=["the last corner's welt rows: needle here"])
     leader(bx + WID * k - 40, by + DEP * k - 27, bx + 40, by - 30, "", rows=["machine's arm, inside the bucket"])
-    lines(bx, by + DEP * k + 90, ["Seen from above. The bottom is already in, so the arm", "reaches in from the top. Each row is sewn from outside:",
-                                  "fold a short stretch of the wall back on itself, inside", "out, and roll that fold down as you go. Awkward, but", "doable.",
-                                  "A machine that feeds along its arm would sew each row", "in one pass, from the top down into the bag to the", "corner."], fill=MUTED)
+    lines(bx, by + DEP * k + 90, ["Seen from above, the arm in from the top. Sew each", "row from outside: fold a short stretch of the wall",
+                                  "back on itself, inside out, and roll that fold down", "as you go.", "",
+                                  "On a machine that feeds along its arm, sew each row", "in one pass, from the top down to the corner."], fill=MUTED)
     finish(25)
 
 

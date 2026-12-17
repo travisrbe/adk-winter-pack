@@ -126,16 +126,12 @@
 <text x="365.0" y="626.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">tails caught, no teeth or stops</text>
 <line x1="241.0" y1="505.5" x2="360.0" y2="500.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="241.0" cy="505.5" r="2.4" fill="#1F2328"/>
-<text x="365.0" y="504.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">zip open first: it's the way</text>
-<text x="365.0" y="520.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">to turn it</text>
+<text x="365.0" y="504.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">open the zip first</text>
 <line x1="324.8" y1="485.2" x2="610.0" y2="470.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="324.8" cy="485.2" r="2.4" fill="#1F2328"/>
 <text x="615.0" y="474.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">corners clipped,</text>
 <text x="615.0" y="490.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">allowances trimmed</text>
 <text x="570.0" y="536.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Then turn it right side out</text>
 <text x="570.0" y="552.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">through the zip and push the</text>
-<text x="570.0" y="568.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">corners out. The side</text>
-<text x="570.0" y="584.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">allowances stay inside the</text>
-<text x="570.0" y="601.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">pocket, out of the way of</text>
-<text x="570.0" y="617.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">the opening.</text>
+<text x="570.0" y="568.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">corners out.</text>
 </svg>
