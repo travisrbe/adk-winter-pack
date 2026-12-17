@@ -18,7 +18,7 @@ Four top-strap loops of 16 mm (5/8 in) webbing: two on the front, directly above
 
 ### 3. Front U-zip
 
-Front U-zip, upright: a finished #10 molded-tooth zip, 36 in and closed-end, its bottom one smooth half-circle. Both zip edges fold 3/8 in under onto the tape. Round the curve the door's cut line flares 3/8 in out and the front's opening narrows 3/8 in, so both folds meet over the teeth: the zip stands on edge, bending the easy way, and the door stands proud by the zip's width. Each edge is then the zip's length, so nothing is eased. Two locking sliders, set head to head, so either side opens alone; big glove-friendly pulls.
+Front U-zip, upright: a finished #10 molded-tooth zip, 36 in and closed-end, its bottom one smooth half-circle. Both zip edges fold 3/8 in under onto the tape. Round the curve the door's cut line flares 3/8 in out and the front's opening narrows 3/8 in, so both folds meet over the teeth: the zip stands on edge, bending the easy way, and the door stands proud by the zip's width. Each edge is then the zip's length, so nothing is eased. Around the curve, clip the front's folded allowance so it can spread, and cut small wedges from the door's so it lies flat without bunching. Two locking sliders, set head to head, so either side opens alone; big glove-friendly pulls.
 
 ### 4. Zip top below the roll-top
 
