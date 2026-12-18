@@ -239,8 +239,8 @@ export function mount(host: HTMLElement): Pack3D {
         </div>
         <p class="v3d-hint">Drag to turn · scroll to zoom · right-drag to pan</p>
       </div>
-      <p class="v3d-note">Packed full and rolled closed, to the drawings' dimensions: 11 × 8 in, the roll-top clipped over the
-        top dry-bag style. Simplified: no door pocket, belly band or stays (all inside), and the shoulder straps and hipbelt
+      <p class="v3d-note">Packed full and rolled closed, to the drawings' dimensions: 11 × 8 in, the roll-top rolled down and its ends clipped
+        together at the front top. Simplified: no door pocket, belly band or stays (all inside), and the shoulder straps and hipbelt
         hang as if just set down.</p>
     </div>`;
   const stage = host.querySelector<HTMLElement>(".v3d-stage")!;
@@ -336,32 +336,33 @@ export function mount(host: HTMLElement): Pack3D {
   base.rotation.x = Math.PI / 2;
   base.position.y = 0.01;
 
-  // ---- the closure: the top flattens out to the roll, rolled down and clipped over the top ----
+  // ---- the closure: the top gathers into the roll, rolled down 2-3 times; the roll's ends bent round so it lies
+  //      flat on top as a loop, clipped together at the front top (rolled toward the front) ----
   {
-    const N = 22, K = 18, PW = 4.3, PD = 0.45, YP = 26.4;
-    const top: V3[] = [], pin: V3[] = [];
-    const add = (f: Surf, a0: number, a1: number, map: (a: number) => V3) => {
-      for (let i = 0; i < N; i++) {
-        const a = a0 + ((a1 - a0) * i) / N;
-        top.push(f(a, YT)); pin.push(map(a));
-      }
+    const N = 22, K = 14, YP = 25.0;                                   // the roll's center height
+    const RA = 4.3, RB = 2.7, RZ = -0.2;                               // the loop: half across, half front to back
+    const top: V3[] = [];
+    const add = (f: Surf, a0: number, a1: number) => {
+      for (let i = 0; i < N; i++) top.push(f(a0 + ((a1 - a0) * i) / N, YT));
     };
-    add(front, -W, W, (x) => new THREE.Vector3((x / W) * PW, YP, PD));
-    add(side(1), D, -D, (z) => new THREE.Vector3(PW, YP, (z / D) * PD));
-    add(back, W, -W, (x) => new THREE.Vector3((x / W) * PW, YP, -PD));
-    add(side(-1), -D, D, (z) => new THREE.Vector3(-PW, YP, (z / D) * PD));
+    add(front, -W, W); add(side(1), D, -D); add(back, W, -W); add(side(-1), -D, D);
+    // each point gathers in toward the loop's inside edge, round the same way
+    const pin = top.map((p) => {
+      const th = Math.atan2(p.z / D, p.x / W);
+      return new THREE.Vector3((RA - 0.45) * Math.cos(th), YP - 0.35, RZ + (RB - 0.45) * Math.sin(th));
+    });
     const ringPts: V3[][] = [];
     for (let j = 0; j <= K; j++) {
       const t = j / K, e = t * t * (3 - 2 * t);
       ringPts.push(top.map((a, i) => {
         const p = a.clone().lerp(pin[i], e);
-        p.y = YT + (YP - YT) * t;
-        const h = new THREE.Vector3(p.x, 0, p.z).normalize().multiplyScalar(Math.sin(Math.PI * t) ** 1.5 * 0.9);
-        return p.add(h);                                               // the fabric puffs out as it gathers
+        p.y = YT + (YP - 0.35 - YT) * Math.sin((Math.PI / 2) * t);      // rounds over, like a stuffed top
+        const h = new THREE.Vector3(p.x, 0, p.z - RZ).normalize().multiplyScalar(Math.sin(Math.PI * t) * 0.35);
+        return p.add(h);
       }));
     }
     const M4 = top.length, pos: number[] = [], uv: number[] = [], idx: number[] = [];
-    ringPts.forEach((r, j) => r.forEach((p, i) => { pos.push(p.x, p.y, p.z); uv.push((i / M4) * 38, YT + j * 0.17); }));
+    ringPts.forEach((r, j) => r.forEach((p, i) => { pos.push(p.x, p.y, p.z); uv.push((i / M4) * 38, YT + j * 0.4); }));
     for (let j = 0; j < K; j++) for (let i = 0; i < M4; i++) {
       const a = j * M4 + i, b = j * M4 + ((i + 1) % M4);
       idx.push(a, b, b + M4, a, b + M4, a + M4);
@@ -372,25 +373,22 @@ export function mount(host: HTMLElement): Pack3D {
     geo.setIndex(idx);
     geo.computeVertexNormals();
     put(geo, M.ultra);
-    // the rolled top: a loop, its ends clipped together over the top; the flattened top folded inside it
-    const RA = 4.4, RB = 1.75, RC = YP + RB - 0.35;
-    const fan = put(new THREE.SphereGeometry(1, 32, 16), M.ultra);
-    fan.scale.set(RA - 0.15, RB - 0.05, 0.62);
-    fan.position.set(0, RC, 0);
-    const loop = new THREE.CatmullRomCurve3(Array.from({ length: 48 }, (_, i) => {
-      const t = Math.PI / 2 + 0.16 + ((2 * Math.PI - 0.32) * i) / 47;    // from the buckle at the top, round and back
-      return new THREE.Vector3(RA * Math.cos(t), RC + RB * Math.sin(t), 0);
+    // inside the loop: the gathered fabric, a low dome
+    const dome = put(new THREE.SphereGeometry(1, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2), M.ultra);
+    dome.scale.set(RA - 0.4, 0.55, RB - 0.4);
+    dome.position.set(0, YP - 0.4, RZ);
+    // the roll: a loop lying on the top, its two ends meeting at the front in the buckle
+    const loop = new THREE.CatmullRomCurve3(Array.from({ length: 64 }, (_, i) => {
+      const t = Math.PI / 2 + 0.17 + ((2 * Math.PI - 0.34) * i) / 63;
+      return new THREE.Vector3(RA * Math.cos(t), YP, RZ + RB * Math.sin(t));
     }));
-    put(new THREE.TubeGeometry(loop, 120, 0.62, 20, false), M.ultra);
-    for (const sg of sides) {                                          // the sleeves' rows, round the roll
-      const pts = loop.getPoints(120).map((p) => ({ p, n: new THREE.Vector3(0, 0, 1) }));
-      stitchRow(pts.map((s) => ({ p: s.p.clone().add(new THREE.Vector3(0, 0, sg * 0.63)), n: new THREE.Vector3(0, 0, sg) })), 0.0);
-    }
-    const yb = RC + RB;                                                // the side-release buckle
-    box(0.75, 0.55, 0.95, new THREE.Vector3(-0.42, yb, 0), null, M.plastic);
-    box(0.9, 0.45, 0.8, new THREE.Vector3(0.45, yb, 0), null, M.plastic);
-    box(0.5, 0.25, 0.7, new THREE.Vector3(-1.0, yb, 0), null, M.web);
-    box(0.5, 0.25, 0.7, new THREE.Vector3(1.05, yb, 0), null, M.web);
+    put(new THREE.TubeGeometry(loop, 160, 0.62, 20, false), M.ultra);
+    stitchRow(loop.getPoints(160).map((p) => ({ p: p.clone().add(new THREE.Vector3(0, 0.62, 0)), n: new THREE.Vector3(0, 1, 0) })), 0.0);
+    const zb = RZ + RB;                                                // the side-release buckle, at the front top
+    box(0.75, 0.55, 0.95, new THREE.Vector3(-0.42, YP, zb), null, M.plastic);
+    box(0.9, 0.45, 0.8, new THREE.Vector3(0.45, YP, zb), null, M.plastic);
+    box(0.5, 0.25, 0.7, new THREE.Vector3(-1.0, YP, zb - 0.05), null, M.web);
+    box(0.5, 0.25, 0.7, new THREE.Vector3(1.05, YP, zb - 0.05), null, M.web);
   }
 
   // ---- the door: the storm flap over the U-zip, the hinge seam across the top ----
@@ -580,7 +578,7 @@ export function mount(host: HTMLElement): Pack3D {
   controls.minDistance = 14;
   controls.maxDistance = 140;
   controls.maxPolarAngle = Math.PI * 0.56;   // just under the ground: enough to see the base
-  const target = new THREE.Vector3(0, 13.5, -1.5);
+  const target = new THREE.Vector3(0, 12.5, -1.5);
   const views: Record<string, [number, number, number]> = {
     q: [36, 24, 50], f: [0, 16, 66], s: [66, 16, 0], b: [0, 18, -66], qb: [-40, 26, -48],
   };
