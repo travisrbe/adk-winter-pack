@@ -1192,7 +1192,7 @@ def step3():
             text(x1 + 6, y + 4, label, size=12, fill=MUTED)
 
     # 1: snowshoe tabs, lying flat: folded in half, ends together
-    panel(20, 40, "1", "Snowshoe tabs (4)")
+    panel(20, 40, "a", "Snowshoe tabs (4)")
     x0, y = 50, 118
     group(8)
     L = 2.6 * K
@@ -1212,7 +1212,7 @@ def step3():
                             "hardware sewn in. The strap's G-hook", "clips on after (step 29)."], fill=INK)
 
     # 2: lifter tab loops with their buckles
-    panel(320, 40, "2", "Lifter tab loops (2)")
+    panel(320, 40, "b", "Lifter tab loops (2)")
     x, y = 380, 160
     group(11)
     loop(x, y, 1.0, 0.5)
@@ -1224,7 +1224,7 @@ def step3():
     lines(x + 48, y + 10, ["ends tuck 1/2 under", "the exterior's top fold"], fill=INK)
 
     # 3: grab handle
-    panel(620, 40, "3", "Grab handle (1)")
+    panel(620, 40, "c", "Grab handle (1)")
     x, y = 730, 170
     hx = 1.875 * K
     group(13)
@@ -1240,7 +1240,7 @@ def step3():
     lines(x - hx - 30, y + 0.5 * K + 54, ["a full-hand loop; the ends tuck", "1/2 under the top edge's fold"])
 
     # 4: short loops
-    panel(20, 300, "4", "Short loops (6)")
+    panel(20, 300, "d", "Short loops (6)")
     y = 400
     groups = (((80, 140), 2, ["back top-strap", "loops (2)"]), ((220, 280), 2, ["front top-strap", "loops (2)"]),
               ((360, 420), 19, ["axe shaft", "loops (2)"]))
@@ -1255,8 +1255,8 @@ def step3():
                        "under the exterior's top fold (step 23); the front pair",
                        "and the axe loops sit in the band seam's allowance (15)."])
 
-    # 5: lower strap webbing in its wedge; both ends cut at 45 deg, into the back corner seam together
-    panel(500, 300, "5", "Lower strap webbing in its wedge (2)")
+    # e: lower strap webbing in its wedge; both ends cut at 45 deg, into the back corner seam together
+    panel(500, 300, "e", "Lower strap webbing in its wedge (2)")
     WG_L, WG_W0, WG_W1 = 5.5, 1.75, 1.25          # the pattern's: along the fold, width at the 45 end and at the tip
     k5 = 40.0
     x0, yf = 540, 428                              # the fold's corner at the 45 end; the fold runs along the bottom
@@ -1270,9 +1270,13 @@ def step3():
     add(f'<path d="{path([A, B, C, D])}" fill="{ULTRA}" fill-opacity="0.9" stroke="{ULTRA_E}" stroke-width="1.4"/>')
     stitch(path([(B[0] + 7, B[1] + 5), (C[0] - 5, C[1] + 4), (D[0] - 5, D[1] - 4)], close=False))
     add(f'<path d="{path(web(D[0]))}" fill="none" stroke="{THREAD}" stroke-width="1" stroke-dasharray="3 3"/>')
-    bx0, bx1, by0, by1 = x0 + 80, x0 + 130, wc - ww / 2 + 2, wc + ww / 2 - 2      # box-X: wedge and webbing as one, outside the seam
-    add(f'<path d="M{bx0:.1f},{by0:.1f} L{bx1:.1f},{by0:.1f} L{bx1:.1f},{by1:.1f} L{bx0:.1f},{by1:.1f} Z M{bx0:.1f},{by0:.1f} '
-        f'L{bx1:.1f},{by1:.1f} M{bx1:.1f},{by0:.1f} L{bx0:.1f},{by1:.1f}" fill="none" stroke="{THREAD}" stroke-width="1.4"/>')
+    # the box stitch, no X: round the webbing's edges through the wedge, from the tip to just outside the seam (its
+    # near end parallel to the seam line, 1/8 past it)
+    by0, by1 = wc - ww / 2 + 2.5, wc + ww / 2 - 2.5
+    xs = lambda y: x0 + (yf - y) + 0.625 * k5 * r2
+    bx1 = D[0] - 0.125 * k5
+    box = [(xs(by0), by0), (bx1, by0), (bx1, by1), (xs(by1), by1)]
+    add(f'<path d="{path(box)}" fill="none" stroke="{THREAD}" stroke-width="1.5"/>')
     end()
     sx = x0 + 0.5 * k5 * r2                        # the seam line: 1/2 in from the 45 end, square to it
     sl = f'x1="{sx - 22:.1f}" y1="{yf + 22:.1f}" x2="{sx + WG_W0 * k5 + 22:.1f}" y2="{yf - WG_W0 * k5 - 22:.1f}"'
@@ -1282,13 +1286,14 @@ def step3():
     text(x0 + 52, yf - 2, "45\u00b0", size=11, fill=THREAD)
     leader(x0 + 14, yf - 16, x0 - 18, yf + 40, "", anchor="start",
            rows=["45\u00b0 end: 1/2 into the back corner", "seam, the webbing's end with it"])
-    leader((bx0 + bx1) / 2, by0, bx0 + 62, 336, "", anchor="start", rows=["box-X: wedge and webbing as one"])
+    leader(bx1 - 30, by0, D[0] - 40, 312, "", anchor="start", rows=["box stitch round the webbing,", "tip to just outside the seam"])
     lines(D[0] + 6, yf + 14, ["webbing out of the tip"], fill=INK)
-    lines(x0 - 20, yf + 96, ["Fold it along its long edge over the webbing; cut both ends", "at 45\u00b0. Box-X them together just outside the seam,",
-                             "stitch the open edges (dashed); flip it for the other corner."])
+    lines(x0 - 20, yf + 96, ["Fold it along its long edge over the webbing; cut both ends", "at 45\u00b0. Box-stitch round the webbing, tip to just outside",
+                             "the seam, no X; stitch the open edges (dashed); flip it for",
+                             "the other corner."])
 
-    # 6: stay sleeves
-    panel(20, 580, "6", "Stay sleeves (2): hook-and-loop")
+    # f: stay sleeves
+    panel(20, 580, "f", "Stay sleeves (2): hook-and-loop")
     x, y = 60, 640
     group(10)
     add(f'<rect x="{x}" y="{y - 0.5 * K:.1f}" width="{6 * K:.1f}" height="{1.0 * K:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
@@ -2062,9 +2067,8 @@ def step24():
     web = [web[0], at(8.5, WG_W1 / 2 - 0.3125), at(8.5, WG_W1 / 2 + 0.3125), web[1]]
     add(f'<path d="{path(web)}" fill="{WEB}" stroke="{WEB_E}"/>')
     add(f'<path d="{path([at(0, 0), at(WG_W0, WG_W0), at(WG_L, WG_W1), at(WG_L, 0)])}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.2"/>')
-    bq = [at(2.0, 0.36), at(3.25, 0.36), at(3.25, 0.89), at(2.0, 0.89)]                 # its box-X (step 3)
-    add(f'<path d="{path(bq)} M{bq[0][0]:.1f},{bq[0][1]:.1f} L{bq[2][0]:.1f},{bq[2][1]:.1f} M{bq[1][0]:.1f},{bq[1][1]:.1f} '
-        f'L{bq[3][0]:.1f},{bq[3][1]:.1f}" fill="none" stroke="{THREAD}" stroke-width="1.1"/>')
+    bq = [at(0.36 + 0.18, 0.36), at(WG_L - 0.125, 0.36), at(WG_L - 0.125, 0.89), at(0.89 + 0.18, 0.89)]   # its box stitch (step 3)
+    add(f'<path d="{path(bq)}" fill="none" stroke="{THREAD}" stroke-width="1.1"/>')
     end()
     group(12)                                  # the strap backer: hidden, on the side panel's wrong side, behind the wedge's end
     add(f'<rect x="{T(-1, 0)[0]:.1f}" y="{T(0, h0 + 2.75)[1]:.1f}" width="{1 * K:.1f}" height="{3 * K:.1f}" fill="none" '

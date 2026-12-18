@@ -1601,7 +1601,8 @@ notes = [
     "3 in hook-and-loop pairs.",
     "Lower shoulder strap webbing: at each bottom corner of the back, a fabric wedge folds over it. The wedge's end "
     "and the webbing's are cut at 45\u00b0 and caught together in the back corner seam, so the strap leaves the seam "
-    "angled up, the way it pulls when worn. A box-X just outside the seam ties the wedge to the webbing, so the pull "
+    "angled up, the way it pulls when worn. A box stitch round the webbing's edges, from the tip to just outside the "
+    "seam, ties the wedge to the webbing along its length, so the pull "
     "spreads along the wedge's whole length of seam. Behind it, a strip of UltraGrid folded in half backs the side panel, "
     "so the seam and its double welt bite through it as well.",
     "Hipbelt: one piece, 25 in end to end, sized to the wearer: an UltraGrid shell and a stretch woven lining sewn "

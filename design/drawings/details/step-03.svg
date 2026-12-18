@@ -2,7 +2,7 @@
 <defs><pattern id="chiliD" width="4.33" height="4.33" patternUnits="userSpaceOnUse"><rect width="4.33" height="4.33" fill="#93402A"/><path d="M0,0.35 H4.33 M0,0.95 H4.33 M0.35,0 V4.33 M0.95,0 V4.33" stroke="#24120D" stroke-width="0.28" fill="none"/></pattern></defs>
 <rect width="900" height="690" fill="#FAF8F5"/>
 <circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
-<text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">1</text>
+<text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">a</text>
 <text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Snowshoe tabs (4)</text>
 <g data-f="8">
 <rect x="44.0" y="104.2" width="140.4" height="27.5" fill="none" stroke="#6B6F76" stroke-width="1" stroke-dasharray="4 3"/>
@@ -22,7 +22,7 @@
 <text x="40.0" y="232.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">hardware sewn in. The strap's G-hook</text>
 <text x="40.0" y="249.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">clips on after (step 29).</text>
 <circle cx="331.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
-<text x="331.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">2</text>
+<text x="331.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
 <text x="350.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Lifter tab loops (2)</text>
 <g data-f="11">
 <path d="M366.2,182.0 L366.2,121.0 Q366.2,116.0 371.2,116.0 L388.8,116.0 Q393.8,116.0 393.8,121.0 L393.8,182.0 Z" fill="#262626" stroke="#5A5A5A" stroke-width="1"/>
@@ -36,7 +36,7 @@
 <text x="428.0" y="170.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">ends tuck 1/2 under</text>
 <text x="428.0" y="186.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the exterior's top fold</text>
 <circle cx="631.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
-<text x="631.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">3</text>
+<text x="631.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">c</text>
 <text x="650.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Grab handle (1)</text>
 <g data-f="13">
 <rect x="633.8" y="144.0" width="27.5" height="48.0" fill="#262626" stroke="#5A5A5A"/>
@@ -52,7 +52,7 @@
 <text x="617.5" y="246.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">a full-hand loop; the ends tuck</text>
 <text x="617.5" y="262.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">1/2 under the top edge's fold</text>
 <circle cx="31.0" cy="295.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
-<text x="31.0" y="299.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">4</text>
+<text x="31.0" y="299.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">d</text>
 <text x="50.0" y="300.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Short loops (6)</text>
 <g data-f="2">
 <path d="M66.2,422.0 L66.2,372.0 Q66.2,367.0 71.2,367.0 L88.8,367.0 Q93.8,367.0 93.8,372.0 L93.8,422.0 Z" fill="#262626" stroke="#5A5A5A" stroke-width="1"/>
@@ -83,14 +83,14 @@
 <text x="30.0" y="514.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">under the exterior's top fold (step 23); the front pair</text>
 <text x="30.0" y="530.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">and the axe loops sit in the band seam's allowance (15).</text>
 <circle cx="511.0" cy="295.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
-<text x="511.0" y="299.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">5</text>
+<text x="511.0" y="299.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">e</text>
 <text x="530.0" y="300.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Lower strap webbing in its wedge (2)</text>
 <g data-f="12">
 <path d="M577.5,390.5 L850.0,390.5 L850.0,415.5 L552.5,415.5 Z" fill="#262626" stroke="#5A5A5A"/>
 <path d="M540.0,428.0 L610.0,358.0 L760.0,378.0 L760.0,428.0 Z" fill="#4A4D53" fill-opacity="0.9" stroke="#1C1D20" stroke-width="1.4"/>
 <path d="M617.0,363.0 L755.0,382.0 L755.0,424.0" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
 <path d="M577.5,390.5 L760.0,390.5 L760.0,415.5 L552.5,415.5 Z" fill="none" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="3 3"/>
-<path d="M620.0,392.5 L670.0,392.5 L670.0,413.5 L620.0,413.5 Z M620.0,392.5 L670.0,413.5 M670.0,392.5 L620.0,413.5" fill="none" stroke="#C9CDD3" stroke-width="1.4"/>
+<path d="M610.4,393.0 L755.0,393.0 L755.0,413.0 L590.4,413.0 Z" fill="none" stroke="#C9CDD3" stroke-width="1.5"/>
 </g>
 <line x1="546.3" y1="450.0" x2="660.3" y2="336.0" stroke="#FAF8F5" stroke-width="3.4" stroke-opacity="0.55"/>
 <line x1="546.3" y1="450.0" x2="660.3" y2="336.0" stroke="#1F2328" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>
@@ -100,15 +100,17 @@
 <circle cx="554.0" cy="412.0" r="2.4" fill="#1F2328"/>
 <text x="527.0" y="472.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">45° end: 1/2 into the back corner</text>
 <text x="527.0" y="488.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">seam, the webbing's end with it</text>
-<line x1="645.0" y1="392.5" x2="682.0" y2="336.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="645.0" cy="392.5" r="2.4" fill="#1F2328"/>
-<text x="687.0" y="340.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">box-X: wedge and webbing as one</text>
+<line x1="725.0" y1="393.0" x2="720.0" y2="312.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="725.0" cy="393.0" r="2.4" fill="#1F2328"/>
+<text x="725.0" y="316.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">box stitch round the webbing,</text>
+<text x="725.0" y="332.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">tip to just outside the seam</text>
 <text x="766.0" y="442.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">webbing out of the tip</text>
 <text x="520.0" y="524.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Fold it along its long edge over the webbing; cut both ends</text>
-<text x="520.0" y="540.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">at 45°. Box-X them together just outside the seam,</text>
-<text x="520.0" y="556.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">stitch the open edges (dashed); flip it for the other corner.</text>
+<text x="520.0" y="540.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">at 45°. Box-stitch round the webbing, tip to just outside</text>
+<text x="520.0" y="556.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">the seam, no X; stitch the open edges (dashed); flip it for</text>
+<text x="520.0" y="572.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">the other corner.</text>
 <circle cx="31.0" cy="575.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
-<text x="31.0" y="579.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">6</text>
+<text x="31.0" y="579.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">f</text>
 <text x="50.0" y="580.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Stay sleeves (2): hook-and-loop</text>
 <g data-f="10">
 <rect x="60" y="618.0" width="264.0" height="44.0" fill="#262626" stroke="#5A5A5A"/>

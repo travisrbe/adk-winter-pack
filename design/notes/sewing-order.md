@@ -23,7 +23,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
    - lifter tab loops with their buckles
    - grab handle
    - back top-strap loops, front top-strap loops and axe shaft loops
-   - lower shoulder strap webbing and its wedges, the webbing's end and the wedge's cut at 45°; box-X each wedge to its webbing just outside the seam allowance
+   - lower shoulder strap webbing and its wedges, the webbing's end and the wedge's cut at 45°; box-stitch each wedge to its webbing, a stitch line round the webbing's edges through the wedge, from where the webbing comes out of the tip to just outside the seam allowance, with no X
    - hook-and-loop on the stay sleeves and their top flaps
 4. Daisy chains onto their bases: the two upper bases, and the long lower piece with a daisy chain just behind each front corner. Mark where the long piece crosses each corner.
 5. Storm flap: fold the UltraGrid strip in half along its length and sew the Rigilene channel 5/8 in from the fold, through both layers. Press the raw edges 1/4 in under together.
