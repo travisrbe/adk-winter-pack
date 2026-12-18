@@ -70,10 +70,11 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 
 ## Body below the band
 
-13. **Sew the front corner seams, one side at a time.** Double-welt each with the side as A.
+13. **Sew the front corner seams, one side at a time.** Double-welt each with the front as A, the roll turned onto the front and unbroken from the fold to the top.
     - Sew the side's front edge to the front and the Cordura's wrap-up, starting at the dot on the Cordura's fold and sewing up. The side's bottom edge stays open until step 26.
-    - Catch the upper base's front end at **21 in**, and pass the belly band through at **9 in**.
-    - At the belly band, clip both allowances just above and below the band and press that stretch toward the front, unwelted. Welt the rest.
+    - Catch the upper base's front end at **21 in**, and pass the belly band through at **9 in**, between the allowances.
+    - At the belly band, clip only the side's allowance, just above and below the band. That stretch lies flat over the band instead of wrapping round the front's allowance; the band rolls onto the front with the allowances.
+    - Fold the storm flap back out of the way and sew the second row about **1/4 in** from the seam, through the front and the roll, catching the band. It clears the zip tape by about **1/8 in**.
 14. **Make the front roll-top sleeve and sew it onto the top band.**
     - Fold the strip's long edges **1/4 in** to the middle, fold it in half and turn its ends under.
     - Sew the Rigilene channel row **5/8 in** below the fold.

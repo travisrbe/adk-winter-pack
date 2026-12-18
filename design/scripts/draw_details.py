@@ -1470,7 +1470,7 @@ def step13():
     start(W, H, "Step 13: front corner seams, one side at a time. a, the side's front edge to the front and the "
                 "Cordura's wrap-up, from the dot at the Cordura's fold up, catching the upper base at 21 in and passing "
                 "the belly band through at 9 in; the side's bottom edge stays open until step 26. b, the seam "
-                "double-welted with the side as A, and left open where the band runs out through it.")
+                "double-welted with the front as A, the roll unbroken past the band.")
     K = 17.0
     # a: the corner opened flat: the side panel on the left, the front on the right, the base hanging below the front
     cx, gy = 230, 470                          # the corner line, and the ground (the Cordura's fold)
@@ -1509,48 +1509,51 @@ def step13():
 
     cut_line(T(-DEP - 0.5, 9.0), T(6.0, 9.0), (0, 1))
 
-    # b: double-welted, the side as A; at the band, clipped and left open
-    panel(540, 40, "b", "Double-welt, the side as A; open at the band")
+    # b: double-welted, the front as A, the roll unbroken past the band
+    panel(540, 40, "b", "Double-welt, the front as A, unbroken")
     t = 6
     k = 46.0
-    text(560, 92, "1. Above and below the band", size=13, weight=600)
+    text(560, 92, "1. The welt, rolled onto the front", size=13, weight=600)
     text(560, 110, "cross section, opened flat, outside up", size=12, fill=MUTED)
-    at = felled(655, 200, s=1.5, a_len=70, b_len=50, t=6, a_fills=(ULTRA,), b_fill="#5A5D63", ga=9, gb=17)
-    leader(*at("A"), at("A")[0] - 10, 140, "", rows=["side (A)"])
-    leader(*at("B"), at("B")[0] - 10, 140, "", rows=["front (B)"])
-    leader(*at("row2"), at("row2")[0] - 20, 290, "", rows=["2: second row"])
-    leader(*at("row1"), at("row1")[0] + 30, 290, "", rows=["1: plain seam"])
+    at = felled(745, 200, s=1.5, flip=True, a_len=60, b_len=30, t=6, a_fills=("#5A5D63",), b_fill=ULTRA, ga=17, gb=9)
+    leader(*at("A"), at("A")[0] + 10, 140, "", rows=["front (A)"])
+    leader(*at("B"), at("B")[0] + 10, 140, "", anchor="end", rows=["side (B)"])
+    leader(*at("row2"), at("row2")[0] + 20, 290, "", rows=["2: second row, ~1/4 in"])
+    leader(*at("row1"), at("row1")[0] - 20, 290, "", anchor="end", rows=["1: plain seam"])
 
-    # 2: from inside, the seam's allowance pressed toward the side, clipped above and below the band, and
-    #    only that stretch pressed toward the front
-    ox, oy = 700, 380
-    text(560, 338, "2. At the band: clip, and leave its stretch open", size=13, weight=600)
+    # 2: from inside: the roll on the front, unbroken; at the band only the side's allowance is clipped, and that
+    #    stretch lies flat over the band, which rolls in with the allowances and runs on across the front
+    ox, oy = 655, 380
+    text(560, 338, "2. At the band: clip the side's allowance only", size=13, weight=600)
     sh = 2.6 * k
     group(9)
     add(f'<rect x="{ox - 2.2 * k:.1f}" y="{oy:.1f}" width="{2.2 * k:.1f}" height="{sh:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
     end()
     group(17)
-    add(f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{2.2 * k:.1f}" height="{sh:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
+    add(f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{2.0 * k:.1f}" height="{sh:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
     end()
-    by0, by1 = oy + sh / 2 - 0.3125 * k - 6, oy + sh / 2 + 0.3125 * k + 6
-    a_ = SA * k
-    # pressed toward the side, above and below the band
-    for y0_, y1_ in ((oy, by0), (by1, oy + sh)):
-        add(f'<rect x="{ox - a_:.1f}" y="{y0_:.1f}" width="{a_:.1f}" height="{y1_ - y0_:.1f}" fill="#3A3D42" stroke="{ULTRA_E}"/>')
-    # the clipped stretch, toward the front, with the band coming out of the seam across the front
-    group(20)
-    add(f'<rect x="{ox:.1f}" y="{oy + sh / 2 - 0.3125 * k:.1f}" width="{2.2 * k:.1f}" height="{0.625 * k:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
+    by0, by1 = oy + sh / 2 - 0.3125 * k - 5, oy + sh / 2 + 0.3125 * k + 5
+    a_ = 0.4 * k                               # the roll's width on the front
+    group(20)                                   # the band: on the side's outside (hidden), then out across the front
+    add(f'<rect x="{ox - 2.2 * k:.1f}" y="{oy + sh / 2 - 0.3125 * k:.1f}" width="{2.2 * k:.1f}" height="{0.625 * k:.1f}" '
+        f'fill="none" stroke="{WEB_E}" stroke-dasharray="4 3"/>')
+    add(f'<rect x="{ox:.1f}" y="{oy + sh / 2 - 0.3125 * k:.1f}" width="{2.0 * k:.1f}" height="{0.625 * k:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
     end()
-    add(f'<rect x="{ox:.1f}" y="{by0:.1f}" width="{a_:.1f}" height="{by1 - by0:.1f}" fill="#3A3D42" fill-opacity="0.85" stroke="{ULTRA_E}"/>')
+    for y0_, y1_ in ((oy, by0), (by1, oy + sh)):           # the roll, the side's allowance wrapped round the front's
+        add(f'<rect x="{ox:.1f}" y="{y0_:.1f}" width="{a_:.1f}" height="{y1_ - y0_:.1f}" rx="3" fill="#3A3D42" stroke="{ULTRA_E}"/>')
+    add(f'<rect x="{ox:.1f}" y="{by0:.1f}" width="{a_:.1f}" height="{by1 - by0:.1f}" fill="#4A4D53" fill-opacity="0.8" '
+        f'stroke="{ULTRA_E}"/>')                             # the clipped stretch of the side's allowance, flat over the band
     for yc in (by0, by1):
-        add(f'<path d="M{ox - a_:.1f},{yc:.1f} L{ox - 3:.1f},{yc:.1f}" stroke="{INK}" stroke-width="2"/>')
+        add(f'<path d="M{ox + 2:.1f},{yc:.1f} L{ox + a_:.1f},{yc:.1f}" stroke="{INK}" stroke-width="2"/>')
     stitch(f"M{ox:.1f},{oy:.1f} L{ox:.1f},{oy + sh:.1f}", w=1.8)
+    stitch(f"M{ox + a_ * 0.6:.1f},{oy:.1f} L{ox + a_ * 0.6:.1f},{oy + sh:.1f}", w=1.6)
     text(ox - 1.1 * k, oy - 8, "side", size=11.5, fill=MUTED, anchor="middle")
-    text(ox + 1.1 * k, oy - 8, "front", size=11.5, fill=MUTED, anchor="middle")
-    leader(ox - a_, by0, ox - 2.2 * k - 10, by0 - 26, "", anchor="end", rows=["clips"])
-    add(f'<line x1="{ox - a_:.1f}" y1="{by1:.1f}" x2="{ox - 2.2 * k - 10:.1f}" y2="{by0 - 26:.1f}" stroke="{INK}" stroke-width="1"/>')
-    leader(ox + a_ * 0.5, by1 - 4, ox + 0.4 * k, oy + sh + 22, "", rows=["this stretch: toward the front"])
-    lines(560, oy + sh + 56, ["From inside. Clip both allowances just above and", "below the band; the band runs out through that stretch."], fill=INK)
+    text(ox + 1.0 * k, oy - 8, "front", size=11.5, fill=MUTED, anchor="middle")
+    leader(ox + a_, by0, ox - 2.2 * k - 10, by0 - 22, "", anchor="end", rows=["clips: the side's", "allowance only"])
+    add(f'<line x1="{ox + a_:.1f}" y1="{by1:.1f}" x2="{ox - 2.2 * k - 10:.1f}" y2="{by0 - 22:.1f}" stroke="{INK}" stroke-width="1"/>')
+    leader(ox + a_ * 0.6, oy + 14, ox + 2.0 * k + 12, oy + 10, "", rows=["roll and row 2:", "unbroken"])
+    leader(ox + 1.5 * k, oy + sh / 2, ox + 2.0 * k + 12, oy + sh / 2 + 22, "", rows=["band: rolled in,", "caught by both", "rows, then on", "across the front"])
+    lines(560, oy + sh + 50, ["From inside. That clipped stretch lies flat over the band", "instead of wrapping; the roll and both rows run on."], fill=INK)
     finish(13)
 
 
