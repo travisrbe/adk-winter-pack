@@ -1,4 +1,4 @@
-// Hash routes: #design, #pattern, #build, #sew, #step-13 (one sewing step), #shopping, #build-12 (an item's construction notes), #item-12 / #item-14c (drawer).
+// Hash routes: #design, #pattern, #build, #sew, #3d, #step-13 (one sewing step), #shopping, #build-12 (an item's construction notes), #item-12 / #item-14c (drawer).
 import "@fontsource-variable/inter";
 import "./style.css";
 import { renderBuild, showBuildView } from "./build";
@@ -9,14 +9,17 @@ import { renderPattern } from "./pattern";
 import { renderSew, showSew } from "./sew";
 import { initTheme, themeDrawings } from "./theme";
 
-type Tab = "design" | "pattern" | "build" | "sew";
+type Tab = "design" | "pattern" | "build" | "sew" | "3d";
 
 const tabs: Record<Tab, HTMLElement> = {
   design: document.getElementById("tab-design")!,
   pattern: document.getElementById("tab-pattern")!,
   build: document.getElementById("tab-build")!,
   sew: document.getElementById("tab-sew")!,
+  "3d": document.getElementById("tab-3d")!,
 };
+// the 3D view loads three.js on first use, and only draws while its tab is showing
+let view3d: Promise<{ setActive(on: boolean): void }> | null = null;
 let tab: Tab = "design";
 let pendingNote: { id: string; note: string | null } | null = null;
 
@@ -35,6 +38,8 @@ themeDrawings();
 
 function show(t: Tab): void {
   tab = t;
+  if (t === "3d") view3d ??= import("./pack3d").then((m) => m.mount(tabs["3d"]));
+  view3d?.then((v) => v.setActive(tab === "3d"));
   for (const [name, el] of Object.entries(tabs)) el.hidden = name !== t;
   document.body.dataset.tab = t;
   document.querySelectorAll<HTMLElement>(".tabs a").forEach((a) => {
@@ -68,6 +73,8 @@ function route(): void {
     window.scrollTo({ top: 0 });
   } else if (h === "pattern") {
     show("pattern");
+  } else if (h === "3d") {
+    show("3d");
   } else {
     show("design");
   }
