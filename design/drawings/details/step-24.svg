@@ -30,7 +30,7 @@
 </g>
 <g data-f="12">
 <path d="M250.0,479.8 L331.1,398.8 L324.9,392.6 L250.0,467.4 Z" fill="#262626" stroke="#5A5A5A"/>
-<path d="M250.0,486.0 L250.0,451.4 L292.1,419.2 L304.4,431.6 Z" fill="#4A4D53" stroke="#1C1D20" stroke-width="1.2"/>
+<path d="M250.0,486.0 L250.0,451.4 L292.1,419.2 L304.4,431.6 Z" fill="url(#chiliD)" stroke="#1C1D20" stroke-width="1.2"/>
 <path d="M251.8,477.1 L299.6,429.2 L294.4,424.0 L251.8,466.6 Z" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
 </g>
 <g data-f="12">

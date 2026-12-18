@@ -87,7 +87,7 @@
 <text x="530.0" y="300.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Lower strap webbing in its wedge (2)</text>
 <g data-f="12">
 <path d="M577.5,390.5 L850.0,390.5 L850.0,415.5 L552.5,415.5 Z" fill="#262626" stroke="#5A5A5A"/>
-<path d="M540.0,428.0 L610.0,358.0 L760.0,378.0 L760.0,428.0 Z" fill="#4A4D53" fill-opacity="0.9" stroke="#1C1D20" stroke-width="1.4"/>
+<path d="M540.0,428.0 L610.0,358.0 L760.0,378.0 L760.0,428.0 Z" fill="url(#chiliD)" fill-opacity="0.92" stroke="#1C1D20" stroke-width="1.4"/>
 <path d="M617.0,363.0 L755.0,382.0 L755.0,424.0" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
 <path d="M577.5,390.5 L760.0,390.5 L760.0,415.5 L552.5,415.5 Z" fill="none" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="3 3"/>
 <path d="M610.4,393.0 L755.0,393.0 L755.0,413.0 L590.4,413.0 Z" fill="none" stroke="#C9CDD3" stroke-width="1.5"/>

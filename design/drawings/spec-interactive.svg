@@ -358,7 +358,7 @@
 <path d="M1136,690 L988.0,838.6" stroke="#1A1A1A" stroke-width="7" fill="none"/>
 </g>
 <g data-f="12">
-<path d="M988.0,858.0 L988.0,803.6 L1054.1,753.0 L1073.6,772.4 Z" fill="#3A3D42" stroke="#1C1D20" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M988.0,858.0 L988.0,803.6 L1054.1,753.0 L1073.6,772.4 Z" fill="url(#chili)" stroke="#1C1D20" stroke-width="1.5" stroke-linejoin="round"/>
 </g>
 <g data-f="14">
 <path d="M984,768 C1028,769 1064,775 1082,779 Q1116,813 1082,846 C1064,850 1028,856 984,856 Z" fill="url(#chili)" stroke="#1C1D20" stroke-width="2"/>

@@ -722,7 +722,7 @@ with tag(12, "webbing"):
     add(f'<path d="{_lw}" stroke="#1A1A1A" stroke-width="7" fill="none"/>')
 with tag(12):
     _wp = [_wat(0, 0), _wat(WG_W0, WG_W0), _wat(WG_L, WG_W1), _wat(WG_L, 0)]
-    add(f'<path d="M{" L".join(f"{x_:.1f},{y_:.1f}" for x_, y_ in _wp)} Z" fill="#3A3D42" stroke="{BODY_EDGE}" '
+    add(f'<path d="M{" L".join(f"{x_:.1f},{y_:.1f}" for x_, y_ in _wp)} Z" fill="url(#chili)" stroke="{BODY_EDGE}" '
         f'stroke-width="1.5" stroke-linejoin="round"/>')   # strap wedge, its 45 end in the back corner seam
 # hipbelt (side) + ghost pouch
 with tag(14):

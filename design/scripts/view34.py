@@ -296,7 +296,7 @@ poly3([(HX, TB, ZM), (HX, TB, DZ), (HX, TF, ZM), (HX, TT, ZM), (HX + EX, TT, ZM)
 line3([(HX, TB, DZ), (HX, TF, ZM)])
 # side panel (wearer's right)
 poly3(side([(0, 0), (DZ, 0), (DZ, TB), (0, TB)]), SIDE_F)
-poly3([(HX, 1.1, DZ - 0.1), (HX, 0.77, DZ + 0.8), (HX, 0.36, DZ + 0.8), (HX, 0.27, DZ - 0.1)], "#3A3D42",
+poly3([(HX, 1.1, DZ - 0.1), (HX, 0.77, DZ + 0.8), (HX, 0.36, DZ + 0.8), (HX, 0.27, DZ - 0.1)], "url(#chili)",
       f'stroke="{BODY_EDGE}" stroke-width="1.5"')                                # strap wedge, at the corner
 poly3(side([(0, 0), (DZ, 0), (DZ, 0.3), (0, 0.3)]), BOTTOM)
 # front half of the right side panel, folding out to the flat top

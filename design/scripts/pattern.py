@@ -780,7 +780,7 @@ pg = Piece(1590, 498, WG_CW, WG_CH, S)
 cyg = -_wy0                                      # the fold
 xa = -_wx0                                       # the chevron's point, on the stitch line
 twg = lambda poly: "M" + " L".join(pg.P(xa + x_, cyg + y_) for x_, y_ in poly) + " Z"
-cut_outline(pg, twg(_wc), ULTRA_F, ULTRA_E)
+cut_outline(pg, twg(_wc), GRID_F, GRID_E)
 add(f'<path d="{twg(_wf)}" fill="none" stroke="{STITCH}" stroke-width="1.4" stroke-dasharray="6 4"/>')
 _r2 = SA * math.sqrt(2)                          # the raw edge, along the chevron's arm
 _wb = [(xa + y_ - _r2, cyg + y_) for y_ in (WG_W1 / 2 - WG_WEB / 2, WG_W1 / 2 + WG_WEB / 2)]
@@ -796,7 +796,7 @@ pg.dims()
 X, Y = pg.m(0, 0)
 X -= 18                                          # left-aligned: centered, it would run into the door pocket
 for k_, (t_, kw_) in enumerate([("STRAP WEDGE", {"weight": 700, "size": 11, "fill": INK}),
-                                ("cut 2, Ultra 200X; folds over", {"size": 10, "fill": MUTED}),
+                                ("cut 2, UltraGrid; folds over", {"size": 10, "fill": MUTED}),
                                 ("the lower strap webbing; its", {"size": 10, "fill": MUTED}),
                                 ("45\u00b0 end and the webbing's go", {"size": 10, "fill": MUTED}),
                                 ("into the back corner seam", {"size": 10, "fill": MUTED})]):
@@ -1349,7 +1349,7 @@ rows = [
     ("Belt center pad", "1/2 foam", "1", "inner line", f"{frac(2 * FOAM_C)} x {frac(4 - 2 * FOAM_IN)}", "covers both stays"),
     ("Belt wing pad", "1/2 foam", "2", "inner line", f"{frac(FOAM_WL)} x {frac(4 - 2 * FOAM_IN)}-{frac(WING_HF - 2 * FOAM_IN)}",
      f"{frac(BELT_GAP)} in gaps at the pivots"),
-    ("Strap wedge", "Ultra 200X", "2", f"{frac(WG_CW)} x {frac(WG_CH)}", f"{frac(WG_L)} x {frac(WG_W0)}, folded",
+    ("Strap wedge", "UltraGrid", "2", f"{frac(WG_CW)} x {frac(WG_CH)}", f"{frac(WG_L)} x {frac(WG_W0)}, folded",
      "over the lower strap webbing; 45\u00b0 into the corner seam"),
     ("Strap backer", "UltraGrid", "2", f"{frac(BK_L)} x {frac(BK_W)}", f"{frac(BK_L)} x {frac(BK_W / 2)}, folded",
      "behind the wedge's end, on the side panel"),
@@ -1419,8 +1419,6 @@ _BASE = [                                                      # label, piece, u
     ("front", "front", 0, 21.25, 0, False),
     ("door pocket", "door_pocket", 7.125, 23.25, 0, False),        # in the front's U opening
     ("side", "side_r", 0, 33.375, 0, False),
-    ("wedge", "wedge", 5.2, 45.5, 0, False),
-    ("wedge", "wedge", 10.0, 45.5, 0, False),
     ("top band", "top_band", 23 + _g, 12 + _g, 0, False),
     ("main back", "main_back", 17.875, 42.5, 0, False),
 ]
@@ -1436,7 +1434,9 @@ LAYOUTS = [
         ("hipbelt", "hipbelt", 0, 13.0, 0, False),
         ("strap backer", "backer", 6.0, 14.0, 90, False),
         ("strap backer", "backer", 6.0, 16.5, 90, False),
-        ("storm flap", "storm_flap", 20.0, 16.75, 0, False)]),
+        ("storm flap", "storm_flap", 20.0, 16.75, 0, False),
+        ("wedge", "wedge", 8.0, 24.0, 0, False),
+        ("wedge", "wedge", 8.0, 32.0, 0, False)]),
     ("STRETCH WOVEN", "any width over 18 in: 3/4 yd", 56, 27, "#DCE8DE", "#4E6B55", [
         ("strap backing", "strap", 0, 0, 0, False),
         ("strap backing, reversed", "strap", 0, 6.5, 0, True),

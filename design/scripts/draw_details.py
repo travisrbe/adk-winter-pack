@@ -1267,7 +1267,7 @@ def step3():
     web = lambda x1: [(x0 + (yf - (wc - ww / 2)), wc - ww / 2), (x1, wc - ww / 2), (x1, wc + ww / 2), (x0 + (yf - (wc + ww / 2)), wc + ww / 2)]
     group(12)
     add(f'<path d="{path(web(D[0] + 90))}" fill="{WEB}" stroke="{WEB_E}"/>')
-    add(f'<path d="{path([A, B, C, D])}" fill="{ULTRA}" fill-opacity="0.9" stroke="{ULTRA_E}" stroke-width="1.4"/>')
+    add(f'<path d="{path([A, B, C, D])}" fill="url(#chiliD)" fill-opacity="0.92" stroke="{ULTRA_E}" stroke-width="1.4"/>')
     stitch(path([(B[0] + 7, B[1] + 5), (C[0] - 5, C[1] + 4), (D[0] - 5, D[1] - 4)], close=False))
     add(f'<path d="{path(web(D[0]))}" fill="none" stroke="{THREAD}" stroke-width="1" stroke-dasharray="3 3"/>')
     # the box stitch, no X: round the webbing's edges through the wedge, from the tip to just outside the seam (its
@@ -2066,7 +2066,7 @@ def step24():
     web = [at(o, o) for o in (WG_W1 / 2 - 0.3125, WG_W1 / 2 + 0.3125)]
     web = [web[0], at(8.5, WG_W1 / 2 - 0.3125), at(8.5, WG_W1 / 2 + 0.3125), web[1]]
     add(f'<path d="{path(web)}" fill="{WEB}" stroke="{WEB_E}"/>')
-    add(f'<path d="{path([at(0, 0), at(WG_W0, WG_W0), at(WG_L, WG_W1), at(WG_L, 0)])}" fill="{ULTRA}" stroke="{ULTRA_E}" stroke-width="1.2"/>')
+    add(f'<path d="{path([at(0, 0), at(WG_W0, WG_W0), at(WG_L, WG_W1), at(WG_L, 0)])}" fill="url(#chiliD)" stroke="{ULTRA_E}" stroke-width="1.2"/>')
     bq = [at(0.36 + 0.18, 0.36), at(WG_L - 0.125, 0.36), at(WG_L - 0.125, 0.89), at(0.89 + 0.18, 0.89)]   # its box stitch (step 3)
     add(f'<path d="{path(bq)}" fill="none" stroke="{THREAD}" stroke-width="1.1"/>')
     end()

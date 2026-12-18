@@ -102,8 +102,8 @@ Everything for the finished pack, with the spec item numbers each part serves. Q
 
 | Material | Amount | For |
 | --- | --- | --- |
-| Challenge Ultra 200X, black | 1 1/2 yd, 56 in wide | Top band, front and side panels, door, interior back, upper and main exterior backs, door pocket, roll-top sleeves, strap wedges (17) |
-| UltraGrid (Rockywoods), Dark Chili | 2 ft, 55-59 in wide; sold by the foot | Shoulder strap shells, hipbelt shell, strap backers, storm flap (5, 12, 14, 17) |
+| Challenge Ultra 200X, black | 1 1/2 yd, 56 in wide | Top band, front and side panels, door, interior back, upper and main exterior backs, door pocket, roll-top sleeves (17) |
+| UltraGrid (Rockywoods), Dark Chili | 2 ft, 55-59 in wide; sold by the foot | Shoulder strap shells, hipbelt shell, strap wedges and backers, storm flap (5, 12, 14, 17) |
 | 1000D Cordura, brick red | a 12 x 17 1/2 in piece | Bottom (18); exterior lumbar panel (15) |
 | Stretch woven, nylon with elastane | 3/4 yd, any width over 18 in | Shoulder strap backings, hipbelt lining (12, 14) |
 | 210D nylon pack cloth (prototype) | 1 7/8 yd, 56-60 in wide | Every cloth part of the prototype, standing in for the Ultra, Cordura and stretch woven |

@@ -266,7 +266,7 @@
    "section": "cloth",
    "name": "Challenge Ultra 200X, black",
    "qty": "1 1/2 yd, 56 in wide",
-   "use": "Top band, front and side panels, door, interior back, upper and main exterior backs, door pocket, roll-top sleeves, strap wedges",
+   "use": "Top band, front and side panels, door, interior back, upper and main exterior backs, door pocket, roll-top sleeves",
    "features": [
     17
    ]
@@ -276,7 +276,7 @@
    "section": "cloth",
    "name": "UltraGrid, Dark Chili",
    "qty": "2 ft, 55-59 in wide; sold by the foot",
-   "use": "Shoulder strap shells, hipbelt shell, strap backers, storm flap",
+   "use": "Shoulder strap shells, hipbelt shell, strap wedges and backers, storm flap",
    "features": [
     5,
     12,
@@ -826,7 +826,7 @@
    {
     "id": "wedge",
     "piece": "Strap wedge",
-    "fabric": "Ultra 200X",
+    "fabric": "UltraGrid",
     "qty": "2",
     "cut": "6 3/4 x 4 1/2",
     "finished": "5 1/2 x 1 3/4, folded",
