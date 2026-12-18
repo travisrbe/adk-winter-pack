@@ -56,18 +56,31 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 
 ## Joining
 
-20. Stay sleeves onto the inside of the interior back, flat, on their marks. Turn each sleeve's bottom end up 2 in under itself, its fold 7/8 in above the cut edge (3/8 in above the bottom seam line). Lay each top flap's tail 1 1/2 in under where its sleeve's top will be. Sew both edges, fold to top, catching the turned-up end and the flap's tail; nothing across the sleeve.
-21. Bottom seam: the Cordura's back edge to the exterior and interior backs together, double-welted with the backs as A, the roll turned up. Sew the plain seam at 1/2 in, dot to dot. Trim the backs' allowances to 1/4 in, wrap the bottom's round them and roll them up against the interior back. From inside, sew the second row along the roll's top edge, through the roll and both backs, the needle just under the sleeves' folds (catching the very bottom of a fold is fine). Stop on the dots.
-22. Foam in between the two backs.
-23. Exterior top edge: fold it 1/2 in under with the lifter tabs, grab handle and back top-strap loops tucked in. Sew two rows through the interior and the sleeves' top flaps.
-24. First back corner seam, from the dot up:
-    - catch the lower strap webbing and wedge at the bottom, their 45° ends along the seam, with a strap backer (UltraGrid, folded) behind them on the side panel's wrong side, and at 9 and 21 in each base's end, with its snowshoe tab's two ends just above and just below it
-    - double-welt it with the backs as A
-25. Second back corner seam, which closes the body into a tube, the sides' bottom edges still open: same catches, two passes, each one continuous line with no thread cuts:
-    - the face seam, right sides together with the pack inside out, in one go from the bottom corner up
-    - roll the allowances toward the backs, the side's round the backs', and tape-baste the roll; turn it right side out and sew the second row from the outside, one pass from the corner up, with the machine's arm inside the body: stop with the needle down every few inches, fold the next short stretch of the wall back on itself and roll it down the arm, and carry on. On a machine that feeds along its arm, sew it from the top down to the corner.
-
-26. Side bottom seams, which close the body into a bucket, one side at a time, with the pack inside out: the side's bottom edge to the base's side edge, dot to dot, the dots at the front and back corner seams' ends. Double-welt it with the side as A, the roll turned up; from inside, sew the second row right to each corner, so it crosses the corner seam's roll and pins its end down. Backtack firmly at each dot.
+20. **Sew the stay sleeves onto the interior back.**
+    - Lay the interior back flat, inside up; the sleeves go on their marks.
+    - Turn each sleeve's bottom end up **2 in** under itself, its fold **7/8 in** above the cut edge (**3/8 in** above the bottom seam line).
+    - Lay each top flap's tail **1 1/2 in** under where its sleeve's top will be.
+    - Sew both edges of each sleeve from the fold to the top, catching the turned-up end and the flap's tail. Nothing goes across the sleeve.
+21. **Sew the bottom seam, the Cordura's back edge to both backs.** Double-welt it with the backs as A, the roll turned up.
+    - Lay the exterior and interior backs together and sew the Cordura's back edge to them, a plain seam at **1/2 in**, dot to dot.
+    - Trim the backs' allowances to **1/4 in**, wrap the bottom's round them and roll them up against the interior back.
+    - From inside, sew the second row along the roll's top edge, through the roll and both backs, the needle just under the sleeves' folds (catching the very bottom of a fold is fine). Stop on the dots.
+22. **Put the foam in between the two backs.**
+23. **Fold and sew the exterior's top edge.**
+    - Fold it **1/2 in** under, with the lifter tabs, the grab handle and the back top-strap loops tucked in.
+    - Sew two rows through the interior and the sleeves' top flaps.
+24. **Sew the first back corner seam, from the dot up.** Double-welt it with the backs as A.
+    - At the bottom, catch the lower strap webbing and its wedge, their 45° ends along the seam, with a strap backer (UltraGrid, folded) behind them on the side panel's wrong side.
+    - At **9 in** and **21 in**, catch each base's end, with its snowshoe tab's two ends just above and just below it.
+25. **Sew the second back corner seam, closing the body into a tube.** Same catches as step 24, in two passes, each one continuous line with no thread cuts. The sides' bottom edges stay open.
+    - With the pack inside out, sew the face seam in one go from the bottom corner up.
+    - Roll the allowances toward the backs, the side's round the backs', and tape-baste the roll.
+    - Turn it right side out and sew the second row from outside, one pass from the corner up, with the machine's arm inside the body: stop with the needle down every few inches, fold the next short stretch of the wall back on itself, roll it down the arm and carry on. On a machine that feeds along its arm, sew it from the top down to the corner.
+26. **Sew the side bottom seams, closing the body into a bucket.** One side at a time, with the pack inside out. Double-welt each with the side as A, the roll turned up.
+    - Sew the side's bottom edge to the base's side edge, a plain seam at **1/2 in**, dot to dot; the dots are the front and back corner seams' ends.
+    - Roll the allowances up toward the side.
+    - From inside, sew the second row right to each corner, so it crosses the corner seam's roll and pins its end down.
+    - Backtack firmly at each dot.
 
 ## Finishing
 

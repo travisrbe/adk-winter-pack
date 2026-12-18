@@ -170,7 +170,10 @@ def parse_sewing(feature_ids: set, cut_ids: set) -> dict:
                     sys.exit(f"build_data: sewing step {n} has no STEP_LINKS entry")
                 if bad := [f for f in feats if f not in feature_ids] + [p for p in pieces if p not in cut_ids]:
                     sys.exit(f"build_data: sewing step {n} links unknown {bad}")
-                steps.append({"n": n, "html": inline(m.group(2)), "sub": sub, "features": feats, "pieces": pieces})
+                # "**Title.** lead": a short title (what the step is), then any lead text; the sub-list holds its actions
+                t = re.match(r"\*\*(.+?)\*\*\s*(.*)$", m.group(2))
+                st_title, lead = (inline(t.group(1).rstrip(".")), inline(t.group(2)) if t.group(2) else "") if t else (None, inline(m.group(2)))
+                steps.append({"n": n, "title": st_title, "html": lead, "sub": sub, "features": feats, "pieces": pieces})
             groups.append({"name": re.sub(r"\s*\(.*\)$", "", title), "note": (re.search(r"\((.*)\)$", title) or [None, None])[1],
                            "steps": steps})
     ns = [s["n"] for g in groups for s in g["steps"]]

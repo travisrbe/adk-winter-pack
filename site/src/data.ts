@@ -64,6 +64,9 @@ export interface Pattern {
 /** A sewing step. Its features are spec numbers; its pieces are cut-list ids. */
 export interface Step {
   n: number;
+  /** A short title, what the step is; null on steps still written as one paragraph. */
+  title: string | null;
+  /** Lead text under the title, or the whole step when it has no title. */
   html: string;
   sub: string[];
   features: number[];

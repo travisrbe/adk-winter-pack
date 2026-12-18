@@ -57,7 +57,15 @@ function call(n: number): string {
   return c ? `<p class="call"><span>At the machine</span> <b>${esc(c.title)}:</b> ${c.html}</p>` : "";
 }
 
-const sub = (s: (typeof steps)[number]) => (s.sub.length ? `<ul>${s.sub.map((x) => `<li>${x}</li>`).join("")}</ul>` : "");
+// A titled step's sub-list is its actions, in order: numbered. An untitled step's is a plain list.
+const sub = (s: (typeof steps)[number]) => {
+  if (!s.sub.length) return "";
+  const tag = s.title ? "ol" : "ul";
+  return `<${tag} class="${s.title ? "acts" : ""}">${s.sub.map((x) => `<li>${x}</li>`).join("")}</${tag}>`;
+};
+/** The step's text in the list: its title in bold with any lead, or the whole paragraph. */
+const head = (s: (typeof steps)[number]) =>
+  s.title ? `<p><b class="step-title">${s.title}</b>${s.html ? ` <span class="lead">${s.html}</span>` : ""}</p>` : `<p>${s.html}</p>`;
 
 export function renderSew(root: HTMLElement, open: (id: string, note: string | null) => void): void {
   const list = pack.sew.groups
@@ -72,7 +80,7 @@ export function renderSew(root: HTMLElement, open: (id: string, note: string | n
               `<a class="sheet step-fig${cls}" href="#step-${s.n}" title="Step ${s.n}, step by step">${inner}</a>`;
             return `<li id="sew-${s.n}" class="${fig || pr ? "has-fig" : ""}">
               <a class="step-n" href="#step-${s.n}" title="Step ${s.n}, step by step">${s.n}</a>
-              <div class="step-text"><p>${s.html}</p>${sub(st)}${call(s.n)}${uses(st)}</div>
+              <div class="step-text">${head(st)}${sub(st)}${call(s.n)}${uses(st)}</div>
               ${fig || pr ? `<div class="step-figs">${fig ? link(fig) : ""}${pr ? link(pr, " step-prog") : ""}</div>` : ""}
             </li>`;
           })
@@ -135,7 +143,8 @@ export function showSew(root: HTMLElement, step: number | null): void {
   const next = step < steps.length ? `<a class="btn primary" href="#step-${step + 1}" rel="next">Step ${step + 1} →</a>` : `<span></span>`;
   root.querySelector(".step-card")!.innerHTML = `
     <p class="where">${esc(s.group)} · step ${step} of ${steps.length}</p>
-    <h2><span class="big-n">${step}</span> <span>${s.html}</span></h2>
+    <h2><span class="big-n">${step}</span> <span>${s.title ?? s.html}</span></h2>
+    ${s.title && s.html ? `<p class="lead">${s.html}</p>` : ""}
     ${sub(s)}
     ${call(step)}
     ${uses(s)}
