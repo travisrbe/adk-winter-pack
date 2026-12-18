@@ -87,7 +87,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 16. **Sew the strap seam, the upper exterior piece to the main one.**
     - Sandwich the strap ends in between.
     - Bind the allowance with **1 in** webbing and topstitch it down.
-17. **Sew the lumbar seam, the main exterior piece to the Cordura lumbar panel.**
+17. **Sew the lumbar seam, the main exterior piece to the Cordura lumbar panel.** Double-welt it with the main piece as A, the roll turned up, so the second row is on the main piece, clear of the hipbelt's top edge line.
 18. **Sew the hipbelt onto the lumbar panel, through the exterior only.**
     - Sew the pivot lines (H) and the edge lines (L) across the middle.
     - The bottom edge line catches the belt's folded-in opening and closes it.
