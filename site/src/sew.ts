@@ -15,6 +15,14 @@ for (const [file, svg] of Object.entries(files)) {
   // the site sizes it; class "spec" gives it the drawings' font, highlighting and dark-theme colors
   detail.set(n, (svg as string).replace(/<svg ([^>]*?) width="\d+" height="\d+"/, '<svg class="spec detail" $1'));
 }
+// Progress diagrams, the body after each step of its build: design/drawings/details/progress-NN.svg. They sit below
+// the step's own drawing.
+const progFiles = import.meta.glob("../../design/drawings/details/progress-*.svg", { query: "?raw", import: "default", eager: true });
+const progress = new Map<number, string>();
+for (const [file, svg] of Object.entries(progFiles)) {
+  const n = Number(file.match(/progress-(\d+)\.svg$/)![1]);
+  progress.set(n, (svg as string).replace(/<svg ([^>]*?) width="\d+" height="\d+"/, '<svg class="spec detail" $1'));
+}
 // The double-welt seam, drawn once (seam.svg): every step that double-welts sews it this way.
 const seamSvg = Object.values(import.meta.glob("../../design/drawings/details/seam.svg", { query: "?raw", import: "default", eager: true }))[0] as string;
 const seam = seamSvg.replace(/<svg ([^>]*?) width="\d+" height="\d+"/, '<svg class="spec detail" $1');
@@ -59,10 +67,13 @@ export function renderSew(root: HTMLElement, open: (id: string, note: string | n
           .map((s) => {
             const st = steps[s.n - 1];
             const fig = figure(s.n);
-            return `<li id="sew-${s.n}" class="${fig ? "has-fig" : ""}">
+            const pr = progress.get(s.n);
+            const link = (inner: string, cls = "") =>
+              `<a class="sheet step-fig${cls}" href="#step-${s.n}" title="Step ${s.n}, step by step">${inner}</a>`;
+            return `<li id="sew-${s.n}" class="${fig || pr ? "has-fig" : ""}">
               <a class="step-n" href="#step-${s.n}" title="Step ${s.n}, step by step">${s.n}</a>
               <div class="step-text"><p>${s.html}</p>${sub(st)}${call(s.n)}${uses(st)}</div>
-              ${fig ? `<a class="sheet step-fig" href="#step-${s.n}" title="Step ${s.n}, step by step">${fig}</a>` : ""}
+              ${fig || pr ? `<div class="step-figs">${fig ? link(fig) : ""}${pr ? link(pr, " step-prog") : ""}</div>` : ""}
             </li>`;
           })
           .join("")}</ol>`,
@@ -129,6 +140,7 @@ export function showSew(root: HTMLElement, step: number | null): void {
     ${call(step)}
     ${uses(s)}
     ${detail.has(step) ? `<figure class="sheet step-fig">${figure(step)}</figure>` : ""}
+    ${progress.has(step) ? `<figure class="sheet step-fig step-prog">${progress.get(step)}</figure>` : ""}
     <nav class="step-nav">${prev}${next}</nav>
     <p class="hint">← and → keys step through.</p>`;
 }

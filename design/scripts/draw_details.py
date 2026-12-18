@@ -1209,7 +1209,7 @@ def step3():
     text(x0 + L + 30, y - 10, "fold", size=12, fill=MUTED)
     text(x0 + L + 30, y + 10, "base (dashed)", size=11, fill=MUTED)
     lines(x0 - 10, y + 66, ["a loop: its ends 1/2 into the back", "corner seam (S), one just above and", "one just below the base's end; no",
-                            "hardware sewn in. The strap's G-hook", "clips on after (step 28)."], fill=INK)
+                            "hardware sewn in. The strap's G-hook", "clips on after (step 29)."], fill=INK)
 
     # 2: lifter tab loops with their buckles
     panel(320, 40, "2", "Lifter tab loops (2)")
@@ -1463,11 +1463,11 @@ def step12():
 def step13():
     W, H = 900, 640
     start(W, H, "Step 13: front corner seams, one side at a time. a, the side's front edge to the front and the "
-                "Cordura's wrap-up, catching the upper base at 21 in and passing the belly band through at 9 in, then "
-                "pivoting at the Cordura's fold along the side's bottom edge; b, the seam double-welted with the side "
-                "as A, and left open where the band runs out through it.")
+                "Cordura's wrap-up, from the dot at the Cordura's fold up, catching the upper base at 21 in and passing "
+                "the belly band through at 9 in; the side's bottom edge stays open until step 26. b, the seam "
+                "double-welted with the side as A, and left open where the band runs out through it.")
     K = 17.0
-    # a: the corner opened flat: the side panel on the left, the front on the right, the bottom below the side
+    # a: the corner opened flat: the side panel on the left, the front on the right, the base hanging below the front
     cx, gy = 230, 470                          # the corner line, and the ground (the Cordura's fold)
     T = lambda u, h: (cx + u * K, gy - h * K)  # u: across, + toward the front's center; h: up
     panel(20, 40, "a", "The corner, opened out")
@@ -1479,11 +1479,11 @@ def step13():
     end()
     group(18)
     add(f'<path d="{path([T(0, 0), T(5.5, 0), T(5.5, 2), T(0, 2)])}" fill="{CORDURA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
-    add(f'<path d="{path([T(-DEP, 0), T(0, 0), T(0, -2.2), T(-DEP, -2.2)])}" fill="{CORDURA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
+    add(f'<path d="{path([T(0, 0), T(5.5, 0), T(5.5, -2.2), T(0, -2.2)])}" fill="{CORDURA}" stroke="{ULTRA_E}" stroke-width="1.4"/>')
     end()
-    # the seam: up the corner, and from the fold along the side's bottom edge
-    stitch(path([T(-DEP + 0.4, -0.05), T(0, -0.05), T(0, 22)], close=False), w=2.2, dash="7 4")
-    add(f'<circle cx="{T(-DEP + 0.4, 0)[0]:.1f}" cy="{T(0, 0)[1]:.1f}" r="4" fill="{INK}"/>')
+    # the seam: up the corner from the dot on the Cordura's fold; the side's bottom edge stays open
+    stitch(path([T(0, 0), T(0, 22)], close=False), w=2.2, dash="7 4")
+    add(f'<circle cx="{T(0, 0)[0]:.1f}" cy="{T(0, 0)[1]:.1f}" r="4.5" fill="{INK}" stroke="{PAPER}" stroke-width="1"/>')
     group(8)
     for h, ln in ((21.0, -2.75), (9.0, -2.75)):
         add(f'<rect x="{T(-DEP - 0.2, 0)[0]:.1f}" y="{T(0, h + 0.3125)[1]:.1f}" width="{(DEP + 0.2) * K:.1f}" height="{0.625 * K:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
@@ -1496,11 +1496,11 @@ def step13():
     leader(T(0, 21)[0], T(0, 21)[1], T(5.5, 0)[0] + 20, T(0, 21.6)[1], "", rows=["upper base's front end,", "caught at 21"])
     leader(T(2.5, 9)[0], T(2.5, 9)[1], T(5.5, 0)[0] + 20, T(0, 9.6)[1], "", rows=["belly band: passes", "through, across the", "inside of the front"])
     leader(T(0, 15)[0], T(0, 15)[1], T(5.5, 0)[0] + 20, T(0, 15)[1], "", rows=["front corner seam"])
-    leader(T(0, 0)[0], T(0, 0)[1], T(5.5, 0)[0] + 20, T(0, 0.3)[1] + 10, "", rows=["pivot at the", "Cordura's fold"])
-    leader(T(-DEP + 0.4, 0)[0], T(0, 0)[1], T(-DEP, 0)[0] - 6, T(0, -3.2)[1], "", anchor="start", rows=["on to the back-bottom dot"])
+    leader(T(0, 0)[0], T(0, 0)[1], T(5.5, 0)[0] + 20, T(0, 0.3)[1] + 10, "", rows=["start at the dot on", "the Cordura's fold"])
+    leader(T(-DEP / 2, 0)[0], T(0, 0)[1], T(-DEP, 0)[0] - 6, T(0, -3.2)[1], "", anchor="start", rows=["side's bottom edge: open,", "to the base at step 26"])
     text(T(-DEP / 2, 0)[0], T(0, 18)[1], "SIDE", size=12.5, weight=700, anchor="middle", fill=THREAD)
     text(T(2.75, 0)[0], T(0, 18)[1], "FRONT", size=12.5, weight=700, anchor="middle", fill=THREAD)
-    text(T(-DEP / 2, 0)[0], T(0, -1.3)[1], "bottom (Cordura)", size=11, anchor="middle", fill="#F3E7DD")
+    text(T(2.75, 0)[0], T(0, -1.3)[1], "base (Cordura)", size=11, anchor="middle", fill="#F3E7DD")
 
     cut_line(T(-DEP - 0.5, 9.0), T(6.0, 9.0), (0, 1))
 
@@ -1579,9 +1579,9 @@ def step14():
         add(f'<line x1="{xc:.1f}" y1="{oy - 8:.1f}" x2="{xc:.1f}" y2="{oy + band_h * k1 + 8:.1f}" stroke="{THREAD}" stroke-width="1" stroke-dasharray="10 3 2 3"/>')
     xc0 = ox + (WID + 2 * DEP) * k1 / 2 - 5.5 * k1
     text(xc0 - 4, oy + band_h * k1 + 22, "front corner folds", size=12, fill=MUTED, anchor="middle")
-    leader(sx1 - 4, oy + 0.5 * K, sx1 - 40, oy + band_h * k1 + 30, "", rows=["ends open: the Rigilene", "goes in at step 27"])
+    leader(sx1 - 4, oy + 0.5 * K, sx1 - 40, oy + band_h * k1 + 30, "", rows=["ends open: the Rigilene", "goes in at step 28"])
     leader((sx0 + sx1) / 2, oy + 0.3 * K, (sx0 + sx1) / 2 + 40, oy - 30, "", rows=["front roll-top sleeve, 1 x 19:", "the Rigilene's channel"])
-    lines(30, oy + band_h * k1 + 80, ["The back roll-top sleeve is made at step 19 and goes on at step 26."])
+    lines(30, oy + band_h * k1 + 80, ["The back roll-top sleeve is made at step 19 and goes on at step 27."])
 
     cx14 = (sx0 + sx1) / 2 - 40
     cut_line((cx14, oy - 16), (cx14, oy + band_h * k1 + 12), (1, 0))
@@ -1605,7 +1605,7 @@ def step14():
               f"Q{xl:.1f},{yb:.1f} {(xl + xh) / 2:.1f},{yb:.1f} Q{xh:.1f},{yb:.1f} {xh:.1f},{yb - 6:.1f} "
               f"L{xh:.1f},{yb - 0.25 * k:.1f}", "#5A5D63", ULTRA_E, 5)
     add(f'<rect x="{bx - 3:.1f}" y="{by + 0.08 * k:.1f}" width="6" height="{0.5 * k:.1f}" fill="{RIGIL}" fill-opacity="0.8" '
-        f'stroke="#56738A"/>')                 # the Rigilene, in at step 27
+        f'stroke="#56738A"/>')                 # the Rigilene, in at step 28
     end()
     hstitch(bx - lo - 6, bx + lo + 6, by + 0.625 * k)               # the channel row: the sleeve alone
     for d_ in (0.8125, 0.9375):                                     # the two rows: leg, edge, band, edge, leg
@@ -1614,7 +1614,7 @@ def step14():
     text(bx + 90, by - 14, "inside", size=12.5, fill=MUTED)
     leader(bx + lo + 6, by + 0.625 * k, bx + 50, by + 0.45 * k, "", rows=["channel row, 5/8:", "the sleeve alone,", "sewn first"])
     leader(bx + lo + 6, by + 0.8125 * k, bx + 50, by + 1.05 * k, "", rows=["two rows, 13/16", "and 15/16, through", "everything"])
-    leader(bx, by + 0.3 * k, bx - 70, by + 0.25 * k, "", anchor="end", rows=["Rigilene's place,", "step 27"])
+    leader(bx, by + 0.3 * k, bx - 70, by + 0.25 * k, "", anchor="end", rows=["Rigilene's place,", "step 28"])
     leader(bx - hi, yb - 0.1 * k, bx - 70, yb + 24, "", anchor="end", rows=["each leg's edge", "turned in 1/4"])
     leader(bx, by + 0.66 * k, bx - 70, by + 0.66 * k, "", anchor="end", rows=["band's raw edge, up", "to the channel row"])
     leader(bx, by + 2.0 * k, bx - 40, by + 2.2 * k, "", anchor="end", rows=["top band"])
@@ -2104,7 +2104,7 @@ def step24():
 # ============================== STEP 25: second back corner seam, in runs =========================================
 def step25():
     W, H = 900, 540
-    start(W, H, "Step 25: the second back corner seam closes the body into a bucket. Two passes, each one continuous line with no "
+    start(W, H, "Step 25: the second back corner seam closes the body into a tube, the sides' bottom edges still open. Two passes, each one continuous line with no "
                 "thread cuts: the face seam with the pack inside out, then the double welt's second row from the right side, "
                 "paused with the needle down while the next stretch of the wall is folded back over the arm.")
     K = 12.0
@@ -2137,24 +2137,87 @@ def step25():
     # b: why: the bucket, from above, around the machine's free arm
     k = 22.0
     bx, by = 560, 150
-    panel(520, 40, "b", "The double welt: the pack is a bucket now")
+    panel(520, 40, "b", "The double welt: the pack is a tube now")
     add(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{WID * k:.1f}" height="{DEP * k:.1f}" fill="none" stroke="{ULTRA}" stroke-width="7"/>')
     add(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{WID * k:.1f}" height="{DEP * k:.1f}" fill="none" stroke="{ULTRA_E}" stroke-width="1"/>')
     # the machine's arm, reaching in from the open top toward the last corner
     add(f'<rect x="{bx + WID * k - 70:.1f}" y="{by + DEP * k - 44:.1f}" width="60" height="34" rx="8" fill="{HW}" fill-opacity="0.6" stroke="#2A2C30"/>')
     add(f'<circle cx="{bx + WID * k:.1f}" cy="{by + DEP * k:.1f}" r="5" fill="{INK}"/>')
     leader(bx + WID * k, by + DEP * k, bx + WID * k - 10, by + DEP * k + 50, "", anchor="end", rows=["the last corner's second row: needle here"])
-    leader(bx + WID * k - 40, by + DEP * k - 27, bx + 40, by - 30, "", rows=["machine's arm, inside the bucket"])
+    leader(bx + WID * k - 40, by + DEP * k - 27, bx + 40, by - 30, "", rows=["machine's arm, inside the body"])
     lines(bx, by + DEP * k + 90, ["Seen from above, the arm in from the top. Sew each", "row from outside: fold a short stretch of the wall",
                                   "back on itself, inside out, and roll that fold down", "as you go.", "",
                                   "On a machine that feeds along its arm, sew each row", "in one pass, from the top down to the corner."], fill=MUTED)
     finish(25)
 
 
-# ============================== STEP 26: back sleeve ==============================================================
+# ============================== STEP 26: side bottom seams, inside out ============================================
 def step26():
+    W, H = 900, 520
+    start(W, H, "Step 26: side bottom seams, one side at a time, with the pack inside out: the side's bottom edge to the "
+                "base's side edge, dot to dot, double-welted with the side as A, the roll turned up. This closes the bucket.")
+    K = 21.0
+    bx0, by0 = 230, 150                       # the base's front-left corner (seam lines)
+    T = lambda u, v: (bx0 + u * K, by0 + v * K)   # u: across the base (11), v: front to back (8)
+    panel(20, 40, "a", "From below, inside out: the base and its edges")
+    group(17)   # the front's wrap-up and the backs, beyond the base's front and back edges, already joined
+    add(f'<rect x="{T(0, 0)[0]:.1f}" y="{T(0, -2.2)[1]:.1f}" width="{WID * K:.1f}" height="{2.2 * K:.1f}" fill="{CORDURA}" stroke="{ULTRA_E}"/>')
+    end()
+    group(15)
+    add(f'<rect x="{T(0, 0)[0]:.1f}" y="{T(0, DEP)[1]:.1f}" width="{WID * K:.1f}" height="{2.2 * K:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
+    end()
+    group(18)
+    add(f'<rect x="{T(0, 0)[0]:.1f}" y="{T(0, 0)[1]:.1f}" width="{WID * K:.1f}" height="{DEP * K:.1f}" fill="{CORDURA}" stroke="{ULTRA_E}"/>')
+    end()
+    group(9)    # the sides, their bottom edges along the base's side edges
+    for x0 in (T(-2.2, 0)[0], T(WID, 0)[0]):
+        add(f'<rect x="{x0:.1f}" y="{T(0, -2.2)[1]:.1f}" width="{2.2 * K:.1f}" height="{(DEP + 4.4) * K:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
+    end()
+    add(f'<line x1="{T(0, -0.04)[0]:.1f}" y1="{T(0, 0)[1]:.1f}" x2="{T(WID, 0)[0]:.1f}" y2="{T(0, 0)[1]:.1f}" stroke="{ULTRA_E}" stroke-width="2"/>')
+    add(f'<line x1="{T(0, 0)[0]:.1f}" y1="{T(0, DEP)[1]:.1f}" x2="{T(WID, 0)[0]:.1f}" y2="{T(0, DEP)[1]:.1f}" stroke="{ULTRA_E}" stroke-width="2.4"/>')
+    for u in (0, WID):                         # the corner seams, ending at the dots
+        for v0, v1 in ((-2.2, 0), (DEP, DEP + 2.2)):
+            add(f'<line x1="{T(u, 0)[0]:.1f}" y1="{T(0, v0)[1]:.1f}" x2="{T(u, 0)[0]:.1f}" y2="{T(0, v1)[1]:.1f}" stroke="{ULTRA_E}" stroke-width="2.4"/>')
+    stitch(f"M{T(0, 0)[0]:.1f},{T(0, 0)[1]:.1f} L{T(0, DEP)[0]:.1f},{T(0, DEP)[1]:.1f}", w=2.2, dash="7 4")
+    add(f'<line x1="{T(WID, 0)[0]:.1f}" y1="{T(0, 0)[1]:.1f}" x2="{T(WID, 0)[0]:.1f}" y2="{T(0, DEP)[1]:.1f}" stroke="{INK}" '
+        f'stroke-width="1.2" stroke-dasharray="3 4"/>')
+    for u in (0, WID):
+        for v in (0, DEP):
+            add(f'<circle cx="{T(u, 0)[0]:.1f}" cy="{T(0, v)[1]:.1f}" r="4.5" fill="{INK}" stroke="{PAPER}" stroke-width="1"/>')
+    xr, xl = T(WID + 2.2, 0)[0] + 14, T(-2.2, 0)[0] - 14
+    leader(*T(0, 0), xl, T(0, -1.2)[1], "", anchor="end", rows=["dot: the front", "corner seam's end,", "on the fold"])
+    leader(*T(0, DEP), xl, T(0, DEP + 1.2)[1], "", anchor="end", rows=["dot: the back", "corner seam's end"])
+    leader(T(0, 0)[0], T(0, 4.0)[1], xl, T(0, 3.6)[1], "", anchor="end", rows=["side bottom", "seam, now: dot", "to dot, backtacked"])
+    leader(T(-1.1, 0)[0], T(0, DEP + 1.6)[1], xl, T(0, DEP + 3.4)[1], "", anchor="end", rows=["side (A)"])
+    leader(T(WID, 0)[0], T(0, 4.0)[1], xr, T(0, 4.0)[1], "", rows=["the other", "side, next"])
+    text(T(WID / 2, 0)[0], T(0, DEP / 2)[1] + 4, "base (Cordura, B)", size=12, anchor="middle", fill="#F3E7DD")
+    text(T(WID / 2, 0)[0], T(0, -1.1)[1] + 4, "front's Cordura wrap-up", size=11, anchor="middle", fill="#F3E7DD")
+    text(T(WID / 2, 0)[0], T(0, DEP + 1.1)[1] + 4, "backs: bottom seam (21)", size=11, anchor="middle", fill=THREAD)
+
+    # b: the double welt in section: the side (A) up, the outside on the right; the base turns in under it
+    cx, cy, s_, sy2 = 735, 215, 1.5, 1.3
+    panel(560, 40, "b", "Cross section: the double welt")
+    at = felled(cx, cy, s=s_, sy=sy2, rot=90, a_len=90, b_len=14, t=6, a_fills=(ULTRA,), b_fill=CORDURA, ga=9, gb=18)
+    xB = cx - 33 * sy2
+    group(18)
+    layer(rpath([(xB, cy + 106 * s_), (xB, cy + 126 * s_), (xB - 140, cy + 126 * s_)], r=12), CORDURA, ULTRA_E, 6)
+    end()
+    text(cx - 150, cy - 130, "inside", size=12, fill=MUTED)
+    text(cx + 30, cy - 130, "outside", size=12, fill=MUTED)
+    leader(*at("A"), cx + 40, cy - 90, "", rows=["side (A)"])
+    leader(*at("row2"), cx + 40, cy + 10, "", rows=["2: from inside,", "right to each", "corner, over the", "corner seam's", "roll end"])
+    leader(*at("row1"), cx + 40, cy + 140, "", rows=["1: plain seam,", "1/2 in"])
+    leader(*at("curl"), cx - 90, cy + 40, "", anchor="end", rows=["the roll,", "turned up"])
+    leader(xB - 80, cy + 126 * s_, xB - 80, cy + 126 * s_ + 26, "", rows=["base, Cordura (B)"])
+    lines(560, H - 54, ["Inside out, the pack's inside faces you:", "sew both rows from there. Roll the body",
+                        "down out of the way to reach each edge."], size=11.5)
+    finish(26)
+
+
+# ============================== STEP 27: back sleeve ==============================================================
+def step27():
     W, H = 900, 330
-    start(W, H, "Step 26: the back roll-top sleeve (made at step 19), straddling the raw top edge across the interior back and "
+    start(W, H, "Step 27: the back roll-top sleeve (made at step 19), straddling the raw top edge across the interior back and "
                 "the top band's ends, from one side's center to the other's.")
     K = 21.0
     ox, oy = 50, 150
@@ -2184,13 +2247,13 @@ def step26():
     lines(30, oy + 6.2 * K, ["Made at step 19; it straddles the raw top edge and two rows hold it, as the front sleeve does (section",
                              "in step 14); its ends stay open for the Rigilene. Sew it with the top edge turned out, a stretch at a time,",
                              "as in step 25."])
-    finish(26)
+    finish(27)
 
 
-# ============================== STEP 27: Rigilene and buckle tabs =================================================
-def step27():
+# ============================== STEP 28: Rigilene and buckle tabs =================================================
+def step28():
     W, H = 900, 610
-    start(W, H, "Step 27: slide the Rigilene into both roll-top sleeves. Then at each side's center, a short piece of "
+    start(W, H, "Step 28: slide the Rigilene into both roll-top sleeves. Then at each side's center, a short piece of "
                 "1/2 in webbing through the buckle's bar, one end into each sleeve's open end, sewn across each end through "
                 "the top edge too: it closes the sleeves and hides the webbing's cut ends.")
     K = 75.0
@@ -2259,7 +2322,7 @@ def step27():
     leader(bx + 1.0 * K2, yb, R2, yb - 26, "", rows=["buckle half: clips to the", "other corner's, over the roll"])
     leader(bx + 4, yb + 7, R2, yb + 22, "", rows=["webbing folded over its bar"])
     leader(ex - 0.4 * K2, yb + 10, ex - 0.4 * K2 + 10, yb + 56, "", anchor="start", rows=["ends sewn in, through the", "top edge too: shows outside"])
-    finish(27)
+    finish(28)
 
 
 # ============================== the double-welt seam, as the user drew it =========================================
@@ -2295,5 +2358,247 @@ def seam_def():
     (OUT_DIR / "seam.svg").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
 
 
-for fn in (seam_def, step1, step2, step3, step4, step5, step6, step7, step8, step9, step10, step11, step12, step13, step14, step15, step16, step18, step20, step21, step23, step24, step25, step26, step27):
+# ============================== progress: the body after each step =================================================
+# Under each step's drawing on the Sew tab: every body piece after the step is done, low detail. Up to step 23 the body
+# lies flat, so it is drawn opened out and seen from outside, along one line from the front's top to the back's top:
+# top band, front, the Cordura's wrap-up and base, then the backs, with the sides off the front's edges. Pieces not yet
+# joined sit apart; the step's own work is yellow. From step 24 the back corner seams make a tube, then a bucket,
+# drawn as a simple box.
+PS = 7.0                                       # px per inch, flat
+HL = "#F2B705"                                 # this step's work
+DOOR_F = "#3A3D42"
+CHILI = "#93402A"
+
+
+def p_start(n, h):
+    out.clear()
+    add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 {h}" width="900" height="{h}" role="img" '
+        f'aria-label="{esc(f"The body after step {n}")}">')
+    add(f'<rect width="900" height="{h}" fill="{PAPER}"/>')
+    text(20, 24, f"After step {n}", size=14, weight=700)
+
+
+def p_finish(n):
+    add("</svg>")
+    (OUT_DIR / f"progress-{n:02d}.svg").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+
+
+def progress_flat(n):
+    p_start(n, 300 if n >= 21 else 365)
+    text(120, 24, "the body opened flat, seen from outside; pieces apart are not joined yet; yellow: this step",
+         size=12, fill=MUTED)
+    OX, OY = 44, 52 + (13.5 if n >= 21 else 16.5) * PS   # net origin: the front's top edge, on the center line
+    P = lambda X, Y: (OX + X * PS, OY + Y * PS)
+
+    def rect(x0, x1, y0, y1, fill, label=None, lsize=10.5, lfill=THREAD, dash=False, edge=ULTRA_E):
+        (a, b), (c, d) = P(x0, y0), P(x1, y1)
+        ds = ' stroke-dasharray="4 3"' if dash else ""
+        add(f'<rect x="{min(a, c):.1f}" y="{min(b, d):.1f}" width="{abs(c - a):.1f}" height="{abs(d - b):.1f}" '
+            f'fill="{fill}" stroke="{edge}" stroke-width="1"{ds}/>')
+        if label:
+            text((a + c) / 2, (b + d) / 2 + 4, label, size=lsize, anchor="middle", fill=lfill)
+
+    def seam(pts, step, w=2.2):
+        col, ww = (HL, 4.0) if step == n else (INK, w)
+        add(f'<path d="{path([P(*q) for q in pts], close=False)}" fill="none" stroke="{col}" stroke-width="{ww}" '
+            f'stroke-linecap="round"/>')
+
+    def dashed(pts, col=THREAD, w=1.0, dash="5 3 1.5 3"):
+        add(f'<path d="{path([P(*q) for q in pts], close=False)}" fill="none" stroke="{col}" stroke-width="{w}" '
+            f'stroke-dasharray="{dash}"/>')
+
+    g_cord = 0 if n >= 12 else 3.0
+    g_side = 0 if n >= 13 else 3.0
+    g_band = 0 if n >= 15 else 3.0
+    bdx = 0 if n >= 21 else 4.0                # the backs, before the bottom seam
+    edy = 0 if n >= 21 else 14.0               # the exterior beside the interior, before the bottom seam
+    g_up = 0 if n >= 16 else 1.5
+    g_lu = 0 if n >= 17 else 1.5
+    U = [(32 - h, u) for u, h in u_pts(ZX, ZT)]                     # the door's U, in net coordinates
+
+    # top band, with the front roll-top sleeve
+    bx = -g_band
+    rect(bx, bx + 10, -13.5, 13.5, ULTRA, "top band")
+    for yy in (-5.5, 5.5):
+        dashed([(bx, yy), (bx + 10, yy)])
+    if n >= 14:
+        rect(bx - 1.2, bx, -9.5, 9.5, "#2E3136")
+        seam([(bx, -9.5), (bx, 9.5)], 14)
+    # front, its U: zip, door, hinge
+    rect(10, 30, -5.5, 5.5, ULTRA)
+    fx, fy = P(11.3, 0)
+    add(f'<text x="{fx:.1f}" y="{fy:.1f}" font-family="{FONT}" font-size="10.5" fill="{THREAD}" text-anchor="middle" '
+        f'transform="rotate(-90 {fx:.1f} {fy:.1f})" dy="4">front</text>')
+    door = [P(*q) for q in U]
+    add(f'<path d="{path(door)}" fill="{DOOR_F if n >= 8 else PAPER}" stroke="{ULTRA_E}" stroke-width="1"/>')
+    if n >= 8:
+        text(*P(18, 0.4), "door", size=10, anchor="middle", fill=THREAD)
+    col = HL if n in (7, 8, 10, 11) else HW
+    add(f'<path d="{path(door, close=False)}" fill="none" stroke="{col}" stroke-width="{4 if col == HL else 2.2}"/>')
+    if n >= 9:
+        seam([(32 - ZT, -ZX), (32 - ZT, ZX)], 9)
+    # the Cordura: wrap-up and base
+    cx_ = 30 + g_cord
+    rect(cx_, cx_ + 10, -5.5, 5.5, CORDURA)
+    dashed([(cx_ + 2, -5.5), (cx_ + 2, 5.5)], col="#F3E7DD")
+    text(*P(cx_ + 6, 0.5), "base", size=10.5, anchor="middle", fill="#F3E7DD")
+    if n >= 12:
+        seam([(30, -5.5), (30, 5.5)], 12)
+        lp = [P(30, -0.8), P(31.4, -0.8), P(31.4, 0.8), P(30, 0.8)]
+        add(f'<path d="{path(lp, close=False)}" fill="none" stroke="{WEB}" stroke-width="3"/>')
+    # sides
+    for sg in (-1, 1):
+        y0, y1 = sorted((sg * (5.5 + g_side), sg * (13.5 + g_side)))
+        rect(10, 32, y0, y1, ULTRA, "side")
+        if n >= 13:
+            seam([(10, sg * 5.5), (32, sg * 5.5)], 13)
+        if n >= 15:
+            seam([(10, sg * 5.5), (10, sg * 13.5)], 15)
+    if n >= 15:
+        seam([(10, -5.5), (10, 5.5)], 15)
+    # the backs: interior, with its stay sleeves (inside: hidden), and the exterior over it
+    ix = 40 + bdx
+    rect(ix, ix + 32, -5.5, 5.5, "#5A5D63", None if n >= 21 else "interior back")
+    if n >= 20:
+        for yy in (-3.0, 3.0):
+            col = HL if n == 20 else THREAD
+            dashed([(ix + 0.4, yy), (ix + 22.5, yy)], col=col, w=2 if n == 20 else 1, dash="4 3")
+    ex = ix
+    rect(ex - g_lu, ex + 5.5 - g_lu, -5.5 + edy, 5.5 + edy, CORDURA)
+    rect(ex + 5.5, ex + 20, -5.5 + edy, 5.5 + edy, ULTRA, "exterior back" if n < 21 else "backs")
+    rect(ex + 20 + g_up, ex + 23 + g_up, -5.5 + edy, 5.5 + edy, ULTRA)
+    if n >= 16:
+        seam([(ex + 20, -5.5 + edy), (ex + 20, 5.5 + edy)], 16)
+        for sg in (-1, 1):
+            st = [P(ex + 19.5, edy + sg * 1.6), P(ex + 19.5, edy + sg * 4.4), P(ex + 6, edy + sg * 9.5), P(ex + 6, edy + sg * 7.0)]
+            add(f'<path d="{path(st)}" fill="{CHILI}" stroke="{HL if n == 16 else ULTRA_E}" stroke-width="{2.5 if n == 16 else 1}"/>')
+    if n >= 17:
+        seam([(ex + 5.5, -5.5 + edy), (ex + 5.5, 5.5 + edy)], 17)
+    if n >= 18:
+        (a, b), (c, d) = P(ex + 1.0, edy - 12.5), P(ex + 5.0, edy + 12.5)
+        add(f'<rect x="{a:.1f}" y="{b:.1f}" width="{c - a:.1f}" height="{d - b:.1f}" rx="8" fill="{CHILI}" '
+            f'stroke="{HL if n == 18 else ULTRA_E}" stroke-width="{3 if n == 18 else 1}"/>')
+    if n >= 21:
+        seam([(40, -5.5), (40, 5.5)], 21)
+    if n >= 22:
+        dashed([(ix + 0.4, -5.1), (ix + 22.6, -5.1), (ix + 22.6, 5.1), (ix + 0.4, 5.1), (ix + 0.4, -5.1)],
+               col=HL if n == 22 else THREAD, w=2 if n == 22 else 1, dash="3 3")
+    if n >= 23:
+        seam([(ex + 23, -5.5), (ex + 23, 5.5)], 23)
+    if n >= 21:
+        text(*P(ix + 27.5, 0.5), "interior", size=10.5, anchor="middle", fill=THREAD)
+
+    # loose parts, made but not on yet
+    lx, ly = 79.5, -14.0
+    def loose(w, h, fill, label, shape="rect"):
+        nonlocal ly
+        ly += 2.0                              # its label, above it
+        (a, b), (c, d) = P(lx, ly), P(lx + w, ly + h)
+        text(a, b - 4, label, size=10.5, fill=MUTED)
+        if shape == "u":
+            q = [P(lx + (ZT - h_), ly + ZX + u) for u, h_ in u_pts(ZX, ZT)]
+            add(f'<path d="{path(q)}" fill="{fill}" stroke="{ULTRA_E}"/>')
+        else:
+            add(f'<rect x="{a:.1f}" y="{b:.1f}" width="{c - a:.1f}" height="{d - b:.1f}" rx="2" fill="{fill}" stroke="{ULTRA_E}"/>')
+        ly += h + 1.0
+    if n < 8:
+        loose(ZT - ZB, 2 * ZX, DOOR_F, "door", shape="u")
+        loose(36.75, 1.5, CHILI, "storm flap")
+    if n < 9:
+        loose(7.0, 4.0, ULTRA, "door pocket")
+    if n < 16:
+        loose(18.0, 3.0, CHILI, "shoulder strap")
+        loose(18.0, 3.0, CHILI, "shoulder strap")
+    if n < 18:
+        loose(25.0, 4.0, CHILI, "hipbelt")
+    if 19 <= n < 27:
+        loose(19.0, 1.2, "#2E3136", "back roll-top sleeve")
+        if n == 19:
+            (a, b) = P(lx - 0.5, ly - 2.2 - 0.5)
+            add(f'<rect x="{a:.1f}" y="{b:.1f}" width="{20 * PS:.1f}" height="{2.2 * PS:.1f}" fill="none" stroke="{HL}" stroke-width="2.5"/>')
+    p_finish(n)
+
+
+def progress_box(n):
+    p_start(n, 300)
+    below = n <= 26
+    text(120, 24, ("the body as a box, seen from the front and right, from below" if below else
+                   "the body as a box, seen from the front and right, from above") + "; dashed: hidden or open; yellow: this step",
+         size=12, fill=MUTED)
+    S3 = 6.3
+    BX, BY = 150, 272 if not below else 258
+    dz = -0.42 if not below else 0.42          # the receding axis climbs (from above) or drops (from below)
+    F = lambda u, h, d: (BX + u * S3 + d * S3 * 0.55, BY - h * S3 + d * S3 * dz)
+    poly = lambda pts, fill, dash=False: add(
+        f'<path d="{path([F(*q) for q in pts])}" fill="{fill}" stroke="{ULTRA_E}" stroke-width="1"'
+        f'{" stroke-dasharray=\"4 3\"" if dash else ""}/>')
+
+    def edge(a, b, col=INK, w=2.0, dash=None):
+        ds = f' stroke-dasharray="{dash}"' if dash else ""
+        add(f'<path d="{path([F(*a), F(*b)], close=False)}" fill="none" stroke="{col}" stroke-width="{w}"{ds}/>')
+
+    H = 32.0
+    if below:
+        poly([(0, 0, 0), (WID, 0, 0), (WID, 0, DEP), (0, 0, DEP)], CORDURA)              # the base
+        text(*F(WID / 2, 0, DEP / 2), "base", size=10.5, anchor="middle", fill="#F3E7DD")
+    else:
+        poly([(0, H, 0), (WID, H, 0), (WID, H, DEP), (0, H, DEP)], "#24262A")             # into the open top
+    poly([(0, 0, 0), (WID, 0, 0), (WID, H, 0), (0, H, 0)], ULTRA)                         # front
+    poly([(0, 0, 0), (WID, 0, 0), (WID, 2, 0), (0, 2, 0)], CORDURA)
+    door = [F(u + WID / 2, h, 0) for u, h in u_pts(ZX, ZT)]
+    add(f'<path d="{path(door)}" fill="{DOOR_F}" stroke="{HW}" stroke-width="1.6"/>')
+    edge((0, 22, 0), (WID, 22, 0), w=1.2)
+    text(*F(WID / 2, 26.5, 0), "front", size=10.5, anchor="middle", fill=THREAD)
+    # the right side: its back edge not yet joined to the back until step 25
+    if n == 24:
+        poly([(WID, 0, 0), (WID, 0, DEP - 1.6), (WID, H, DEP - 1.6), (WID, H, 0)], ULTRA)
+        edge((WID, 22, 0), (WID, 22, DEP - 1.6), w=1.2)
+        edge((WID, 0, DEP), (WID, H, DEP), col=MUTED, w=1.6)
+        x, y = F(WID, 12, DEP - 0.8)
+        leader(x, y, 330, 200, "", rows=["open: this side's back edge", "joins the back at step 25"])
+    else:
+        poly([(WID, 0, 0), (WID, 0, DEP), (WID, H, DEP), (WID, H, 0)], ULTRA)
+        edge((WID, 22, 0), (WID, 22, DEP), w=1.2)
+        text(*F(WID, 26.5, DEP / 2), "side", size=10.5, anchor="middle", fill=THREAD)
+    # back corner seams: left (first, hidden) and right
+    edge((0, 0, DEP), (0, H, DEP), col=HL if n == 24 else MUTED, w=3 if n == 24 else 1.2, dash="5 3")
+    if n == 24:
+        x, y = F(0, 16, DEP)
+        leader(x, y, 330, 110, "", rows=["first back corner seam,", "behind (hidden)"])
+    if n >= 25:
+        edge((WID, 0, DEP), (WID, H, DEP), col=HL if n == 25 else INK, w=4 if n == 25 else 2)
+    # side bottom seams
+    if below:
+        for u in (0, WID):
+            if n < 26:
+                edge((u, 0, 0), (u, 0, DEP), col=PAPER, w=3)
+                edge((u, 0, 0), (u, 0, DEP), col=MUTED, w=1.4, dash="2 3")
+            else:
+                edge((u, 0, 0), (u, 0, DEP), col=HL, w=4)
+        edge((0, 0, DEP), (WID, 0, DEP), w=2)                                              # the bottom seam (21)
+    # the top: front sleeve, and from step 27 the back one, round the rim
+    if not below:
+        rim = [(0, H, 0), (WID, H, 0), (WID, H, DEP), (0, H, DEP), (0, H, 0)]
+        add(f'<path d="{path([F(*q) for q in rim], close=False)}" fill="none" stroke="#2E3136" stroke-width="5"/>')
+        if n in (27, 28):
+            back = [(WID, H, DEP / 2), (WID, H, DEP), (0, H, DEP), (0, H, DEP / 2)] if n == 27 else rim
+            add(f'<path d="{path([F(*q) for q in back], close=False)}" fill="none" stroke="{HL}" stroke-width="4"/>')
+        if n >= 28:
+            for u in (0, WID):
+                x, y = F(u, H, DEP / 2)
+                add(f'<rect x="{x - 4:.1f}" y="{y - 4:.1f}" width="8" height="8" fill="{HW}" stroke="{INK}"/>')
+    notes = {24: ["One side's back edge is joined to the back; the other side still hangs from the front's corner."],
+             25: ["A tube: both back corner seams sewn. The sides' bottom edges are still open (dashed)."],
+             26: ["A bucket: the side bottom seams close it, sewn inside out."],
+             27: ["The back roll-top sleeve on: across the back and on to each side's center."],
+             28: ["Rigilene in both sleeves; the buckles' webbing caught in their ends, at the sides' centers."],
+             29: ["Hardware threaded: snowshoe straps, shoulder strap webbing, load lifters, sternum strap,",
+                  "pole holders and the axe cord."]}[n]
+    lines(330, 70, notes, size=12.5, fill=INK)
+    p_finish(n)
+
+
+for fn in (seam_def, step1, step2, step3, step4, step5, step6, step7, step8, step9, step10, step11, step12, step13, step14, step15, step16, step18, step20, step21, step23, step24, step25, step26, step27, step28):
     fn()
+for k in range(7, 30):
+    (progress_flat if k <= 23 else progress_box)(k)

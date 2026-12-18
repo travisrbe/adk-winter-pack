@@ -1,91 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" width="900" height="610" role="img" aria-label="Step 27: slide the Rigilene into both roll-top sleeves. Then at each side's center, a short piece of 1/2 in webbing through the buckle's bar, one end into each sleeve's open end, sewn across each end through the top edge too: it closes the sleeves and hides the webbing's cut ends.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" role="img" aria-label="Step 27: the back roll-top sleeve (made at step 19), straddling the raw top edge across the interior back and the top band's ends, from one side's center to the other's.">
 <defs><pattern id="chiliD" width="4.33" height="4.33" patternUnits="userSpaceOnUse"><rect width="4.33" height="4.33" fill="#93402A"/><path d="M0,0.35 H4.33 M0,0.95 H4.33 M0.35,0 V4.33 M0.95,0 V4.33" stroke="#24120D" stroke-width="0.28" fill="none"/></pattern></defs>
-<rect width="900" height="610" fill="#FAF8F5"/>
+<rect width="900" height="330" fill="#FAF8F5"/>
 <circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">a</text>
-<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">At a side's center, from inside, opened out</text>
-<rect x="45.0" y="150.0" width="450.0" height="165.0" fill="#5A5D63" stroke="#1C1D20"/>
+<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Roll-top sleeves: the top edge from inside, opened out around the pack</text>
+<rect x="50.0" y="150.0" width="84.0" height="73.5" fill="#5A5D63" stroke="#1C1D20"/>
+<text x="92.0" y="213.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C9CDD3" text-anchor="middle">side, half</text>
+<rect x="134.0" y="150.0" width="231.0" height="73.5" fill="#3A3D42" stroke="#1C1D20"/>
+<text x="249.5" y="213.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C9CDD3" text-anchor="middle">back</text>
+<rect x="365.0" y="150.0" width="168.0" height="73.5" fill="#5A5D63" stroke="#1C1D20"/>
+<text x="449.0" y="213.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C9CDD3" text-anchor="middle">side</text>
+<rect x="533.0" y="150.0" width="231.0" height="73.5" fill="#5A5D63" stroke="#1C1D20"/>
+<text x="648.5" y="213.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C9CDD3" text-anchor="middle">front</text>
+<rect x="764.0" y="150.0" width="84.0" height="73.5" fill="#5A5D63" stroke="#1C1D20"/>
+<text x="806.0" y="213.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#C9CDD3" text-anchor="middle">side, half</text>
+<line x1="134.0" y1="144.0" x2="134.0" y2="229.5" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+<line x1="365.0" y1="144.0" x2="365.0" y2="229.5" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+<line x1="533.0" y1="144.0" x2="533.0" y2="229.5" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
+<line x1="764.0" y1="144.0" x2="764.0" y2="229.5" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
 <g data-f="1">
-<rect x="45.0" y="150.0" width="216.0" height="75.0" fill="#6A6D73" stroke="#1C1D20"/>
-<rect x="45.0" y="156.0" width="150.0" height="37.5" fill="#9FB8CC" fill-opacity="0.75"/>
-<path d="M45.0,196.9 L255.0,196.9" fill="none" stroke="#C9CDD3" stroke-width="1.2" stroke-dasharray="5 3"/>
-<path d="M45.0,215.6 L255.0,215.6" fill="none" stroke="#C9CDD3" stroke-width="1.2" stroke-dasharray="5 3"/>
-<rect x="279.0" y="150.0" width="216.0" height="75.0" fill="#6A6D73" stroke="#1C1D20"/>
-<rect x="345.0" y="156.0" width="150.0" height="37.5" fill="#9FB8CC" fill-opacity="0.75"/>
-<path d="M285.0,196.9 L495.0,196.9" fill="none" stroke="#C9CDD3" stroke-width="1.2" stroke-dasharray="5 3"/>
-<path d="M285.0,215.6 L495.0,215.6" fill="none" stroke="#C9CDD3" stroke-width="1.2" stroke-dasharray="5 3"/>
+<rect x="449.0" y="150.0" width="399.0" height="21.0" fill="#6A6D73" stroke="#1C1D20" fill-opacity="0.7"/>
+<rect x="50.0" y="150.0" width="399.0" height="21.0" fill="#7A7D83" stroke="#1F2328" stroke-width="1.4"/>
+<path d="M54.0,152.0 L445.0,152.0" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
+<path d="M54.0,168.4 L445.0,168.4" fill="none" stroke="#C9CDD3" stroke-width="1.4" stroke-dasharray="5 3"/>
 </g>
-<g data-f="1">
-<rect x="260.0" y="156.0" width="20.0" height="37.5" fill="#262626" stroke="#5A5A5A"/>
-<rect x="213.8" y="156.0" width="112.5" height="37.5" fill="none" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="3 3"/>
-<rect x="267.0" y="149.0" width="6" height="51.5" rx="2" fill="#9A9EA4" stroke="#2A2C30" stroke-width="1.2"/>
-<line x1="247.5" y1="153.0" x2="247.5" y2="222.0" stroke="#C9CDD3" stroke-width="1.4"/>
-<line x1="232.5" y1="153.0" x2="232.5" y2="222.0" stroke="#C9CDD3" stroke-width="1.4"/>
-<line x1="292.5" y1="153.0" x2="292.5" y2="222.0" stroke="#C9CDD3" stroke-width="1.4"/>
-<line x1="307.5" y1="153.0" x2="307.5" y2="222.0" stroke="#C9CDD3" stroke-width="1.4"/>
-</g>
-<line x1="270.0" y1="229.0" x2="270.0" y2="323.0" stroke="#C9CDD3" stroke-width="1" stroke-dasharray="10 3 2 3"/>
-<line x1="270.0" y1="149.0" x2="519.0" y2="82.5" stroke="#1F2328" stroke-width="1"/>
-<circle cx="270.0" cy="149.0" r="2.4" fill="#1F2328"/>
-<text x="524.0" y="86.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the buckle's bar: 1/2 in webbing</text>
-<text x="524.0" y="102.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">passes through it</text>
-<line x1="321.0" y1="160.0" x2="519.0" y2="133.5" stroke="#1F2328" stroke-width="1"/>
-<circle cx="321.0" cy="160.0" r="2.4" fill="#1F2328"/>
-<text x="524.0" y="137.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">each end 3/4 in into a sleeve (dashed)</text>
-<line x1="405.0" y1="174.8" x2="519.0" y2="181.5" stroke="#1F2328" stroke-width="1"/>
-<circle cx="405.0" cy="174.8" r="2.4" fill="#1F2328"/>
-<text x="524.0" y="185.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">Rigilene, ~17 in: about</text>
-<text x="524.0" y="201.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">1 in short of each end</text>
-<line x1="300.0" y1="221.2" x2="519.0" y2="243.8" stroke="#1F2328" stroke-width="1"/>
-<circle cx="300.0" cy="221.2" r="2.4" fill="#1F2328"/>
-<text x="524.0" y="247.8" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">sewn across each sleeve's end,</text>
-<text x="524.0" y="264.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">through the webbing and the top</text>
-<text x="524.0" y="280.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">edge: closes the sleeve, hides</text>
-<text x="524.0" y="296.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the cut end</text>
-<line x1="120.0" y1="206.2" x2="120.0" y2="349.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="120.0" cy="206.2" r="2.4" fill="#1F2328"/>
-<text x="125.0" y="353.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">back roll-top sleeve</text>
-<line x1="420.0" y1="206.2" x2="420.0" y2="349.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="420.0" cy="206.2" r="2.4" fill="#1F2328"/>
-<text x="425.0" y="353.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">front roll-top sleeve</text>
-<text x="270.0" y="339.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6B6F76" text-anchor="middle">side's center</text>
-<circle cx="31.0" cy="395.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
-<text x="31.0" y="399.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
-<text x="50.0" y="400.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Closed, from above: the webbing folds over the bar</text>
-<line x1="70" y1="490.0" x2="418.0" y2="490.0" stroke="#1C1D20" stroke-width="3"/>
-<rect x="70" y="493.0" width="350.0" height="10.0" fill="#6A6D73" stroke="#1C1D20"/>
-<rect x="70" y="496.5" width="294.0" height="3" fill="#9FB8CC"/>
-<rect x="378.0" y="496.0" width="42.0" height="4" fill="#262626"/>
-<line x1="403.2" y1="487.0" x2="403.2" y2="504.0" stroke="#1F2328" stroke-width="3"/>
-<line x1="403.2" y1="487.0" x2="403.2" y2="504.0" stroke="#C9CDD3" stroke-width="1.4"/>
-<line x1="392.0" y1="487.0" x2="392.0" y2="504.0" stroke="#1F2328" stroke-width="3"/>
-<line x1="392.0" y1="487.0" x2="392.0" y2="504.0" stroke="#C9CDD3" stroke-width="1.4"/>
-<line x1="70" y1="520.0" x2="418.0" y2="520.0" stroke="#1C1D20" stroke-width="3"/>
-<rect x="70" y="507.0" width="350.0" height="10.0" fill="#6A6D73" stroke="#1C1D20"/>
-<rect x="70" y="510.5" width="294.0" height="3" fill="#9FB8CC"/>
-<rect x="378.0" y="510.0" width="42.0" height="4" fill="#262626"/>
-<line x1="403.2" y1="506.0" x2="403.2" y2="523.0" stroke="#1F2328" stroke-width="3"/>
-<line x1="403.2" y1="506.0" x2="403.2" y2="523.0" stroke="#C9CDD3" stroke-width="1.4"/>
-<line x1="392.0" y1="506.0" x2="392.0" y2="523.0" stroke="#1F2328" stroke-width="3"/>
-<line x1="392.0" y1="506.0" x2="392.0" y2="523.0" stroke="#C9CDD3" stroke-width="1.4"/>
-<path d="M440.2,493.0 L529.2,493.0 Q539.2,505.0 529.2,517.0 L440.2,517.0 Z" fill="#9A9EA4" stroke="#2A2C30" stroke-width="1.2"/>
-<path d="M420.0,498.0 L445.2,498.0 A7,7 0 0 1 445.2,512.0 L420.0,512.0" fill="none" stroke="#262626" stroke-width="4"/>
-<circle cx="445.2" cy="505.0" r="3" fill="#2A2C30"/>
-<line x1="130.0" y1="490.0" x2="110.0" y2="453.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="130.0" cy="490.0" r="2.4" fill="#1F2328"/>
-<text x="115.0" y="457.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">back top edge and its sleeve</text>
-<line x1="130.0" y1="520.0" x2="110.0" y2="559.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="130.0" cy="520.0" r="2.4" fill="#1F2328"/>
-<text x="115.0" y="563.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">front top edge and its sleeve</text>
-<line x1="501.2" y1="505.0" x2="565.6" y2="479.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="501.2" cy="505.0" r="2.4" fill="#1F2328"/>
-<text x="570.6" y="483.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">buckle half: clips to the</text>
-<text x="570.6" y="499.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">other corner's, over the roll</text>
-<line x1="449.2" y1="512.0" x2="565.6" y2="527.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="449.2" cy="512.0" r="2.4" fill="#1F2328"/>
-<text x="570.6" y="531.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">webbing folded over its bar</text>
-<line x1="397.6" y1="515.0" x2="407.6" y2="561.0" stroke="#1F2328" stroke-width="1"/>
-<circle cx="397.6" cy="515.0" r="2.4" fill="#1F2328"/>
-<text x="412.6" y="565.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">ends sewn in, through the</text>
-<text x="412.6" y="581.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">top edge too: shows outside</text>
+<text x="249.5" y="163.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1F2328" text-anchor="middle">BACK ROLL-TOP SLEEVE, now</text>
+<text x="556.5" y="163.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#FAF8F5" text-anchor="middle">front roll-top sleeve (14)</text>
+<line x1="134.0" y1="192.0" x2="154.0" y2="246.6" stroke="#1F2328" stroke-width="1"/>
+<circle cx="134.0" cy="192.0" r="2.4" fill="#1F2328"/>
+<text x="159.0" y="250.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">back corner seam</text>
+<line x1="365.0" y1="192.0" x2="385.0" y2="246.6" stroke="#1F2328" stroke-width="1"/>
+<circle cx="365.0" cy="192.0" r="2.4" fill="#1F2328"/>
+<text x="390.0" y="250.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">back corner seam</text>
+<line x1="50.0" y1="160.5" x2="60.0" y2="110.0" stroke="#1F2328" stroke-width="1"/>
+<circle cx="50.0" cy="160.5" r="2.4" fill="#1F2328"/>
+<text x="65.0" y="114.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">ends meet the front sleeve's at each side's center</text>
+<text x="30.0" y="280.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Made at step 19; it straddles the raw top edge and two rows hold it, as the front sleeve does (section</text>
+<text x="30.0" y="296.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">in step 14); its ends stay open for the Rigilene. Sew it with the top edge turned out, a stretch at a time,</text>
+<text x="30.0" y="312.7" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">as in step 25.</text>
 </svg>

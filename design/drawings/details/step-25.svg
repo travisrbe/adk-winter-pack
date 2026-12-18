@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" role="img" aria-label="Step 25: the second back corner seam closes the body into a bucket. Two passes, each one continuous line with no thread cuts: the face seam with the pack inside out, then the double welt's second row from the right side, paused with the needle down while the next stretch of the wall is folded back over the arm.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" role="img" aria-label="Step 25: the second back corner seam closes the body into a tube, the sides' bottom edges still open. Two passes, each one continuous line with no thread cuts: the face seam with the pack inside out, then the double welt's second row from the right side, paused with the needle down while the next stretch of the wall is folded back over the arm.">
 <defs><pattern id="chiliD" width="4.33" height="4.33" patternUnits="userSpaceOnUse"><rect width="4.33" height="4.33" fill="#93402A"/><path d="M0,0.35 H4.33 M0,0.95 H4.33 M0.35,0 V4.33 M0.95,0 V4.33" stroke="#24120D" stroke-width="0.28" fill="none"/></pattern></defs>
 <rect width="900" height="540" fill="#FAF8F5"/>
 <circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
@@ -42,7 +42,7 @@
 <text x="298.0" y="456.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">line from the corner up.</text>
 <circle cx="531.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="531.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
-<text x="550.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">The double welt: the pack is a bucket now</text>
+<text x="550.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">The double welt: the pack is a tube now</text>
 <rect x="560.0" y="150.0" width="242.0" height="176.0" fill="none" stroke="#4A4D53" stroke-width="7"/>
 <rect x="560.0" y="150.0" width="242.0" height="176.0" fill="none" stroke="#1C1D20" stroke-width="1"/>
 <rect x="732.0" y="282.0" width="60" height="34" rx="8" fill="#9A9EA4" fill-opacity="0.6" stroke="#2A2C30"/>
@@ -52,7 +52,7 @@
 <text x="787.0" y="380.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="end">the last corner's second row: needle here</text>
 <line x1="762.0" y1="299.0" x2="600.0" y2="120.0" stroke="#1F2328" stroke-width="1"/>
 <circle cx="762.0" cy="299.0" r="2.4" fill="#1F2328"/>
-<text x="605.0" y="124.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">machine's arm, inside the bucket</text>
+<text x="605.0" y="124.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">machine's arm, inside the body</text>
 <text x="560.0" y="416.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Seen from above, the arm in from the top. Sew each</text>
 <text x="560.0" y="432.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">row from outside: fold a short stretch of the wall</text>
 <text x="560.0" y="448.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">back on itself, inside out, and roll that fold down</text>

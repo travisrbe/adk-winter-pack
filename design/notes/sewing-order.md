@@ -2,7 +2,7 @@
 
 Dec 9, 2026
 
-The order the pack goes together in: subassemblies flat first, the bottom on early, and the last back corner seam closing the body into a bucket.
+The order the pack goes together in: subassemblies flat first, the bottom on early, every seam flat up to the back corner seams, which close the body into a tube, and the side bottom seams, sewn inside out, closing it into a bucket.
 
 ## Before sewing
 
@@ -19,7 +19,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
    - slide the three pads in through it, the wing pads out to the wings
    - fold the opening's edges in like a hem and hold them with basting tape; the bottom edge stitching that sews the belt onto the lumbar panel (step 18) closes it
 3. Webbing parts. Cut all webbing with a hot knife, or seal each cut end with a lighter. Make:
-   - snowshoe tabs: short loops of webbing, no hardware sewn in; the straps' G-hooks clip on at step 28
+   - snowshoe tabs: short loops of webbing, no hardware sewn in; the straps' G-hooks clip on at step 29
    - lifter tab loops with their buckles
    - grab handle
    - back top-strap loops, front top-strap loops and axe shaft loops
@@ -42,7 +42,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 
 13. Front corner seams, one side at a time:
     - the side's front edge to the front and the Cordura's wrap-up, catching the upper base's front end at 21 in and passing the belly band through at 9 in
-    - pivot at the Cordura's fold and carry on along the side's bottom edge to the back-bottom dot
+    - start at the dot on the Cordura's fold and sew up; the side's bottom edge stays open until step 26
     - double-welt it with the side as A, except at the belly band: clip both allowances just above and below the band and press that stretch toward the front, unwelted
 14. Front roll-top sleeve: fold the strip's long edges 1/4 in to the middle, fold it in half and turn its ends under, then sew the Rigilene channel row 5/8 in below the fold. Slip the top band's raw top edge into it, up to the channel row, one leg outside and one inside, and sew two rows through everything, 13/16 and 15/16 in below the fold. Leave its ends open.
 15. Band seam: top band to the side, front and side, catching the front top-strap loops and the axe loops. Double-welt it with the front and sides as A, the roll pressed down.
@@ -52,7 +52,7 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 16. Strap seam: upper and main exterior pieces with the strap ends sandwiched in. Bind the allowance with 1 in webbing and topstitch it down.
 17. Lumbar seam: main piece to the Cordura lumbar panel.
 18. Hipbelt onto the lumbar panel, through the exterior only. The bottom edge stitching across the middle catches the belt's folded-in opening and closes it.
-19. Back roll-top sleeve: make it as the front one (step 14), its channel row sewn. It goes on at step 26.
+19. Back roll-top sleeve: make it as the front one (step 14), its channel row sewn. It goes on at step 27.
 
 ## Joining
 
@@ -63,15 +63,17 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 24. First back corner seam, from the dot up:
     - catch the lower strap webbing and wedge at the bottom, their 45° ends along the seam, with a strap backer (UltraGrid, folded) behind them on the side panel's wrong side, and at 9 and 21 in each base's end, with its snowshoe tab's two ends just above and just below it
     - double-welt it with the backs as A
-25. Second back corner seam, which closes the body into a bucket: same catches, two passes, each one continuous line with no thread cuts:
+25. Second back corner seam, which closes the body into a tube, the sides' bottom edges still open: same catches, two passes, each one continuous line with no thread cuts:
     - the face seam, right sides together with the pack inside out, in one go from the bottom corner up
-    - roll the allowances toward the backs, the side's round the backs', and tape-baste the roll; turn it right side out and sew the second row from the outside, one pass from the corner up, with the machine's arm inside the bucket: stop with the needle down every few inches, fold the next short stretch of the wall back on itself and roll it down the arm, and carry on. On a machine that feeds along its arm, sew it from the top down to the corner.
+    - roll the allowances toward the backs, the side's round the backs', and tape-baste the roll; turn it right side out and sew the second row from the outside, one pass from the corner up, with the machine's arm inside the body: stop with the needle down every few inches, fold the next short stretch of the wall back on itself and roll it down the arm, and carry on. On a machine that feeds along its arm, sew it from the top down to the corner.
+
+26. Side bottom seams, which close the body into a bucket, one side at a time, with the pack inside out: the side's bottom edge to the base's side edge, dot to dot, the dots at the front and back corner seams' ends. Double-welt it with the side as A, the roll turned up; from inside, sew the second row right to each corner, so it crosses the corner seam's roll and pins its end down. Backtack firmly at each dot.
 
 ## Finishing
 
-26. Back roll-top sleeve onto the top edge, across the interior back and the top band's ends: it straddles the raw edge as the front one does (step 14), with two rows through everything.
-27. Rigilene into both roll-top sleeves. Then at each corner, pass a short piece of 1/2 in webbing through the buckle's bar and push one end 3/4 in into each sleeve's open end; sew across each sleeve's end through the webbing and the top edge.
-28. Thread the hardware:
+27. Back roll-top sleeve onto the top edge, across the interior back and the top band's ends: it straddles the raw edge as the front one does (step 14), with two rows through everything.
+28. Rigilene into both roll-top sleeves. Then at each corner, pass a short piece of 1/2 in webbing through the buckle's bar and push one end 3/4 in into each sleeve's open end; sew across each sleeve's end through the webbing and the top edge.
+29. Thread the hardware:
     - snowshoe straps and their G-hooks
     - lower shoulder strap webbing through the adjust buckles
     - load lifters

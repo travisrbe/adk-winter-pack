@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="The body after step 26">
+<rect width="900" height="300" fill="#FAF8F5"/>
+<text x="20.0" y="24.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1F2328" text-anchor="start">After step 26</text>
+<text x="120.0" y="24.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B6F76" text-anchor="start">the body as a box, seen from the front and right, from below; dashed: hidden or open; yellow: this step</text>
+<path d="M150.0,258.0 L219.3,258.0 L247.0,279.2 L177.7,279.2 Z" fill="#96402F" stroke="#1C1D20" stroke-width="1"/>
+<text x="198.5" y="268.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#F3E7DD" text-anchor="middle">base</text>
+<path d="M150.0,258.0 L219.3,258.0 L219.3,56.4 L150.0,56.4 Z" fill="#4A4D53" stroke="#1C1D20" stroke-width="1"/>
+<path d="M150.0,258.0 L219.3,258.0 L219.3,245.4 L150.0,245.4 Z" fill="#96402F" stroke="#1C1D20" stroke-width="1"/>
+<path d="M156.3,136.7 L156.3,139.0 L156.3,141.3 L156.3,143.5 L156.3,145.8 L156.3,148.1 L156.3,150.3 L156.3,152.6 L156.3,154.9 L156.3,157.1 L156.3,159.4 L156.3,161.7 L156.3,164.0 L156.3,166.2 L156.3,168.5 L156.3,170.8 L156.3,173.0 L156.3,175.3 L156.3,177.6 L156.3,179.8 L156.3,182.1 L156.3,184.4 L156.3,186.7 L156.3,188.9 L156.3,191.2 L156.3,193.5 L156.3,195.7 L156.3,198.0 L156.3,200.3 L156.3,202.5 L156.3,204.8 L156.3,206.3 L156.5,207.8 L156.6,209.2 L156.9,210.7 L157.3,212.1 L157.7,213.6 L158.2,215.0 L158.8,216.3 L159.4,217.7 L160.1,219.0 L160.9,220.2 L161.7,221.5 L162.6,222.6 L163.6,223.8 L164.6,224.9 L165.7,225.9 L166.8,226.8 L168.0,227.7 L169.2,228.6 L170.5,229.4 L171.8,230.1 L173.1,230.7 L174.5,231.3 L175.9,231.8 L177.3,232.2 L178.8,232.5 L180.2,232.8 L181.7,233.0 L183.2,233.1 L184.6,233.2 L186.1,233.1 L187.6,233.0 L189.1,232.8 L190.5,232.5 L192.0,232.2 L193.4,231.8 L194.8,231.3 L196.2,230.7 L197.5,230.1 L198.8,229.4 L200.1,228.6 L201.3,227.7 L202.5,226.8 L203.6,225.9 L204.7,224.9 L205.7,223.8 L206.7,222.6 L207.6,221.5 L208.4,220.2 L209.2,219.0 L209.9,217.7 L210.5,216.3 L211.1,215.0 L211.6,213.6 L212.0,212.1 L212.4,210.7 L212.7,209.2 L212.8,207.8 L213.0,206.3 L213.0,204.8 L213.0,202.5 L213.0,200.3 L213.0,198.0 L213.0,195.7 L213.0,193.5 L213.0,191.2 L213.0,188.9 L213.0,186.7 L213.0,184.4 L213.0,182.1 L213.0,179.8 L213.0,177.6 L213.0,175.3 L213.0,173.0 L213.0,170.8 L213.0,168.5 L213.0,166.2 L213.0,164.0 L213.0,161.7 L213.0,159.4 L213.0,157.1 L213.0,154.9 L213.0,152.6 L213.0,150.3 L213.0,148.1 L213.0,145.8 L213.0,143.5 L213.0,141.3 L213.0,139.0 L213.0,136.7 Z" fill="#3A3D42" stroke="#9A9EA4" stroke-width="1.6"/>
+<path d="M150.0,119.4 L219.3,119.4" fill="none" stroke="#1F2328" stroke-width="1.2"/>
+<text x="184.7" y="91.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C9CDD3" text-anchor="middle">front</text>
+<path d="M219.3,258.0 L247.0,279.2 L247.0,77.6 L219.3,56.4 Z" fill="#4A4D53" stroke="#1C1D20" stroke-width="1"/>
+<path d="M219.3,119.4 L247.0,140.6" fill="none" stroke="#1F2328" stroke-width="1.2"/>
+<text x="233.2" y="101.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C9CDD3" text-anchor="middle">side</text>
+<path d="M177.7,279.2 L177.7,77.6" fill="none" stroke="#6B6F76" stroke-width="1.2" stroke-dasharray="5 3"/>
+<path d="M247.0,279.2 L247.0,77.6" fill="none" stroke="#1F2328" stroke-width="2"/>
+<path d="M150.0,258.0 L177.7,279.2" fill="none" stroke="#F2B705" stroke-width="4"/>
+<path d="M219.3,258.0 L247.0,279.2" fill="none" stroke="#F2B705" stroke-width="4"/>
+<path d="M177.7,279.2 L247.0,279.2" fill="none" stroke="#1F2328" stroke-width="2"/>
+<text x="330.0" y="70.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">A bucket: the side bottom seams close it, sewn inside out.</text>
+</svg>

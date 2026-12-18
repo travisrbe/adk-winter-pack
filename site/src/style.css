@@ -198,9 +198,10 @@ body { transition: padding-right 0.2s ease; }
 }
 .step-n:hover { border-color: var(--chili); color: var(--chili); }
 .step-fig { display: block; margin: 0; }
-.steps .step-fig { align-self: start; margin-top: 4px; }
+.steps .step-figs { align-self: start; display: grid; gap: 8px; margin-top: 4px; }
 .steps .step-fig:hover { box-shadow: 0 0 0 1.5px var(--chili); }
 .step-card .step-fig { margin: 26px 0 0 74px; max-width: 900px; }
+.step-card .step-prog { margin-top: 12px; }
 svg.detail { display: block; width: 100%; height: auto; }
 .uses { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 10px; }
 .uses .chips { margin: 0; }
@@ -251,7 +252,7 @@ svg.detail { display: block; width: 100%; height: auto; }
 
 @media (max-width: 1200px) {
   .steps > li { grid-template-columns: 44px minmax(0, 1fr); }
-  .steps .step-fig { grid-column: 2; max-width: 560px; }
+  .steps .step-figs { grid-column: 2; max-width: 560px; }
 }
 @media (max-width: 800px) {
   .view-step { grid-template-columns: minmax(0, 1fr); gap: 16px; }

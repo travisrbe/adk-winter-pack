@@ -134,9 +134,10 @@ STEP_LINKS = {
     23: ([11, 13, 2, 10], ["upper_back", "inner_back"]),
     24: ([8, 12, 9], ["side", "upper_back", "main_back", "lumbar", "inner_back", "wedge", "strap_backer"]),
     25: ([8, 12, 9], ["side", "upper_back", "main_back", "lumbar", "inner_back", "wedge", "strap_backer"]),
-    26: ([1], ["roll_sleeve", "inner_back", "top_band"]),
-    27: ([1], ["roll_sleeve"]),
-    28: ([8, 12, 11, 7, 19, 14], []),
+    26: ([9, 18], ["side", "bottom"]),
+    27: ([1], ["roll_sleeve", "inner_back", "top_band"]),
+    28: ([1], ["roll_sleeve"]),
+    29: ([8, 12, 11, 7, 19, 14], []),
 }
 
 

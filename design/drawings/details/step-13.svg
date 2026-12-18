@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640" role="img" aria-label="Step 13: front corner seams, one side at a time. a, the side's front edge to the front and the Cordura's wrap-up, catching the upper base at 21 in and passing the belly band through at 9 in, then pivoting at the Cordura's fold along the side's bottom edge; b, the seam double-welted with the side as A, and left open where the band runs out through it.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640" role="img" aria-label="Step 13: front corner seams, one side at a time. a, the side's front edge to the front and the Cordura's wrap-up, from the dot at the Cordura's fold up, catching the upper base at 21 in and passing the belly band through at 9 in; the side's bottom edge stays open until step 26. b, the seam double-welted with the side as A, and left open where the band runs out through it.">
 <defs><pattern id="chiliD" width="4.33" height="4.33" patternUnits="userSpaceOnUse"><rect width="4.33" height="4.33" fill="#93402A"/><path d="M0,0.35 H4.33 M0,0.95 H4.33 M0.35,0 V4.33 M0.95,0 V4.33" stroke="#24120D" stroke-width="0.28" fill="none"/></pattern></defs>
 <rect width="900" height="640" fill="#FAF8F5"/>
 <circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
@@ -12,10 +12,10 @@
 </g>
 <g data-f="18">
 <path d="M230.0,470.0 L323.5,470.0 L323.5,436.0 L230.0,436.0 Z" fill="#96402F" stroke="#1C1D20" stroke-width="1.4"/>
-<path d="M94.0,470.0 L230.0,470.0 L230.0,507.4 L94.0,507.4 Z" fill="#96402F" stroke="#1C1D20" stroke-width="1.4"/>
+<path d="M230.0,470.0 L323.5,470.0 L323.5,507.4 L230.0,507.4 Z" fill="#96402F" stroke="#1C1D20" stroke-width="1.4"/>
 </g>
-<path d="M100.8,470.9 L230.0,470.9 L230.0,96.0" fill="none" stroke="#C9CDD3" stroke-width="2.2" stroke-dasharray="7 4"/>
-<circle cx="100.8" cy="470.0" r="4" fill="#1F2328"/>
+<path d="M230.0,470.0 L230.0,96.0" fill="none" stroke="#C9CDD3" stroke-width="2.2" stroke-dasharray="7 4"/>
+<circle cx="230.0" cy="470.0" r="4.5" fill="#1F2328" stroke="#FAF8F5" stroke-width="1"/>
 <g data-f="8">
 <rect x="90.6" y="107.7" width="139.4" height="10.6" fill="#262626" stroke="#5A5A5A"/>
 <rect x="183.2" y="109.7" width="46.8" height="6.6" fill="#3A3A3A" stroke="#5A5A5A"/>
@@ -39,14 +39,15 @@
 <text x="348.5" y="219.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">front corner seam</text>
 <line x1="230.0" y1="470.0" x2="343.5" y2="474.9" stroke="#1F2328" stroke-width="1"/>
 <circle cx="230.0" cy="470.0" r="2.4" fill="#1F2328"/>
-<text x="348.5" y="478.9" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">pivot at the</text>
-<text x="348.5" y="495.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">Cordura's fold</text>
-<line x1="100.8" y1="470.0" x2="88.0" y2="524.4" stroke="#1F2328" stroke-width="1"/>
-<circle cx="100.8" cy="470.0" r="2.4" fill="#1F2328"/>
-<text x="93.0" y="528.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">on to the back-bottom dot</text>
+<text x="348.5" y="478.9" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">start at the dot on</text>
+<text x="348.5" y="495.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">the Cordura's fold</text>
+<line x1="162.0" y1="470.0" x2="88.0" y2="524.4" stroke="#1F2328" stroke-width="1"/>
+<circle cx="162.0" cy="470.0" r="2.4" fill="#1F2328"/>
+<text x="93.0" y="528.4" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">side's bottom edge: open,</text>
+<text x="93.0" y="544.6" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1F2328" text-anchor="start">to the base at step 26</text>
 <text x="162.0" y="164.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#C9CDD3" text-anchor="middle">SIDE</text>
 <text x="276.8" y="164.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#C9CDD3" text-anchor="middle">FRONT</text>
-<text x="162.0" y="492.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#F3E7DD" text-anchor="middle">bottom (Cordura)</text>
+<text x="276.8" y="492.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#F3E7DD" text-anchor="middle">base (Cordura)</text>
 <path d="M85.5,317.0 L332.0,317.0" fill="none" stroke="#FAF8F5" stroke-width="3.6" stroke-opacity="0.55"/>
 <path d="M85.5,317.0 L332.0,317.0" fill="none" stroke="#1F2328" stroke-width="1.5" stroke-dasharray="16 4 3 4"/>
 <line x1="85.5" y1="317.0" x2="85.5" y2="339.0" stroke="#1F2328" stroke-width="1.8"/>

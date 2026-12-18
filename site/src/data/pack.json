@@ -183,7 +183,7 @@
    "id": 17,
    "name": "Body fabric",
    "group": "Back, body and axe carry",
-   "noteHtml": "<p>Body: Challenge Ultra 200X, black, in four pieces. A top band wraps the sides and front from the band seam (~22 in) up to the top edge, folding at the front corners. Below it, a front panel runs from the Cordura up and two side panels from the bottom seam up, joined by seams at the front corners. The band seam runs all the way around the sides and front. The body's seams, the Cordura seam, the bottom seam, the front corner seams, the band seam and both back corner seams, and the door's hinge seam are double-welted, exactly as drawn under Before sewing on the Sew tab: a plain seam at 1/2 in; both allowances rolled together toward one piece (A), the other piece's (B's) folding round A's so both raw edges are inside (or A's trimmed to 1/4 in and B's wrapped round it); A laid over the roll; and a second row about 1/4 in from the seam through A, B's allowance and B. From outside, A's fold covers the seam and one row shows. A is the front on the Cordura seam (the roll turned up, the second row on the front, nothing stitched through the Cordura's face), the door on the hinge seam, the side on the front corners, the front and sides on the band seam (the roll pressed down), the backs on the bottom seam (the backs' allowances trimmed to 1/4 in, the bottom's wrapped round them, the roll turned up, its second row run just under the stay sleeves' folds), and the backs on the back corners. Shoulder strap and hipbelt shells, the outer faces: UltraGrid in Dark Chili, recycled 210D nylon with a 5 mm Ultra grid and a PU backing, chosen for tear resistance. The sides against you stay black stretch woven nylon.</p>",
+   "noteHtml": "<p>Body: Challenge Ultra 200X, black, in four pieces. A top band wraps the sides and front from the band seam (~22 in) up to the top edge, folding at the front corners. Below it, a front panel runs from the Cordura up and two side panels from the bottom seam up, joined by seams at the front corners; each side's bottom edge joins the base's side edge in its own seam, the side bottom seam, sewn inside out once the back corner seams have made a tube. The band seam runs all the way around the sides and front. The body's seams, the Cordura seam, the bottom seam, the side bottom seams, the front corner seams, the band seam and both back corner seams, and the door's hinge seam are double-welted, exactly as drawn under Before sewing on the Sew tab: a plain seam at 1/2 in; both allowances rolled together toward one piece (A), the other piece's (B's) folding round A's so both raw edges are inside (or A's trimmed to 1/4 in and B's wrapped round it); A laid over the roll; and a second row about 1/4 in from the seam through A, B's allowance and B. From outside, A's fold covers the seam and one row shows. A is the front on the Cordura seam (the roll turned up, the second row on the front, nothing stitched through the Cordura's face), the door on the hinge seam, the side on the front corners, the front and sides on the band seam (the roll pressed down), the backs on the bottom seam (the backs' allowances trimmed to 1/4 in, the bottom's wrapped round them, the roll turned up, its second row run just under the stay sleeves' folds), the backs on the back corners, and the sides on the side bottom seams (the roll turned up). Shoulder strap and hipbelt shells, the outer faces: UltraGrid in Dark Chili, recycled 210D nylon with a 5 mm Ultra grid and a PU backing, chosen for tear resistance. The sides against you stay black stretch woven nylon.</p>",
    "spec": "Ultra 200X body, black; Dark Chili UltraGrid strap and hipbelt shells and storm flap.",
    "parts": [
     "cloth-challenge-ultra-200x-black",
@@ -1028,7 +1028,7 @@
   ]
  },
  "sew": {
-  "introHtml": "The order the pack goes together in: subassemblies flat first, the bottom on early, and the last back corner seam closing the body into a bucket.",
+  "introHtml": "The order the pack goes together in: subassemblies flat first, the bottom on early, every seam flat up to the back corner seams, which close the body into a tube, and the side bottom seams, sewn inside out, closing it into a bucket.",
   "beforeHtml": "Sew test bar tacks on scraps of the real layer stacks and settle the machine settings before starting on the pack. Sew a test double-welt seam too. Every double-welt seam is sewn as drawn here: a plain seam at 1/2 in; roll both allowances together toward A, B's folding round A's so both raw edges are inside (or trim A's to 1/4 in and wrap B's round it); lay A over the roll and sew the second row from A's side, about 1/4 in from the seam, through A, B's allowance and B. Each step names its A.",
   "groups": [
    {
@@ -1074,7 +1074,7 @@
       "n": 3,
       "html": "Webbing parts. Cut all webbing with a hot knife, or seal each cut end with a lighter. Make:",
       "sub": [
-       "snowshoe tabs: short loops of webbing, no hardware sewn in; the straps' G-hooks clip on at step 28",
+       "snowshoe tabs: short loops of webbing, no hardware sewn in; the straps' G-hooks clip on at step 29",
        "lifter tab loops with their buckles",
        "grab handle",
        "back top-strap loops, front top-strap loops and axe shaft loops",
@@ -1217,7 +1217,7 @@
       "html": "Front corner seams, one side at a time:",
       "sub": [
        "the side's front edge to the front and the Cordura's wrap-up, catching the upper base's front end at 21 in and passing the belly band through at 9 in",
-       "pivot at the Cordura's fold and carry on along the side's bottom edge to the back-bottom dot",
+       "start at the dot on the Cordura's fold and sew up; the side's bottom edge stays open until step 26",
        "double-welt it with the side as A, except at the belly band: clip both allowances just above and below the band and press that stretch toward the front, unwelted"
       ],
       "features": [
@@ -1306,7 +1306,7 @@
      },
      {
       "n": 19,
-      "html": "Back roll-top sleeve: make it as the front one (step 14), its channel row sewn. It goes on at step 26.",
+      "html": "Back roll-top sleeve: make it as the front one (step 14), its channel row sewn. It goes on at step 27.",
       "sub": [],
       "features": [
        1
@@ -1397,10 +1397,10 @@
      },
      {
       "n": 25,
-      "html": "Second back corner seam, which closes the body into a bucket: same catches, two passes, each one continuous line with no thread cuts:",
+      "html": "Second back corner seam, which closes the body into a tube, the sides' bottom edges still open: same catches, two passes, each one continuous line with no thread cuts:",
       "sub": [
        "the face seam, right sides together with the pack inside out, in one go from the bottom corner up",
-       "roll the allowances toward the backs, the side's round the backs', and tape-baste the roll; turn it right side out and sew the second row from the outside, one pass from the corner up, with the machine's arm inside the bucket: stop with the needle down every few inches, fold the next short stretch of the wall back on itself and roll it down the arm, and carry on. On a machine that feeds along its arm, sew it from the top down to the corner."
+       "roll the allowances toward the backs, the side's round the backs', and tape-baste the roll; turn it right side out and sew the second row from the outside, one pass from the corner up, with the machine's arm inside the body: stop with the needle down every few inches, fold the next short stretch of the wall back on itself and roll it down the arm, and carry on. On a machine that feeds along its arm, sew it from the top down to the corner."
       ],
       "features": [
        8,
@@ -1416,6 +1416,19 @@
        "wedge",
        "strap_backer"
       ]
+     },
+     {
+      "n": 26,
+      "html": "Side bottom seams, which close the body into a bucket, one side at a time, with the pack inside out: the side's bottom edge to the base's side edge, dot to dot, the dots at the front and back corner seams' ends. Double-welt it with the side as A, the roll turned up; from inside, sew the second row right to each corner, so it crosses the corner seam's roll and pins its end down. Backtack firmly at each dot.",
+      "sub": [],
+      "features": [
+       9,
+       18
+      ],
+      "pieces": [
+       "side",
+       "bottom"
+      ]
      }
     ]
    },
@@ -1424,7 +1437,7 @@
     "note": null,
     "steps": [
      {
-      "n": 26,
+      "n": 27,
       "html": "Back roll-top sleeve onto the top edge, across the interior back and the top band's ends: it straddles the raw edge as the front one does (step 14), with two rows through everything.",
       "sub": [],
       "features": [
@@ -1437,7 +1450,7 @@
       ]
      },
      {
-      "n": 27,
+      "n": 28,
       "html": "Rigilene into both roll-top sleeves. Then at each corner, pass a short piece of 1/2 in webbing through the buckle's bar and push one end 3/4 in into each sleeve's open end; sew across each sleeve's end through the webbing and the top edge.",
       "sub": [],
       "features": [
@@ -1448,7 +1461,7 @@
       ]
      },
      {
-      "n": 28,
+      "n": 29,
       "html": "Thread the hardware:",
       "sub": [
        "snowshoe straps and their G-hooks",
