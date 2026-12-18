@@ -1037,12 +1037,12 @@
     "steps": [
      {
       "n": 1,
-      "title": null,
-      "html": "Shoulder straps, each:",
+      "title": "Make the shoulder straps",
+      "html": "For each strap:",
       "sub": [
-       "baste the daisy chain onto the UltraGrid shell",
-       "sew the backing on, leaving the wide top end open; slide the foam in from there. Leave that end open: it goes into the strap seam (step 16)",
-       "bar tack the daisy chain through everything from the backing side, each tack about 1 in wide"
+       "Baste the daisy chain onto the UltraGrid shell.",
+       "Sew the backing on, leaving the wide top end open, and slide the foam in from there. Leave that end open: it goes into the strap seam (step 16).",
+       "Bar tack the daisy chain through everything from the backing side, each tack about <strong>1 in</strong> wide."
       ],
       "features": [
        12
@@ -1055,12 +1055,12 @@
      },
      {
       "n": 2,
-      "title": null,
-      "html": "Hipbelt, like the straps:",
+      "title": "Make the hipbelt",
+      "html": "Build it like the straps.",
       "sub": [
-       "sew the lining to the shell all around, leaving an opening along the bottom edge of the middle section",
-       "slide the three pads in through it, the wing pads out to the wings",
-       "fold the opening's edges in like a hem and hold them with basting tape; the bottom edge stitching that sews the belt onto the lumbar panel (step 18) closes it"
+       "Sew the lining to the shell all around, leaving an opening along the bottom edge of the middle section.",
+       "Slide the three pads in through the opening, the wing pads out to the wings.",
+       "Fold the opening's edges in like a hem and hold them with basting tape. The bottom edge stitching that sews the belt onto the lumbar panel (step 18) closes it."
       ],
       "features": [
        14
@@ -1074,15 +1074,16 @@
      },
      {
       "n": 3,
-      "title": null,
-      "html": "Webbing parts. Cut all webbing with a hot knife, or seal each cut end with a lighter. Make:",
+      "title": "Make the webbing parts",
+      "html": "Cut all webbing with a hot knife, or seal each cut end with a lighter.",
       "sub": [
-       "snowshoe tabs: short loops of webbing, no hardware sewn in; the straps' G-hooks clip on at step 29",
-       "lifter tab loops with their buckles",
-       "grab handle",
-       "back top-strap loops, front top-strap loops and axe shaft loops",
-       "lower shoulder strap webbing and its wedges, the webbing's end and the wedge's cut at 45°; box-stitch each wedge to its webbing, a stitch line round the webbing's edges through the wedge, from where the webbing comes out of the tip to just outside the seam allowance, with no X",
-       "hook-and-loop on the stay sleeves and their top flaps"
+       "Make the snowshoe tabs: short loops of webbing, no hardware sewn in. The straps' G-hooks clip on at step 29.",
+       "Make the lifter tab loops with their buckles.",
+       "Make the grab handle.",
+       "Make the back top-strap loops, the front top-strap loops and the axe shaft loops.",
+       "Fold each strap wedge along its long edge over its lower shoulder strap webbing, cut both ends at <strong>45°</strong> together, and stitch the wedge's open edges.",
+       "Box-stitch each wedge to its webbing: one stitch line round the webbing's edges through the wedge, from where the webbing comes out of the tip to just outside the seam allowance, with no X.",
+       "Sew the hook-and-loop onto the stay sleeves and their top flaps."
       ],
       "features": [
        8,
@@ -1099,9 +1100,13 @@
      },
      {
       "n": 4,
-      "title": null,
-      "html": "Daisy chains onto their bases: the two upper bases, and the long lower piece with a daisy chain just behind each front corner. Mark where the long piece crosses each corner.",
-      "sub": [],
+      "title": "Sew the daisy chains onto their bases",
+      "html": "",
+      "sub": [
+       "Sew one onto each of the two upper bases.",
+       "Sew two onto the long lower piece, one just behind each front corner.",
+       "Mark where the long piece crosses each corner."
+      ],
       "features": [
        8,
        7
@@ -1110,9 +1115,13 @@
      },
      {
       "n": 5,
-      "title": null,
-      "html": "Storm flap: fold the UltraGrid strip in half along its length and sew the Rigilene channel 5/8 in from the fold, through both layers. Press the raw edges 1/4 in under together.",
-      "sub": [],
+      "title": "Make the storm flap",
+      "html": "",
+      "sub": [
+       "Fold the UltraGrid strip in half along its length.",
+       "Sew the Rigilene channel <strong>5/8 in</strong> from the fold, through both layers.",
+       "Press the raw edges <strong>1/4 in</strong> under together."
+      ],
       "features": [
        5
       ],
@@ -1122,9 +1131,14 @@
      },
      {
       "n": 6,
-      "title": null,
-      "html": "Door pocket: at each end, tuck the raw edge back 1/4 in and fold it 3/8 in under. Wrap it, sew each folded end onto one tape of the zip with two rows, its stops 1/2 in inside the side seams. Open the zip, turn the pocket inside out and sew the side seams, plain, with a second row 1/8 in outside the first, catching the bare tape tails. Clip the corners and turn it right side out through the zip.",
-      "sub": [],
+      "title": "Make the door pocket",
+      "html": "",
+      "sub": [
+       "At each end, tuck the raw edge back <strong>1/4 in</strong> and fold it <strong>3/8 in</strong> under.",
+       "Wrap the pocket round and sew each folded end onto one tape of the zip with two rows, the zip's stops <strong>1/2 in</strong> inside the side seams.",
+       "Open the zip, turn the pocket inside out and sew the side seams, plain, with a second row <strong>1/8 in</strong> outside the first, catching the bare tape tails.",
+       "Clip the corners and turn it right side out through the zip."
+      ],
       "features": [
        16
       ],
@@ -1140,9 +1154,13 @@
     "steps": [
      {
       "n": 7,
-      "title": null,
-      "html": "Zip onto the front's opening: fold 3/8 under onto the tape, the zip's end stops 1/8 in above the hinge line, so its teeth run the whole opening; its tape tails run on under the front. Round the curve the fold comes in to the teeth and the zip turns up on edge: the fold is then the zip's length, so nothing is eased.",
-      "sub": [],
+      "title": "Sew the zip onto the front's opening",
+      "html": "",
+      "sub": [
+       "Fold the front's edge <strong>3/8 in</strong> under onto the tape.",
+       "Set the zip's end stops <strong>1/8 in</strong> above the hinge line, so its teeth run the whole opening; its tape tails run on under the front.",
+       "Round the curve, bring the fold in to the teeth so the zip turns up on edge: the fold is then the zip's length, so nothing is eased."
+      ],
       "features": [
        3
       ],
@@ -1152,9 +1170,14 @@
      },
      {
       "n": 8,
-      "title": null,
-      "html": "Door and storm flap onto the zip's other tape, in one seam: the door's edge folds 3/8 under onto the tape, and the flap lies on top with its rolled edge over the door's fold, pointing out over the zip. Line up the door's match marks with the front's. The door's flare needs no easing: round the curve the zip turns up on edge to take it, and the door stands proud. Two rows through all three.",
-      "sub": [],
+      "title": "Sew the door and the storm flap onto the zip's other tape, in one seam",
+      "html": "",
+      "sub": [
+       "Fold the door's edge <strong>3/8 in</strong> under onto the tape.",
+       "Lay the flap on top, its rolled edge over the door's fold, pointing out over the zip.",
+       "Line up the door's match marks with the front's. The door's flare needs no easing: round the curve the zip turns up on edge to take it, and the door stands proud.",
+       "Sew two rows through all three."
+      ],
       "features": [
        3,
        5
@@ -1166,9 +1189,14 @@
      },
      {
       "n": 9,
-      "title": null,
-      "html": "Hinge seam, double-welted with the door as A: the plain seam from inside with the door closed, door top to the opening's top, stopping at the door's folds, clear of the teeth. Roll the allowances down onto the door, slide the pocket's top fold up under the roll, between it and the door, and tape-baste. Sew the second row from outside, through the door, the pocket and the roll.",
-      "sub": [],
+      "title": "Sew the hinge seam",
+      "html": "Double-welt it with the door as A.",
+      "sub": [
+       "From inside, with the door closed, sew the plain seam, the door's top edge to the opening's top edge, stopping at the door's folds, clear of the teeth.",
+       "Roll the allowances down onto the door.",
+       "Slide the pocket's top fold up under the roll, between it and the door, and tape-baste it.",
+       "From outside, sew the second row through the door, the pocket and the roll."
+      ],
       "features": [
        4,
        16
@@ -1181,9 +1209,12 @@
      },
      {
       "n": 10,
-      "title": null,
-      "html": "Rigilene into the storm flap's channel: cut it to run tack to tack (about 36 1/2 in), seal the cut ends, and slide it in from one end.",
-      "sub": [],
+      "title": "Put the Rigilene into the storm flap's channel",
+      "html": "",
+      "sub": [
+       "Cut it to run tack to tack (about <strong>36 1/2 in</strong>) and seal the cut ends.",
+       "Slide it in from one end."
+      ],
       "features": [
        5
       ],
@@ -1193,9 +1224,13 @@
      },
      {
       "n": 11,
-      "title": null,
-      "html": "Tack the storm flap's top ends down 3/8 in above the hinge line, each end turned under 1/2 in, catching the Rigilene and the zip's bare tape tail, past its end stop. Trim the tail just past the tack if it runs on.",
-      "sub": [],
+      "title": "Tack down the storm flap's top ends",
+      "html": "",
+      "sub": [
+       "Turn each end under <strong>1/2 in</strong>.",
+       "Tack it down <strong>3/8 in</strong> above the hinge line, catching the Rigilene and the zip's bare tape tail, past its end stop.",
+       "Trim the tail just past the tack if it runs on."
+      ],
       "features": [
        5
       ],
@@ -1205,9 +1240,13 @@
      },
      {
       "n": 12,
-      "title": null,
-      "html": "Front to the Cordura's front edge, double-welted with the front as A, the roll turned up so the second row is on the front. Lay the axe loop's ends in to the raw edges, so they roll up with the allowances and both rows catch them; the loop comes out from under the front's fold and hangs down over the Cordura.",
-      "sub": [],
+      "title": "Sew the front to the Cordura's front edge",
+      "html": "Double-welt it with the front as A, the roll turned up so the second row is on the front.",
+      "sub": [
+       "Lay the axe loop's ends in to the raw edges, so they roll up with the allowances and both rows catch them.",
+       "Sew the plain seam, roll the allowances up onto the front, and sew the second row.",
+       "Let the loop hang down over the Cordura, out from under the front's fold."
+      ],
       "features": [
        18,
        19,
@@ -1226,12 +1265,12 @@
     "steps": [
      {
       "n": 13,
-      "title": null,
-      "html": "Front corner seams, one side at a time:",
+      "title": "Sew the front corner seams, one side at a time",
+      "html": "Double-welt each with the side as A.",
       "sub": [
-       "the side's front edge to the front and the Cordura's wrap-up, catching the upper base's front end at 21 in and passing the belly band through at 9 in",
-       "start at the dot on the Cordura's fold and sew up; the side's bottom edge stays open until step 26",
-       "double-welt it with the side as A, except at the belly band: clip both allowances just above and below the band and press that stretch toward the front, unwelted"
+       "Sew the side's front edge to the front and the Cordura's wrap-up, starting at the dot on the Cordura's fold and sewing up. The side's bottom edge stays open until step 26.",
+       "Catch the upper base's front end at <strong>21 in</strong>, and pass the belly band through at <strong>9 in</strong>.",
+       "At the belly band, clip both allowances just above and below the band and press that stretch toward the front, unwelted. Welt the rest."
       ],
       "features": [
        9,
@@ -1247,9 +1286,14 @@
      },
      {
       "n": 14,
-      "title": null,
-      "html": "Front roll-top sleeve: fold the strip's long edges 1/4 in to the middle, fold it in half and turn its ends under, then sew the Rigilene channel row 5/8 in below the fold. Slip the top band's raw top edge into it, up to the channel row, one leg outside and one inside, and sew two rows through everything, 13/16 and 15/16 in below the fold. Leave its ends open.",
-      "sub": [],
+      "title": "Make the front roll-top sleeve and sew it onto the top band",
+      "html": "",
+      "sub": [
+       "Fold the strip's long edges <strong>1/4 in</strong> to the middle, fold it in half and turn its ends under.",
+       "Sew the Rigilene channel row <strong>5/8 in</strong> below the fold.",
+       "Slip the top band's raw top edge into it, up to the channel row, one leg outside and one inside.",
+       "Sew two rows through everything, <strong>13/16 in</strong> and <strong>15/16 in</strong> below the fold. Leave its ends open."
+      ],
       "features": [
        1
       ],
@@ -1260,9 +1304,11 @@
      },
      {
       "n": 15,
-      "title": null,
-      "html": "Band seam: top band to the side, front and side, catching the front top-strap loops and the axe loops. Double-welt it with the front and sides as A, the roll pressed down.",
-      "sub": [],
+      "title": "Sew the band seam, the top band to the side, front and side",
+      "html": "Double-welt it with the front and sides as A, the roll pressed down.",
+      "sub": [
+       "Catch the front top-strap loops and the axe loops in the seam."
+      ],
       "features": [
        2,
        19,
@@ -1282,9 +1328,12 @@
     "steps": [
      {
       "n": 16,
-      "title": null,
-      "html": "Strap seam: upper and main exterior pieces with the strap ends sandwiched in. Bind the allowance with 1 in webbing and topstitch it down.",
-      "sub": [],
+      "title": "Sew the strap seam, the upper exterior piece to the main one",
+      "html": "",
+      "sub": [
+       "Sandwich the strap ends in between.",
+       "Bind the allowance with <strong>1 in</strong> webbing and topstitch it down."
+      ],
       "features": [
        12,
        15
@@ -1297,8 +1346,8 @@
      },
      {
       "n": 17,
-      "title": null,
-      "html": "Lumbar seam: main piece to the Cordura lumbar panel.",
+      "title": "Sew the lumbar seam, the main exterior piece to the Cordura lumbar panel",
+      "html": "",
       "sub": [],
       "features": [
        18,
@@ -1311,9 +1360,12 @@
      },
      {
       "n": 18,
-      "title": null,
-      "html": "Hipbelt onto the lumbar panel, through the exterior only. The bottom edge stitching across the middle catches the belt's folded-in opening and closes it.",
-      "sub": [],
+      "title": "Sew the hipbelt onto the lumbar panel, through the exterior only",
+      "html": "",
+      "sub": [
+       "Sew the pivot lines (H) and the edge lines (L) across the middle.",
+       "The bottom edge line catches the belt's folded-in opening and closes it."
+      ],
       "features": [
        14
       ],
@@ -1324,8 +1376,8 @@
      },
      {
       "n": 19,
-      "title": null,
-      "html": "Back roll-top sleeve: make it as the front one (step 14), its channel row sewn. It goes on at step 27.",
+      "title": "Make the back roll-top sleeve",
+      "html": "Fold and sew it as the front one (step 14), up to its channel row. It goes on at step 27.",
       "sub": [],
       "features": [
        1
@@ -1482,9 +1534,12 @@
     "steps": [
      {
       "n": 27,
-      "title": null,
-      "html": "Back roll-top sleeve onto the top edge, across the interior back and the top band's ends: it straddles the raw edge as the front one does (step 14), with two rows through everything.",
-      "sub": [],
+      "title": "Sew the back roll-top sleeve onto the top edge",
+      "html": "",
+      "sub": [
+       "Slip it over the raw edge across the interior back and the top band's ends, one leg each side, as the front one is (step 14).",
+       "Sew two rows through everything."
+      ],
       "features": [
        1
       ],
@@ -1496,9 +1551,13 @@
      },
      {
       "n": 28,
-      "title": null,
-      "html": "Rigilene into both roll-top sleeves. Then at each corner, pass a short piece of 1/2 in webbing through the buckle's bar and push one end 3/4 in into each sleeve's open end; sew across each sleeve's end through the webbing and the top edge.",
-      "sub": [],
+      "title": "Put the Rigilene into both roll-top sleeves and close their ends",
+      "html": "",
+      "sub": [
+       "Slide the Rigilene into each sleeve.",
+       "At each corner, pass a short piece of <strong>1/2 in</strong> webbing through the buckle's bar and push one end <strong>3/4 in</strong> into each sleeve's open end.",
+       "Sew across each sleeve's end, through the webbing and the top edge."
+      ],
       "features": [
        1
       ],
@@ -1508,14 +1567,14 @@
      },
      {
       "n": 29,
-      "title": null,
-      "html": "Thread the hardware:",
+      "title": "Thread the hardware",
+      "html": "",
       "sub": [
-       "snowshoe straps and their G-hooks",
-       "lower shoulder strap webbing through the adjust buckles",
-       "load lifters",
-       "sternum strap",
-       "pole holders and the axe cord"
+       "Thread the snowshoe straps and clip on their G-hooks.",
+       "Thread the lower shoulder strap webbing through the adjust buckles.",
+       "Thread the load lifters.",
+       "Fit the sternum strap.",
+       "Fit the pole holders and the axe cord."
       ],
       "features": [
        8,

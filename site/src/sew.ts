@@ -65,7 +65,7 @@ const sub = (s: (typeof steps)[number]) => {
 };
 /** The step's text in the list: its title in bold with any lead, or the whole paragraph. */
 const head = (s: (typeof steps)[number]) =>
-  s.title ? `<p><b class="step-title">${s.title}</b>${s.html ? ` <span class="lead">${s.html}</span>` : ""}</p>` : `<p>${s.html}</p>`;
+  s.title ? `<p class="step-title">${s.title}</p>${s.html ? `<p class="lead">${s.html}</p>` : ""}` : `<p>${s.html}</p>`;
 
 export function renderSew(root: HTMLElement, open: (id: string, note: string | null) => void): void {
   const list = pack.sew.groups
