@@ -36,6 +36,7 @@ BELT_TIP, WING_HF = 12.5, 3.0   # hipbelt tips this far each side of center, tap
 BELT_PIV, BELT_GAP = 3.625, 0.5
 BELT_LH = 2.375                 # bottom edge stitch line across the middle (step 18): the opening sits inside it
 FOAM_IN = 0.25
+TACK = "#E8822E"                # a bar tack seen in section or plan: orange
 FLAP = 0.875                    # storm flap: its fold, this far past the door's zip line
 FLAP_IN = 0.625                 # its rolled edge, this far inside it, over the door's fold
 FLAP_CH = 0.625                 # its Rigilene channel, this far in from the fold
@@ -175,7 +176,8 @@ def rpath(pts, r=4.0):
 
 
 def felled(ox, oy, s=1.0, rot=0, flip=False, sy=None, a_len=90, b_len=90, t=6, a_fills=(ULTRA,), b_fill="#5A5D63",
-           pocket=False, web=False, loop=False, wrap=False, hang_b=False, ga=None, gb=None):
+           pocket=False, web=False, loop=False, wrap=False, hang_b=False, ga=None, gb=None, web_to=None, band=False,
+           tack=False):
     """The double-welt seam, in section, as the user drew it: piece A comes in on top, turns round its fold and back,
     its raw edge hooked inside; piece B comes in underneath, folds back on itself and runs on inside A's fold. Row 1,
     the plain seam, goes through A's return and B; row 2 through A, B's allowance and B, three layers. Drawn in
@@ -184,14 +186,16 @@ def felled(ox, oy, s=1.0, rot=0, flip=False, sy=None, a_len=90, b_len=90, t=6, a
     between A and the folds, from A's side, caught by row 2 only. web / loop: webbing (or a loop's two legs) caught
     in the plain seam, coming out on B's outside face. wrap: webbing taken in to the raw edges and rolled up with the
     allowances, round A's hooked edge, so both rows catch it; outside, it comes out past A's fold and turns back
-    over A, or with hang_b, hangs on along B's outside face. Returns at(name): a named point, on the page."""
+    over A, or with hang_b, hangs on along B's outside face. web_to: where the web's end reaches (past row 2, toward
+    B's fold, when small). band: webbing on A's inside face, its end in under the roll up to the seam. tack: a bar
+    tack down the seam's middle, through everything. Returns at(name): a named point, on the page."""
     p, q = 11.0, 8.0                           # layer pitch; between A's own layers
     n = len(a_fills)
     xBf, xR2, xEnd, xR1, xPf = 0.0, 14.0, 80.0, 86.0, 60.0
     xAc, xAf = 24.0 + (n - 1) * q, 96.0
     yBa = 0.0
     yP = (-p, -2 * p) if pocket else ()
-    yA = -3 * p if pocket else -p              # A's innermost layer, on top
+    yA = (-3 * p if pocket else -p) - (8 if band else 0)   # A's innermost layer, on top
     yAc = yBa + p + (n - 1) * q + (9 if wrap else 0)   # its hooked raw edge
     yAr = yAc + p                              # its return, under the folds
     yBm = yAr + (n - 1) * q + p + (8 if web else 0) + (16 if loop else 0) + (9 if wrap else 0)
@@ -224,7 +228,7 @@ def felled(ox, oy, s=1.0, rot=0, flip=False, sy=None, a_len=90, b_len=90, t=6, a
         end()
     if web:
         group(8)
-        web_line(L([(xBe - 0.15 * b_len, yBm - 8), (xEnd - 24, yBm - 8)]), 4)
+        web_line(L([(xBe - 0.15 * b_len, yBm - 8), (xEnd - 24 if web_to is None else web_to, yBm - 8)]), 4)
         end()
     if loop:
         group(19)
@@ -252,17 +256,25 @@ def felled(ox, oy, s=1.0, rot=0, flip=False, sy=None, a_len=90, b_len=90, t=6, a
         group(16)
         layer(L([(-0.95 * a_len, yP[1]), (xPf, yP[1]), (xPf, yP[0]), (-0.95 * a_len, yP[0])]), "#5A5D63", ULTRA_E, t)
         end()
+    yb = yA / 2                                # band: between A and the roll's top
+    if band:
+        group(20)
+        web_line(L([(-0.9 * a_len, yb), (xR1 - 4, yb)]), 4)
+        end()
     top = yA - (n - 1) * q
     for x_, y0_, y1_ in ((xR2, top - 7, yBm + 7), (xR1, yAr - 5, yBm + 7)):
         for w_, col in ((3.4, INK), (1.6, THREAD)):
             add(f'<line x1="{x_ * s:.1f}" y1="{y0_ * sy:.1f}" x2="{x_ * s:.1f}" y2="{y1_ * sy:.1f}" stroke="{col}" stroke-width="{w_}"/>')
+    if tack:
+        add(f'<rect x="{50 * s - 3.5:.1f}" y="{(top - 10) * sy:.1f}" width="7" height="{(yBm + 10 - top + 10) * sy:.1f}" rx="2" '
+            f'fill="{TACK}"/>')
     add("</g>")
     pts = {"A": (-0.6 * a_len, top), "Ain": (-0.6 * a_len, yA), "B": (xAf + 0.5 * b_len, yBm), "Afold": (xAf + (n - 1) * q, (yA + yAr) / 2),
            "Bfold": (xBf, (yBa + yBm) / 2), "Barm": (50, yBa), "curl": (xAc, (yAc + yAr) / 2), "row1": (xR1, yBm + 7),
            "row1top": (xR1, yAr - 5), "row2": (xR2, yBm + 7), "row2top": (xR2, top - 7), "Aret": (55, yAr + (n - 1) * q),
            "pocket": (-0.6 * a_len, yP[0] if pocket else 0), "pfold": (xPf, -1.5 * p), "web": (xBe - 0.3 * b_len, yBm - 8),
            "loop": (xAf + (n - 1) * q + 0.55 * b_len, yBm - 11.5), "Bout": (xAf + 0.5 * b_len, yBm - 5),
-           "wrap": (45, ym2), "wrapin": (45, ym1),
+           "wrap": (45, ym2), "wrapin": (45, ym1), "band": (-0.5 * a_len, yb), "tack": (50, yBm + 10),
            "hang": (xAf + (n - 1) * q + 0.5 * b_len, ym2) if hang_b else (-0.35 * a_len, yA - (n - 1) * q - 12)}
     return lambda name: P(*pts[name])
 
@@ -617,8 +629,8 @@ def step2():
 # ============================== STEP 4: daisy chains onto their bases =============================================
 def step4():
     W, H = 900, 500
-    start(W, H, "Step 4: daisy chains onto their bases. a, the upper bases: a daisy chain at the front end; b, the "
-                "long lower piece: a daisy chain just behind each front corner, the corners marked.")
+    start(W, H, "Step 4: daisy chains onto their bases. a, the four bases, upper and lower: a daisy chain at the "
+                "front end; b, the belly band, a separate piece.")
     K = 29.0
     ww = 0.625 * K
 
@@ -641,14 +653,14 @@ def step4():
     # a: an upper base, back corner seam to front corner seam
     y = 120
     x0 = 60
-    panel(20, 40, "a", "Upper bases (2): daisy chain at the front end")
+    panel(20, 40, "a", "Bases (4, upper and lower): daisy chain at the front end")
     group(8)
     L = DEP + 2 * SA
     webbing(x0, x0 + L * K, y)
     daisy(x0 + (SA + DEP - SSD_L) * K, y)
     end()
     seam_zone(x0, x0 + SA * K, y, ["back corner", "seam"])
-    seam_zone(x0 + (SA + DEP) * K, x0 + L * K, y, ["front corner", "seam (21 in)"])
+    seam_zone(x0 + (SA + DEP) * K, x0 + L * K, y, ["front corner seam", "(21 in, or 9 in)"])
     dim_h(x0 + (SA + DEP - SSD_L) * K, x0 + (SA + DEP) * K, y - ww / 2 - 22, "2 3/4: 3 loops", below=False)
     dim_h(x0 + SA * K, x0 + (SA + DEP) * K, y + ww / 2 + 66, "8 across the side panel")
     # side view of the daisy chain: loops lie flat, sewn taut
@@ -665,46 +677,18 @@ def step4():
     lines(sx + SSD_L * K / 2, sy + 22, ["edge on: flush loops,", "sewn taut"], anchor="middle")
     lines(sx - 20, sy + 70, ["Bar tack at each end and between", "the loops."], fill=MUTED)
 
-    # b: the long lower piece, back corner seam to back corner seam, through both front corner seams
-    y = 365
-    x0 = 30
-    panel(20, 282, "b", "Lower piece: a daisy chain behind each front corner")
-    L = SA + DEP + WID + DEP + SA
-    k2 = (W - 60) / L
-    K_save = K
-    K = k2
-
-    def at(u):
-        return x0 + u * K
-
-    ww2 = 0.625 * K_save
-    group(8)
-    add(f'<rect x="{at(0):.1f}" y="{y - ww2 / 2:.1f}" width="{L * K:.1f}" height="{ww2:.1f}" fill="{WEB}" stroke="{WEB_E}" stroke-width="1"/>')
-    for c in (SA + DEP, SA + DEP + WID):
-        d0 = c - SSD_L if c == SA + DEP else c
-        xa, xb = at(d0), at(d0 + SSD_L)
-        add(f'<rect x="{xa:.1f}" y="{y - ww2 / 2 + 2:.1f}" width="{xb - xa:.1f}" height="{ww2 - 4:.1f}" fill="#3A3A3A" '
-            f'stroke="{WEB_E}" stroke-width="1"/>')
-        for i in range(4):
-            bar_tack(xa + (xb - xa) * i / 3 + (4 if i == 0 else -4 if i == 3 else 0), y, ww2 + 6, 6)
-    end()
+    # b: the belly band, a separate piece: its ends go into the front corner seams at step 13
+    y = 380
+    panel(20, 282, "b", "Belly band: 11, the ends sealed")
+    bx0 = 120
+    bK = (W - 2 * bx0) / WID
     group(20)
-    add(f'<rect x="{at(SA + DEP):.1f}" y="{y - ww2 / 2:.1f}" width="{WID * K:.1f}" height="{ww2:.1f}" fill="none" '
-        f'stroke="{WEB_E}" stroke-width="1"/>')
+    add(f'<rect x="{bx0:.1f}" y="{y - ww / 2:.1f}" width="{WID * bK:.1f}" height="{ww:.1f}" fill="{WEB}" stroke="{WEB_E}" stroke-width="1"/>')
     end()
-    for c in (SA + DEP, SA + DEP + WID):
-        xc = at(c)
-        add(f'<line x1="{xc:.1f}" y1="{y - ww2 / 2 - 14:.1f}" x2="{xc:.1f}" y2="{y + ww2 / 2 + 14:.1f}" stroke="{INK}" stroke-width="1.6"/>')
-        text(xc, y - ww2 / 2 - 20, "mark: front corner", size=12, anchor="middle")
-    for u0, u1 in ((0, SA), (L - SA, L)):
-        add(f'<rect x="{at(u0):.1f}" y="{y - ww2 / 2 - 8:.1f}" width="{(u1 - u0) * K:.1f}" height="{ww2 + 16:.1f}" '
-            f'fill="{INK}" fill-opacity="0.08" stroke="{MUTED}" stroke-width="0.8" stroke-dasharray="3 2"/>')
-    lines(at(SA / 2), y + ww2 / 2 + 26, ["back corner", "seam"], anchor="start")
-    lines(at(L - SA / 2), y + ww2 / 2 + 26, ["back corner", "seam"], anchor="end")
-    dim_h(at(SA), at(SA + DEP), y + ww2 / 2 + 66, "side, 8")
-    dim_h(at(SA + DEP), at(SA + DEP + WID), y + ww2 / 2 + 30, "belly band: across the inside of the front, 11")
-    dim_h(at(SA + DEP + WID), at(L - SA), y + ww2 / 2 + 66, "side, 8")
-    lines(W / 2, H - 14, ["One piece, 28 in: the lower snowshoe straps' bases and the belly band (step 13 passes it through the front corner seams)."],
+    for xc in (bx0, bx0 + WID * bK):
+        add(f'<line x1="{xc:.1f}" y1="{y - ww / 2 - 14:.1f}" x2="{xc:.1f}" y2="{y + ww / 2 + 14:.1f}" stroke="{INK}" stroke-width="1.6"/>')
+    dim_h(bx0, bx0 + WID * bK, y + ww / 2 + 30, "11: across the inside of the front, seam line to seam line")
+    lines(W / 2, y - ww / 2 - 30, ["Its ends go in under each front corner seam's roll at step 13, bar-tacked to the lower base's end."],
           anchor="middle")
     finish(4)
 
@@ -1469,8 +1453,8 @@ def step13():
     W, H = 900, 640
     start(W, H, "Step 13: front corner seams, one side at a time. a, the side's front edge to the front and the "
                 "Cordura's wrap-up, from the dot at the Cordura's fold up, catching the upper base at 21 in and passing "
-                "the belly band through at 9 in; the side's bottom edge stays open until step 26. b, the seam "
-                "double-welted with the front as A, the roll unbroken past the band.")
+                "the lower base's end and the belly band's at 9 in; the side's bottom edge stays open until step 26. b, the "
+                "seam double-welted with the front as A, unbroken, and one bar tack through both webbing ends.")
     K = 17.0
     # a: the corner opened flat: the side panel on the left, the front on the right, the base hanging below the front
     cx, gy = 230, 470                          # the corner line, and the ground (the Cordura's fold)
@@ -1499,7 +1483,7 @@ def step13():
         f'fill-opacity="0.35" stroke="{WEB_E}" stroke-dasharray="4 3"/>')
     end()
     leader(T(0, 21)[0], T(0, 21)[1], T(5.5, 0)[0] + 20, T(0, 21.6)[1], "", rows=["upper base's front end,", "caught at 21"])
-    leader(T(2.5, 9)[0], T(2.5, 9)[1], T(5.5, 0)[0] + 20, T(0, 9.6)[1], "", rows=["belly band: passes", "through, across the", "inside of the front"])
+    leader(T(2.5, 9)[0], T(2.5, 9)[1], T(5.5, 0)[0] + 20, T(0, 9.6)[1], "", rows=["9: lower base and", "belly band, their ends", "bar-tacked in the seam"])
     leader(T(0, 15)[0], T(0, 15)[1], T(5.5, 0)[0] + 20, T(0, 15)[1], "", rows=["front corner seam"])
     leader(T(0, 0)[0], T(0, 0)[1], T(5.5, 0)[0] + 20, T(0, 0.3)[1] + 10, "", rows=["start at the dot on", "the Cordura's fold"])
     leader(T(-DEP / 2, 0)[0], T(0, 0)[1], T(-DEP, 0)[0] - 6, T(0, -3.2)[1], "", anchor="start", rows=["side's bottom edge: open,", "to the base at step 26"])
@@ -1509,51 +1493,54 @@ def step13():
 
     cut_line(T(-DEP - 0.5, 9.0), T(6.0, 9.0), (0, 1))
 
-    # b: double-welted, the front as A, the roll unbroken past the band
-    panel(540, 40, "b", "Double-welt, the front as A, unbroken")
+    # b: double-welted, the front as A, unbroken: the lower base's end in the seam from the side, the belly band's
+    #    end under the roll from the front, one bar tack down the seam's middle through both
+    panel(540, 40, "b", "The front as A; base and band bar-tacked")
     t = 6
     k = 46.0
-    text(560, 92, "1. The welt, rolled onto the front", size=13, weight=600)
-    text(560, 110, "cross section, opened flat, outside up", size=12, fill=MUTED)
-    at = felled(745, 200, s=1.5, flip=True, a_len=60, b_len=30, t=6, a_fills=("#5A5D63",), b_fill=ULTRA, ga=17, gb=9)
+    text(560, 92, "1. At the band, cross section", size=13, weight=600)
+    text(560, 110, "opened flat, outside up", size=12, fill=MUTED)
+    at = felled(735, 205, s=1.5, flip=True, a_len=50, b_len=34, t=6, a_fills=("#5A5D63",), b_fill=ULTRA, ga=17, gb=9,
+                web=True, web_to=6, band=True, tack=True)
     leader(*at("A"), at("A")[0] + 10, 140, "", rows=["front (A)"])
     leader(*at("B"), at("B")[0] + 10, 140, "", anchor="end", rows=["side (B)"])
-    leader(*at("row2"), at("row2")[0] + 20, 290, "", rows=["2: second row, ~1/4 in"])
-    leader(*at("row1"), at("row1")[0] - 20, 290, "", anchor="end", rows=["1: plain seam"])
+    leader(*at("band"), 800, 222, "", rows=["belly band:", "its end under", "the roll"])
+    leader(*at("web"), 562, 338, "", rows=["lower base, on the side's outside face"])
+    leader(*at("tack"), at("tack")[0] + 40, 300, "", rows=["bar tack, down the", "seam's middle"])
+    leader(*at("row1"), at("row1")[0] - 14, 300, "", anchor="end", rows=["1: plain seam"])
+    leader(*at("row2"), at("row2")[0] + 40, 278, "", rows=["2: second row"])
 
-    # 2: from inside: the roll on the front, unbroken; at the band only the side's allowance is clipped, and that
-    #    stretch lies flat over the band, which rolls in with the allowances and runs on across the front
-    ox, oy = 655, 380
-    text(560, 338, "2. At the band: clip the side's allowance only", size=13, weight=600)
-    sh = 2.6 * k
+    # 2: from inside: the roll on the front, unbroken; the band's end under it, the base's (on the outside) under the
+    #    seam, the bar tack between the rows
+    ox, oy = 655, 410
+    text(560, 372, "2. From inside", size=13, weight=600)
+    sh = 2.4 * k
     group(9)
     add(f'<rect x="{ox - 2.2 * k:.1f}" y="{oy:.1f}" width="{2.2 * k:.1f}" height="{sh:.1f}" fill="{ULTRA}" stroke="{ULTRA_E}"/>')
     end()
     group(17)
     add(f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{2.0 * k:.1f}" height="{sh:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
     end()
-    by0, by1 = oy + sh / 2 - 0.3125 * k - 5, oy + sh / 2 + 0.3125 * k + 5
     a_ = 0.4 * k                               # the roll's width on the front
-    group(20)                                   # the band: on the side's outside (hidden), then out across the front
-    add(f'<rect x="{ox - 2.2 * k:.1f}" y="{oy + sh / 2 - 0.3125 * k:.1f}" width="{2.2 * k:.1f}" height="{0.625 * k:.1f}" '
-        f'fill="none" stroke="{WEB_E}" stroke-dasharray="4 3"/>')
-    add(f'<rect x="{ox:.1f}" y="{oy + sh / 2 - 0.3125 * k:.1f}" width="{2.0 * k:.1f}" height="{0.625 * k:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
+    yb0, wb = oy + sh / 2 - 0.3125 * k, 0.625 * k
+    group(8)                                   # the base: on the side's outside, hidden, its end in under the roll
+    add(f'<rect x="{ox - 2.2 * k:.1f}" y="{yb0:.1f}" width="{2.2 * k + a_ * 0.75:.1f}" height="{wb:.1f}" fill="none" '
+        f'stroke="{WEB_E}" stroke-dasharray="4 3"/>')
     end()
-    for y0_, y1_ in ((oy, by0), (by1, oy + sh)):           # the roll, the side's allowance wrapped round the front's
-        add(f'<rect x="{ox:.1f}" y="{y0_:.1f}" width="{a_:.1f}" height="{y1_ - y0_:.1f}" rx="3" fill="#3A3D42" stroke="{ULTRA_E}"/>')
-    add(f'<rect x="{ox:.1f}" y="{by0:.1f}" width="{a_:.1f}" height="{by1 - by0:.1f}" fill="#4A4D53" fill-opacity="0.8" '
-        f'stroke="{ULTRA_E}"/>')                             # the clipped stretch of the side's allowance, flat over the band
-    for yc in (by0, by1):
-        add(f'<path d="M{ox + 2:.1f},{yc:.1f} L{ox + a_:.1f},{yc:.1f}" stroke="{INK}" stroke-width="2"/>')
+    group(20)                                  # the band: across the front's inside, its end under the roll
+    add(f'<rect x="{ox + 2:.1f}" y="{yb0:.1f}" width="{2.0 * k - 2:.1f}" height="{wb:.1f}" fill="{WEB}" stroke="{WEB_E}"/>')
+    end()
+    add(f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{a_:.1f}" height="{sh:.1f}" rx="3" fill="#3A3D42" fill-opacity="0.9" '
+        f'stroke="{ULTRA_E}"/>')               # the roll, over the band's end
     stitch(f"M{ox:.1f},{oy:.1f} L{ox:.1f},{oy + sh:.1f}", w=1.8)
-    stitch(f"M{ox + a_ * 0.6:.1f},{oy:.1f} L{ox + a_ * 0.6:.1f},{oy + sh:.1f}", w=1.6)
+    stitch(f"M{ox + a_ * 0.75:.1f},{oy:.1f} L{ox + a_ * 0.75:.1f},{oy + sh:.1f}", w=1.6)
+    add(f'<rect x="{ox + a_ * 0.37 - 3:.1f}" y="{yb0 - 5:.1f}" width="6" height="{wb + 10:.1f}" rx="1.5" fill="{TACK}"/>')
     text(ox - 1.1 * k, oy - 8, "side", size=11.5, fill=MUTED, anchor="middle")
     text(ox + 1.0 * k, oy - 8, "front", size=11.5, fill=MUTED, anchor="middle")
-    leader(ox + a_, by0, ox - 2.2 * k - 10, by0 - 22, "", anchor="end", rows=["clips: the side's", "allowance only"])
-    add(f'<line x1="{ox + a_:.1f}" y1="{by1:.1f}" x2="{ox - 2.2 * k - 10:.1f}" y2="{by0 - 22:.1f}" stroke="{INK}" stroke-width="1"/>')
-    leader(ox + a_ * 0.6, oy + 14, ox + 2.0 * k + 12, oy + 10, "", rows=["roll and row 2:", "unbroken"])
-    leader(ox + 1.5 * k, oy + sh / 2, ox + 2.0 * k + 12, oy + sh / 2 + 22, "", rows=["band: rolled in,", "caught by both", "rows, then on", "across the front"])
-    lines(560, oy + sh + 50, ["From inside. That clipped stretch lies flat over the band", "instead of wrapping; the roll and both rows run on."], fill=INK)
+    leader(ox + a_ * 0.37, yb0 - 5, ox - 2.2 * k - 8, oy + 14, "", anchor="end", rows=["bar tack:", "both ends"])
+    leader(ox + a_ * 0.75, oy + 12, ox + 2.0 * k + 12, oy + 8, "", rows=["roll and row 2:", "unbroken"])
+    leader(ox + 1.5 * k, oy + sh / 2, ox + 2.0 * k + 12, oy + sh / 2 + 16, "", rows=["belly band, on", "across the front"])
+    leader(ox - 1.6 * k, yb0 + wb, ox - 2.2 * k - 8, oy + sh - 6, "", anchor="end", rows=["lower base,", "outside"])
     finish(13)
 
 

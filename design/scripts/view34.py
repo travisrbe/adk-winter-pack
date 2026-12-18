@@ -489,7 +489,7 @@ notes = [
     "Zip pocket hanging inside the door from its hinge seam, ~7 x 4 in; holds a car key fob.",
     "Left shoulder strap and hipbelt wing (the right ones show past the back); bottle sleeves. See the hipbelt sheet.",
     "Snowshoe straps on both side panels; compression straps without snowshoes.",
-    "Belly band across the inside of the front at ~9 in: the lower snowshoe daisy bases, carried on through the front corner seams.",
+    "Belly band across the inside of the front at ~9 in, bar-tacked to the lower snowshoe daisy bases' ends in the front corner seams.",
     "Packed and rolled: stands ~25 in, ~47 L by SWD’s formula.",
 ]
 y_ = NY + 28

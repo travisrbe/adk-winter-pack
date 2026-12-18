@@ -655,7 +655,7 @@ with tag(2, "webbing", note="Edge-on: the front top-strap loops, with the axe sh
 # that clips into a flush daisy chain near the front-side edge. The daisy sews onto the front end of a 16 mm webbing
 # base that runs across the side panel, caught in the front and back corner seams. Pull tail hangs down and forward.
 for yy in (418, 682):
-    _bn = "The lower base carries on through the front corner seam as the belly band (20)." if yy == 682 else None
+    _bn = "The lower base's front end is bar-tacked to the belly band's in the front corner seam (20)." if yy == 682 else None
     with tag(8, "webbing", note=_bn):
         add(f'<line x1="{fx_edge}" y1="{yy}" x2="{bx_edge}" y2="{yy}" stroke="#7A7E84" stroke-width="15"/>')   # the base
         add(f'<line x1="{fx_edge}" y1="{yy}" x2="{bx_edge}" y2="{yy}" stroke="#2B2B2B" stroke-width="12"/>')
@@ -826,10 +826,10 @@ with tag(16, "hardware"):
     add(f'<line x1="{PK_L + 11}" y1="{PK_ZY:.1f}" x2="{PK_R - 11}" y2="{PK_ZY:.1f}" stroke="{STAY}" stroke-width="3.5" '
         f'stroke-dasharray="2 2"/>')
     add(f'<rect x="{PK_R - 21}" y="{PK_ZY - 5:.1f}" width="9" height="10" rx="1.5" fill="{STAY}"/>')   # its slider, closed
-# belly band (hidden line): the lower snowshoe daisy bases carried on through the front corner seams and across the
-# inside of the front at ~9 in, over the door opening; one piece from back corner to back corner
+# belly band (hidden line): across the inside of the front at ~9 in, over the door opening; its ends bar-tacked to
+# the lower snowshoe daisy bases' ends in the front corner seams
 BB_Y = GROUND - 9 * 22
-with tag(20, "webbing", note="The lower snowshoe-strap bases (8), carried on through the front corner seams and across the inside of the front."):
+with tag(20, "webbing", note="Across the inside of the front, its ends bar-tacked to the lower snowshoe-strap bases' (8) in the front corner seams."):
     add(f'<rect x="{fx - HALF_W}" y="{BB_Y - 7}" width="{2 * HALF_W}" height="14" fill="{STAY}" fill-opacity="0.10" '
         f'stroke="#141414" stroke-width="5" stroke-opacity="0.35"/>')
     add(f'<rect x="{fx - HALF_W}" y="{BB_Y - 7}" width="{2 * HALF_W}" height="14" fill="none" stroke="{STAY}" '

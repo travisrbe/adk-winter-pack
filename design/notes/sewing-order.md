@@ -25,11 +25,10 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
    - Make the back top-strap loops, the front top-strap loops and the axe shaft loops.
    - Fold each strap wedge along its long edge over its lower shoulder strap webbing, cut both ends at **45°** together, and stitch the wedge's open edges.
    - Box-stitch each wedge to its webbing: one stitch line round the webbing's edges through the wedge, from where the webbing comes out of the tip to just outside the seam allowance, with no X.
+   - Cut the belly band, **11 in**.
    - Sew the hook-and-loop onto the stay sleeves and their top flaps.
 4. **Sew the daisy chains onto their bases.**
-   - Sew one onto each of the two upper bases.
-   - Sew two onto the long lower piece, one just behind each front corner.
-   - Mark where the long piece crosses each corner.
+   - Sew one onto the front end of each of the four bases, two upper and two lower.
 5. **Make the storm flap.**
    - Fold the UltraGrid strip in half along its length.
    - Sew the Rigilene channel **5/8 in** from the fold, through both layers.
@@ -70,11 +69,13 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
 
 ## Body below the band
 
-13. **Sew the front corner seams, one side at a time.** Double-welt each with the front as A, the roll turned onto the front and unbroken from the fold to the top.
-    - Sew the side's front edge to the front and the Cordura's wrap-up, starting at the dot on the Cordura's fold and sewing up. The side's bottom edge stays open until step 26.
-    - Catch the upper base's front end at **21 in**, and pass the belly band through at **9 in**, between the allowances.
-    - At the belly band, clip only the side's allowance, just above and below the band. That stretch lies flat over the band instead of wrapping round the front's allowance; the band rolls onto the front with the allowances.
-    - Fold the storm flap back out of the way and sew the second row about **1/4 in** from the seam, through the front and the roll, catching the band. It clears the zip tape by about **1/8 in**.
+13. **Sew the front corner seams, one side at a time.** Double-welt each with the front as A, the roll turned onto the front, unbroken from the fold to the top.
+    - Lay the upper base's front end at **21 in** and the lower base's at **9 in** on the side's outside face, each end about **1/4 in** past the seam line.
+    - Sew the plain seam, the side's front edge to the front and the Cordura's wrap-up, starting at the dot on the Cordura's fold and sewing up. The side's bottom edge stays open until step 26.
+    - On the front's inside, lay the belly band's end at **9 in**, up to the seam line.
+    - Roll the allowances onto the front, over the band's end.
+    - Fold the storm flap back out of the way and sew the second row about **1/4 in** from the seam, through the front, the band and the roll. It clears the zip tape by about **1/8 in**.
+    - Bar tack down the middle of the seam at **9 in**, between the rows, through everything: both webbing ends included.
 14. **Make the front roll-top sleeve and sew it onto the top band.**
     - Fold the strip's long edges **1/4 in** to the middle, fold it in half and turn its ends under.
     - Sew the Rigilene channel row **5/8 in** below the fold.

@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" aria-label="Step 4: daisy chains onto their bases. a, the upper bases: a daisy chain at the front end; b, the long lower piece: a daisy chain just behind each front corner, the corners marked.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" aria-label="Step 4: daisy chains onto their bases. a, the four bases, upper and lower: a daisy chain at the front end; b, the belly band, a separate piece.">
 <defs><pattern id="chiliD" width="4.33" height="4.33" patternUnits="userSpaceOnUse"><rect width="4.33" height="4.33" fill="#93402A"/><path d="M0,0.35 H4.33 M0,0.95 H4.33 M0.35,0 V4.33 M0.95,0 V4.33" stroke="#24120D" stroke-width="0.28" fill="none"/></pattern></defs>
 <rect width="900" height="500" fill="#FAF8F5"/>
 <circle cx="31.0" cy="35.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="31.0" y="39.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">a</text>
-<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Upper bases (2): daisy chain at the front end</text>
+<text x="50.0" y="40.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Bases (4, upper and lower): daisy chain at the front end</text>
 <g data-f="8">
 <rect x="60.0" y="110.9" width="261.0" height="18.1" fill="#262626" stroke="#5A5A5A" stroke-width="1"/>
 <rect x="226.8" y="112.9" width="79.8" height="14.1" fill="#3A3A3A" stroke="#5A5A5A" stroke-width="1"/>
@@ -20,8 +20,8 @@
 <text x="67.2" y="155.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="middle">back corner</text>
 <text x="67.2" y="171.3" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="middle">seam</text>
 <rect x="306.5" y="102.9" width="14.5" height="34.1" fill="#1F2328" fill-opacity="0.08" stroke="#6B6F76" stroke-width="0.8" stroke-dasharray="3 2"/>
-<text x="313.8" y="155.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="middle">front corner</text>
-<text x="313.8" y="171.3" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="middle">seam (21 in)</text>
+<text x="313.8" y="155.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="middle">front corner seam</text>
+<text x="313.8" y="171.3" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="middle">(21 in, or 9 in)</text>
 <line x1="226.8" y1="88.9" x2="306.5" y2="88.9" stroke="#1F2328" stroke-width="1"/>
 <line x1="226.8" y1="83.9" x2="226.8" y2="93.9" stroke="#1F2328" stroke-width="1"/>
 <line x1="306.5" y1="83.9" x2="306.5" y2="93.9" stroke="#1F2328" stroke-width="1"/>
@@ -44,52 +44,15 @@
 <text x="371.0" y="208.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">the loops.</text>
 <circle cx="31.0" cy="277.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="31.0" y="281.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
-<text x="50.0" y="282.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Lower piece: a daisy chain behind each front corner</text>
-<g data-f="8">
-<rect x="30.0" y="355.9" width="840.0" height="18.1" fill="#262626" stroke="#5A5A5A" stroke-width="1"/>
-<rect x="202.5" y="357.9" width="82.5" height="14.1" fill="#3A3A3A" stroke="#5A5A5A" stroke-width="1"/>
-<path d="M194.4,362.0 L218.6,362.0 L218.6,368.0 L194.4,368.0 Z" fill="#1F2328" fill-opacity="0.55"/>
-<path d="M194.4,362.0 L196.2,368.0 L197.9,362.0 L199.6,368.0 L201.3,362.0 L203.1,368.0 L204.8,362.0 L206.5,368.0 L208.2,362.0 L209.9,368.0 L211.7,362.0 L213.4,368.0 L215.1,362.0 L216.8,368.0 L218.6,362.0" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
-<path d="M217.9,362.0 L242.1,362.0 L242.1,368.0 L217.9,368.0 Z" fill="#1F2328" fill-opacity="0.55"/>
-<path d="M217.9,362.0 L219.7,368.0 L221.4,362.0 L223.1,368.0 L224.8,362.0 L226.6,368.0 L228.3,362.0 L230.0,368.0 L231.7,362.0 L233.4,368.0 L235.2,362.0 L236.9,368.0 L238.6,362.0 L240.3,368.0 L242.1,362.0" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
-<path d="M245.4,362.0 L269.6,362.0 L269.6,368.0 L245.4,368.0 Z" fill="#1F2328" fill-opacity="0.55"/>
-<path d="M245.4,362.0 L247.2,368.0 L248.9,362.0 L250.6,368.0 L252.3,362.0 L254.1,368.0 L255.8,362.0 L257.5,368.0 L259.2,362.0 L260.9,368.0 L262.7,362.0 L264.4,368.0 L266.1,362.0 L267.8,368.0 L269.6,362.0" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
-<path d="M268.9,362.0 L293.1,362.0 L293.1,368.0 L268.9,368.0 Z" fill="#1F2328" fill-opacity="0.55"/>
-<path d="M268.9,362.0 L270.7,368.0 L272.4,362.0 L274.1,368.0 L275.8,362.0 L277.6,368.0 L279.3,362.0 L281.0,368.0 L282.7,362.0 L284.4,368.0 L286.2,362.0 L287.9,368.0 L289.6,362.0 L291.3,368.0 L293.1,362.0" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
-<rect x="615.0" y="357.9" width="82.5" height="14.1" fill="#3A3A3A" stroke="#5A5A5A" stroke-width="1"/>
-<path d="M606.9,362.0 L631.1,362.0 L631.1,368.0 L606.9,368.0 Z" fill="#1F2328" fill-opacity="0.55"/>
-<path d="M606.9,362.0 L608.7,368.0 L610.4,362.0 L612.1,368.0 L613.8,362.0 L615.6,368.0 L617.3,362.0 L619.0,368.0 L620.7,362.0 L622.4,368.0 L624.2,362.0 L625.9,368.0 L627.6,362.0 L629.3,368.0 L631.1,362.0" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
-<path d="M630.4,362.0 L654.6,362.0 L654.6,368.0 L630.4,368.0 Z" fill="#1F2328" fill-opacity="0.55"/>
-<path d="M630.4,362.0 L632.2,368.0 L633.9,362.0 L635.6,368.0 L637.3,362.0 L639.1,368.0 L640.8,362.0 L642.5,368.0 L644.2,362.0 L645.9,368.0 L647.7,362.0 L649.4,368.0 L651.1,362.0 L652.8,368.0 L654.6,362.0" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
-<path d="M657.9,362.0 L682.1,362.0 L682.1,368.0 L657.9,368.0 Z" fill="#1F2328" fill-opacity="0.55"/>
-<path d="M657.9,362.0 L659.7,368.0 L661.4,362.0 L663.1,368.0 L664.8,362.0 L666.6,368.0 L668.3,362.0 L670.0,368.0 L671.7,362.0 L673.4,368.0 L675.2,362.0 L676.9,368.0 L678.6,362.0 L680.3,368.0 L682.1,362.0" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
-<path d="M681.4,362.0 L705.6,362.0 L705.6,368.0 L681.4,368.0 Z" fill="#1F2328" fill-opacity="0.55"/>
-<path d="M681.4,362.0 L683.2,368.0 L684.9,362.0 L686.6,368.0 L688.3,362.0 L690.1,368.0 L691.8,362.0 L693.5,368.0 L695.2,362.0 L696.9,368.0 L698.7,362.0 L700.4,368.0 L702.1,362.0 L703.8,368.0 L705.6,362.0" fill="none" stroke="#C9CDD3" stroke-width="1.1"/>
-</g>
+<text x="50.0" y="282.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Belly band: 11, the ends sealed</text>
 <g data-f="20">
-<rect x="285.0" y="355.9" width="330.0" height="18.1" fill="none" stroke="#5A5A5A" stroke-width="1"/>
+<rect x="120.0" y="370.9" width="660.0" height="18.1" fill="#262626" stroke="#5A5A5A" stroke-width="1"/>
 </g>
-<line x1="285.0" y1="341.9" x2="285.0" y2="388.1" stroke="#1F2328" stroke-width="1.6"/>
-<text x="285.0" y="335.9" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">mark: front corner</text>
-<line x1="615.0" y1="341.9" x2="615.0" y2="388.1" stroke="#1F2328" stroke-width="1.6"/>
-<text x="615.0" y="335.9" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">mark: front corner</text>
-<rect x="30.0" y="347.9" width="15.0" height="34.1" fill="#1F2328" fill-opacity="0.08" stroke="#6B6F76" stroke-width="0.8" stroke-dasharray="3 2"/>
-<rect x="855.0" y="347.9" width="15.0" height="34.1" fill="#1F2328" fill-opacity="0.08" stroke="#6B6F76" stroke-width="0.8" stroke-dasharray="3 2"/>
-<text x="37.5" y="400.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">back corner</text>
-<text x="37.5" y="416.3" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">seam</text>
-<text x="862.5" y="400.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="end">back corner</text>
-<text x="862.5" y="416.3" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="end">seam</text>
-<line x1="45.0" y1="440.1" x2="285.0" y2="440.1" stroke="#1F2328" stroke-width="1"/>
-<line x1="45.0" y1="435.1" x2="45.0" y2="445.1" stroke="#1F2328" stroke-width="1"/>
-<line x1="285.0" y1="435.1" x2="285.0" y2="445.1" stroke="#1F2328" stroke-width="1"/>
-<text x="165.0" y="456.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">side, 8</text>
-<line x1="285.0" y1="404.1" x2="615.0" y2="404.1" stroke="#1F2328" stroke-width="1"/>
-<line x1="285.0" y1="399.1" x2="285.0" y2="409.1" stroke="#1F2328" stroke-width="1"/>
-<line x1="615.0" y1="399.1" x2="615.0" y2="409.1" stroke="#1F2328" stroke-width="1"/>
-<text x="450.0" y="420.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">belly band: across the inside of the front, 11</text>
-<line x1="615.0" y1="440.1" x2="855.0" y2="440.1" stroke="#1F2328" stroke-width="1"/>
-<line x1="615.0" y1="435.1" x2="615.0" y2="445.1" stroke="#1F2328" stroke-width="1"/>
-<line x1="855.0" y1="435.1" x2="855.0" y2="445.1" stroke="#1F2328" stroke-width="1"/>
-<text x="735.0" y="456.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">side, 8</text>
-<text x="450.0" y="486.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="middle">One piece, 28 in: the lower snowshoe straps' bases and the belly band (step 13 passes it through the front corner seams).</text>
+<line x1="120.0" y1="356.9" x2="120.0" y2="403.1" stroke="#1F2328" stroke-width="1.6"/>
+<line x1="780.0" y1="356.9" x2="780.0" y2="403.1" stroke="#1F2328" stroke-width="1.6"/>
+<line x1="120.0" y1="419.1" x2="780.0" y2="419.1" stroke="#1F2328" stroke-width="1"/>
+<line x1="120.0" y1="414.1" x2="120.0" y2="424.1" stroke="#1F2328" stroke-width="1"/>
+<line x1="780.0" y1="414.1" x2="780.0" y2="424.1" stroke="#1F2328" stroke-width="1"/>
+<text x="450.0" y="435.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">11: across the inside of the front, seam line to seam line</text>
+<text x="450.0" y="340.9" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="middle">Its ends go in under each front corner seam's roll at step 13, bar-tacked to the lower base's end.</text>
 </svg>

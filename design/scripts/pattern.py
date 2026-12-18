@@ -1287,12 +1287,9 @@ notes_b = [
     "end of a base of 16 mm webbing that runs across the side panel (dash-dot), its back end caught in the back "
     "corner seam between the tab's ends. The upper base ends in the front corner seam. Nothing sews a daisy chain or its "
     "base to the panel between the seams.",
-    f"Belly band: the lower base doesn't stop at the front corner. It passes through the front corner seam, runs "
-    f"across the inside of the front at [{frac(BELLY_H)}], over the door opening, through the other front corner "
-    "seam and on as the other side's lower base: one piece of webbing from back corner seam to back corner seam, "
-    "caught by each corner seam it passes. How the front corner seams press where it passes is decided at the "
-    "machine: toward the front center gives the webbing a single bend but lays the allowance over the zip tape's "
-    "edge; or clip the allowance above and below the band and press only that stretch toward the front.",
+    f"Belly band: a separate piece of webbing across the inside of the front at [{frac(BELLY_H)}], over the door "
+    "opening, seam line to seam line. Its ends go in under the front corner seams' rolls, each bar-tacked there to "
+    "the lower base's end.",
 ]
 yy += 16
 for n_ in notes_b:
