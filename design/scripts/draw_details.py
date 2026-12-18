@@ -1741,6 +1741,48 @@ def step16():
     finish(16)
 
 
+# ============================== STEP 17: lumbar seam ==============================================================
+def step17():
+    W, H = 900, 420
+    start(W, H, "Step 17: the lumbar seam, the main exterior piece to the Cordura lumbar panel, double-welted with the "
+                "main piece as A, the roll turned up: the second row on the main piece, clear of the hipbelt's top edge line.")
+    K = 20.0
+    ox, oy = 50, 90                            # the piece's left edge at [9]
+    T = lambda u, h: (ox + u * K, oy + (9.0 - h) * K)
+    panel(20, 40, "a", "From the harness side")
+    group(15)
+    add(f'<rect x="{T(0, 0)[0]:.1f}" y="{T(0, 9)[1]:.1f}" width="{WID * K:.1f}" height="{3.5 * K:.1f}" fill="#5A5D63" stroke="{ULTRA_E}"/>')
+    end()
+    group(18)
+    add(f'<rect x="{T(0, 0)[0]:.1f}" y="{T(0, 5.5)[1]:.1f}" width="{WID * K:.1f}" height="{3.0 * K:.1f}" fill="{CORDURA}" stroke="{ULTRA_E}"/>')
+    end()
+    y55, y575, y5 = T(0, 5.5)[1], T(0, 5.75)[1], T(0, 5.0)[1]
+    add(f'<line x1="{T(0, 0)[0]:.1f}" y1="{y55:.1f}" x2="{T(WID, 0)[0]:.1f}" y2="{y55:.1f}" stroke="{ULTRA_E}" stroke-width="2.6"/>')
+    stitch(f"M{T(0, 0)[0]:.1f},{y575:.1f} L{T(WID, 0)[0]:.1f},{y575:.1f}", w=1.4, dash="4 3")
+    add(f'<line x1="{T(0, 0)[0]:.1f}" y1="{y5:.1f}" x2="{T(WID, 0)[0]:.1f}" y2="{y5:.1f}" stroke="#F3E7DD" stroke-width="1.1" '
+        f'stroke-dasharray="10 3 2 3"/>')
+    R = T(WID, 0)[0] + 16
+    leader(T(9.5, 0)[0], y575, R, y575 - 24, "", rows=["row 2, about 1/4 above,", "on the main piece [5 3/4]"])
+    leader(T(8.5, 0)[0], y55, R, y55 + 8, "", rows=["lumbar seam [5 1/2]: the", "main piece's fold over it"])
+    leader(T(7.5, 0)[0], y5, R, y5 + 40, "", rows=["hipbelt's top edge line", "(L) [5], step 18"])
+    text(T(WID / 2, 0)[0], T(0, 7.4)[1], "main exterior piece (A)", size=12, anchor="middle", fill=THREAD)
+    text(T(WID / 2, 0)[0], T(0, 3.6)[1], "lumbar panel, Cordura (B)", size=12, anchor="middle", fill="#F3E7DD")
+    cut_line(T(1.1, 9.4), T(1.1, 2.6), (1, 0))
+
+    # b: section: the main piece (A) up, the lumbar (B) down, the harness side on the left; the roll turned up
+    panel(560, 40, "b", "Cross section A\u2013A: the welt turned up")
+    at = felled(660, 160, s=1.6, sy=1.3, rot=-90, flip=True, a_len=40, b_len=45, t=6, a_fills=("#5A5D63",),
+                b_fill=CORDURA, ga=15, gb=18)
+    text(600, 76, "harness side", size=12.5, fill=MUTED, anchor="middle")
+    text(800, 76, "foam side", size=12.5, fill=MUTED, anchor="middle")
+    leader(*at("A"), at("A")[0] + 40, at("A")[1] + 10, "", rows=["main piece (A)"])
+    leader(*at("B"), at("B")[0] + 40, at("B")[1], "", rows=["lumbar, Cordura (B)"])
+    leader(*at("curl"), at("curl")[0] + 70, at("curl")[1] + 6, "", rows=["the roll, turned", "up onto the", "main piece"])
+    leader(*at("row2"), at("row2")[0] + 30, at("row2")[1] - 24, "", rows=["2: second row,", "on the main piece"])
+    leader(*at("row1"), at("row1")[0] + 40, at("row1")[1] + 30, "", rows=["1: plain seam, 1/2 in"])
+    finish(17)
+
+
 # ============================== STEP 18: hipbelt onto the lumbar panel ============================================
 def step18():
     W, H = 900, 470
@@ -2602,7 +2644,7 @@ def progress_box(n):
     p_finish(n)
 
 
-for fn in (seam_def, step1, step2, step3, step4, step5, step6, step7, step8, step9, step10, step11, step12, step13, step14, step15, step16, step18, step20, step21, step23, step24, step25, step26, step27, step28):
+for fn in (seam_def, step1, step2, step3, step4, step5, step6, step7, step8, step9, step10, step11, step12, step13, step14, step15, step16, step17, step18, step20, step21, step23, step24, step25, step26, step27, step28):
     fn()
 for k in range(7, 30):
     (progress_flat if k <= 23 else progress_box)(k)
