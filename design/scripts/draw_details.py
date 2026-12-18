@@ -638,7 +638,7 @@ def step4():
         add(f'<rect x="{x0:.1f}" y="{y - ww / 2:.1f}" width="{x1 - x0:.1f}" height="{ww:.1f}" fill="{WEB}" stroke="{WEB_E}" stroke-width="1"/>')
 
     def daisy(x0, y):
-        """Three loops sewn taut onto the base, front end at x0 + SSD_L: four bar tacks."""
+        """Three loops sewn a little loose onto the base, front end at x0 + SSD_L: four bar tacks."""
         x1 = x0 + SSD_L * K
         add(f'<rect x="{x0:.1f}" y="{y - ww / 2 + 2:.1f}" width="{x1 - x0:.1f}" height="{ww - 4:.1f}" fill="#3A3A3A" '
             f'stroke="{WEB_E}" stroke-width="1"/>')
@@ -663,18 +663,18 @@ def step4():
     seam_zone(x0 + (SA + DEP) * K, x0 + L * K, y, ["front corner seam", "(21 in, or 9 in)"])
     dim_h(x0 + (SA + DEP - SSD_L) * K, x0 + (SA + DEP) * K, y - ww / 2 - 22, "2 3/4: 3 loops", below=False)
     dim_h(x0 + SA * K, x0 + (SA + DEP) * K, y + ww / 2 + 66, "8 across the side panel")
-    # side view of the daisy chain: loops lie flat, sewn taut
-    sx, sy = x0 + L * K + 70, y + 2
+    # side view of the daisy chain: each loop 1/4 in longer than its gap, so it stands a little open (rise ~0.29 in)
+    sx, sy = x0 + L * K + 110, y + 2
     add(f'<line x1="{sx:.1f}" y1="{sy:.1f}" x2="{sx + SSD_L * K:.1f}" y2="{sy:.1f}" stroke="{WEB}" stroke-width="4"/>')
     for i in range(3):
         a0 = sx + SSD_L * K * i / 3
         a1 = sx + SSD_L * K * (i + 1) / 3
-        add(f'<path d="M{a0:.1f},{sy - 2:.1f} Q{(a0 + a1) / 2:.1f},{sy - 10:.1f} {a1:.1f},{sy - 2:.1f}" fill="none" '
+        add(f'<path d="M{a0:.1f},{sy - 2:.1f} Q{(a0 + a1) / 2:.1f},{sy - 2 - 2 * 0.29 * K:.1f} {a1:.1f},{sy - 2:.1f}" fill="none" '
             f'stroke="{WEB}" stroke-width="3.4"/>')
     for i in range(4):
         tx_ = sx + SSD_L * K * i / 3
         add(f'<rect x="{tx_ - 2:.1f}" y="{sy - 7:.1f}" width="4" height="10" fill="{INK}" fill-opacity="0.6"/>')
-    lines(sx + SSD_L * K / 2, sy + 22, ["edge on: flush loops,", "sewn taut"], anchor="middle")
+    lines(sx + SSD_L * K / 2, sy + 22, ["edge on: loops a little open,", "1/4 slack in each"], anchor="middle")
     lines(sx - 20, sy + 70, ["Bar tack at each end and between", "the loops."], fill=MUTED)
 
     # b: the belly band, a separate piece: its ends go into the front corner seams at step 13

@@ -30,18 +30,18 @@
 <line x1="74.5" y1="190.1" x2="74.5" y2="200.1" stroke="#1F2328" stroke-width="1"/>
 <line x1="306.5" y1="190.1" x2="306.5" y2="200.1" stroke="#1F2328" stroke-width="1"/>
 <text x="190.5" y="211.1" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2328" text-anchor="middle">8 across the side panel</text>
-<line x1="391.0" y1="122.0" x2="470.8" y2="122.0" stroke="#262626" stroke-width="4"/>
-<path d="M391.0,120.0 Q404.3,112.0 417.6,120.0" fill="none" stroke="#262626" stroke-width="3.4"/>
-<path d="M417.6,120.0 Q430.9,112.0 444.2,120.0" fill="none" stroke="#262626" stroke-width="3.4"/>
-<path d="M444.2,120.0 Q457.5,112.0 470.8,120.0" fill="none" stroke="#262626" stroke-width="3.4"/>
-<rect x="389.0" y="115.0" width="4" height="10" fill="#1F2328" fill-opacity="0.6"/>
-<rect x="415.6" y="115.0" width="4" height="10" fill="#1F2328" fill-opacity="0.6"/>
-<rect x="442.2" y="115.0" width="4" height="10" fill="#1F2328" fill-opacity="0.6"/>
-<rect x="468.8" y="115.0" width="4" height="10" fill="#1F2328" fill-opacity="0.6"/>
-<text x="430.9" y="144.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="middle">edge on: flush loops,</text>
-<text x="430.9" y="160.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="middle">sewn taut</text>
-<text x="371.0" y="192.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Bar tack at each end and between</text>
-<text x="371.0" y="208.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">the loops.</text>
+<line x1="431.0" y1="122.0" x2="510.8" y2="122.0" stroke="#262626" stroke-width="4"/>
+<path d="M431.0,120.0 Q444.3,103.2 457.6,120.0" fill="none" stroke="#262626" stroke-width="3.4"/>
+<path d="M457.6,120.0 Q470.9,103.2 484.2,120.0" fill="none" stroke="#262626" stroke-width="3.4"/>
+<path d="M484.2,120.0 Q497.5,103.2 510.8,120.0" fill="none" stroke="#262626" stroke-width="3.4"/>
+<rect x="429.0" y="115.0" width="4" height="10" fill="#1F2328" fill-opacity="0.6"/>
+<rect x="455.6" y="115.0" width="4" height="10" fill="#1F2328" fill-opacity="0.6"/>
+<rect x="482.2" y="115.0" width="4" height="10" fill="#1F2328" fill-opacity="0.6"/>
+<rect x="508.8" y="115.0" width="4" height="10" fill="#1F2328" fill-opacity="0.6"/>
+<text x="470.9" y="144.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="middle">edge on: loops a little open,</text>
+<text x="470.9" y="160.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="middle">1/4 slack in each</text>
+<text x="411.0" y="192.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">Bar tack at each end and between</text>
+<text x="411.0" y="208.2" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6B6F76" text-anchor="start">the loops.</text>
 <circle cx="31.0" cy="277.0" r="11" fill="#FFFFFF" stroke="#1F2328" stroke-width="1.5"/>
 <text x="31.0" y="281.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F2328" text-anchor="middle">b</text>
 <text x="50.0" y="282.0" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2328" text-anchor="start">Belly band: 11, the ends sealed</text>

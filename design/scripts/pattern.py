@@ -1283,7 +1283,7 @@ notes_b = [
     "loop larks-heads onto one axe loop, crosses the shaft and hooks onto the other. P: the axe loop's ends pass "
     "into the Cordura seam 1 in apart.",
     "S and T: each snowshoe strap's tab (S) is a loop whose two ends go into the back corner seam, one just above "
-    "and one just below its base's end, so the seam never stacks them. Its daisy chain (T) sews taut onto the front "
+    "and one just below its base's end, so the seam never stacks them. Its daisy chain (T), its loops a little loose for gloved clipping, sews onto the front "
     "end of a base of 16 mm webbing that runs across the side panel (dash-dot), its back end caught in the back "
     "corner seam between the tab's ends. The upper base ends in the front corner seam. Nothing sews a daisy chain or its "
     "base to the panel between the seams.",

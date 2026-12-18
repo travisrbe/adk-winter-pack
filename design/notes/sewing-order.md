@@ -29,6 +29,8 @@ Sew test bar tacks on scraps of the real layer stacks and settle the machine set
    - Sew the hook-and-loop onto the stay sleeves and their top flaps.
 4. **Sew the daisy chains onto their bases.**
    - Sew one onto the front end of each of the four bases, two upper and two lower.
+   - Leave about **1/4 in** of slack in each loop, so it stands a little open for a gloved hand to clip into.
+   - Bar tack at each end and between the loops.
 5. **Make the storm flap.**
    - Fold the UltraGrid strip in half along its length.
    - Sew the Rigilene channel **5/8 in** from the fold, through both layers.

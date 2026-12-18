@@ -389,7 +389,7 @@ for yy in (9.0, 21.0):
     poly3(side(rect2(6.7, yy - 0.3, DZ, yy + 0.3)), WEB, 'stroke="#000" stroke-width="0.8"')   # the tab, out of the seam
     line3(side([(0, yy), (DZ, yy)]), stroke="#5A5E64", w=13)          # the base, corner seam to corner seam
     line3(side([(0, yy), (DZ, yy)]), stroke="#2B2B2B", w=10)
-    tz = [0.18 + 0.91 * i for i in range(4)]                          # flush, taut daisy chain on the base's front end
+    tz = [0.18 + 0.91 * i for i in range(4)]                          # daisy chain on the base's front end
     line3(side([(tz[0] - 0.1, yy), (tz[-1] + 0.1, yy)]), stroke="#6A6E74", w=15)
     line3(side([(tz[0] - 0.1, yy), (tz[-1] + 0.1, yy)]), stroke="#1A1A1A", w=12)
     for z_ in tz:

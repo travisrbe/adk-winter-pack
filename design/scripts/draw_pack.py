@@ -652,7 +652,7 @@ with tag(2, "webbing", note="Edge-on: the front top-strap loops, with the axe sh
 # snowshoe straps (both alike; compression straps when no snowshoes are on): a short webbing loop, its ends in the
 # back-side seam just above and just below the base's end, and ~1 3/4 in forward of it the strap's adjustable gated G-hook (plastic), hooked onto the tab so the strap
 # and its hardware come off whole; the strap runs forward across the snowshoe to a flat metal G-hook
-# that clips into a flush daisy chain near the front-side edge. The daisy sews onto the front end of a 16 mm webbing
+# that clips into a daisy chain near the front-side edge, its loops a little loose for gloves. The daisy sews onto the front end of a 16 mm webbing
 # base that runs across the side panel, caught in the front and back corner seams. Pull tail hangs down and forward.
 for yy in (418, 682):
     _bn = "The lower base's front end is bar-tacked to the belly band's in the front corner seam (20)." if yy == 682 else None
@@ -660,12 +660,12 @@ for yy in (418, 682):
         add(f'<line x1="{fx_edge}" y1="{yy}" x2="{bx_edge}" y2="{yy}" stroke="#7A7E84" stroke-width="15"/>')   # the base
         add(f'<line x1="{fx_edge}" y1="{yy}" x2="{bx_edge}" y2="{yy}" stroke="#2B2B2B" stroke-width="12"/>')
     tacks = [fx_edge + 4 + 20 * i for i in range(4)]
-    with tag(8, "webbing", note="Flush daisy chain: the strap's G-hook clips into it, and its last loop doubles as an anchor "
+    with tag(8, "webbing", note="Daisy chain, its loops a little open for gloved clipping: the strap's G-hook clips into it, and its last loop doubles as an anchor "
                                 "for shock cords holding trekking poles (7), an umbrella or other gear."):
         add(f'<line x1="{tacks[0] - 3}" y1="{yy}" x2="{tacks[-1] + 3}" y2="{yy}" stroke="#6A6E74" stroke-width="15"/>')
         add(f'<line x1="{tacks[0] - 3}" y1="{yy}" x2="{tacks[-1] + 3}" y2="{yy}" stroke="#1A1A1A" stroke-width="12"/>')
     with tag(8, "seams"):
-        for x_ in tacks:                                                # bar tacks: a flush, taut daisy chain
+        for x_ in tacks:                                                # bar tacks between the daisy chain's loops
             add(f'<line x1="{x_}" y1="{yy - 6}" x2="{x_}" y2="{yy + 6}" stroke="#9A9A9A" stroke-width="2.4"/>')
     hx = (tacks[1] + tacks[2]) / 2                                      # the G-hook, in the middle loop
     LLX = bx_edge - 38                                                  # gated G-hook, ~1 3/4 in from the back seam
