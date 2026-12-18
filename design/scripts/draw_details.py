@@ -2072,7 +2072,7 @@ def step24():
     end()
     R = T(7, 0)[0] + 20
     leader(*T(-1.5, 21), T(-DEP, 0)[0] - 10, T(0, 21)[1], "", anchor="end", rows=["21: upper base end,", "the tab's ends either", "side of it"])
-    leader(*T(-1.5, 9), T(-DEP, 0)[0] - 10, T(0, 9)[1], "", anchor="end", rows=["9: lower base end,", "the tab's ends either", "side of it"])
+    leader(*T(-1.5, 9), T(-DEP, 0)[0] - 10, T(0, 12.4)[1], "", anchor="end", rows=["9: lower base end,", "the tab's ends either", "side of it"])
     leader(*T(-0.5, 2.6), T(-DEP, 0)[0] - 10, T(0, 3.2)[1], "", anchor="end", rows=["strap backer, inside", "(hidden): UltraGrid,", "folded, 3 in"])
     leader(*at(3.0, 0.5), R, T(0, 4.6)[1], "", rows=["strap webbing in its wedge, 45\u00b0", "up from the seam, laid on the", "exterior: comes out on the", "harness side"])
     leader(*T(0, 14), R, T(0, 14)[1], "", rows=["back corner seam, from", "the dot to the top"])
@@ -2083,7 +2083,7 @@ def step24():
     text(T(3.5, 0)[0], T(0, 12)[1], "BACK", size=12, weight=700, anchor="middle", fill=THREAD)
     text(T(3.5, 0)[0], T(0, 12)[1] + 15, "(exterior)", size=11, anchor="middle", fill=THREAD)
 
-    cut_line(T(-DEP + 0.6, 9.0), T(7.6, 9.0), (0, 1))
+    cut_line(T(-DEP - 1.4, 9.0), T(7 + 1.4, 9.0), (0, 1))
 
     # b: section across the seam at 9 in, opened flat, outside up: the user's double welt, mirrored so the backs (A,
     # two layers) run right and the side panel (B) left, the lower base on its outside face, its end in the plain seam
