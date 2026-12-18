@@ -37,8 +37,8 @@
 <text x="441.2" y="269.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C9CDD3" text-anchor="middle">exterior back</text>
 <rect x="492.0" y="227.0" width="21.0" height="77.0" fill="#4A4D53" stroke="#1C1D20" stroke-width="1"/>
 <path d="M492.0,227.0 L492.0,304.0" fill="none" stroke="#1F2328" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M488.5,254.3 L488.5,234.7 L394.0,199.0 L394.0,216.5 Z" fill="#93402A" stroke="#1C1D20" stroke-width="1"/>
-<path d="M488.5,276.7 L488.5,296.3 L394.0,332.0 L394.0,314.5 Z" fill="#93402A" stroke="#1C1D20" stroke-width="1"/>
+<path d="M490.6,251.5 L490.6,230.5 L373.0,217.9 L373.0,231.9 Z" fill="#93402A" stroke="#1C1D20" stroke-width="1"/>
+<path d="M490.6,279.5 L490.6,300.5 L373.0,313.1 L373.0,299.1 Z" fill="#93402A" stroke="#1C1D20" stroke-width="1"/>
 <path d="M390.5,227.0 L390.5,304.0" fill="none" stroke="#1F2328" stroke-width="2.2" stroke-linecap="round"/>
 <rect x="359.0" y="178.0" width="28.0" height="175.0" rx="8" fill="#93402A" stroke="#1C1D20" stroke-width="1"/>
 <text x="600.5" y="79.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#6B6F76" text-anchor="start">back roll-top sleeve</text>

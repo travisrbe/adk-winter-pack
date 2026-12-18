@@ -2508,7 +2508,8 @@ def progress_flat(n):
     if n >= 16:
         seam([(ex + 20, -5.5 + edy), (ex + 20, 5.5 + edy)], 16)
         for sg in (-1, 1):
-            st = [P(ex + 19.5, edy + sg * 1.6), P(ex + 19.5, edy + sg * 4.4), P(ex + 6, edy + sg * 9.5), P(ex + 6, edy + sg * 7.0)]
+            # an S-strap, roughly: 3 wide at the top, inner corners 4 apart, 2 wide near its lower end, 18 long
+            st = [P(ex + 19.8, edy + sg * 2.0), P(ex + 19.8, edy + sg * 5.0), P(ex + 3.0, edy + sg * 6.8), P(ex + 3.0, edy + sg * 4.8)]
             add(f'<path d="{path(st)}" fill="{CHILI}" stroke="{HL if n == 16 else ULTRA_E}" stroke-width="{2.5 if n == 16 else 1}"/>')
     if n >= 17:
         seam([(ex + 5.5, -5.5 + edy), (ex + 5.5, 5.5 + edy)], 17)
@@ -2563,10 +2564,13 @@ def progress_box(n):
     text(120, 24, ("the body as a box, seen from the front and right, from below" if below else
                    "the body as a box, seen from the front and right, from above") + "; dashed: hidden or open; yellow: this step",
          size=12, fill=MUTED)
-    S3 = 6.3
-    BX, BY = 150, 272 if not below else 258
-    dz = -0.42 if not below else 0.42          # the receding axis climbs (from above) or drops (from below)
-    F = lambda u, h, d: (BX + u * S3 + d * S3 * 0.55, BY - h * S3 + d * S3 * dz)
+    S3 = 6.0
+    BX, BY = 120, 262 if not below else 258
+    # near-isometric, so the width (11) and the depth (8) both read near their true size: the front's width runs
+    # right and down (from above) or up (from below), the depth right and up (from above) or down (from below)
+    ux, uy = 0.92, (0.30 if not below else -0.30)
+    dx, dy = 0.78, (-0.42 if not below else 0.42)
+    F = lambda u, h, d: (BX + u * S3 * ux + d * S3 * dx, BY - h * S3 + u * S3 * uy + d * S3 * dy)
     poly = lambda pts, fill, dash=False: add(
         f'<path d="{path([F(*q) for q in pts])}" fill="{fill}" stroke="{ULTRA_E}" stroke-width="1"'
         f'{" stroke-dasharray=\"4 3\"" if dash else ""}/>')

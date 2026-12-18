@@ -36,8 +36,8 @@
 <text x="413.2" y="150.5" font-family="Inter, 'DejaVu Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#C9CDD3" text-anchor="middle">backs</text>
 <rect x="464.0" y="108.0" width="21.0" height="77.0" fill="#4A4D53" stroke="#1C1D20" stroke-width="1"/>
 <path d="M464.0,108.0 L464.0,185.0" fill="none" stroke="#1F2328" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M460.5,135.3 L460.5,115.7 L366.0,80.0 L366.0,97.5 Z" fill="#93402A" stroke="#1C1D20" stroke-width="1"/>
-<path d="M460.5,157.7 L460.5,177.3 L366.0,213.0 L366.0,195.5 Z" fill="#93402A" stroke="#1C1D20" stroke-width="1"/>
+<path d="M462.6,132.5 L462.6,111.5 L345.0,98.9 L345.0,112.9 Z" fill="#93402A" stroke="#1C1D20" stroke-width="1"/>
+<path d="M462.6,160.5 L462.6,181.5 L345.0,194.1 L345.0,180.1 Z" fill="#93402A" stroke="#1C1D20" stroke-width="1"/>
 <path d="M362.5,108.0 L362.5,185.0" fill="none" stroke="#1F2328" stroke-width="2.2" stroke-linecap="round"/>
 <rect x="331.0" y="59.0" width="28.0" height="175.0" rx="8" fill="#93402A" stroke="#1C1D20" stroke-width="1"/>
 <path d="M324.0,108.0 L324.0,185.0" fill="none" stroke="#F2B705" stroke-width="4.0" stroke-linecap="round"/>
