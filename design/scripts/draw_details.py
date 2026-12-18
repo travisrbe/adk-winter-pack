@@ -36,7 +36,6 @@ BELT_TIP, WING_HF = 12.5, 3.0   # hipbelt tips this far each side of center, tap
 BELT_PIV, BELT_GAP = 3.625, 0.5
 BELT_LH = 2.375                 # bottom edge stitch line across the middle (step 18): the opening sits inside it
 FOAM_IN = 0.25
-TACK = "#E8822E"                # a bar tack seen in section or plan: orange
 FLAP = 0.875                    # storm flap: its fold, this far past the door's zip line
 FLAP_IN = 0.625                 # its rolled edge, this far inside it, over the door's fold
 FLAP_CH = 0.625                 # its Rigilene channel, this far in from the fold
@@ -266,8 +265,9 @@ def felled(ox, oy, s=1.0, rot=0, flip=False, sy=None, a_len=90, b_len=90, t=6, a
         for w_, col in ((3.4, INK), (1.6, THREAD)):
             add(f'<line x1="{x_ * s:.1f}" y1="{y0_ * sy:.1f}" x2="{x_ * s:.1f}" y2="{y1_ * sy:.1f}" stroke="{col}" stroke-width="{w_}"/>')
     if tack:
-        add(f'<rect x="{50 * s - 3.5:.1f}" y="{(top - 10) * sy:.1f}" width="7" height="{(yBm + 10 - top + 10) * sy:.1f}" rx="2" '
-            f'fill="{TACK}"/>')
+        for w_, col in ((7.0, INK), (3.6, THREAD)):         # drawn like the rows, thicker
+            add(f'<line x1="{50 * s:.1f}" y1="{(top - 10) * sy:.1f}" x2="{50 * s:.1f}" y2="{(yBm + 10) * sy:.1f}" '
+                f'stroke="{col}" stroke-width="{w_}"/>')
     add("</g>")
     pts = {"A": (-0.6 * a_len, top), "Ain": (-0.6 * a_len, yA), "B": (xAf + 0.5 * b_len, yBm), "Afold": (xAf + (n - 1) * q, (yA + yAr) / 2),
            "Bfold": (xBf, (yBa + yBm) / 2), "Barm": (50, yBa), "curl": (xAc, (yAc + yAr) / 2), "row1": (xR1, yBm + 7),
@@ -1534,7 +1534,9 @@ def step13():
         f'stroke="{ULTRA_E}"/>')               # the roll, over the band's end
     stitch(f"M{ox:.1f},{oy:.1f} L{ox:.1f},{oy + sh:.1f}", w=1.8)
     stitch(f"M{ox + a_ * 0.75:.1f},{oy:.1f} L{ox + a_ * 0.75:.1f},{oy + sh:.1f}", w=1.6)
-    add(f'<rect x="{ox + a_ * 0.37 - 3:.1f}" y="{yb0 - 5:.1f}" width="6" height="{wb + 10:.1f}" rx="1.5" fill="{TACK}"/>')
+    for w_, col in ((6.5, INK), (3.4, THREAD)):             # the bar tack, drawn like the rows, thicker
+        add(f'<line x1="{ox + a_ * 0.37:.1f}" y1="{yb0 - 5:.1f}" x2="{ox + a_ * 0.37:.1f}" y2="{yb0 + wb + 5:.1f}" '
+            f'stroke="{col}" stroke-width="{w_}"/>')
     text(ox - 1.1 * k, oy - 8, "side", size=11.5, fill=MUTED, anchor="middle")
     text(ox + 1.0 * k, oy - 8, "front", size=11.5, fill=MUTED, anchor="middle")
     leader(ox + a_ * 0.37, yb0 - 5, ox - 2.2 * k - 8, oy + 14, "", anchor="end", rows=["bar tack:", "both ends"])
